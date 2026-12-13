@@ -42,6 +42,35 @@ sequence or a hardware test. J2 and U11 remain optional. Install jumper shunts
 according to the [main assembly notes](../readme.md#assembly-notes), not simply
 all purchased spares. The JP4 shunt is separate from the five general-strap spares.
 
+## Pin and net tracing
+
+Click a pad on the board or a pin button in the selected component's details.
+The map highlights every pad on its actual KiCad net. Search the exact net
+name (for example `GND`, `VCC` or `/ROM_BANK`) using **Показать цепь**. The
+endpoint list includes reference, pin, side and DNP state; click an endpoint
+to centre that component. Flip the board to inspect connections on the other
+side. **Сбросить** clears the selection; **Выбирать выводы** disables pad
+picking when you prefer component selection.
+
+The overlay shows electrically grouped pads, including unpopulated alternatives;
+it does not draw routed copper or establish continuity on a soldered board.
+Pads without an electrical net are not selectable as a net. Power and clock
+probing guidance remains in [SERVICE.md](../kicad/SERVICE.md).
+
+## Complete configuration kit
+
+Export **Конфигурация JSON**, then build a ZIP with the
+[kit generator](../release/README.md):
+
+```sh
+python release/bundle.py --config configuration.json --output release/generated/my-kit.zip
+```
+
+The kit contains purchasing and population CSVs, the matching U7 Gerber,
+programming image, printable guide, test passport, diagnostic, offline map
+and archived datasheets. Its map starts with the packaged configuration.
+Changing controls afterward does not rewrite the ZIP; generate a new kit.
+
 ## Command-line generator
 
 Python 3.10+, standard library only; run from the repository root:

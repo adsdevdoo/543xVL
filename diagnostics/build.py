@@ -61,12 +61,14 @@ def main():
             'tools':{n:sha256(path.read_bytes()).hexdigest() for n,path in tools.items()},'physical_hardware_tested':False}
     if args.test:
         teststage=Path(tempfile.mkdtemp(prefix='test-',dir=work));shutil.copyfile(output/'DIAG543X.COM',teststage/'DIAG543X.COM')
-        checked_tests(tools,teststage,[(name,name,0) for name in ['INFO','TEST','VBE','AUTO']])
-        logs={name:(teststage/name).read_text(encoding='cp437').replace('\r\n','\n') for name in ['INFO.TXT','TEST.TXT','VBE.TXT','AUTO.TXT']}
+        checked_tests(tools,teststage,[(name,name,0) for name in ['INFO','TEST','VBE','AUTO','MODES','MODETEST']]+[('BURN','BURN 2',0),('BAD','BURN 0',4),('OVERFLOW','BURN 70000',4),('UNKNOWN','TESTBOGUS',4)])
+        logs={name:(teststage/name).read_text(encoding='cp437').replace('\r\n','\n') for name in ['INFO.TXT','TEST.TXT','VBE.TXT','AUTO.TXT','BURN.TXT','MODES.TXT','MODETEST.TXT']}
         assert 'PASS:' in logs['TEST.TXT'],logs
         assert 'PASS:' in logs['VBE.TXT'],logs
         assert logs['AUTO.TXT'].count('PASS:')==2,logs
         assert all('FAIL:' not in log for log in logs.values()),logs
+        assert logs['BURN.TXT'].count('RESULT,')==4 and 'SUMMARY,2,0,' in logs['BURN.TXT']
+        assert 'MODE,' in logs['MODES.TXT'] and 'RESULT,MODETEST,' in logs['MODETEST.TXT']
         for name,content in logs.items():(output/name.lower()).write_text(content,encoding='utf8')
         fallback=Path(tempfile.mkdtemp(prefix='vga-',dir=work));shutil.copyfile(output/'DIAG543X.COM',fallback/'DIAG543X.COM')
         checked_tests(tools,fallback,[('SKIP','VBE',2)],machine='vgaonly')
@@ -83,9 +85,25 @@ def main():
         for name in ['FAILTEST','FAILVBE']:
             log=(fault/f'{name}.TXT').read_text(encoding='cp437');assert 'FAIL: mismatching words' in log
             (output/f'{name.lower()}.txt').write_text(log,encoding='utf8')
+        for define,name,command,code in [('INJECT_BIOS_ERROR','BIOSFAIL','VBE',3),('INJECT_ABORT','ABORT','BURN 2',5),('INJECT_NO_GRAPHICS','NOMODES','MODETEST',2)]:
+            special=Path(tempfile.mkdtemp(prefix=name.lower()+'-',dir=work))
+            for file in ['DIAG543X.ASM','TASM.EXE','LINK.EXE','EXE2BIN.EXE']:shutil.copyfile(stage/file,special/file)
+            (special/'BUILD.BAT').write_bytes(batch.replace('TASM /m5','TASM /d'+define+' /m5').encode('ascii'))
+            run_dos(tools,special,'call BUILD.BAT')
+            assert (special/'SUCCESS.TXT').exists() and not (special/'FAILED.TXT').exists()
+            checked_tests(tools,special,[(name,command,code)])
+            (output/f'{name.lower()}.txt').write_text((special/f'{name}.TXT').read_text(encoding='cp437'),encoding='utf8')
+        from report import parse
+        for name in ['info','test','vbe','auto','burn','modes','modetest','failtest','failvbe','skip','biosfail','abort','nomodes']:
+            parsed=parse((output/f'{name}.txt').read_text(encoding='utf8'))
+            (output/f'{name}.json').write_text(json.dumps(parsed,indent=2)+'\n',encoding='utf8')
+        first=parse((output/'failtest.txt').read_text())['results'][0]
+        assert (first['bank'],first['offset'],first['expected'],first['actual'],first['errors'])==(0,0,0,1,5),first
         report['emulator_tests']={'machine':'DOSBox-X svga_s3 / vgaonly','mode13_test':'PASS','banked_vram_test':'PASS','auto':'PASS',
             'unsupported_vbe':'SKIP as expected','injected_vga_and_banked_corruption':'FAIL as expected',
-            'dos_return_codes_verified':[0,1,2]}
+            'burn_two_cycles':'PASS','mode_enumeration_and_set_query':'PASS','structured_reports':'PASS',
+            'injected_bios_failure_and_escape':'ERROR / ABORT as expected','invalid_arguments':'code 4 as expected','no_testable_graphics_modes':'SKIP as expected',
+            'dos_return_codes_verified':[0,1,2,3,4,5]}
     (output/'build.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print('DIAG543X.COM:',len(image),'bytes;',report['sha256'])
 

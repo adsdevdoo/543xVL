@@ -1,0 +1,190 @@
+{
+  "format": "543xvl-passport-1",
+  "revision": "005",
+  "board_id": "",
+  "qualification": "UNTESTED",
+  "date": "",
+  "operator": "",
+  "configuration": {
+    "gpu": "5434",
+    "gpu_mpn": "CL-GD5434-QC-F",
+    "rom": "dip",
+    "u7": "dw",
+    "socket": true,
+    "dual_bios": false,
+    "feature": false,
+    "eeprom": false,
+    "led": true,
+    "boards": 1,
+    "bank_select": "jumper"
+  },
+  "hardware": {
+    "gpu_marking": "",
+    "dram_markings": "",
+    "motherboard": "",
+    "motherboard_bios": "",
+    "cpu": "",
+    "vlb_clock_mhz": "",
+    "wait_states": "",
+    "display": "",
+    "vga_cable": "",
+    "factory_lot": "",
+    "bracket": "",
+    "instruments": ""
+  },
+  "jumpers": {
+    "JP1": "",
+    "JP2": "",
+    "JP3_pairs_1_2_3_4_5_6": "",
+    "RAS0_RAS1": "",
+    "JP4_or_SW1": ""
+  },
+  "rom_banks_sha256": {
+    "0": "",
+    "1": ""
+  },
+  "checks": [
+    {
+      "id": "inspection",
+      "phase": "Unpowered",
+      "procedure": "Inspect IC pin 1, solder bridges, missing joints and connector seating.",
+      "acceptance": "No visible assembly defects; match the selected population.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "population",
+      "phase": "Unpowered",
+      "procedure": "Check U7 package, ROM choice, RAS strap, R103, R104 and selector.",
+      "acceptance": "Exactly one ROM and at most one selector; values match configuration.json.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "polarity",
+      "phase": "Unpowered",
+      "procedure": "Inspect D1/D2/D3 and polarized C4/C90/C91/C92.",
+      "acceptance": "Orientation matches pad numbering and manufacturer drawing. C1/C3/C7 selected parts are bipolar.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "power_short",
+      "phase": "Unpowered",
+      "procedure": "Measure VCC to GND with the card disconnected.",
+      "acceptance": "No persistent short; record resistance and meter conditions. No universal resistance threshold is implied.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "rom_readback",
+      "phase": "Unpowered",
+      "procedure": "Read programmed ROM back and compare the whole device image.",
+      "acceptance": "Byte-for-byte match to the selected image; record SHA-256 for every bank.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "mechanics",
+      "phase": "Unpowered",
+      "procedure": "Check connector fit, bracket/chassis fit and access to JP4 or SW1.",
+      "acceptance": "No interference or forced insertion; factory finished-hole acceptance recorded.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "power",
+      "phase": "Powered",
+      "procedure": "Measure TP1 relative to TP2 at idle and during diagnostics.",
+      "acceptance": "Nominal +5 V; record measured limits and compare with the fitted parts datasheets and system specification.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "reset",
+      "phase": "Powered",
+      "procedure": "Capture TP3 during cold boot and reset, using a nearby return.",
+      "acceptance": "Compare reset timing and levels to the motherboard/chip requirements; attach scope capture.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "clocks",
+      "phase": "Powered",
+      "procedure": "Measure TP5 OSC and TP6 LCLK with a low-capacitance probe.",
+      "acceptance": "OSC nominal 14.31818 MHz; LCLK matches motherboard setting. Record probe, levels, frequency and waveform.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "rom_enable",
+      "phase": "Powered",
+      "procedure": "Capture TP4 EROM during cold boot.",
+      "acceptance": "ROM-enable activity agrees with the boot/decode sequence; attach capture.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "bank0",
+      "phase": "Functional",
+      "procedure": "Power off, select bank 0, cold boot, run INFO and AUTO.",
+      "acceptance": "Correct expected BIOS boots; diagnostic return code 0. Record physical selection and ROM hash.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "bank1",
+      "phase": "Functional",
+      "procedure": "Power off, select bank 1, cold boot, run INFO and AUTO.",
+      "acceptance": "Correct expected BIOS boots; diagnostic return code 0. Mark SKIP with reason if not fitted.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "burn",
+      "phase": "Functional",
+      "procedure": "Run BURN with recorded cycle count and duration at the chosen VLB setting.",
+      "acceptance": "No errors or skipped tests; record elapsed ticks, temperature observations and full log.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "video",
+      "phase": "Functional",
+      "procedure": "Run MODES, MODETEST and PATTERN with a suitable display.",
+      "acceptance": "Supported modes set/query successfully; manually inspect ramps, grid, colour and noise. Log display/cable.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    }
+  ],
+  "diagnostics": [],
+  "review_notes": ""
+}

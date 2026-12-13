@@ -40,8 +40,22 @@ const engine=require('./engine.js');
  await page.selectOption('#gpu','5434');await page.selectOption('#rom','dip');await page.selectOption('#u7','dw');await page.fill('#search','');
  await page.click('#front');await page.click('#fit');
  // The overlapping omitted PLCC outline must not steal clicks from the active DIP.
- const hit=await page.locator('rect[data-ref="U8"]').boundingBox();await page.mouse.click(hit.x+hit.width/2,hit.y+hit.height/2);
+ const hit=await page.locator('rect.footprint[data-ref="U8"]').boundingBox();await page.mouse.click(hit.x+hit.width/2,hit.y+hit.height/2);
  assert((await page.locator('#details h2').innerText()).startsWith('U8 ·'));
+ // A selected U8 pin must expose its exact physical net, including DNP alternatives.
+ await page.locator('#details button[data-pin="1"]').click();
+ const bankNet=await page.locator('#net-search').inputValue();assert(bankNet.includes('ROM_BANK'));
+ for(const endpoint of ['U8.1','JP4.1','SW1.2'])assert.equal(await page.locator(`[data-endpoint="${endpoint}"]`).count(),1);
+ assert((await page.locator('[data-endpoint="JP4.1"]').innerText()).includes('DNP'));
+ await page.click('[data-endpoint="JP4.1"]');
+ const jp4pad=page.locator('.pad-hit[data-ref="JP4"][data-pad="1"]');
+ await jp4pad.click();assert.equal(await page.locator('#net-search').inputValue(),bankNet);
+ await page.click('#back');assert(await page.locator('.net-pad').count()>0);
+ await page.fill('#net-search','GND');await page.click('#net-find');
+ const groundPads=data.nets.GND.filter(p=>p.side==='B'||p.through);assert.equal(await page.locator('.net-pad').count(),groundPads.length);
+ assert(await page.locator('[data-endpoint="TP2.1"]').count());
+ await page.click('#net-clear');assert.equal(await page.locator('.net-pad').count(),0);
+ await page.click('#front');await page.click('#fit');
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(output,'map-mobile.png'),fullPage:true});
  assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),'Mobile overflow');
  const blocked=await browser.newContext();await blocked.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('blocked')};Storage.prototype.getItem=()=>{throw Error('blocked')}});
@@ -52,7 +66,7 @@ const engine=require('./engine.js');
  fs.writeFileSync(path.join(__dirname,'browser-check.json'),JSON.stringify({revision:'005',status:'PASS',
    html_sha256:sha(path.join(__dirname,'assembly.html')),test_sha256:sha(__filename),browser:await browser.version(),
    checks:['offline file loading','localStorage persistence','progress backup/restore','foreign backup rejected','purchase CSV matches engine',
-     'switch/jumper alternatives','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');
+     'switch/jumper alternatives','pin/net picking','ROM_BANK endpoints include DNP','backside GND pad count','clear net selection','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');
  console.log('PASS: offline UI, persistence/backup/restore, incompatible backup, matching CSV, variant dependencies, backside/overlap selection, blocked storage and mobile layout.');
  console.log(output);
  }finally{await browser.close()}

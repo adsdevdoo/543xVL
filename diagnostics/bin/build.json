@@ -1,7 +1,7 @@
 {
-  "sha256": "35dfaac6d1c7fffbd537ba3cc2528e8662cbcd5d2608a29430b9e6c6be530cfe",
-  "size": 3300,
-  "source_sha256": "ab719e8bed686563330e425b0fe9f58d28858ee3c5afd35ad3c8017d33c64226",
+  "sha256": "2033f6b7f587e7e105435b46b83a78def57b24ffb7ec81d95a9e52c16f01980c",
+  "size": 5718,
+  "source_sha256": "91374c6948a855fa4ff1ce2e81d164e682543ff9f3e5fe80c2bb82f9b43f87dd",
   "tools": {
     "TASM.EXE": "cafc42bbd1df39ab36e775be74ccb82c0a80da7d2a6dff4dcc2f16ba0e220f95",
     "LINK.EXE": "124a3c800edc16b60f696d35a9dfec798b68b78fe2ca90c5988ea76bdeab1a8a",
@@ -16,10 +16,19 @@
     "auto": "PASS",
     "unsupported_vbe": "SKIP as expected",
     "injected_vga_and_banked_corruption": "FAIL as expected",
+    "burn_two_cycles": "PASS",
+    "mode_enumeration_and_set_query": "PASS",
+    "structured_reports": "PASS",
+    "injected_bios_failure_and_escape": "ERROR / ABORT as expected",
+    "invalid_arguments": "code 4 as expected",
+    "no_testable_graphics_modes": "SKIP as expected",
     "dos_return_codes_verified": [
       0,
       1,
-      2
+      2,
+      3,
+      4,
+      5
     ]
   }
 }

@@ -1,0 +1,33 @@
+# Printable assembly documents
+
+- [Assembly guide with drawings](print/assembly-guide-005.pdf): seven pages,
+  including the assembly sequence, component polarity, ROM/strap choices,
+  first boot, front/back mounting views and the complete schematic.
+- [Front mounting view](print/assembly-front-005.pdf).
+- [Mirrored back mounting view](print/assembly-back-005.pdf).
+- [Native schematic PDF](print/schematic-005.pdf), retaining its large sheet.
+- [Blank test passport](print/test-passport-005.pdf): three printable pages;
+  the editable JSON and evidence tool are in [testing](../testing/README.md).
+
+Print the mounting views on A4 landscape and the guide text/worksheet on A4
+portrait. The schematic is a vector large-format sheet: zoom, print on an
+appropriate sheet, or tile it in a PDF viewer. Do not use a fit-to-page print
+to judge physical drill or bracket dimensions.
+
+Mounting drawings show **all footprint alternatives**, including DNP positions.
+Use your generated `population.csv` to decide what to fit. Duplicate fabrication
+text is removed only in a temporary board copy; actual silkscreen, body outlines
+and numbered pads remain. The source CAD is unchanged.
+
+Rebuild with Python 3.10+, ReportLab, pypdf and KiCad 9:
+
+```sh
+python -m pip install -r release/requirements.txt
+python docs/build_guide.py
+```
+
+On nonstandard installs pass `--cli PATH` and `--kicad-python PATH`.
+On headless Linux run under `xvfb-run -a` if the KiCad Python environment needs
+a display. The script uses native KiCad PDF export for drawings and ReportLab
+for the guide/worksheet. [manifest.json](print/manifest.json) records source
+hashes, PDF hashes and page counts. Rebuild after changing its recorded inputs.

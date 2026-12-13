@@ -7,13 +7,16 @@
 org 100h
 start: jmp main
 
-banner db 'DIAG543X 1.0 - MK-543xVL diagnostic utility',13,10,'$'
-helpmsg db 'Usage: DIAG543X [INFO | TEST | VBE | PATTERN | AUTO]',13,10
+banner db 'DIAG543X 1.1 - MK-543xVL diagnostic utility',13,10,'$'
+helpmsg db 'Usage: DIAG543X [INFO | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST]',13,10
  db 'INFO    ROM header/checksum, VBE memory and Cirrus ID (default)',13,10
  db 'TEST    destructive 64 KiB VGA mode 13h memory test',13,10
  db 'VBE     destructive full reported banked VRAM test (up to 4 MiB)',13,10
  db 'PATTERN RGB/gray ramps; 1..5 fills, G ramps, H grid, Esc restores mode',13,10
  db 'AUTO    INFO + TEST + VBE, no keyboard interaction',13,10
+ db 'BURN n  repeat TEST + VBE 1..9999 times (default 10); Esc aborts',13,10
+ db 'MODES   list BIOS-reported VBE modes; MODETEST sets/checks graphics modes',13,10
+ db 'RESULT/MODE/SUMMARY CSV lines can be converted with report.py',13,10
  db 'Run in real DOS. Tests clear the display. No ROM programming.',13,10,'$'
 rommsg db 'C000 ROM: $'
 badrom db 'invalid/missing 55 AA header or length',13,10,'$'
@@ -56,6 +59,54 @@ seqidx db 0
 seq6 db 0
 cridx db 0
 chip db 0
+firstbank dw 0
+firstoffset dw 0
+firstexpected dw 0
+firstactual dw 0
+firstvalid db 0
+aborted db 0
+cycle dw 1
+completed dw 0
+requested dw 10
+totalerrors dd 0
+startticks dd 0
+reportedmode dw 13h
+testname dw offset kindtest
+csvstatus dw offset statuspass
+kindtest db 'TEST','$'
+kindvbe db 'VBE','$'
+kindmode db 'MODETEST','$'
+statuspass db 'PASS','$'
+statusfail db 'FAIL','$'
+statusskip db 'SKIP','$'
+statuserror db 'ERROR','$'
+statusabort db 'ABORT','$'
+resultprefix db 'RESULT,','$'
+summaryprefix db 'SUMMARY,','$'
+modeprefix db 'MODE,','$'
+modequerybad db 'QUERY_FAILED',13,10,'$'
+modeavailable db 'AVAILABLE',13,10,'$'
+modeunsupported db 'UNSUPPORTED',13,10,'$'
+firstmsg db 'First mismatch: bank/offset/expected/actual = $'
+abortmsg db 'ABORT: Escape requested; previous mode restored.',13,10,'$'
+listbad db 'FAIL: invalid or unterminated VBE mode list.',13,10,'$'
+cyclesmsg db 'BURN: requested cycles = $'
+cmdinfo db 'INFO',0
+cmdtest db 'TEST',0
+cmdvbe db 'VBE',0
+cmdpattern db 'PATTERN',0
+cmdauto db 'AUTO',0
+cmdburn db 'BURN',0
+cmdmodes db 'MODES',0
+cmdmodetest db 'MODETEST',0
+command db 12 dup(0)
+argsleft dw 0
+argsptr dw 0
+modetestflag db 0
+modetested dw 0
+modecount dw 0
+modeindex dw 0
+modelist dw 256 dup(0)
 vbeinfo db 512 dup(0)
 modeinfo db 256 dup(0)
 
@@ -369,6 +420,11 @@ patret: ret
 wordpattern endp
 memorytest proc near
  mov errors,0
+ mov firstvalid,0
+ mov firstbank,0
+ mov firstoffset,0
+ mov firstexpected,0
+ mov firstactual,0
  mov fatal,0
  mov passnum,0
 passloop:
@@ -402,9 +458,21 @@ readword:
  cmp ax,es:[di]
  je wordok
  inc errors
+ cmp firstvalid,0
+ jne wordok
+ mov firstvalid,1
+ mov firstexpected,ax
+ mov ax,es:[di]
+ mov firstactual,ax
+ mov firstoffset,di
+ mov ax,bank
+ mov firstbank,ax
 wordok:
  add di,2
  jnz readword
+ call pollabort
+ cmp aborted,0
+ jne memret
  inc bank
  mov ax,bank
  cmp ax,banks
@@ -418,28 +486,60 @@ memret:
  ret
 memorytest endp
 reporttest proc near
+ mov eax,errors
+ add totalerrors,eax
+ jnc totalsok
+ mov totalerrors,0ffffffffh ; saturate rather than wrap
+ totalsok:
+ mov csvstatus,offset statuspass
+ cmp aborted,0
+ jne reportabort
  cmp fatal,0
  jne reportfatal
  cmp errors,0
  jne reportbad
  mov dx,offset passmsg
  call puts
- ret
+ jmp csvresult
 reportbad:
  mov resultcode,1
+ mov csvstatus,offset statusfail
  mov dx,offset failmsg
  call puts
  mov eax,errors
  call decimal
  call newline
- ret
+ mov dx,offset firstmsg
+ call puts
+ mov ax,firstbank
+ call hexword
+ call comma
+ mov ax,firstoffset
+ call hexword
+ call comma
+ mov ax,firstexpected
+ call hexword
+ call comma
+ mov ax,firstactual
+ call hexword
+ call newline
+ jmp csvresult
 reportfatal:
  mov resultcode,3
+ mov csvstatus,offset statuserror
  mov dx,offset bankfail
  call puts
- ret
+ jmp csvresult
+reportabort:
+ mov resultcode,5
+ mov csvstatus,offset statusabort
+ mov dx,offset abortmsg
+ call puts
+ jmp csvresult
 reporttest endp
 testvga proc near
+ mov testname,offset kindtest
+ mov reportedmode,13h
  mov dx,offset basicmsg
  call puts
  call savemode
@@ -454,6 +554,14 @@ testvga proc near
  ret
 testvga endp
 testvbe proc near
+ mov testname,offset kindvbe
+ mov reportedmode,101h
+ mov errors,0
+ mov firstvalid,0
+ mov firstbank,0
+ mov firstoffset,0
+ mov firstexpected,0
+ mov firstactual,0
  call queryvbe
  cmp vbeok,1
  jne unsupported
@@ -510,6 +618,9 @@ testvbe proc near
  mov ax,4f02h
  mov bx,101h
  int 10h
+ IFDEF INJECT_BIOS_ERROR
+ xor ax,ax
+ ENDIF
  cmp ax,004fh
  jne modefailed
  mov usevbe,1
@@ -528,7 +639,10 @@ unsupported:
  cmp resultcode,0
  jne skipret
  mov resultcode,2
-skipret: ret
+skipret:
+ mov csvstatus,offset statusskip
+ call csvresult
+ ret
 testvbe endp
 
 palette proc near
@@ -664,38 +778,356 @@ visdone:
  ret
 visual endp
 
+comma proc near
+ push ax
+ push dx
+ mov dl,','
+ mov ah,2
+ int 21h
+ pop dx
+ pop ax
+ ret
+comma endp
+hexword proc near
+ push ax
+ mov al,ah
+ call hexbyte
+ pop ax
+ call hexbyte
+ ret
+hexword endp
+csvresult proc near
+ mov dx,offset resultprefix
+ call puts
+ mov dx,testname
+ call puts
+ call comma
+ movzx eax,cycle
+ call decimal
+ call comma
+ mov ax,reportedmode
+ call hexword
+ call comma
+ mov ax,firstbank
+ call hexword
+ call comma
+ mov ax,firstoffset
+ call hexword
+ call comma
+ mov ax,firstexpected
+ call hexword
+ call comma
+ mov ax,firstactual
+ call hexword
+ call comma
+ mov eax,errors
+ call decimal
+ call comma
+ mov dx,csvstatus
+ call puts
+ call newline
+ ret
+csvresult endp
+gettick proc near
+ push es
+ mov ax,40h
+ mov es,ax
+ mov eax,es:[6ch]
+ pop es
+ ret
+gettick endp
+updatetime proc near
+ pushad
+ call gettick
+ mov ebx,eax
+ sub eax,startticks
+ jnc timeforward
+ add eax,1800b0h ; BIOS midnight wrap; sampled at least once per bank
+ timeforward:
+ mov startticks,ebx
+ add elapsedticks,eax
+ jnc timeok
+ mov elapsedticks,0ffffffffh
+ timeok:
+ popad
+ ret
+updatetime endp
+elapsedticks dd 0
+pollabort proc near
+ push ax
+ call updatetime
+ IFDEF INJECT_ABORT
+ mov aborted,1
+ ENDIF
+ mov ah,1
+ int 16h
+ jz noabortkey
+ xor ah,ah
+ int 16h
+ cmp al,27
+ jne noabortkey
+ mov aborted,1
+noabortkey:
+ pop ax
+ ret
+pollabort endp
+summary proc near
+ call updatetime
+ mov dx,offset summaryprefix
+ call puts
+ movzx eax,completed
+ call decimal
+ call comma
+ mov eax,totalerrors
+ call decimal
+ call comma
+ mov eax,elapsedticks
+ call decimal
+ call comma
+ movzx eax,resultcode
+ call decimal
+ call newline
+ ret
+summary endp
+iscommand proc near ; DX -> NUL-terminated candidate; ZF indicates exact match
+ push si
+ push di
+ mov si,offset command
+ mov di,dx
+comparecmd:
+ lodsb
+ cmp al,[di]
+ jne cmddone
+ inc di
+ test al,al
+ jnz comparecmd
+cmddone:
+ pop di
+ pop si
+ ret
+iscommand endp
+modes proc near
+ mov modetested,0
+ call queryvbe
+ cmp vbeok,1
+ jne modesunsupported
+ mov modecount,0
+ push es
+ les si,dword ptr vbeinfo+14
+ xor bx,bx
+copylist:
+ cmp si,0fffdh
+ ja badlistpop
+ mov ax,es:[si]
+ cmp ax,0ffffh
+ je listready
+ cmp bx,512
+ jae badlistpop
+ mov modelist[bx],ax
+ add bx,2
+ add si,2
+ inc modecount
+ jmp copylist
+badlistpop:
+ pop es
+ mov dx,offset listbad
+ call puts
+ mov resultcode,3
+ ret
+listready:
+ pop es
+ cmp modecount,0
+ je modesunsupported
+ mov modeindex,0
+nextmode:
+ mov bx,modeindex
+ shl bx,1
+ mov cx,modelist[bx]
+ mov reportedmode,cx
+ push ds
+ pop es
+ mov di,offset modeinfo
+ mov ax,4f01h
+ int 10h
+ cmp ax,004fh
+ jne querybad
+ IFDEF INJECT_NO_GRAPHICS
+ and word ptr modeinfo,0ffefh
+ ENDIF
+ mov dx,offset modeprefix
+ call puts
+ mov ax,reportedmode
+ call hexword
+ call comma
+ movzx eax,word ptr modeinfo+18
+ call decimal
+ call comma
+ movzx eax,word ptr modeinfo+20
+ call decimal
+ call comma
+ movzx eax,byte ptr modeinfo+25
+ call decimal
+ call comma
+ mov ax,word ptr modeinfo
+ call hexword
+ call comma
+ mov dx,offset modeavailable
+ test word ptr modeinfo,1
+ jnz printmode
+ mov dx,offset modeunsupported
+printmode:
+ call puts
+ cmp modetestflag,0
+ je advance_mode
+ mov ax,word ptr modeinfo
+ and ax,11h ; supported graphics mode
+ cmp ax,11h
+ jne advance_mode
+ cmp reportedmode,100h
+ jb advance_mode
+ cmp reportedmode,3fffh ; no mode-setting flag bits in BIOS mode IDs
+ ja advance_mode
+ inc modetested
+ mov testname,offset kindmode
+ mov errors,0
+ mov firstbank,0
+ mov firstoffset,0
+ mov firstexpected,0
+ mov firstactual,0
+ mov csvstatus,offset statuspass
+ call savemode
+ mov bx,reportedmode
+ mov ax,4f02h
+ int 10h
+ cmp ax,004fh
+ jne modecheckbad
+ mov ax,4f03h
+ int 10h
+ cmp ax,004fh
+ jne modecheckbad
+ and bx,3fffh
+ cmp bx,reportedmode
+ je modecheckdone
+modecheckbad:
+ mov resultcode,3
+ mov csvstatus,offset statuserror
+modecheckdone:
+ call restoremode
+ call csvresult
+ call pollabort
+ cmp aborted,0
+ je advance_mode
+ mov resultcode,5
+ ret
+querybad:
+ mov dx,offset modeprefix
+ call puts
+ mov ax,reportedmode
+ call hexword
+ mov dx,offset querybadfields
+ call puts
+ mov resultcode,3
+advance_mode:
+ inc modeindex
+ mov ax,modeindex
+ cmp ax,modecount
+ jb nextmode
+ cmp modetestflag,0
+ je modesreturn
+ cmp modetested,0
+ jne modesreturn
+modesunsupported:
+ mov dx,offset skipmsg
+ call puts
+ cmp resultcode,0
+ jne modesreturn
+ mov resultcode,2
+modesreturn: ret
+querybadfields db ',0,0,0,0000,QUERY_FAILED',13,10,'$'
+modes endp
+
 main:
  cld
  push cs
  pop ds
  push cs
  pop es
+ call gettick
+ mov startticks,eax
  mov dx,offset banner
  call puts
  mov si,81h
  xor cx,cx
  mov cl,ds:[80h]
-skipspace:
- jcxz doinfo
+ mov di,offset command
+ xor bx,bx
+leading:
+ test cx,cx
+ jz doinfo
+ cmp byte ptr [si],' '
+ jne token
+ inc si
+ dec cx
+ jmp leading
+token:
+ test cx,cx
+ jz parsed
  lodsb
  dec cx
  cmp al,' '
- je skipspace
- cmp al,'/'
- je skipspace
- cmp al,'-'
- je skipspace
- and al,0dfh
- cmp al,'I'
+ je parsed
+ cmp bx,11
+ jae badcommand
+ cmp al,'a'
+ jb storechar
+ cmp al,'z'
+ ja storechar
+ sub al,20h
+storechar:
+ stosb
+ inc bx
+ jmp token
+parsed:
+ mov byte ptr [di],0
+argspace:
+ test cx,cx
+ jz argsdone
+ cmp byte ptr [si],' '
+ jne argsdone
+ inc si
+ dec cx
+ jmp argspace
+argsdone:
+ mov argsleft,cx
+ mov argsptr,si
+ mov dx,offset cmdburn
+ call iscommand
+ je doburn
+ cmp argsleft,0
+ jne badcommand
+ mov dx,offset cmdinfo
+ call iscommand
  je doinfo
- cmp al,'T'
+ mov dx,offset cmdtest
+ call iscommand
  je dotest
- cmp al,'V'
+ mov dx,offset cmdvbe
+ call iscommand
  je dovbe
- cmp al,'P'
+ mov dx,offset cmdpattern
+ call iscommand
  je dopattern
- cmp al,'A'
+ mov dx,offset cmdauto
+ call iscommand
  je doauto
+ mov dx,offset cmdmodes
+ call iscommand
+ je domodes
+ mov dx,offset cmdmodetest
+ call iscommand
+ je domodetest
+badcommand:
+ mov resultcode,4
  mov dx,offset helpmsg
  call puts
  jmp quit
@@ -711,12 +1143,78 @@ dopattern:
  call visual
  jmp quit
 doauto:
- mov autoflag,1
  call info
  call testvga
+ cmp aborted,0
+ jne quit
  call testvbe
- call visual
+ jmp quit
+domodes:
+ call modes
+ jmp quit
+domodetest:
+ mov modetestflag,1
+ call modes
+ jmp quit
+doburn:
+ mov cx,argsleft
+ test cx,cx
+ jz burnstart
+ mov si,argsptr
+ xor ebx,ebx
+parsenumber:
+ lodsb
+ dec cx
+ cmp al,' '
+ je trailingnumber
+ cmp al,'0'
+ jb badcommand
+ cmp al,'9'
+ ja badcommand
+ sub al,'0'
+ movzx eax,al
+ imul ebx,10
+ add ebx,eax
+ cmp ebx,9999
+ ja badcommand
+ test cx,cx
+ jz numberready
+ jmp parsenumber
+trailingnumber:
+ test cx,cx
+ jz numberready
+ lodsb
+ dec cx
+ cmp al,' '
+ jne badcommand
+ jmp trailingnumber
+numberready:
+ test bx,bx
+ jz badcommand
+ mov requested,bx
+burnstart:
+ call info
+ cmp resultcode,0
+ jne quit
+ mov dx,offset cyclesmsg
+ call puts
+ movzx eax,requested
+ call decimal
+ call newline
+burncycle:
+ call testvga
+ cmp resultcode,0
+ jne quit
+ call testvbe
+ cmp resultcode,0
+ jne quit
+ inc completed
+ inc cycle
+ mov ax,completed
+ cmp ax,requested
+ jb burncycle
 quit:
+ call summary
  mov ah,4ch
  mov al,resultcode
  int 21h

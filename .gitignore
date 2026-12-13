@@ -8,3 +8,8 @@ kicad/*-backups/
 kicad/renders/*.log
 diagnostics/build/
 assembly/generated/
+
+release/generated/
+testing/boards/
+.venv/
+node_modules/

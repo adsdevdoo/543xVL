@@ -28,6 +28,8 @@ information and reproducible builds of the original Alpine BIOS sources.
 Current release: **MK-543xVL-005**. [Assembly map and population generator](assembly/README.md) ·
 [Flash BIOS / two banks](rom/FLASH.md) · [Test points and power LED](kicad/SERVICE.md) ·
 [DOS diagnostic](diagnostics/README.md).
+[Printable assembly guide](docs/print/assembly-guide-005.pdf) ·
+[Configuration kits and release checks](release/README.md) · [Board test passport](testing/README.md).
 
 The new hardware is a checked prototype. CAD checks and emulator tests are
 complete; factory hole-tolerance confirmation and physical card tests remain pending.
@@ -57,10 +59,14 @@ archives** below. Previous release archives and original ROM source bytes are pr
 | Power indicator | Added **D3 APT2012SGC** green 0805 LED and **R102 1 kohm**, default fitted. Approximately 3 mA indicates +5 V supply presence, not GPU readiness. The generator can omit both together. |
 | Routing and project integrity | Added 14 physical footprints/symbols, including the eight TP pads, and four vias. All 129 old component values, positions, pad geometry and drills are preserved. Replaced **211 duplicate legacy UUID definitions** with unique internal IDs without moving geometry. Board/schematic marking is now **005**; project-local libraries match. |
 | BOM and datasheets | **136 purchase rows** including Flash and optional bank/LED parts. Archived SST, Kingbright and C&K manufacturer PDFs: **47 PDFs**, with provenance, hashes and a complete purchase-position index. Flash availability remains NOS-dependent. |
-| Offline assembly map | Self-contained HTML using actual KiCad geometry; front/back view, pan/zoom, search, component selection, IC pad-1 markers, DNP display and datasheet links. Bought/fitted marks are saved per population and board instance, with JSON backup/restore. |
+| Offline assembly map | Self-contained HTML using actual KiCad geometry and pad/net names; pin picking, exact net search, connected-pad highlighting across both sides and DNP endpoint lists; front/back view, pan/zoom, search, component selection, IC pad-1 markers, DNP display and datasheet links. Bought/fitted marks are saved per population and board instance, with JSON backup/restore. |
 | Population generator | Shared rules for Python and browser: GPU donor marking/RAS strap, ROM/socket, U7 DW/NS, optional J2/U11, LED, two-bank Flash and switch/jumper selector. Exports grouped purchase CSV, full fit/DNP CSV and configuration JSON. All **1152** option combinations checked across both engines; **576 valid / 576 rejected**. |
 | ROM bank packer | Validates 32 KiB header/length/checksum and builds a 64 KiB image with bank 0 then bank 1. Included image duplicates the rebuilt VLB BIOS in both banks so the default upper bank is usable. Existing PCI/VLB single-bank images are unchanged. |
-| DOS diagnostic | New source and reproducible TASM/LINK build of **DIAG543X.COM**: ROM/VBE information, guarded Cirrus ID, VGA and banked VRAM tests, RGB/gray/grid patterns. Emulator tests cover PASS, unsupported VBE and injected corruption with return-code checks. Real Cirrus operation remains untested. |
+| DOS diagnostic | **DIAG543X 1.1**, built with original TASM/LINK: VGA/banked VRAM tests, configurable BURN cycles, first-mismatch bank/offset/expected/actual, cumulative errors, elapsed BIOS ticks and Esc cancellation. MODES enumerates VBE modes; MODETEST sets/queries supported graphics modes. JSON/CSV conversion of structured output. Emulator tests cover exit codes **0–5**, injected corruption/BIOS failure/cancellation and argument overflow. Real Cirrus operation remains untested. |
+| Configuration kits | Generates a ZIP for the actual population: purchase/fit CSVs, matching DW/NS Gerber, 32 KiB EPROM or 64 KiB Flash programming image, preset offline map, PDFs, diagnostic and blank passport. Complete SHA-256 manifest, deterministic archive metadata and a verifier. |
+| Printable documentation | Added a seven-page assembly guide with polarity/strap notes and native vector CAD appendices, separate front/back mounting views and schematic, plus a three-page test worksheet. Source/PDF hashes and page counts are recorded. |
+| Physical test passport | Per-board JSON template and evidence attachment tool. Records donor/system/jumper identity, measurements, ROM hashes and diagnostics by bank/environment. Every check starts NOT_RUN; emulator logs never silently qualify hardware. |
+| Automated release | Fresh ERC/DRC, geometry/parity, CAM, BOM/datasheet, original ROM/DOS builds, browser, PDF and kit checks in one runner. GitHub Actions uses Windows for original tools and Ubuntu/KiCad 9 for checks and three configuration artifacts. Hardware revision remains 005. |
 | Manufacturing and renders | Regenerated both DW/NS archives: **426 PTH + 2 NPTH**; original 420 holes retained; two new 1.02 mm JP4 holes added. Included **B.Paste** as well as U7-specific F.Paste; mask DNP apertures for the selected assembly. Regenerated all six native KiCad renders. The main perspective/top/bottom views now show JP4/R104 fitted with SW1 omitted; the switch remains a separate alternative image. The bare-board view shows both footprints. |
 | Verification | **DRC 0, ERC 0, unconnected 0, schematic parity 0**. All **366** current schematic/PCB pin groups match. Independent CAM parsing checks outline, finger setbacks/windows, added holes and all eight TP mask openings. Browser tests cover offline use, backup/restore, exports, selection and mobile layout. |
 
@@ -409,7 +415,7 @@ selections have not been bench-tested on an assembled card. References used:
 
 [Download the self-contained assembly map](https://github.com/adsdevdoo/543xVL/raw/refs/heads/main/assembly/assembly.html)
 and open the saved HTML locally. GitHub's file preview does not execute it.
-The [map/generator instructions](assembly/README.md) cover component search,
+The [map/generator instructions](assembly/README.md) cover pin/net tracing, component search,
 front/back views, saved mounting progress and purchase/fit CSV exports.
 
 [![Interactive assembly map](assembly/preview.png)](assembly/README.md)
@@ -563,3 +569,24 @@ This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareA
 
 [cc-by-nc-sa]: http://creativecommons.org/licenses/by-nc-sa/4.0/
 [cc-by-nc-sa-image]: https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png
+
+
+# Assembly kits, printable guide and test records
+
+Generate a complete kit for the selected population:
+
+```sh
+python release/bundle.py --rom flash --dual-bios --bank-select jumper --u7 dw --output release/generated/my-kit.zip
+python release/verify_bundle.py release/generated/my-kit.zip
+```
+
+Or export configuration JSON from the map and pass `--config configuration.json`.
+The [release instructions](release/README.md) describe custom ROM banks, archive
+contents and the full local/CI validation pipeline. Kits use the rebuilt VLB
+BIOS by default; Flash is always programmed off-board.
+
+The [printable guide](docs/print/assembly-guide-005.pdf) includes assembly order,
+polarity and strap notes, both mounting sides and the schematic. Use the
+[blank worksheet](docs/print/test-passport-005.pdf) and
+[JSON passport tool](testing/README.md) for actual board measurements and DOS logs.
+The physical prototype remains untested until those records are completed.

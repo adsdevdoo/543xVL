@@ -17,6 +17,9 @@ Optional bank-selector populations:
 [SW1 slide switch](renders/543xVL-dual-bios.png) ·
 [JP4 jumper header](renders/543xVL-jumper-bios.png).
 
+[Printable guide and native CAD PDFs](../docs/README.md) ·
+[Full release runner](../release/README.md) · [Physical test passport](../testing/README.md).
+
 ## Opening the project
 
 Install KiCad 9 and its standard 3D libraries. The schematic and board use

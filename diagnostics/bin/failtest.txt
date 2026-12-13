@@ -1,3 +1,6 @@
-DIAG543X 1.0 - MK-543xVL diagnostic utility
+DIAG543X 1.1 - MK-543xVL diagnostic utility
 TEST: 64 KiB VGA window, five write/read passes...
 FAIL: mismatching words = 5
+First mismatch: bank/offset/expected/actual = 0000,0000,0000,0001
+RESULT,TEST,1,0013,0000,0000,0000,0001,5,FAIL
+SUMMARY,0,5,13,1

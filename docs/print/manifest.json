@@ -1,0 +1,34 @@
+{
+  "revision": "005",
+  "sources": {
+    "docs/build_guide.py": "8602030906b1e9bc80ee19e3082f91134cdafa9f4f303ad5d56ea71de19bcdb0",
+    "docs/export_drawings.py": "94249d4987621d2c7374132b73054f5a8daecb45da2f226937244729d3c05d1e",
+    "testing/passport.py": "34aea2852fb28a11628855640621664a2eebe07ba55a3ea2ee24b0b1a4f01c0a",
+    "kicad/GD5434.kicad_pcb": "e410e612c4d8fde265618a7f4cb88aed20e805b5fb7ccb0819b7b5828f40188f",
+    "kicad/GD5434.kicad_sch": "4651eb7b19e71b8c2d0b5a78a506246163b91ad827aa06b83fae06ca92c55ac7",
+    "kicad/GD5434.kicad_pro": "02eddd999d1b2dcc6beadbf96720364d677c56ecf8faa4e4f1ec2b68ca83a611",
+    "kicad/renders/543xVL-perspective.png": "fcd8a3fa7d4c6b17b809859bcd7d7771eed4eac9fbe129559732a429426478a9"
+  },
+  "files": {
+    "assembly-back-005.pdf": {
+      "sha256": "0c6c7155700fd2aaa3a855f76118b2eb6be8988ec09322ac50ca0a5b11ca89d0",
+      "pages": 1
+    },
+    "assembly-front-005.pdf": {
+      "sha256": "9cb07fe997f1c8629123763b0cb5dcc42870783bcc289393525e74feeac07fef",
+      "pages": 1
+    },
+    "assembly-guide-005.pdf": {
+      "sha256": "d6fbb312f673b32e726242117eb65825ca023158c3a9121b51b23fb66bd52763",
+      "pages": 7
+    },
+    "schematic-005.pdf": {
+      "sha256": "8ba4b020f7ba89a9b1011368cad583d403f1731e1b2456fcc8b3dfd3269eaea5",
+      "pages": 1
+    },
+    "test-passport-005.pdf": {
+      "sha256": "24ccc8556613018db278cd852e30fa9e117f8b520437d1b93baf92d7a6b94566",
+      "pages": 3
+    }
+  }
+}

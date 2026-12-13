@@ -19,3 +19,6 @@ kicad/*.kicad_dru text eol=lf
 kicad/*.kicad_sym text eol=lf
 kicad/Original.pretty/*.kicad_mod text eol=lf
 gerber/543xVL-005.csv text eol=lf
+
+*.yml text eol=lf
+*.yaml text eol=lf

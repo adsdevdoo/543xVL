@@ -1,4 +1,4 @@
-# DIAG543X — real-mode DOS diagnostic
+# DIAG543X 1.1 — real-mode DOS diagnostic
 
 [DIAG543X.COM](bin/DIAG543X.COM) is a small **386-or-newer, real-mode DOS** utility
 with [assembly source](DIAG543X.ASM). Run from real DOS on the test machine;
@@ -11,6 +11,9 @@ physical card. It does not program a ROM or change card clock/voltage settings.
 | `DIAG543X TEST` | Destructive **64 KiB** mode-13h video-memory test, five passes |
 | `DIAG543X VBE` | Destructive test of all VBE-reported banked memory, up to **4 MiB**, via mode 101h |
 | `DIAG543X PATTERN` | RGB/gray ramps; keys **1–5** select red/green/blue/white/black, **G** restores ramps, **H** selects a grid, **Esc** exits |
+| `DIAG543X BURN 100` | Repeat VGA + VBE tests for 100 cycles; default 10, accepted range 1–9999; stop on error/skip or Esc |
+| `DIAG543X MODES` | List up to 256 BIOS-listed VBE modes, resolution, depth, attributes and availability |
+| `DIAG543X MODETEST` | Set each supported graphics mode with an ordinary VBE ID, query the current mode and restore the previous mode |
 | `DIAG543X AUTO` | INFO, TEST and VBE without keyboard interaction; does not run the interactive pattern screen |
 
 TEST/VBE/PATTERN change the display mode and clear its contents. They restore
@@ -35,9 +38,52 @@ Other IDs remain unmapped; a signature or ID is not proof of board compatibility
 
 DOS `ERRORLEVEL`: **0** completed without a detected error; **1** invalid ROM,
 checksum failure or memory mismatch; **2** unsupported VBE test skipped;
-**3** VBE mode/bank operation failed. AUTO retains an earlier failure if a later
+**3** VBE mode/bank operation failed; **4** invalid command/argument; **5** cancelled with Esc. AUTO retains an earlier failure if a later
 VBE test is skipped. Text output identifies the individual failing stage.
 The utility cannot diagnose a card that prevents the machine from reaching DOS.
+
+## Long runs and structured reports
+
+`BURN n` runs INFO once and then n pairs of TEST/VBE. It stops at the first
+failing, unsupported or cancelled stage. Esc is sampled between 64 KiB read
+banks; the current display mode is restored on normal failure/cancellation.
+This is a cycle limit, not a guaranteed run time. `SUMMARY` records completed
+cycles, cumulative mismatching words, BIOS ticks and DOS exit code. Tick time
+is approximately 54.925 ms; the counter handles midnight and saturates at
+32 bits. It is not a precision benchmark.
+
+A failed memory stage records the **first bank, byte offset, expected word
+and actual word**, plus the total mismatching-word count. The logical VRAM
+byte address is `bank * 65536 + offset`. MODETEST checks BIOS mode selection,
+not pixel correctness, monitor acceptance or every refresh rate. PATTERN is
+the separate manual image-quality check. A malformed/unterminated mode list
+is rejected rather than read without a bound.
+
+Capture each command into a separate file in DOS:
+
+```dos
+DIAG543X BURN 100 > BURN.TXT
+DIAG543X MODES > MODES.TXT
+DIAG543X MODETEST > MODTEST.TXT
+```
+
+Convert on the modern workstation (Python 3.10+):
+
+```sh
+python diagnostics/report.py BURN.TXT --output burn.json --csv burn.csv
+```
+
+[report.py](report.py) reads the `RESULT`, `MODE` and `SUMMARY` CSV records
+among the human-readable lines. It rejects missing/duplicate summaries so a
+truncated or concatenated capture cannot silently become a valid report.
+Hexadecimal mode/bank/offset/word fields become integers in JSON/CSV. Empty
+error-detail fields are represented by zeros; they matter only when the
+error count is nonzero. Reports do not identify the board or physical BIOS
+bank automatically: attach them to the [board passport](../testing/README.md).
+
+Examples from the emulator: [two cycles](bin/burn.json),
+[mode checks](bin/modetest.json), [first memory error](bin/failtest.json),
+[BIOS failure](bin/biosfail.json), [cancelled run](bin/abort.json).
 
 ## Rebuilding
 
@@ -61,7 +107,7 @@ and emulator logs for [INFO](bin/info.txt), [TEST](bin/test.txt), [VBE](bin/vbe.
 [injected VGA corruption](bin/failtest.txt) and [injected banked corruption](bin/failvbe.txt).
 The injected-error build exists only in the temporary test directory; the
 published COM is the normal build. Automated checks assert output and DOS
-return codes 0, 1 and 2. A mode/bank BIOS failure (code 3) was not fault-injected.
+return codes **0–5**, including invalid/overflowing arguments, injected BIOS failure and cancellation. BURN runs two complete cycles in the regression test; MODETEST exercises the BIOS set/query path. Fault-injected executables remain in the ignored build directory.
 
 Validation used DOSBox-X **svga_s3** and **vgaonly**. These tests exercise software
 control flow, memory patterns and error reporting; they do **not** qualify

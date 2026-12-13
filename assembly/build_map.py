@@ -24,7 +24,13 @@ def main():
         fps[f.GetReference()]={'box':[round(box.GetLeft()/1e6,6),round(box.GetTop()/1e6,6),round(box.GetWidth()/1e6,6),round(box.GetHeight()/1e6,6)],
             'side':'B' if f.GetLayer()==p.B_Cu else 'F', 'value':f.GetValue(),
             'pads':[{'number':pad.GetNumber(),'at':xy(pad.GetPosition()),'size':xy(pad.GetSize()),'angle':pad.GetOrientationDegrees(),
+                     'net':pad.GetNetname() if pad.GetNetCode()>0 else '',
                      'shape':pad.GetShape(), 'drill':xy(pad.GetDrillSize()),'through':pad.GetAttribute() in [p.PAD_ATTRIB_PTH,p.PAD_ATTRIB_NPTH]} for pad in f.Pads()]}
+    nets={}
+    for ref,fp in fps.items():
+        for pad in fp['pads']:
+            if pad['net']:
+                nets.setdefault(pad['net'],[]).append({'ref':ref,'pad':pad['number'],'at':pad['at'],'side':fp['side'],'through':pad['through']})
     for r in parts:
         if r['ref'] and r['ref'] not in fps:raise ValueError('No PCB footprint for '+r['id'])
     box=board.GetBoardEdgesBoundingBox(); bounds=[box.GetLeft()/1e6-4,box.GetTop()/1e6-4,box.GetWidth()/1e6+18,box.GetHeight()/1e6+8]
@@ -48,7 +54,7 @@ def main():
             svg=re.sub(r'width="[\d.]+mm" height="[\d.]+mm"','width="'+str(bounds[2])+'mm" height="'+str(bounds[3])+'mm"',svg,count=1)
             # KiCad uses drawing coordinates in mm; keep them for clickable overlays.
             drawings[side]='data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode()
-    data={'spec':generate.SPEC,'parts':parts,'footprints':fps,'bounds':bounds,'drawings':drawings,
+    data={'spec':generate.SPEC,'parts':parts,'footprints':fps,'nets':dict(sorted(nets.items())),'bounds':bounds,'drawings':drawings,
           'source_hashes':{str(path.relative_to(ROOT)).replace('\\','/'):sha256(path.read_bytes()).hexdigest() for path in [source,ROOT/'gerber/543xVL-005.csv',HERE/'variants.json']}}
     compact=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     html=(HERE/'template.html').read_text(encoding='utf8').replace('/*__ENGINE__*/',(HERE/'engine.js').read_text(encoding='utf8')).replace('/*__APP__*/',(HERE/'app.js').read_text(encoding='utf8')).replace('__DATA__',compact)

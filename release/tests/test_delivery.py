@@ -1,0 +1,89 @@
+import copy
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile, ZIP_DEFLATED
+
+ROOT=Path(__file__).resolve().parents[2]
+for directory in ['release','testing','diagnostics']:
+    sys.path.insert(0,str(ROOT/directory))
+from bundle import build
+from verify_bundle import verify
+from passport import blank,validate
+from report import parse
+
+
+class DeliveryTests(unittest.TestCase):
+    def test_reports_and_first_error(self):
+        report=parse((ROOT/'diagnostics/bin/failtest.txt').read_text())
+        self.assertEqual(report['summary']['exit_code'],1)
+        self.assertEqual((report['results'][0]['expected'],report['results'][0]['actual']),(0,1))
+        with self.assertRaises(ValueError):parse('PASS: no mismatching words.\n')
+        with self.assertRaises(ValueError):parse('SUMMARY,0,0,1,0\nSUMMARY,0,0,1,0\n')
+        self.assertEqual(parse((ROOT/'diagnostics/bin/abort.txt').read_text())['summary']['exit_code'],5)
+
+    def test_passport_never_invents_results(self):
+        p=blank('005-001',{'rom':'flash','dual_bios':True})
+        validate(p)
+        self.assertEqual(p['qualification'],'UNTESTED')
+        self.assertTrue(all(c['status']=='NOT_RUN' for c in p['checks']))
+        p['checks'][0]['status']='PASS'
+        with self.assertRaises(ValueError):validate(p)
+        p['checks'][0]['notes']='Visual inspection by operator, fixture photo attached separately.'
+        validate(p)
+        p['qualification']='REVIEWED'
+        with self.assertRaises(ValueError):validate(p)
+
+    def test_net_membership_includes_alternatives(self):
+        board=json.loads((ROOT/'assembly/board-data.json').read_text(encoding='utf8'))
+        for ref,fp in board['footprints'].items():
+            for pad in fp['pads']:
+                if pad['net']:
+                    self.assertIn({'ref':ref,'pad':pad['number'],'at':pad['at'],'side':fp['side'],'through':pad['through']},board['nets'][pad['net']])
+        self.assertTrue({('JP4','1'),('SW1','2'),('U8','1')} <= {(p['ref'],p['pad']) for p in board['nets']['/ROM_BANK']})
+        self.assertIn(('TP2','1'),{(p['ref'],p['pad']) for p in board['nets']['GND']})
+
+    def test_flash_kit_and_determinism(self):
+        with tempfile.TemporaryDirectory() as temp:
+            a,b=Path(temp)/'a.zip',Path(temp)/'b.zip'
+            options={'rom':'flash','dual_bios':True,'bank_select':'jumper','u7':'ns'}
+            build(options,a);build(options,b)
+            self.assertEqual(a.read_bytes(),b.read_bytes())
+            manifest=verify(a)
+            self.assertEqual(manifest['configuration']['u7'],'ns')
+            with ZipFile(a) as z:
+                self.assertIn('manufacturing/543xVL-005-U7-NS.zip',z.namelist())
+                image=z.read('rom/program.bin');self.assertEqual(len(image),65536);self.assertEqual(image[:32768],image[32768:])
+                config=json.loads(z.read('configuration.json'));rows={r['id']:r for r in config['rows']}
+                self.assertEqual((rows['JP4']['qty'],rows['SW1']['qty'],rows['R103']['value']),(1,0,'10k'))
+                html=z.read('assembly.html').decode();embedded=json.loads(re.search(r'<script id="assembly-data" type="application/json">(.*?)</script>',html,re.S).group(1))
+                self.assertEqual(embedded['bundle_configuration']['rom'],'flash')
+                self.assertIn("a.href='datasheets/'",html)
+                self.assertEqual(json.loads(z.read('passport.json'))['qualification'],'UNTESTED')
+            corrupt=Path(temp)/'corrupt.zip'
+            with ZipFile(a) as source,ZipFile(corrupt,'w',ZIP_DEFLATED) as target:
+                for name in source.namelist():target.writestr(name,b'bad' if name=='rom/program.bin' else source.read(name))
+            with self.assertRaises(ValueError):verify(corrupt)
+
+    def test_eprom_and_custom_bank_constraints(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'eprom.zip'
+            build({'rom':'plcc','socket':False},path)
+            with ZipFile(path) as z:
+                self.assertEqual(len(z.read('rom/program.bin')),32768)
+                self.assertNotIn('rom/bank1.bin',z.namelist())
+            with self.assertRaises(ValueError):build({},path,bank1=ROOT/'rom/rebuilt/alpine-1.10b-vlb.bin')
+            bad=Path(temp)/'bad.bin';bad.write_bytes(b'\0'*32768)
+            with self.assertRaises(ValueError):build({'rom':'flash','dual_bios':True},path,bank0=bad)
+            switched=Path(temp)/'switch.zip'
+            build({'rom':'flash','dual_bios':True,'bank_select':'switch'},switched)
+            with ZipFile(switched) as z:
+                rows={r['id']:r for r in json.loads(z.read('configuration.json'))['rows']}
+                self.assertEqual((rows['JP4']['qty'],rows['SW1']['qty']),(0,1))
+
+
+if __name__=='__main__':unittest.main()

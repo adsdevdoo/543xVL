@@ -1,0 +1,438 @@
+{
+  "format": "diag543x-report-1",
+  "results": [],
+  "modes": [
+    {
+      "mode": 256,
+      "width": 640,
+      "height": 400,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 257,
+      "width": 640,
+      "height": 480,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 258,
+      "width": 800,
+      "height": 600,
+      "bpp": 4,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 259,
+      "width": 800,
+      "height": 600,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 260,
+      "width": 1024,
+      "height": 768,
+      "bpp": 4,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 261,
+      "width": 1024,
+      "height": 768,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 262,
+      "width": 1280,
+      "height": 1024,
+      "bpp": 4,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 263,
+      "width": 1280,
+      "height": 1024,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 264,
+      "width": 80,
+      "height": 60,
+      "bpp": 4,
+      "attributes": 15,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 265,
+      "width": 132,
+      "height": 25,
+      "bpp": 4,
+      "attributes": 15,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 266,
+      "width": 132,
+      "height": 43,
+      "bpp": 4,
+      "attributes": 15,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 267,
+      "width": 132,
+      "height": 50,
+      "bpp": 4,
+      "attributes": 15,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 268,
+      "width": 132,
+      "height": 60,
+      "bpp": 4,
+      "attributes": 15,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 269,
+      "width": 320,
+      "height": 200,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 270,
+      "width": 320,
+      "height": 200,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 272,
+      "width": 640,
+      "height": 480,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 273,
+      "width": 640,
+      "height": 480,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 275,
+      "width": 800,
+      "height": 600,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 276,
+      "width": 800,
+      "height": 600,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 278,
+      "width": 1024,
+      "height": 768,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 279,
+      "width": 1024,
+      "height": 768,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 271,
+      "width": 320,
+      "height": 200,
+      "bpp": 32,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 274,
+      "width": 640,
+      "height": 480,
+      "bpp": 32,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 277,
+      "width": 800,
+      "height": 600,
+      "bpp": 32,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 496,
+      "width": 320,
+      "height": 200,
+      "bpp": 32,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 497,
+      "width": 640,
+      "height": 480,
+      "bpp": 32,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 498,
+      "width": 800,
+      "height": 600,
+      "bpp": 32,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 337,
+      "width": 320,
+      "height": 240,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 339,
+      "width": 320,
+      "height": 200,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 348,
+      "width": 512,
+      "height": 384,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 345,
+      "width": 400,
+      "height": 300,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 349,
+      "width": 512,
+      "height": 384,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 346,
+      "width": 400,
+      "height": 300,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 352,
+      "width": 320,
+      "height": 240,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 353,
+      "width": 320,
+      "height": 400,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 354,
+      "width": 320,
+      "height": 480,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 357,
+      "width": 640,
+      "height": 400,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 310,
+      "width": 320,
+      "height": 240,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 368,
+      "width": 320,
+      "height": 240,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 370,
+      "width": 320,
+      "height": 480,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 373,
+      "width": 640,
+      "height": 400,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 400,
+      "width": 320,
+      "height": 240,
+      "bpp": 32,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 513,
+      "width": 640,
+      "height": 480,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 514,
+      "width": 800,
+      "height": 600,
+      "bpp": 4,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 515,
+      "width": 800,
+      "height": 600,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 516,
+      "width": 1024,
+      "height": 768,
+      "bpp": 4,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 517,
+      "width": 1024,
+      "height": 768,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 518,
+      "width": 1280,
+      "height": 960,
+      "bpp": 4,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 519,
+      "width": 1152,
+      "height": 864,
+      "bpp": 8,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 520,
+      "width": 1280,
+      "height": 1024,
+      "bpp": 4,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 521,
+      "width": 1152,
+      "height": 864,
+      "bpp": 15,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 522,
+      "width": 1152,
+      "height": 864,
+      "bpp": 16,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 531,
+      "width": 640,
+      "height": 400,
+      "bpp": 32,
+      "attributes": 155,
+      "status": "AVAILABLE"
+    }
+  ],
+  "summary": {
+    "completed_burn_cycles": 0,
+    "mismatching_words": 0,
+    "bios_ticks": 0,
+    "exit_code": 0,
+    "elapsed_seconds_approx": 0.0
+  },
+  "hardware_identity": "Not recorded by the utility; attach the board test passport."
+}

@@ -1,0 +1,83 @@
+name: Verify and package revision 005
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-005-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  original-dos-tools:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild both ROMs and the diagnostic with original tools
+        shell: pwsh
+        run: |
+          $before = (Get-FileHash diagnostics/bin/DIAG543X.COM -Algorithm SHA256).Hash
+          python rom/build_rom.py --variant vlb --output-dir rom/build/vlb
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python rom/build_rom.py --variant pci --output-dir rom/build/pci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python diagnostics/build.py --test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash diagnostics/bin/DIAG543X.COM -Algorithm SHA256).Hash -ne $before) { throw 'Published diagnostic binary differs from clean build' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-tool-evidence
+          path: |
+            diagnostics/bin/
+            rom/build/vlb/*.json
+            rom/build/pci/*.json
+          if-no-files-found: error
+
+  cad-and-kits:
+    needs: original-dos-tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: '1'
+      TEST_OUTPUT: ${{ github.workspace }}/release/generated/browser
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install KiCad 9 and build dependencies
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes kicad kicad-symbols kicad-footprints python3-wxgtk4.0 python3-venv xvfb xauth
+          python3 -m venv --system-site-packages .venv
+          .venv/bin/python -m pip install -r release/requirements.txt
+          npm install --no-save playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: ERC, DRC, CAM, BOM, map, PDFs and configuration kits
+        run: xvfb-run -a .venv/bin/python release/run.py --prebuilt-dos --kicad-python /usr/bin/python3 --cli /usr/bin/kicad-cli
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: revision-005-kits-and-checks
+          path: |
+            release/generated/
+            docs/print/
+            kicad/validation/
+            assembly/browser-check.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,25 @@
+{
+  "format": "diag543x-report-1",
+  "results": [
+    {
+      "test": "TEST",
+      "cycle": 1,
+      "mode": 19,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1,
+      "errors": 5,
+      "status": "FAIL"
+    }
+  ],
+  "modes": [],
+  "summary": {
+    "completed_burn_cycles": 0,
+    "mismatching_words": 5,
+    "bios_ticks": 13,
+    "exit_code": 1,
+    "elapsed_seconds_approx": 0.714
+  },
+  "hardware_identity": "Not recorded by the utility; attach the board test passport."
+}

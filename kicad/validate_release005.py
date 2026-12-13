@@ -81,7 +81,7 @@ def main():
     flashmeta=data('rom/rebuilt/alpine-1.10b-vlb-dual.json');assert sha256(flash).hexdigest()==flashmeta['sha256']
     diag=data('diagnostics/bin/build.json')
     assert digest(ROOT/'diagnostics/bin/DIAG543X.COM')==diag['sha256'] and digest(ROOT/'diagnostics/DIAG543X.ASM')==diag['source_sha256']
-    assert (ROOT/'diagnostics/bin/DIAG543X.COM').stat().st_size==diag['size'] and diag['emulator_tests']['dos_return_codes_verified']==[0,1,2]
+    assert (ROOT/'diagnostics/bin/DIAG543X.COM').stat().st_size==diag['size'] and diag['emulator_tests']['dos_return_codes_verified']==[0,1,2,3,4,5]
     assert diag['physical_hardware_tested'] is False
     report['rom_flash']={'sha256':flashmeta['sha256'],'identical_32k_banks':True}
     report['dos_diagnostic']={'sha256':diag['sha256'],'size':diag['size'],'emulator_tests':diag['emulator_tests'],'physical_hardware_tested':False}
@@ -101,7 +101,8 @@ def main():
     report['assembly']={'python_js_combinations':1152,'valid':576,'rejected':576,'browser_checks':browser['checks'],'source_hashes':board['source_hashes']}
     links=0
     docs=['readme.md','kicad/README.md','kicad/SERVICE.md','datasheets/README.md','rom/BUILD.md','rom/VLB.md',
-          'rom/FLASH.md','assembly/README.md','diagnostics/README.md','gerber/ORDERING-JLCPCB.md','gerber/MECHANICAL.md']
+          'rom/FLASH.md','assembly/README.md','diagnostics/README.md','gerber/ORDERING-JLCPCB.md','gerber/MECHANICAL.md',
+          'docs/README.md','testing/README.md','release/README.md']
     for name in docs:
         md=ROOT/name
         for raw in re.findall(r'\]\(([^)]+)\)',md.read_text(encoding='utf8')):
@@ -112,6 +113,14 @@ def main():
                 heads=re.findall(r'^#{1,6}\s+(.+)$',path.read_text(encoding='utf8'),re.M)
                 assert anchor in {re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-') for h in heads},(name,raw)
             links+=1
+    documents=data('docs/print/manifest.json')
+    for name,expected in documents['sources'].items():assert digest(ROOT/name)==expected,('stale PDF source',name)
+    for name,entry in documents['files'].items():
+        path=ROOT/'docs/print'/name;assert digest(path)==entry['sha256']
+        with pymupdf.open(path) as pdf:assert len(pdf)==entry['pages']
+    report['printable_documents']=documents['files']
+    assert board['nets'] and all(p['net'] in board['nets'] for f in board['footprints'].values() for p in f['pads'] if p['net'])
+    report['assembly']['nets']=len(board['nets'])
     report['relative_document_links_verified']=links;report['renders']={}
     for name in ['perspective','top','bottom','bare','dual-bios','jumper-bios']:
         path=ROOT/f'kicad/renders/543xVL-{name}.png'

@@ -1,8 +1,8 @@
 {
   "revision": "005",
   "status": "PASS",
-  "html_sha256": "627924b3eee95fb564121b9ee922232d9fccbcb7f2d0977c52072485178144e8",
-  "test_sha256": "06199d77a8e9441931e105581c6a880f6f803e80df7569c731d8dbc906b62eea",
+  "html_sha256": "39d1307756cc3ba7021336974266aa2449bb9b8ff1635c1a3e019cec4fdd2c4a",
+  "test_sha256": "b2fa2f32ddfcb0faca22afebbd9c2e0fea331a9ab080a823069b5f6e6c7f53ea",
   "browser": "158.0.8127.89",
   "checks": [
     "offline file loading",
@@ -11,6 +11,10 @@
     "foreign backup rejected",
     "purchase CSV matches engine",
     "switch/jumper alternatives",
+    "pin/net picking",
+    "ROM_BANK endpoints include DNP",
+    "backside GND pad count",
+    "clear net selection",
     "backside selection",
     "overlapping DIP/PLCC selection",
     "blocked storage",

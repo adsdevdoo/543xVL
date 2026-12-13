@@ -1,8 +1,11 @@
-DIAG543X 1.0 - MK-543xVL diagnostic utility
+DIAG543X 1.1 - MK-543xVL diagnostic utility
 C000 ROM: 16 KiB; checksum=0x00 OK
 VBE memory: 2048 KiB; OEM: S3 Incorporated. Trio64
 Cirrus ROM signature not found; extended registers not accessed.
 TEST: 64 KiB VGA window, five write/read passes...
 PASS: no mismatching words.
+RESULT,TEST,1,0013,0000,0000,0000,0000,0,PASS
 VBE: five write-all/read-all passes; banked memory KiB = 2048
 PASS: no mismatching words.
+RESULT,VBE,1,0101,0000,0000,0000,0000,0,PASS
+SUMMARY,0,0,39,0
