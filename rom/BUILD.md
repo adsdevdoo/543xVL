@@ -1,36 +1,18 @@
-# Building the Alpine BIOS 1.10B
+# Rebuilding Alpine BIOS 1.10B with original TASM/LINK
 
-This recipe builds a **32 KiB PCI BIOS from the archived assembly sources** on
-Windows using Python, JWasm and JWlink. It does not copy or patch an existing ROM.
-The result is reproducible with the pinned tools below, but **does not match
-`japan.BIN` byte for byte**. It has not been tested on a physical 543xVL card.
+The original Borland **TASM 4.1** and Microsoft **LINK 3.65** reproduce the
+supplied BIOS **byte for byte**. The build uses all 28 assembly modules with
+unchanged source bytes, followed by Microsoft's EXE2BIN and Cirrus's CHKSUM.
+No JWasm compatibility edits or binary patches are applied.
 
-## Sources
+The 32 KiB result matches `japan.BIN[0:32768]`. Appending 32 KiB of erased `FF`
+bytes also reproduces the complete 64 KiB `japan.BIN` dump exactly.
 
-[`src/alpine-1.10b/`](src/alpine-1.10b/) contains 88 original source and text files
-from the [Cirrus/Quadtel 1.10B archive hosted by DOS Days](https://www.dosdays.co.uk/media/cirrus_logic/CL543X110B_Firmware.ZIP).
-The original bytes, CP437 text, DOS EOF markers and line endings are preserved.
-This includes the assembly sources, includes, font tables, historical makefiles,
-batch files and `ALPBIOS.DOC` release notes. Prebuilt ROMs and executable utilities
-from the download are omitted. Their names are listed in
-[`src/manifest.json`](src/manifest.json), together with every imported file's
-SHA-256 hash. The build verifies these hashes before doing any work.
+## Run the verified build
 
-Original archive SHA-256:
-
-```text
-a7981559f6f6d83e44257d45dd02f7170558f70c9cd86dc63ee5cfeb69e37ffd
-```
-
-The source files retain their Cirrus/Quadtel copyright notices and are not
-relicensed under the hardware project's CC BY-NC-SA license. Public availability
-of the historical source archive is not an open-source license grant.
-
-## Reproduce the build on Windows
-
-Requirements: native Windows Python 3.10 or later, and an internet connection
-for the first run. This recipe was tested with Python 3.13. No DOS emulator,
-system installation, administrator access, TASM or Microsoft LINK is required.
+Requirements: **64-bit Windows** and native **Python 3.10+**. Tested with Python
+3.13. The first run downloads the pinned tools; no system installation or
+administrator access is needed. DOSBox-X runs silently without opening a window.
 
 From the repository root in PowerShell:
 
@@ -38,122 +20,134 @@ From the repository root in PowerShell:
 py -3 rom/build_rom.py
 ```
 
-If Python is installed without the `py` launcher, use:
+If the `py` launcher is unavailable, use `python rom/build_rom.py`.
+Tools are cached in the Git-ignored `rom/.tools/original/` directory. Every
+download and cached executable is checked against its SHA-256 hash before use.
 
-```powershell
-python rom/build_rom.py
-```
+The results are:
 
-The script downloads the following **fixed releases from their authors' GitHub
-repositories**, checks both archive and executable SHA-256 hashes, and caches
-them with their license files under `rom/.tools/`:
+| File | Purpose |
+| --- | --- |
+| `rom/build/alpine-1.10b-pci.bin` | **32 KiB image for a 27C256**. |
+| `rom/build/japan-rebuilt.bin` | **64 KiB dump**, identical to the entire `japan.BIN`; not a 27C256 programming buffer. |
+| `rom/build/comparison.json` | Both byte comparisons, hashes, source and tool details. |
+| `rom/build/build-original.log` | Actual TASM/LINK/EXE2BIN/CHKSUM output. |
+| `rom/build/dos-*/` | Fresh DOS build directory with source copies, commands, objects, map and logs. |
 
-| Tool | Release archive | Archive SHA-256 |
-| --- | --- | --- |
-| JWasm 2.21 | [JWasm_v221_win32.zip](https://github.com/Baron-von-Riedesel/JWasm/releases/download/v2.21/JWasm_v221_win32.zip) | `6aec90bdbbfea705bdcdc64ab3bf8424cb2cecb93b88613ff0f70ff366e2cdca` |
-| JWlink 2.0 | [JWlinkb_v20_win32.zip](https://github.com/Baron-von-Riedesel/jwlink/releases/download/v2.0/JWlinkb_v20_win32.zip) | `8527d933548c8c9a5129a840af368c65c78425d8a57258f0cd06ad596428d33c` |
+Each run creates a new staging directory. The script requires both comparisons
+to be identical before publishing the result files. A failure leaves diagnostics
+in that staging directory and may leave older successful results in the output
+directory, so always check the command's exit status.
 
-It assembles all 28 linked modules in a fresh directory, links them in the order
-specified by the historical makefiles, pads with zero bytes to 32,768 bytes and
-sets the last byte so that the sum of the complete ROM is zero modulo 256.
-It checks the `55 AA 40` option-ROM header, PCI data signature, end-label addresses
-and checksum, then compares the image against bytes `0x0000` through `0x7FFF`
-of `japan.BIN` in `rom/rom.zip`. The reference dump is read **only for validation
-and comparison**, and is not an input to the assembler, linker or ROM generation.
-
-Outputs:
-
-- `rom/build/alpine-1.10b-pci.bin`: newly assembled 32 KiB image.
-- `rom/build/comparison.json`: hashes, byte counts and all differing offset ranges.
-- `rom/build/stage-*/`: adapted source copies, all 28 objects and listings,
-  `build.log`, `link.lnk`, `rom.map` and the unpadded `rom.raw`.
-
-Each invocation uses a fresh staging directory, retaining it for inspection.
-The two result files are replaced after a successful build. A failed invocation
-may leave results from an earlier run; always check the command's exit status.
-Build products and downloaded tools are ignored by Git. They are not installed
-elsewhere on the machine.
-
-For an offline repeat after the first successful run:
+Repeat offline, using a different output directory:
 
 ```powershell
 py -3 rom/build_rom.py --offline --output-dir rom/build/repeat
 Get-FileHash rom/build/alpine-1.10b-pci.bin -Algorithm SHA256
 Get-FileHash rom/build/repeat/alpine-1.10b-pci.bin -Algorithm SHA256
+Get-FileHash rom/build/japan-rebuilt.bin -Algorithm SHA256
 ```
 
-The hashes should match. `--tools-dir PATH` selects an alternative tool cache.
-The script deliberately rejects modified source files and unexpected tool hashes.
+`--tools-dir PATH` selects another cache containing the exact tool files listed
+below. Missing tools in offline mode, altered source files, unexpected executable
+hashes, build failures and ROM mismatches are errors.
 
-## Build configuration and compatibility changes
+## Sources and tools
 
-The selected configuration is `AVGA/54XX-046` with `ADAPTER`, `ANALOG`, `NO_EMUL`
-and `PCI` defined. This is the PCI configuration corresponding to the archived
-`VGAPCI34.BIN` / `VGA_PCI.BIN` that match `japan.BIN`. It is not a newly selected
-VLB BIOS variant: the original project's dump also identifies itself as a PCI BIOS.
-
-Assembler options:
+[`src/alpine-1.10b/`](src/alpine-1.10b/) contains the 88 original source/support
+files imported from the [Cirrus/Quadtel archive hosted by DOS Days](https://www.dosdays.co.uk/media/cirrus_logic/CL543X110B_Firmware.ZIP).
+The source bytes, CP437 text, DOS EOF markers and line endings are preserved.
+[`src/manifest.json`](src/manifest.json) records their hashes and the names of
+omitted prebuilt binaries. Archive SHA-256:
 
 ```text
--omf -Zm -Zg -Cu -DADAPTER -DANALOG -DNO_EMUL -DPCI
--I. -IAVGA/54XX-046 -IAVGA
+a7981559f6f6d83e44257d45dd02f7170558f70c9cd86dc63ee5cfeb69e37ffd
 ```
 
-JWasm is MASM-compatible rather than a TASM clone. `build_rom.py` applies these
-compatibility changes **only to the staging copies**:
+The following are original DOS executables, not reimplementations. This identifies
+a toolchain verified to reproduce the ROM; it does not establish which exact
+tool versions Cirrus originally used in 1994.
 
-| Original construct | Build-copy change and reason |
-| --- | --- |
-| DOS line endings and EOF bytes | Normalize line endings and remove EOF markers for parsing. |
-| `WARN`, `NOWARN`, `%LIST`, `%NOLIST` | Remove TASM warning controls; translate listing controls to `.LIST` / `.XLIST`. |
-| `IFDEF (symbol)` / `IFNDEF (symbol)` | Remove parentheses so JWasm tests the intended symbol. |
-| Short string equates in `OEMDEF.INC` | Use explicit text equates for the three spaces and `54xx`; avoid interpreting them as integers. |
-| `PUBLIC` on three structure types | Omit type exports; all structure field definitions remain present. |
-| `XMODE_REGS_EXTRA = $ - offset supp_struc` | Use the equivalent `s_sr07` structure-field offset instead of JWasm's current segment location. |
-| Forward table-count expressions in `EXT.ASM` | Move the same expressions after the labels they reference so they export numeric values. |
-| `..\lib\` includes in `RW_STATE.ASM` | Use the headers actually present in the archive through the include paths. The archive has no `lib` directory. |
-| `ar14 db (?)` | Use `ar14 db ?`. |
-| `VGAL.ASM` mixed `COMMON` / `PUBLIC` segment | Make its end labels absolute at `0x7FFF`; JWlink otherwise appends the COMMON segment. Python supplies the zero padding and checksum byte. |
+| Tool | Source | Executable SHA-256 |
+| --- | --- | --- |
+| Borland TASM 4.1 | [Technical University of Cluj-Napoca archive](https://ftp.utcluj.ro/pub/users/cemil/asm/ALP4STUDents/Kit_Tasm/Kit_Tasm/TASM.EXE) | `cafc42bbd1df39ab36e775be74ccb82c0a80da7d2a6dff4dcc2f16ba0e220f95` |
+| Microsoft LINK 3.65 | [Microsoft MS-DOS repository, pinned revision](https://github.com/microsoft/MS-DOS/blob/2d04cacc5322951f187bb17e017c12920ac8ebe2/v4.0/src/TOOLS/LINK.EXE) | `124a3c800edc16b60f696d35a9dfec798b68b78fe2ca90c5988ea76bdeab1a8a` |
+| Microsoft EXE2BIN | [Same MS-DOS distribution](https://github.com/microsoft/MS-DOS/blob/2d04cacc5322951f187bb17e017c12920ac8ebe2/v4.0/src/TOOLS/EXE2BIN.EXE) | `a66a3875d7f310d95312651f38d0b43246d3bacfa720f28c49445fcc10bbfa8f` |
+| Cirrus CHKSUM 1.30 | `CLTOOLS/CHKSUM.COM` in the source archive above | `9bfddf831db777948992474abc5a8b1773eeabb8574d371a7f04823f36abfaec` |
+| DOSBox-X 2026.12.01, x64 Release | [Official portable release](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.12.01) | `54348b10dad4286619b8e778ed670a46e3f77160fc3a27fb146ef485d09cbe4d` |
 
-The historical link order is retained. JWlink warning 1014 (no stack segment)
-is disabled because an option ROM uses the caller's stack. Chip settings and
-video-mode tables are not deliberately changed by this recipe.
+The DOSBox-X release archive SHA-256 is
+`631ec7d088e60695bedf567b02d586fc0d8217b6b144588a3992064200141ab6`.
+The script extracts only the selected executables and DOSBox's license, not any
+prebuilt ROM from the downloaded archives. Tool executables are cached locally
+and are not committed to this repository. Original copyright notices remain in
+the sources; they are not relicensed under the hardware project's CC BY-NC-SA.
 
-## Verified comparison, 2026-12-13
+## What the DOS build does
 
-The checked-in [rebuilt ROM](rebuilt/alpine-1.10b-pci.bin) and
-[machine-readable comparison](rebuilt/comparison.json) were produced by the
-script above. Two independent runs with fresh object directories produced the
-same ROM and comparison report.
+Only the fresh build directory is mounted as DOS drive C. It contains:
 
-| Check | Result |
-| --- | --- |
-| Source files verified / modules assembled | 88 / 28 |
-| Linked bytes before padding | 31,407 |
-| Final length | 32,768 bytes |
-| Option-ROM header | `55 AA 40` |
-| Sum modulo 256 | `0` |
-| PCI data structure | `PCIR` at `0x01B0`, identical to the reference's 24-byte structure |
-| Rebuilt SHA-256 | `3bb361428fbf92e55f3774bead0edd530994758b20999a47179313f574b2d8da` |
-| `japan.BIN[0:32768]` SHA-256 | `c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d` |
-| Byte-for-byte identical | **No** |
-| Different bytes at equal offsets | **28,752** |
-| First differing offset | `0x0004` |
+- `SRC`: all 88 unchanged source/support files.
+- `LIB`: copies of `CONFIG.INC`, `BIOSDATA.INC`, `ARGFRAME.INC` and
+  `AVGA/OPTIONS.INC`, restoring the `..\lib\` paths used by `RW_STATE.ASM`.
+- `TOOLS`: the four verified DOS executables.
+- `OUT`: initially empty apart from the generated linker response file.
 
-The large positional difference count does not mean that 28,752 bytes of source
-logic were changed. The entry jump targets `0x2B19` in this rebuild versus
-`0x2B2B` in the reference, so code placement and address fixups differ. There are
-also different no-op encodings used for alignment: at `0x0184` the rebuilt image
-contains repeated `2E 8B C0`, while the reference uses `87 DB`.
-These observations explain some differences; they do **not** establish complete
-functional equivalence or attribute every difference solely to the toolchain.
+`rom.zip`, the reference dump and previously built ROMs are never mounted in
+DOSBox. Python reads `japan.BIN` only after compilation, linking and checksumming
+have completed, for the final comparison.
 
-The original downloaded package's **prebuilt** `AVGA/54XX-046/VGAPCI34.BIN`
-and `VGA_PCI.BIN` do match `japan.BIN[0:32768]` exactly. That earlier comparison
-is separate from this new compilation. Reproducing those historical bytes with
-the original TASM/LINK toolchain remains unverified.
+The configuration is `AVGA/54XX-046`, with `ADAPTER`, `ANALOG`, `NO_EMUL` and
+`PCI` defined. Each of the 28 modules is assembled from `C:\SRC`, for example:
 
-Keep the project's existing ROM dumps for hardware use until the rebuilt image
-has been tested on the intended chip and board. The checked-in rebuild is for
-inspection and development; checksum validity alone does not establish that it
-will initialize a physical card correctly.
+```text
+tasm /w0 /Zd /iAVGA /iAVGA\54XX-046 /dADAPTER /dANALOG /dNO_EMUL /dPCI VGAPOD,C:\OUT\VGAPOD
+```
+
+The subsequent commands, run in `C:\OUT`, are:
+
+```text
+link /m /l /noe @LINK.RSP
+exe2bin ROM.EXE ROM.BIN
+copy ROM.BIN PRECHK.BIN
+chksum ROM.BIN
+```
+
+The generated `BUILD.BAT` checks error levels after each step. `LINK.RSP` preserves
+the original object order from the makefile, `AVGA.LNK` and `NEWVGA.LNK`:
+
+```text
+PROMVGA VCP AVGA OPTIONS REGTBL XALTSEL BIOSDATA CLUTIL FONT OEM EXT ANA_EXT
+RW_STATE CLVESA VGAPOD VGAA VGAB VGAC VGAD VGAE VGAF VGAG VGAH VGAI VGAUTIL
+VGAJ VGAK VGAL
+```
+
+The archive's makefile names `link4` and passes `/w`. This verified recipe uses
+Microsoft LINK 3.65; its unsupported `/w` option is omitted. The original
+`COMMON` end segment works without modification. The generated MZ executable
+has zero relocations, and EXE2BIN produces 32,767 bytes. Cirrus CHKSUM appends
+the final byte `21`, yielding a 32,768-byte ROM with a zero checksum.
+
+TASM reports some "Instruction can be compacted with override" warnings, and
+LINK reports L4021 (no stack segment). These occur in the successful matching
+build and are retained in the log; no code is rewritten to suppress them.
+
+## Verified results, 2026-12-13
+
+Two clean runs, including an offline repeat, produced identical ROMs and
+comparison reports. The 88 source files remain unchanged, both in the repository
+and in the actual DOS assembly directory.
+
+| Output | Comparison | Different bytes | SHA-256 |
+| --- | --- | --- | --- |
+| [32 KiB ROM](rebuilt/alpine-1.10b-pci.bin) | First 32 KiB of `japan.BIN` | **0** | `c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d` |
+| [64 KiB dump](rebuilt/japan-rebuilt.bin) | Entire `japan.BIN` | **0** | `eb94c0429e842287503bb2af8ab92d3756b6a195e4a94e536418dbf379e76447` |
+
+Evidence: [comparison report](rebuilt/comparison.json) and
+[original build log](rebuilt/build-original.log). The option-ROM header is
+`55 AA 40`, and the checksum over the 32 KiB image is zero modulo 256.
+The upper 32 KiB of the full dump are generated as `FF` bytes, without copying
+bytes from the reference. For a 27C256, use the **32 KiB** file.
+
+This verifies reproduction of the supplied BIOS, not new chipset compatibility
+or a hardware test of an assembled board.

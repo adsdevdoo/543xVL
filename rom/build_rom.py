@@ -1,7 +1,8 @@
-"""Build the archived Alpine 1.10B PCI BIOS with pinned Windows tools.
+"""Rebuild Alpine 1.10B with original DOS tools; require an exact japan.BIN match.
 
-Original source files are never modified. See BUILD.md for compatibility changes
-and the limits of this rebuild. No upstream binary is used to produce the ROM.
+Run with native Windows Python 3.10+. All downloads are hash-pinned and cached
+locally. The emulator sees only pristine sources and build tools, never a ROM
+reference. See BUILD.md for provenance and the original command lines.
 """
 
 import argparse
@@ -10,7 +11,8 @@ import io
 import json
 import os
 from pathlib import Path
-import re
+import shutil
+import struct
 import subprocess
 import tempfile
 from urllib.request import urlopen
@@ -18,22 +20,40 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parent
-JAPAN_DUMP_SHA256 = "eb94c0429e842287503bb2af8ab92d3756b6a195e4a94e536418dbf379e76447"
-JAPAN_IMAGE_SHA256 = "c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d"
+SOURCE_ARCHIVE_SHA256 = "a7981559f6f6d83e44257d45dd02f7170558f70c9cd86dc63ee5cfeb69e37ffd"
+IMAGE_SHA256 = "c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d"
+DUMP_SHA256 = "eb94c0429e842287503bb2af8ab92d3756b6a195e4a94e536418dbf379e76447"
+MSDOS_REV = "2d04cacc5322951f187bb17e017c12920ac8ebe2"
 TOOLS = {
-    "jwasm": {
-        "version": "2.21",
-        "url": "https://github.com/Baron-von-Riedesel/JWasm/releases/download/v2.21/JWasm_v221_win32.zip",
-        "zip_sha256": "6aec90bdbbfea705bdcdc64ab3bf8424cb2cecb93b88613ff0f70ff366e2cdca",
-        "exe": "JWasm.exe",
-        "exe_sha256": "0f8521bb5c2a41b802ca0f6d707fe5166ef8557281f16259c0be2803227f8297",
+    "TASM.EXE": {
+        "version": "Borland Turbo Assembler 4.1",
+        "url": "https://ftp.utcluj.ro/pub/users/cemil/asm/ALP4STUDents/Kit_Tasm/Kit_Tasm/TASM.EXE",
+        "sha256": "cafc42bbd1df39ab36e775be74ccb82c0a80da7d2a6dff4dcc2f16ba0e220f95",
     },
-    "jwlink": {
-        "version": "2.0",
-        "url": "https://github.com/Baron-von-Riedesel/jwlink/releases/download/v2.0/JWlinkb_v20_win32.zip",
-        "zip_sha256": "8527d933548c8c9a5129a840af368c65c78425d8a57258f0cd06ad596428d33c",
-        "exe": "JWlink.exe",
-        "exe_sha256": "c332ee56b78905697fc076953c5c0f3cfe5ed7ef71bf2cd674e17b76c3917cf6",
+    "LINK.EXE": {
+        "version": "Microsoft Overlay Linker 3.65",
+        "url": f"https://raw.githubusercontent.com/microsoft/MS-DOS/{MSDOS_REV}/v4.0/src/TOOLS/LINK.EXE",
+        "sha256": "124a3c800edc16b60f696d35a9dfec798b68b78fe2ca90c5988ea76bdeab1a8a",
+    },
+    "EXE2BIN.EXE": {
+        "version": "Microsoft MS-DOS 4.0 tool distribution",
+        "url": f"https://raw.githubusercontent.com/microsoft/MS-DOS/{MSDOS_REV}/v4.0/src/TOOLS/EXE2BIN.EXE",
+        "sha256": "a66a3875d7f310d95312651f38d0b43246d3bacfa720f28c49445fcc10bbfa8f",
+    },
+    "CHKSUM.COM": {
+        "version": "Cirrus Logic Eagle VGA ROM Check Sum 1.30",
+        "url": "https://www.dosdays.co.uk/media/cirrus_logic/CL543X110B_Firmware.ZIP",
+        "archive_sha256": SOURCE_ARCHIVE_SHA256,
+        "member": "CLTOOLS/CHKSUM.COM",
+        "sha256": "9bfddf831db777948992474abc5a8b1773eeabb8574d371a7f04823f36abfaec",
+    },
+    "dosbox-x.exe": {
+        "version": "DOSBox-X 2026.12.01, Windows x64 Release",
+        "url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-vsbuild-win64-2026.12.01-portable.zip",
+        "archive_sha256": "631ec7d088e60695bedf567b02d586fc0d8217b6b144588a3992064200141ab6",
+        "member": "bin/x64/Release/dosbox-x.exe",
+        "sha256": "54348b10dad4286619b8e778ed670a46e3f77160fc3a27fb146ef485d09cbe4d",
+        "license_member": "COPYING",
     },
 }
 CORE = "PROMVGA VGAPOD VGAA VGAB VGAC VGAD VGAE VGAF VGAG VGAH VGAI VGAUTIL VGAJ VGAK VGAL".split()
@@ -46,199 +66,182 @@ def digest(data):
 
 def get_tool(name, cache, offline):
     spec = TOOLS[name]
-    directory = cache / name
-    exe = directory / spec["exe"]
-    if exe.exists():
-        if digest(exe.read_bytes()) != spec["exe_sha256"]:
-            raise ValueError(f"Unexpected tool binary: {exe}")
-        return exe
+    target = cache / name
+    if target.exists():
+        if digest(target.read_bytes()) != spec["sha256"]:
+            raise ValueError(f"Unexpected tool hash: {target}")
+        return target
     if offline:
-        raise ValueError(f"Tool not cached: {exe}; run once without --offline")
-    print(f"Downloading {name} {spec['version']} from its upstream release")
+        raise ValueError(f"Tool not cached: {target}; run once without --offline")
+    print(f"Downloading {spec['version']}", flush=True)
     with urlopen(spec["url"], timeout=60) as response:
         data = response.read()
-    if digest(data) != spec["zip_sha256"]:
-        raise ValueError(f"Unexpected archive hash for {name}")
-    with ZipFile(io.BytesIO(data)) as archive:
-        executable = archive.read(spec["exe"])
-        if digest(executable) != spec["exe_sha256"]:
-            raise ValueError(f"Unexpected executable hash for {name}")
-        directory.mkdir(parents=True, exist_ok=True)
-        for member in ("License.txt", "Readme.txt"):
-            (directory / member).write_bytes(archive.read(member))
-        exe.write_bytes(executable)
-    return exe
+    if "member" in spec:
+        if digest(data) != spec["archive_sha256"]:
+            raise ValueError(f"Unexpected download archive for {name}")
+        with ZipFile(io.BytesIO(data)) as archive:
+            # Read only the selected executable, never the archive's prebuilt ROMs.
+            data = archive.read(spec["member"])
+            if "license_member" in spec:
+                cache.mkdir(parents=True, exist_ok=True)
+                (cache / "DOSBOX-COPYING.txt").write_bytes(archive.read(spec["license_member"]))
+    if digest(data) != spec["sha256"]:
+        raise ValueError(f"Unexpected executable for {name}")
+    cache.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    return target
 
 
-def replace_once(text, old, new, name):
-    if text.count(old) != 1:
-        raise ValueError(f"Compatibility rule no longer matches {name}: {old!r}")
-    return text.replace(old, new, 1)
-
-
-def adapt(name, data):
-    """Translate TASM syntax in a disposable copy; retain hardware settings."""
-    text = data.decode("cp437").replace("\r\r\n", "\n").replace("\r\n", "\n").replace("\x1a", "")
-    if Path(name).suffix.upper() not in (".ASM", ".INC", ".FNT"):
-        return text.encode("cp437")
-    text = re.sub(r"(?im)^([ \t]*)(?:NOWARN|WARN)\b[^\n]*", r"\1; TASM diagnostic directive omitted", text)
-    text = re.sub(r"(?im)^([ \t]*)%LIST\b", r"\1.LIST", text)
-    text = re.sub(r"(?im)^([ \t]*)%NOLIST\b", r"\1.XLIST", text)
-    text = re.sub(r"(?im)\b(ifn?def)[ \t]*\([ \t]*([A-Za-z_]\w*)[ \t]*\)", r"\1 \2", text)
-    if name == "AVGA/OEMDEF.INC":
-        for old, new in (
-            ("ALPHA_BETA_MSG\tequ '   '", "ALPHA_BETA_MSG\tequ <'   '>"),
-            ("cProductName\tequ \t'54xx'", "cProductName\tequ \t<'54xx'>"),
-        ):
-            text = replace_once(text, old, new, name)
-    elif name == "AVGA/STRUC.INC":
-        # TASM exports structure types; JWasm exports only linker symbols.
-        for symbol in ("oemsi_rstruc", "oemsi_tstruc", "xmode_struc"):
-            text = replace_once(text, "\t\tpublic\t" + symbol, "; Structure type: " + symbol, name)
-        # TASM's $ here means a structure offset; use the following field's offset.
-        text = replace_once(text, "XMODE_REGS_EXTRA equ\t($ - offset supp_struc)", "XMODE_REGS_EXTRA equ\ts_sr07", name)
-    elif name == "AVGA/RW_STATE.ASM":
-        # The archive has no ../lib directory; these headers are in our include path.
-        if text.count("..\\lib\\") != 4:
-            raise ValueError("Unexpected RW_STATE include layout")
-        text = text.replace("..\\lib\\", "")
-        text = replace_once(text, "ar14\t\tdb\t(?)", "ar14\t\tdb\t?", name)
-    elif name == "AVGA/EXT.ASM":
-        # Export numeric constants only after all labels in their expressions exist.
-        lines = text.splitlines(keepends=True)
-        expressions = [line for line in lines if re.match(r"NUM_(?:COLOR|REFRESH)_TABLES equ", line)]
-        if len(expressions) != 2:
-            raise ValueError("Unexpected EXT table-count expressions")
-        text = "".join(line for line in lines if line not in expressions)
-        text, count = re.subn(r"(?im)^([ \t]*end[ \t]*)$", lambda match: "".join(expressions) + "\n" + match[0], text)
-        if count != 1:
-            raise ValueError("Unexpected EXT end directive")
-    elif name == "VGAL.ASM":
-        # MS LINK overlays this COMMON segment on PUBLIC VGA_SEGMENT. JWlink
-        # appends it instead. Make the two end labels absolute; pad in Python.
-        text = replace_once(text, "VGA_Segment SEGMENT BYTE common", "VGA_Segment SEGMENT AT 0", name)
-    return text.encode("cp437")
-
-
-def run(command, cwd, log):
-    result = subprocess.run(command, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    output = result.stdout.decode("cp437", errors="replace")
-    log.write(output)
-    log.flush()
-    if result.returncode:
-        raise RuntimeError(f"Tool failed ({result.returncode}): {command[-1]}\n{output}")
+def batch_and_response():
+    lines = ["@echo off", "set PATH=C:\\TOOLS", "C:", "cd \\SRC"]
+    for name in CORE + CHIP:
+        source = name if name in CORE else "AVGA\\" + name
+        lines.extend([
+            "tasm /w0 /Zd /iAVGA /iAVGA\\54XX-046 /dADAPTER /dANALOG /dNO_EMUL /dPCI "
+            f"{source},C:\\OUT\\{name} >> C:\\BUILD.LOG",
+            "if errorlevel 1 goto failed",
+        ])
+    lines.extend([
+        "cd \\OUT",
+        "link /m /l /noe @LINK.RSP >> C:\\BUILD.LOG",
+        # LINK returns 1 for its expected no-stack warning; 2 means a real error.
+        "if errorlevel 2 goto failed",
+        "exe2bin ROM.EXE ROM.BIN >> C:\\BUILD.LOG",
+        "if errorlevel 1 goto failed",
+        "copy ROM.BIN PRECHK.BIN > nul",
+        "if errorlevel 1 goto failed",
+        "chksum ROM.BIN >> C:\\BUILD.LOG",
+        "if errorlevel 1 goto failed",
+        "echo OK > C:\\SUCCESS.TXT",
+        "goto end", ":failed", "echo FAIL > C:\\FAILED.TXT", ":end", "exit",
+    ])
+    order = ["PROMVGA"] + CHIP + CORE[1:]
+    response = " +\r\n".join(name + ".OBJ" for name in order)
+    response += "\r\nROM.EXE\r\nROM.MAP\r\n;\r\n"
+    return ("\r\n".join(lines) + "\r\n").encode("ascii"), response.encode("ascii")
 
 
 def compare(image, reference):
-    if len(image) != len(reference):
-        raise ValueError("Compare images of equal size")
-    offsets = [i for i, (left, right) in enumerate(zip(image, reference)) if left != right]
-    ranges = []
-    for offset in offsets:
-        if ranges and offset == ranges[-1][1] + 1:
-            ranges[-1][1] = offset
-        else:
-            ranges.append([offset, offset])
+    differences = [i for i, (a, b) in enumerate(zip(image, reference)) if a != b]
+    size_difference = abs(len(image) - len(reference))
     return {
-        "identical": not offsets,
-        "different_bytes": len(offsets),
-        "equal_bytes_at_same_offsets": len(image) - len(offsets),
-        "first_difference": f"0x{offsets[0]:04X}" if offsets else None,
-        "last_difference": f"0x{offsets[-1]:04X}" if offsets else None,
-        "different_ranges_inclusive": [[f"0x{a:04X}", f"0x{b:04X}"] for a, b in ranges],
-        "first_32_differences": [
-            {"offset": f"0x{i:04X}", "rebuilt": f"{image[i]:02X}", "japan": f"{reference[i]:02X}"}
-            for i in offsets[:32]
-        ],
+        "identical": not differences and not size_difference,
+        "different_bytes": len(differences) + size_difference,
+        "rebuilt_bytes": len(image),
+        "reference_bytes": len(reference),
+        "rebuilt_sha256": digest(image),
+        "reference_sha256": digest(reference),
+        "first_differing_offsets": [f"0x{i:04X}" for i in differences[:32]],
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "build")
-    parser.add_argument("--tools-dir", type=Path, default=ROOT / ".tools")
-    parser.add_argument("--offline", action="store_true", help="Require the pinned tools in the cache")
+    parser.add_argument("--tools-dir", type=Path, default=ROOT / ".tools/original")
+    parser.add_argument("--offline", action="store_true", help="Use only already cached, verified tools")
     args = parser.parse_args()
     if os.name != "nt":
-        parser.error("This recipe uses pinned Win32 binaries; run with native Windows Python 3")
+        parser.error("Run this recipe with native Windows Python 3.10+")
     manifest = json.loads((ROOT / "src/manifest.json").read_text(encoding="utf-8"))
+    if manifest["archive_sha256"] != SOURCE_ARCHIVE_SHA256:
+        raise ValueError("Unexpected source archive")
     sources = {}
     for name, expected in manifest["files"].items():
         data = (ROOT / "src/alpine-1.10b" / name).read_bytes()
         if digest(data) != expected:
             raise ValueError(f"Upstream source changed: {name}")
-        sources[name] = adapt(name, data)
-    with ZipFile(ROOT / "rom.zip") as archive:
-        dump = archive.read("japan.BIN")
-    if len(dump) != 65536 or digest(dump) != JAPAN_DUMP_SHA256:
-        raise ValueError("Unexpected japan.BIN dump")
-    reference = dump[:32768]
-    if digest(reference) != JAPAN_IMAGE_SHA256:
-        raise ValueError("Unexpected japan.BIN ROM image")
-    tools_dir = args.tools_dir.resolve()
-    assembler = get_tool("jwasm", tools_dir, args.offline)
-    linker = get_tool("jwlink", tools_dir, args.offline)
+        sources[name] = data
+    cache = args.tools_dir.resolve()
+    executables = {name: get_tool(name, cache, args.offline) for name in TOOLS}
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    # Keep a fresh directory each time: never consume an earlier object or ROM.
-    stage = Path(tempfile.mkdtemp(prefix="stage-", dir=output)).resolve()
+    stage = Path(tempfile.mkdtemp(prefix="dos-", dir=output)).resolve()
     if stage.parent != output:
         raise ValueError("Unexpected staging directory")
     for name, data in sources.items():
-        target = stage / name
+        target = stage / "SRC" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-    flags = ["-nologo", "-omf", "-Zm", "-Zg", "-Cu", "-DADAPTER", "-DANALOG", "-DNO_EMUL", "-DPCI",
-             "-I.", "-IAVGA/54XX-046", "-IAVGA"]
-    with (stage / "build.log").open("w", encoding="utf-8") as log:
-        for name in CORE + CHIP:
-            source = f"{name}.ASM" if name in CORE else f"AVGA/{name}.ASM"
-            run([str(assembler)] + flags + [f"-Fo{name}.OBJ", f"-Fl{name}.LST", source], stage, log)
-        # Preserve the original MAKEFILE + AVGA.LNK + NEWVGA.LNK ordering.
-        order = ["PROMVGA"] + CHIP + CORE[1:]
-        control = "format raw bin\noption map=rom.map\noption start=ROOT_BGN\ndisable 1014\nname rom.raw\n"
-        control += "\n".join(f"file {name}.OBJ" for name in order) + "\n"
-        (stage / "link.lnk").write_text(control, encoding="ascii")
-        run([str(linker), "@link.lnk"], stage, log)
-    raw = (stage / "rom.raw").read_bytes()
-    if not 3 <= len(raw) <= 32767 or raw[:3] != bytes.fromhex("55 AA 40"):
-        raise ValueError("Unexpected linked ROM length/header")
-    map_text = (stage / "rom.map").read_text(encoding="cp437")
-    for symbol in ("MODULE_END", "MODULE_STOP"):
-        if not re.search(r"(?m)^00007fff\*?\s+" + symbol + r"\s*$", map_text):
-            raise ValueError(f"Unexpected address for {symbol}")
-    image = bytearray(raw.ljust(32768, b"\x00"))
-    image[-1] = (-sum(image[:-1])) & 255
-    pcir_offset = int.from_bytes(image[0x18:0x1A], "little")
-    if image[pcir_offset:pcir_offset + 4] != b"PCIR" or sum(image) % 256:
-        raise ValueError("Invalid PCI ROM structure/checksum")
-    result = compare(image, reference)
+    for directory in ("TOOLS", "LIB", "OUT"):
+        (stage / directory).mkdir()
+    # RW_STATE.ASM refers to ../lib/*.inc. Restore the absent layout without
+    # modifying any source: the headers are identical copies of archived files.
+    for name in ("CONFIG.INC", "BIOSDATA.INC", "ARGFRAME.INC"):
+        (stage / "LIB" / name).write_bytes(sources[name])
+    (stage / "LIB/OPTIONS.INC").write_bytes(sources["AVGA/OPTIONS.INC"])
+    for name, path in executables.items():
+        if name != "dosbox-x.exe":
+            shutil.copyfile(path, stage / "TOOLS" / name)
+    batch, response = batch_and_response()
+    (stage / "BUILD.BAT").write_bytes(batch)
+    (stage / "OUT/LINK.RSP").write_bytes(response)
+    config = ("[sdl]\noutput=surface\n[dosbox]\nmemsize=16\n"
+              "[cpu]\ncore=normal\ncycles=max\n[mixer]\nnosound=true\n"
+              "[autoexec]\nmount c .\nc:\ncall BUILD.BAT\nexit\n")
+    (stage / "dosbox.conf").write_text(config, encoding="ascii", newline="\n")
+    print("Assembling 28 pristine modules with TASM, then LINK / EXE2BIN / CHKSUM", flush=True)
+    with (stage / "emulator.log").open("wb") as log:
+        result = subprocess.run(
+            [str(executables["dosbox-x.exe"]), "-silent", "-fastlaunch", "-defaultconf",
+             "-conf", "dosbox.conf", "-exit", "-nopromptfolder"],
+            cwd=stage, stdout=log, stderr=subprocess.STDOUT,
+            timeout=180, creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+    if result.returncode or not (stage / "SUCCESS.TXT").exists() or (stage / "FAILED.TXT").exists():
+        raise RuntimeError(f"DOS build failed; inspect {stage / 'BUILD.LOG'} and emulator.log")
+    for name in CORE + CHIP:
+        if not (stage / "OUT" / (name + ".OBJ")).is_file():
+            raise ValueError(f"Missing newly assembled object: {name}")
+    exe = (stage / "OUT/ROM.EXE").read_bytes()
+    header = struct.unpack_from("<14H", exe)
+    declared_length = (header[2] - 1) * 512 + (header[1] or 512)
+    load_image = exe[header[4] * 16:declared_length]
+    pre_checksum = (stage / "OUT/PRECHK.BIN").read_bytes()
+    image = (stage / "OUT/ROM.BIN").read_bytes()
+    if exe[:2] != b"MZ" or header[3] != 0 or pre_checksum != load_image or len(pre_checksum) != 32767:
+        raise ValueError("Unexpected EXE2BIN conversion or relocations")
+    if len(image) != 32768 or image[:-1] != pre_checksum or sum(image) % 256:
+        raise ValueError("Unexpected CHKSUM result")
+    if image[:3] != bytes.fromhex("55 AA 40"):
+        raise ValueError("Unexpected option-ROM header")
+    # Recreate the 64 KiB dump's erased upper half independently of the reference.
+    full_dump = image + b"\xff" * 32768
+    # Only now read the reference; rom.zip was never mounted in the emulator.
+    with ZipFile(ROOT / "rom.zip") as archive:
+        reference = archive.read("japan.BIN")
+    if digest(reference) != DUMP_SHA256 or digest(reference[:32768]) != IMAGE_SHA256:
+        raise ValueError("Unexpected reference dump")
+    comparison32 = compare(image, reference[:32768])
+    comparison64 = compare(full_dump, reference)
     report = {
         "configuration": "Alpine 1.10B, AVGA/54XX-046, ADAPTER ANALOG NO_EMUL PCI",
-        "source_archive_sha256": manifest["archive_sha256"],
+        "source_archive_sha256": SOURCE_ARCHIVE_SHA256,
         "source_files_verified": len(sources),
+        "source_modifications": [],
         "modules_assembled": len(CORE + CHIP),
         "tools": TOOLS,
-        "raw_linked_bytes": len(raw),
-        "rom_bytes": len(image),
+        "exe2bin_bytes": len(pre_checksum),
+        "exe_relocations": header[3],
+        "checksum_byte_appended_by_chksum": f"0x{image[-1]:02X}",
         "header": image[:3].hex(" ").upper(),
         "checksum_mod_256": sum(image) % 256,
-        "pcir_offset": f"0x{pcir_offset:04X}",
-        "rebuilt_sha256": digest(image),
-        "reference": "rom/rom.zip:japan.BIN[0:32768]",
-        "reference_sha256": digest(reference),
-        "comparison": result,
+        "rom32_vs_japan_first_32k": comparison32,
+        "dump64_vs_complete_japan": comparison64,
     }
-    # Publish results only after the full build and validation have succeeded.
-    rom_path = output / "alpine-1.10b-pci.bin"
-    report_path = output / "comparison.json"
-    rom_path.write_bytes(image)
-    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Built: {rom_path} ({len(image)} bytes, checksum 0)")
-    print(f"SHA-256: {digest(image)}")
-    print(f"japan.BIN: identical={result['identical']}, different bytes={result['different_bytes']}")
-    print(f"Report: {report_path}")
-    print(f"Sources, objects, listings, map and log: {stage}")
+    report_data = json.dumps(report, indent=2) + "\n"
+    (stage / "comparison.json").write_text(report_data, encoding="utf-8", newline="\n")
+    if not comparison32["identical"] or not comparison64["identical"]:
+        raise ValueError(f"Rebuild differs from japan.BIN; see {stage / 'comparison.json'}")
+    (output / "alpine-1.10b-pci.bin").write_bytes(image)
+    (output / "japan-rebuilt.bin").write_bytes(full_dump)
+    (output / "comparison.json").write_text(report_data, encoding="utf-8", newline="\n")
+    shutil.copyfile(stage / "BUILD.LOG", output / "build-original.log")
+    print(f"32 KiB ROM: {digest(image)}")
+    print(f"64 KiB dump: {digest(full_dump)}")
+    print("PASS: both byte comparisons are identical (0 differing bytes)")
+    print(f"Results: {output}")
+    print(f"Pristine sources, commands, objects, map and logs: {stage}")
 
 
 if __name__ == "__main__":

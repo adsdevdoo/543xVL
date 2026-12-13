@@ -127,20 +127,23 @@ Its `ALPBIOS.DOC` release notes date version 1.10B to 1994-06-28.
 
 See [the build instructions and comparison results](rom/BUILD.md). On Windows
 with Python installed, run `py -3 rom/build_rom.py` from the repository root.
-The script fetches hash-pinned JWasm/JWlink releases and builds a 32 KiB image
-from all 28 linked assembly modules. A [rebuilt ROM](rom/rebuilt/alpine-1.10b-pci.bin)
-and [comparison report](rom/rebuilt/comparison.json) are included.
+The script fetches hash-pinned original **TASM 4.1, Microsoft LINK 3.65,
+EXE2BIN and Cirrus CHKSUM 1.30**, runs them in DOSBox-X, and builds all 28 linked
+assembly modules without source changes. The [32 KiB rebuilt ROM](rom/rebuilt/alpine-1.10b-pci.bin)
+matches the first half of `japan.BIN` **byte for byte**. The
+[64 KiB rebuilt dump](rom/rebuilt/japan-rebuilt.bin) also matches the complete
+`japan.BIN` after adding its erased `FF` upper half. Both comparisons have
+**zero differing bytes**; see the [report](rom/rebuilt/comparison.json) and
+[original tool output](rom/rebuilt/build-original.log).
 
 The first 32 KiB of this repository's `japan.BIN` match
 `AVGA/54XX-046/VGAPCI34.BIN` and `AVGA/54XX-046/VGA_PCI.BIN` in that archive
 **byte for byte** (SHA-256
 `c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d`).
-This identifies a matching **prebuilt** image in the source package. The new
-JWasm/JWlink rebuild is reproducible but differs from `japan.BIN` at 28,752 byte
-positions; code placement, address fixups and alignment encodings differ.
-It has a valid header and checksum but has not been tested on hardware.
-The original TASM/LINK build has not been reproduced. Sources matching the other
-supplied BIOS, version 1.22, have not been located.
+The original-tool rebuild now reproduces these bytes as well, with a valid
+header and checksum. Two clean builds produced identical results. This verifies
+reproduction of the supplied image; no new hardware compatibility is claimed.
+Sources matching the other supplied BIOS, version 1.22, have not been located.
 
 The historical build uses DOS tools including TASM, `link4`, `make`, `exe2bin`
 and `chksum`. The release notes distinguish `BIOS.BAT` for VL/ISA output
