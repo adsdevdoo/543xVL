@@ -1,12 +1,15 @@
 
 
-![543xVL revision 005 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
+![543xVL revision 005 — JP4 jumper assembly, KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
 
 ![543xVL revision 005 — bare board without components](kicad/renders/543xVL-bare.png)
 
-![543xVL revision 005 — top view](kicad/renders/543xVL-top.png)
+![543xVL revision 005 — JP4 jumper assembly, top view](kicad/renders/543xVL-top.png)
 
-![543xVL revision 005 — bottom view](kicad/renders/543xVL-bottom.png)
+![543xVL revision 005 — JP4 jumper assembly, bottom view](kicad/renders/543xVL-bottom.png)
+
+The populated views show the two-bank Flash option with **JP4 instead of SW1**.
+JP4 is open (shunt removed, bank 1). The bare board retains both selector footprints.
 
 [KiCad 9 project and verification](kicad/README.md) ·
 [Bare board](kicad/renders/543xVL-bare.png) ·
@@ -58,7 +61,7 @@ archives** below. Previous release archives and original ROM source bytes are pr
 | Population generator | Shared rules for Python and browser: GPU donor marking/RAS strap, ROM/socket, U7 DW/NS, optional J2/U11, LED, two-bank Flash and switch/jumper selector. Exports grouped purchase CSV, full fit/DNP CSV and configuration JSON. All **1152** option combinations checked across both engines; **576 valid / 576 rejected**. |
 | ROM bank packer | Validates 32 KiB header/length/checksum and builds a 64 KiB image with bank 0 then bank 1. Included image duplicates the rebuilt VLB BIOS in both banks so the default upper bank is usable. Existing PCI/VLB single-bank images are unchanged. |
 | DOS diagnostic | New source and reproducible TASM/LINK build of **DIAG543X.COM**: ROM/VBE information, guarded Cirrus ID, VGA and banked VRAM tests, RGB/gray/grid patterns. Emulator tests cover PASS, unsupported VBE and injected corruption with return-code checks. Real Cirrus operation remains untested. |
-| Manufacturing and renders | Regenerated both DW/NS archives: **426 PTH + 2 NPTH**; original 420 holes retained; two new 1.02 mm JP4 holes added. Included **B.Paste** as well as U7-specific F.Paste; mask DNP apertures for the selected assembly. Updated four native renders plus separate optional switch/jumper assembly renders. |
+| Manufacturing and renders | Regenerated both DW/NS archives: **426 PTH + 2 NPTH**; original 420 holes retained; two new 1.02 mm JP4 holes added. Included **B.Paste** as well as U7-specific F.Paste; mask DNP apertures for the selected assembly. Regenerated all six native KiCad renders. The main perspective/top/bottom views now show JP4/R104 fitted with SW1 omitted; the switch remains a separate alternative image. The bare-board view shows both footprints. |
 | Verification | **DRC 0, ERC 0, unconnected 0, schematic parity 0**. All **366** current schematic/PCB pin groups match. Independent CAM parsing checks outline, finger setbacks/windows, added holes and all eight TP mask openings. Browser tests cover offline use, backup/restore, exports, selection and mobile layout. |
 
 Evidence: [hardware change audit](kicad/validation/revision-005-changes.json),

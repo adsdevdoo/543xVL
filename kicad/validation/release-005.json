@@ -89,42 +89,42 @@
         2968,
         1568
       ],
-      "sha256": "4938c92b03c59c2aed4b8d5dad9ad732856fe41a4d8c3db6e9cfa0cba0b1fc69"
+      "sha256": "fcd8a3fa7d4c6b17b809859bcd7d7771eed4eac9fbe129559732a429426478a9"
     },
     "top": {
       "size_px": [
         2968,
         1432
       ],
-      "sha256": "2c250b713f340486ec89b6515a6b698b0ed37442da86a28cbf3daf3708b5dd7e"
+      "sha256": "945abdf1b3f2a79688855b9b8cf576dbf6fb0cd77635d237d52cdfd7f463e2af"
     },
     "bottom": {
       "size_px": [
         2968,
         1432
       ],
-      "sha256": "f41a9c292641c99f2e0a1598ee32b841f79b416be48cf1fa8709e5935f47b911"
+      "sha256": "9673a8b65332ea4ff4af4c5e48734dc5eacef7f1b9d5e013bd6092fcef3a7baa"
     },
     "bare": {
       "size_px": [
         2968,
         1568
       ],
-      "sha256": "dd3e156c52da252edde651a82e0497c3e253248cd09efaa6213f4b711c6ec773"
+      "sha256": "23ceb1c1a95f8ed5aa13a3acd82951d4ce8f1e245bbd135e3d9e486eb06a2d1e"
     },
     "dual-bios": {
       "size_px": [
         2968,
         1568
       ],
-      "sha256": "64e4bd3984575b18e0ea09ed0fc0eca0c38675d722f1d1fcf5c1b03560b64a56"
+      "sha256": "df5ed95bc80f0ccb10bc24e80524403e818b9dca1df74d1c24542d58015f7852"
     },
     "jumper-bios": {
       "size_px": [
         2968,
         1568
       ],
-      "sha256": "da9c230f6960f6db5abe4271d4ae60b61c18df99fc814b67a8ad3e09cb6983e6"
+      "sha256": "ba576b4db011a09b055f6763699fcc46afe940b1fb49cd412d03ca7564925c3c"
     }
   },
   "remaining_physical_checks": [
