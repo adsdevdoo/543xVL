@@ -1,0 +1,136 @@
+{
+  "revision": "005",
+  "date": "2026-12-13",
+  "baseline_commit": "03733dbb5a83b9ace5f4edd46fac8e6c2945c310",
+  "cad_sha256": {
+    "GD5434.kicad_pcb": "e410e612c4d8fde265618a7f4cb88aed20e805b5fb7ccb0819b7b5828f40188f",
+    "GD5434.kicad_sch": "4651eb7b19e71b8c2d0b5a78a506246163b91ad827aa06b83fae06ca92c55ac7",
+    "GD5434.kicad_pro": "02eddd999d1b2dcc6beadbf96720364d677c56ecf8faa4e4f1ec2b68ca83a611",
+    "GD5434.kicad_dru": "8a0435eb83be8140c8d50d684bdeae206476b4f879843d10441a6e09aa35582d"
+  },
+  "cad_checks": {
+    "drc": 0,
+    "erc": 0,
+    "unconnected": 0,
+    "parity": 0,
+    "old_components_preserved": 129,
+    "added_footprints": 14,
+    "pin_groups": 366,
+    "tracks_vias": 3887
+  },
+  "manufacturing": {
+    "archive_sha256": {
+      "DW": "ac0478e73688e2f83bfa359968fe3b2bfac3f1e32d8d78733170c9a348370bbb",
+      "NS": "07efb01bc6d81e315ba29487278a7f8f8456b240e8ebdeb4d607efbb57f50eac"
+    },
+    "pth_holes": 426,
+    "npth_holes": 2,
+    "all_420_old_drills_preserved": true,
+    "backside_testpoint_mask_openings_verified": 8
+  },
+  "bom": {
+    "purchase_rows": 136,
+    "original_129_quantities_values_and_mpns_preserved": true,
+    "all_positions_indexed": true,
+    "pdfs_verified": 47,
+    "new_pdfs": 3
+  },
+  "original_rom_source_files_verified": 88,
+  "old_rom_files_and_release_archives_unchanged": true,
+  "rom_flash": {
+    "sha256": "1bc3e138b0d546ded36b52f694cde098ab1d9a2af160e819e8a20fac7c23ddbf",
+    "identical_32k_banks": true
+  },
+  "dos_diagnostic": {
+    "sha256": "35dfaac6d1c7fffbd537ba3cc2528e8662cbcd5d2608a29430b9e6c6be530cfe",
+    "size": 3300,
+    "emulator_tests": {
+      "machine": "DOSBox-X svga_s3 / vgaonly",
+      "mode13_test": "PASS",
+      "banked_vram_test": "PASS",
+      "auto": "PASS",
+      "unsupported_vbe": "SKIP as expected",
+      "injected_vga_and_banked_corruption": "FAIL as expected",
+      "dos_return_codes_verified": [
+        0,
+        1,
+        2
+      ]
+    },
+    "physical_hardware_tested": false
+  },
+  "assembly": {
+    "python_js_combinations": 1152,
+    "valid": 576,
+    "rejected": 576,
+    "browser_checks": [
+      "offline file loading",
+      "localStorage persistence",
+      "progress backup/restore",
+      "foreign backup rejected",
+      "purchase CSV matches engine",
+      "switch/jumper alternatives",
+      "backside selection",
+      "overlapping DIP/PLCC selection",
+      "blocked storage",
+      "390px mobile layout",
+      "no page errors"
+    ],
+    "source_hashes": {
+      "kicad/GD5434.kicad_pcb": "e410e612c4d8fde265618a7f4cb88aed20e805b5fb7ccb0819b7b5828f40188f",
+      "gerber/543xVL-005.csv": "e866cd055be63f24021491b90d8495caea323f489e6aa5000156de6f22181c11",
+      "assembly/variants.json": "b3ba328b92565be029234e9ec76b29843d593c6dcc281442cb6c6a6a5bb8124e"
+    }
+  },
+  "relative_document_links_verified": 222,
+  "renders": {
+    "perspective": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "4938c92b03c59c2aed4b8d5dad9ad732856fe41a4d8c3db6e9cfa0cba0b1fc69"
+    },
+    "top": {
+      "size_px": [
+        2968,
+        1432
+      ],
+      "sha256": "2c250b713f340486ec89b6515a6b698b0ed37442da86a28cbf3daf3708b5dd7e"
+    },
+    "bottom": {
+      "size_px": [
+        2968,
+        1432
+      ],
+      "sha256": "f41a9c292641c99f2e0a1598ee32b841f79b416be48cf1fa8709e5935f47b911"
+    },
+    "bare": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "dd3e156c52da252edde651a82e0497c3e253248cd09efaa6213f4b711c6ec773"
+    },
+    "dual-bios": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "64e4bd3984575b18e0ea09ed0fc0eca0c38675d722f1d1fcf5c1b03560b64a56"
+    },
+    "jumper-bios": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "da9c230f6960f6db5abe4271d4ae60b61c18df99fc814b67a8ad3e09cb6983e6"
+    }
+  },
+  "remaining_physical_checks": [
+    "Factory finished-hole tolerance/CAM confirmation",
+    "Actual bracket/chassis and selector access",
+    "Assembled-card operation, both BIOS banks, rebuilt VLB BIOS and DOS utility on Cirrus hardware"
+  ],
+  "status": "PASS - local CAD/CAM/BOM/software/document checks; physical qualification pending"
+}

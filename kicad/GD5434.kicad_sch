@@ -4,7 +4,7 @@
 	(generator_version "9.0")
 	(uuid "8e00379e-5bec-4d12-9e65-8ffaa520747b")
 	(paper "A1")
-	(title_block (title "543xVL VLB graphics card") (date "2026-12-13") (rev "004"))
+	(title_block (title "543xVL VLB graphics card") (date "2026-12-13") (rev "005"))
 	(lib_symbols
 		(symbol "Original:74xx_74LS245"
 			(pin_names
@@ -13382,7 +13382,7 @@
 				(pin input line
 					(at -10.16 -17.78 0)
 					(length 2.54)
-					(name "VPP"
+					(name "VPP/A15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -16991,6 +16991,473 @@
 		)
 		(embedded_fonts no)
 	)
+
+(symbol "Original:Service_LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Service_LED"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Service_LED diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Service_LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Service_LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Service_LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Original:Service_SW_SPDT"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "SW"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Service_SW_SPDT"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 -7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Switch, single pole double throw"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "switch single-pole double-throw spdt ON-ON"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Service_SW_SPDT_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.4572)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.651 0.254) (xy 1.651 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 2.54)
+				(radius 0.4572)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 -2.54)
+				(radius 0.4572)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Service_SW_SPDT_1_1"
+			(rectangle
+				(start -3.175 3.81)
+				(end 3.175 -3.81)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -2.54 180)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Original:Service_TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Service_TestPoint"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Service_TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Service_TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 )
 	(text "VESA Local bus mode"
 		(exclude_from_sim no)
@@ -18001,12 +18468,7 @@
 		(color 0 0 0 0)
 		(uuid "a2db154b-8553-4a20-ab94-28da0ea39845")
 	)
-	(junction
-		(at 441.96 417.83)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a42e7c12-b266-4c10-888e-253da2105d93")
-	)
+
 	(junction
 		(at 104.14 257.81)
 		(diameter 0)
@@ -19514,7 +19976,6 @@
 		)
 		(uuid "29f159ef-287c-4716-b83c-e2b0ab956303")
 	)
-
 
 	(bus_entry
 		(at 361.95 431.8)
@@ -30425,16 +30886,7 @@
 		)
 		(uuid "7bd36d6c-9bd1-4292-a6cc-4a681607b175")
 	)
-	(wire
-		(pts
-			(xy 466.09 417.83) (xy 441.96 417.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7be2fe84-cb21-41e4-aee4-f65e070f2e9d")
-	)
+
 	(wire
 		(pts
 			(xy 720.09 243.84) (xy 720.09 270.51)
@@ -61281,4 +61733,138 @@
       (property "Value" "PWR_FLAG" (at 486.41 313.5 0) (effects (font (size 1 1)) (hide yes)))
       (pin "1" (uuid "18265297-7983-56d4-b7ed-bf4685e9c14a"))
       (instances (project "GD5434" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "#FLG007") (unit 1)))))
+
+(symbol (lib_id "Original:Device_R") (at 680.72 500.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7713c98-310b-55d8-b6cc-784d0680d7ba")
+(property "Reference" "R102" (at 685.72 497.38 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "1k" (at 685.72 500.38 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:R102" (at 680.72 500.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 680.72 500.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "fa665c51-51b8-587b-ade1-f0d750bfb821"))
+(pin "2" (uuid "59ace587-7236-5654-acb2-9c403e16d1e9"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "R102") (unit 1)))) )
+(global_label "VCC" (at 680.72 496.57 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7d3e47af-06d1-5017-89c7-e499e8f63dae"))
+(label "LED_A" (at 680.72 504.19 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f35a7df7-923b-5b6e-a81d-7e0faa328fd9"))
+(symbol (lib_id "Original:Service_LED") (at 680.72 520.7 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4e4bcbe2-dca9-52d7-b5d6-586f3c5d0007")
+(property "Reference" "D3" (at 685.72 517.7 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "APT2012SGC" (at 685.72 520.7 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:D3" (at 680.72 520.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 680.72 520.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "6e8f16c4-d317-5401-9778-f2bd9cd9de63"))
+(pin "2" (uuid "6efe1a5b-8bbf-559a-8183-a8769fce989d"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "D3") (unit 1)))) )
+(global_label "GND" (at 676.91 520.7 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3b024d50-8117-5da1-9114-a34f92f5cbaa"))
+(label "LED_A" (at 684.53 520.7 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "42d64531-7e94-5515-bf19-dc0fdfb754d2"))
+(symbol (lib_id "Original:Device_R") (at 731.52 500.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "583fba3d-8fd9-5c42-9f6f-a5e37e55f53f")
+(property "Reference" "R103" (at 736.52 497.38 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "0R/10k" (at 736.52 500.38 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:R103" (at 731.52 500.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 731.52 500.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "bf9407ed-e46d-52e5-8e87-3de6d0d7eaaa"))
+(pin "2" (uuid "f301c97e-a95b-54df-a1da-be6d15920d05"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "R103") (unit 1)))) )
+(label "ROM_BANK" (at 731.52 496.57 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d9655286-5652-5ecd-a5b3-9ab4c8e7d3a5"))
+(global_label "VCC" (at 731.52 504.19 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4341ec27-7dae-511b-9c83-180a2638350c"))
+(symbol (lib_id "Original:Device_R") (at 777.24 500.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "d11c1808-da5c-570c-aa12-964049a0de0f")
+(property "Reference" "R104" (at 782.24 497.38 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "1k" (at 782.24 500.38 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:R104" (at 777.24 500.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 777.24 500.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "a46f6b4d-442f-5559-982f-c3ca0ac5fc49"))
+(pin "2" (uuid "399d52bf-d6a0-5192-b7b8-7667746f18be"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "R104") (unit 1)))) )
+(label "ROM_LOW" (at 777.24 496.57 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "07833da0-e67f-5bc9-bc8f-6c7d5f122cd1"))
+(global_label "GND" (at 777.24 504.19 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2ac18454-9e72-5043-963c-60c8fe4060c0"))
+(symbol (lib_id "Original:Service_SW_SPDT") (at 731.52 520.7 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "12481ac9-5f75-50fc-bd84-ae0b5602abbe")
+(property "Reference" "SW1" (at 736.52 517.7 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "JS102011SAQN" (at 736.52 520.7 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:SW1" (at 731.52 520.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 731.52 520.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "0fbb652a-8928-5303-adcc-47589247dad1"))
+(pin "2" (uuid "825fe72f-8544-5ac5-8455-54972c0d1ebe"))
+(pin "3" (uuid "5dd446e1-95c7-5572-820f-590cc896dc3e"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "SW1") (unit 1)))) )
+(label "ROM_BANK" (at 726.44 520.7 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fa534f4d-b29a-563b-924c-db13d707ea73"))
+(label "ROM_LOW" (at 736.6 518.16 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "29128c6b-5273-5fa1-b209-ee2a460e3e2f"))
+(no_connect (at 736.6 523.24) (uuid "93f4bf59-c8c0-5727-be2a-9da8003c9fde"))
+(label "ROM_BANK" (at 466.09 417.83 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f8ad1783-8211-50b0-bba0-a3f05caa54a5"))
+(symbol (lib_id "Original:Service_TestPoint") (at 548.64 490.22 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "bf714053-b006-5ee4-8cc2-38e566661d43")
+(property "Reference" "TP1" (at 553.64 487.22 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "VCC" (at 553.64 490.22 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:TP1" (at 548.64 490.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 548.64 490.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "4f2b86d8-1474-5c15-8791-22ff900d954c"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP1") (unit 1)))) )
+(global_label "VCC" (at 548.64 490.22 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d8eb0b2c-5780-55bd-963d-29af413abc85"))
+(symbol (lib_id "Original:Service_TestPoint") (at 576.58 490.22 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "71f5f3a3-03bd-5732-bddf-9270fc3ab08c")
+(property "Reference" "TP2" (at 581.58 487.22 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "GND" (at 581.58 490.22 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:TP2" (at 576.58 490.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 576.58 490.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "0e038fcd-c779-50f4-b1dd-e44fc5ca4654"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP2") (unit 1)))) )
+(global_label "GND" (at 576.58 490.22 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "265363b5-b90e-51cb-a969-d7077be93525"))
+(symbol (lib_id "Original:Service_TestPoint") (at 604.52 490.22 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "8b32054c-963d-595b-af25-31313d5ffd1c")
+(property "Reference" "TP3" (at 609.52 487.22 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "RESET" (at 609.52 490.22 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:TP3" (at 604.52 490.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 604.52 490.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "d861f781-3ebe-52d1-849a-873343ab2a1e"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP3") (unit 1)))) )
+(label "RESET" (at 604.52 490.22 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9f2d62b5-5e1e-57b9-9ff8-fe81b2642b38"))
+(symbol (lib_id "Original:Service_TestPoint") (at 632.46 490.22 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "0a039e25-b3e1-5659-9fa8-41bf6d13006a")
+(property "Reference" "TP4" (at 637.46 487.22 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "EROM" (at 637.46 490.22 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:TP4" (at 632.46 490.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 632.46 490.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "ab9e6e36-57bb-57e2-88ad-f5e600a9a47e"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP4") (unit 1)))) )
+(label "EROM" (at 632.46 490.22 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "78056cf0-8201-5e69-9903-40131740dbe5"))
+(symbol (lib_id "Original:Service_TestPoint") (at 548.64 518.1600000000001 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "eb33871e-32ee-5a23-b194-f182d42a2dfc")
+(property "Reference" "TP5" (at 553.64 515.1600000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "OSC" (at 553.64 518.1600000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:TP5" (at 548.64 518.1600000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 548.64 518.1600000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c45bf106-f40c-5017-8f2c-2681cded33f5"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP5") (unit 1)))) )
+(label "OSC" (at 548.64 518.16 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3988b91b-5d11-5a68-88f1-f9b271a3303e"))
+(symbol (lib_id "Original:Service_TestPoint") (at 576.58 518.1600000000001 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "f0689890-40de-5034-a0ed-4d256e99738b")
+(property "Reference" "TP6" (at 581.58 515.1600000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "LCLK" (at 581.58 518.1600000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:TP6" (at 576.58 518.1600000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 576.58 518.1600000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "5963398e-56a4-5961-a400-69b604b32204"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP6") (unit 1)))) )
+(label "LCLK" (at 576.58 518.16 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bbfc3aa4-cb1a-566c-b95d-57f611927237"))
+(symbol (lib_id "Original:Service_TestPoint") (at 604.52 518.1600000000001 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "268766af-3db0-577e-aa72-b889e1eca2ac")
+(property "Reference" "TP7" (at 609.52 515.1600000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "GND" (at 609.52 518.1600000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:TP7" (at 604.52 518.1600000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 604.52 518.1600000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "9b8388ea-9cb3-5057-b59f-b5c07908b5aa"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP7") (unit 1)))) )
+(global_label "GND" (at 604.52 518.16 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "60b91997-7321-5f9e-9acf-63a2cf187412"))
+(symbol (lib_id "Original:Service_TestPoint") (at 632.46 518.1600000000001 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "b4223a10-a441-5ee8-847a-4ef6a674c067")
+(property "Reference" "TP8" (at 637.46 515.1600000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "GND" (at 637.46 518.1600000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Original:TP8" (at 632.46 518.1600000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 632.46 518.1600000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "58f247f3-078a-5b55-a494-d1aed45e5488"))
+(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP8") (unit 1)))) )
+(global_label "GND" (at 632.46 518.16 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "719aa09c-45dd-56be-af13-bbe3be26b945"))
+(text "REV 005 SERVICE POINTS (solder side) / POWER INDICATOR / OPTIONAL FLASH BANK" (at 548.64 472.44 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "c9087f45-b422-55a2-9750-16026bd5b50f"))
+(text "U8: 27C256 DIP or SST27SF512-70-3C-PGE (NOS), not both. U8A1 remains an alternative.\nR103 = 0R for EPROM (VPP=VCC), 10k for Flash (default bank 1).\nOptional SW1 + R104=1k select bank 0: 1k/(10k+1k) keeps A15 below 0.8V.\nR104 also limits current if SW1 is mistakenly fitted with EPROM. Change bank with power OFF.\nFlash is erased/programmed OFF BOARD using the exact programmer profile. No in-system write path." (at 548.64 543.56 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "dc31d082-78a3-5c91-9be8-d2aa76076cb0"))
+
+(symbol (lib_id "Original:Jumper_Jumper_2_Bridged") (at 777.24 520.7 0) (unit 1)
+ (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "f714a192-3d7b-440b-925a-ae4c1c053915")
+ (property "Reference" "JP4" (at 777.24 515.62 0) (effects (font (size 1.27 1.27))))
+ (property "Value" "BIOS bank jumper" (at 777.24 518.16 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Original:JP4" (at 777.24 520.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+ (property "Datasheet" "" (at 777.24 520.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+ (pin "1" (uuid "b54f9349-79ef-4bf8-a696-959861d5602e")) (pin "2" (uuid "8c161e57-aacc-41e3-81b2-4ca2afeef19b"))
+ (instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "JP4") (unit 1)))))
+ (label "ROM_BANK" (at 772.16 520.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b5594028-2c9b-471d-9db4-75278c2fb20e"))
+ (label "ROM_LOW" (at 782.32 520.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a9908409-7b58-47d5-b9e4-1a36d6a16ec5"))
+ (text "JP4 is an alternative to SW1: shunt fitted = bank 0, open = bank 1.\nFit R104=1k with either selector and R103=10k for Flash. Fit only one selector.\nRemove power before changing the shunt. EPROM: omit SW1, JP4 and R104."
+ (at 548.64 568.96 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "4531b723-901c-4159-994b-64f45802c4ef"))
+
 )

@@ -1,0 +1,3 @@
+DIAG543X 1.0 - MK-543xVL diagnostic utility
+VBE: five write-all/read-all passes; banked memory KiB = 2048
+PASS: no mismatching words.

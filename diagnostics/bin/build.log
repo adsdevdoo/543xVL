@@ -1,0 +1,13 @@
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   DIAG543X.ASM
+Error messages:    None
+Warning messages:  None
+Passes:            4
+Remaining memory:  420k
+
+
+Microsoft (R) Overlay Linker  Version 3.65   
+Copyright (C) Microsoft Corp 1983-1988.  All rights reserved.
+
+LINK : warning L4021: no stack segment

@@ -1,0 +1,100 @@
+# Interactive assembly map and population generator
+
+For **MK-543xVL-005**. The map uses the actual KiCad footprint/pad geometry and
+the [005 purchase BOM](../gerber/543xVL-005.csv). It runs locally without a server,
+account or network connection. Datasheet links open the archived PDFs on GitHub.
+
+**[Download assembly.html](https://github.com/adsdevdoo/543xVL/raw/refs/heads/main/assembly/assembly.html)**
+and open the saved file in a modern browser. GitHub's normal file preview shows
+HTML source; it does not run the application. The HTML is self-contained: keep
+this one file, or obtain it with the repository ZIP.
+
+![Interactive assembly map](preview.png)
+
+## Using the map
+
+1. Choose the GPU, ROM, U7 package and optional parts. For GD5430/GD5440, enter
+   the **actual full QC-package donor marking**; the generator does not invent
+   a silicon-revision suffix or certify donor compatibility.
+2. Select front/back, zoom with the mouse wheel, drag to pan, or choose a part
+   in the table and use **К детали** to centre it. The back view is mirrored as
+   seen from the solder side. Yellow IC dots identify pad 1.
+3. Search by reference, value, package or order code. **DNP** shows omitted
+   alternatives. Selecting a part displays its assembly note and datasheets.
+   TP1-TP8 are copper probe pads: they have no purchasing row.
+4. Mark **Куплено** / **Установлено** (bought / fitted). The progress bar counts
+   active **BOM positions**, including socket, bracket and shunt accessories;
+   it is not a count of solder joints. Five general-strap shunts (six with JP4) form one purchase position.
+5. Export the grouped purchase CSV, complete fit/DNP CSV or configuration JSON.
+   **Заказать плат** multiplies purchasing quantities. **Экземпляр** identifies
+   one physical board whose mounting progress is being tracked.
+
+Marks are stored separately for each population, board instance and source-data
+version in browser local storage. Changing the order quantity alone does not
+reset mounting progress. **Сохранить отметки** exports a backup JSON;
+**Загрузить отметки** restores its configuration, instance name and checkboxes.
+Use backups when moving the file, changing browsers or using private browsing.
+If storage is blocked, the map still works and reports that automatic saving
+is unavailable. A backup from another revision/source-data version is rejected.
+
+The map describes component locations and purchasing choices, not a soldering
+sequence or a hardware test. J2 and U11 remain optional. Install jumper shunts
+according to the [main assembly notes](../readme.md#assembly-notes), not simply
+all purchased spares. The JP4 shunt is separate from the five general-strap spares.
+
+## Command-line generator
+
+Python 3.10+, standard library only; run from the repository root:
+
+```sh
+python assembly/generate.py --output assembly/generated/default
+python assembly/generate.py --rom flash --dual-bios --u7 ns --boards 2 --output assembly/generated/dual
+python assembly/generate.py --rom flash --dual-bios --bank-select switch --output assembly/generated/switch
+python assembly/generate.py --rom plcc --no-led --output assembly/generated/plcc
+```
+
+Options: `--gpu 5434|5430|5440`, `--gpu-mpn FULL-MARKING`, `--rom dip|plcc|flash`,
+`--u7 dw|ns`, `--bank-select jumper|switch`, `--boards 1..1000`, `--socket/--no-socket`, `--dual-bios`,
+`--feature` (J2), `--eeprom` (U11), and `--led/--no-led`. Boolean flags also accept
+their `--no-...` form. Defaults: GD5434, DIP EPROM/socket, wide U7, LED fitted,
+J2/U11/SW1/JP4/R104 omitted, one board.
+
+Each output directory receives:
+
+| File | Contents |
+| --- | --- |
+| `purchase.csv` | Active parts grouped by manufacturer code and package; per-board and total quantities |
+| `population.csv` | All 136 purchase positions, including DNP/alternatives and PCB-reference mapping |
+| `configuration.json` | Normalized options, full rows, matching U7 Gerber filename and source BOM hash |
+
+CSV uses UTF-8 with a BOM for spreadsheet compatibility. Existing output files
+are overwritten when the generator is rerun in the same directory.
+
+Rules select RAS1 for GD5434 and RAS0 for GD5430/GD5440, exactly one ROM,
+matching U7 purchase code/stencil, and the appropriate R103 value. Flash forces
+a socket for off-board programming; two banks require Flash and R104. `--bank-select jumper` (default) fits JP4
+and buys one extra shunt; `--bank-select switch` fits SW1. Both selectors have
+footprints on the same board, but only one is fitted. JP4 closed = bank 0, open
+= bank 1. Change it only with power off. `--bank-select` has no effect unless
+`--dual-bios` is enabled. PLCC omits the DIP socket. LED omission removes D3 and R102 together.
+The generator does **not** flash a chip, select a PCI/VLB BIOS automatically,
+create a revised PCB, or provide a turnkey JLCPCB placement file.
+
+## Rebuilding and checking
+
+`variants.json` is the common rule source for `generate.py` and `engine.js`.
+Regenerate the self-contained HTML whenever PCB geometry, BOM, rules, scripts,
+template or datasheet mappings change:
+
+```powershell
+& 'C:/Program Files/KiCad/9.0/bin/python.exe' assembly/build_map.py
+python assembly/test_variants.py
+```
+
+The rule tests require Node.js and compare Python and JavaScript for all **1152**
+combinations of GPU/ROM/U7, selector type and five Boolean options: **576 valid, 576 rejected**.
+Browser checks cover offline loading, selection, CSV export, saved progress,
+configuration constraints and mobile layout; see `test_browser.cjs` for setup.
+`board-data.json` records source hashes, component coordinates and BOM mappings.
+Native SVG fabrication outlines/pads and silkscreen form the drawing; duplicate
+fabrication text is hidden only in a temporary display copy.

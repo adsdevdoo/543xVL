@@ -1,10 +1,11 @@
-"""Generate simplified SOJ-40 and PLCC-32 visual models, in KiCad VRML units.
+"""Generate simplified SOJ-40, PLCC-32 and JS102011SAQN visual models, in KiCad VRML units.
 
 Package illustrations only: not manufacturer-qualified mechanical envelopes.
 All dimensions below are mm; VRML coordinates are divided by 2.54 for KiCad.
 No third-party mesh is embedded. Licensed with this hardware project.
 """
 from pathlib import Path
+import math
 
 ROOT = Path(__file__).resolve().parent
 BLACK = (0.065, 0.070, 0.078)
@@ -76,7 +77,21 @@ def plcc():
     return ''.join(parts)
 
 
+def slide_switch():
+    # C&K JS datasheet 8 Apr 2022, PDF page 5. Simplified nominal envelope:
+    # 9 x 3.6 mm body, 3.5 mm height, 2 mm actuator projection, 6.8 mm peg span.
+    # VRML Y is the opposite of PCB Y. Slider position is illustrative only.
+    parts=[box(0,0,1.9,9,3.6,3.2,BLACK),box(0,0,3.48,8.8,3.4,.08,METAL),
+           box(-1.25,-2.8,2.1,1.5,2,1.0,BLACK)]
+    for x in [-2.5,0,2.5]:
+        parts += [box(x,2.55,.15,.6,1.7,.3,METAL),box(x,1.75,.55,.6,.3,1.0,METAL)]
+    for x in [-3.4,3.4]:
+        points=[(x+.4*math.cos(i*math.pi/8),.4*math.sin(i*math.pi/8)) for i in range(16)]
+        parts.append(prism(points,-.8,.3,BLACK))
+    return ''.join(parts)
+
+
 if __name__ == '__main__':
-    for name, content in [('SOJ-40',soj()),('PLCC-32',plcc())]:
+    for name, content in [('SOJ-40',soj()),('PLCC-32',plcc()),('JS102011SAQN',slide_switch())]:
         (ROOT / (name+'.wrl')).write_text('#VRML V2.0 utf8\n# Simplified visual model; see generate_models.py\n'+content,
                                          encoding='ascii',newline='\n')

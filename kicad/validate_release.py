@@ -116,4 +116,9 @@ def main():
     OUT.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print(f"PASS: DRC/ERC 0; 25 intentional drill changes; 129 BOM rows; {len(manifest)} PDFs; {links} local links; four renders.")
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    if '(rev "005")' in (ROOT/'kicad/GD5434.kicad_pcb').read_text(encoding='utf8'):
+        from validate_release005 import main as current_revision
+        current_revision()
+    else:
+        main()

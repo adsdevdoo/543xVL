@@ -6,3 +6,5 @@ kicad/*.kicad_prl
 kicad/*.lck
 kicad/*-backups/
 kicad/renders/*.log
+diagnostics/build/
+assembly/generated/

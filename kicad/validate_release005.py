@@ -1,0 +1,127 @@
+"""Audit the 005 CAD/CAM/BOM/software/document release after exports and tests.
+
+Python 3.10+, Pillow, PyMuPDF and Node.js. Requires baseline 004 commit in Git.
+Does not change CAD, ROM images or manufacturing archives.
+"""
+from pathlib import Path
+from hashlib import sha256
+from zipfile import ZipFile
+import csv,io,json,re,subprocess,sys
+from PIL import Image
+import pymupdf
+
+ROOT=Path(__file__).resolve().parent.parent
+BASE='03733dbb5a83b9ace5f4edd46fac8e6c2945c310'
+OUT=ROOT/'kicad/validation/release-005.json'
+def digest(path):return sha256(path.read_bytes()).hexdigest()
+def data(path):return json.loads((ROOT/path).read_text(encoding='utf8'))
+def git(*args):return subprocess.check_output(['git','-C',str(ROOT),*args])
+def bom(path):
+    rows=list(csv.reader(io.StringIO((ROOT/path).read_text(encoding='utf-8-sig'))))
+    start=next(i for i,r in enumerate(rows) if r[:3]==['Item','Qty','Reference(s)'])
+    return [r for r in rows[start+1:] if r]
+
+def main():
+    cad={name:digest(ROOT/'kicad'/name) for name in ['GD5434.kicad_pcb','GD5434.kicad_sch','GD5434.kicad_pro','GD5434.kicad_dru']}
+    report={'revision':'005','date':'2026-12-13','baseline_commit':BASE,'cad_sha256':cad}
+    for name in ['revision-005-changes','jlcpcb-005','mechanical-005','models-005']:
+        r=data(f'kicad/validation/{name}.json');assert r['pcb_sha256']==cad['GD5434.kicad_pcb'] and r['status'].startswith('PASS'),name
+    geometry=data('kicad/validation/geometry.json');nets=data('kicad/validation/netlist.json')
+    assert geometry['cad_components']==143 and geometry['track_via_objects']==3887 and geometry['reviewed_geometry_delta_matches']
+    assert geometry['duplicate_legacy_uuid_definitions_replaced']==211
+    assert nets['schematic_board_pin_groups_match'] and nets['electrical_pin_groups']==366
+    assert nets['old_network_preserved_except_u8_pin1']
+    drc=data('kicad/validation/drc.json');assert all(not drc[k] for k in ['violations','unconnected_items','schematic_parity'])
+    assert not [v for s in data('kicad/validation/erc.json')['sheets'] for v in s['violations']]
+    report['cad_checks']={'drc':0,'erc':0,'unconnected':0,'parity':0,'old_components_preserved':129,'added_footprints':14,'pin_groups':366,'tracks_vias':3887}
+    for name in ['drc','erc','geometry','netlist']:
+        assert data(f'kicad/validation/revision-004/{name}.json')==json.loads(git('show',f'{BASE}:kicad/validation/{name}.json'))
+    cam=data('kicad/validation/manufacturing-005.json')
+    assert cam['pth_holes']==426 and cam['npth_holes']==2 and cam['all_420_old_drills_preserved']
+    for variant in ['DW','NS']:
+        path=ROOT/f'gerber/543xVL-005-U7-{variant}.zip';assert digest(path)==cam['archive_sha256'][variant]
+        with ZipFile(path) as z:
+            assert z.testzip() is None and len(z.namelist())==13 and 'GD5434-B_Paste.gbp' in z.namelist()
+            assert z.read('FABRICATION.txt').decode().splitlines()==(ROOT/'gerber/543xVL-005-FABRICATION.txt').read_text().splitlines()
+            paste=z.read('GD5434-F_Paste.gtp').decode()
+            block=re.search(r'D(\d+)\*\s*%TO\.C,U7\*%(.*?)%TD\*%',paste,re.S);assert block
+            dims=re.search(r'%ADD'+block.group(1)+r'R,([0-9.]+)X([0-9.]+)\*%',paste);assert dims
+            assert tuple(map(float,dims.groups()))==(.6,2.0 if variant=='DW' else 1.7)
+            assert len(re.findall(r'X(-?\d+)Y(-?\d+)D03\*',block.group(2)))==20
+    report['manufacturing']={k:cam[k] for k in ['archive_sha256','pth_holes','npth_holes','all_420_old_drills_preserved','backside_testpoint_mask_openings_verified']}
+    rows=bom('gerber/543xVL-005.csv');old=bom('gerber/543xVL-004.csv')
+    # Only U7's package-description revision number changes in the old rows.
+    expected_old=[r.copy() for r in old]
+    next(r for r in expected_old if r[2]=='U7')[5]=next(r for r in old if r[2]=='U7')[5].replace('PCB 004','PCB 005')
+    assert len(rows)==136 and all(len(r)==8 for r in rows) and rows[:129]==expected_old
+    assert all(r[0]==str(i) and r[1].isdigit() and r[6].strip() for i,r in enumerate(rows,1))
+    manifest=data('datasheets/manifest.json');index={r['reference']:r for r in data('datasheets/bom-index.json')}
+    assert len(manifest)==47 and set(index)=={r[2] for r in rows}
+    for r in rows:
+        entry=index[r[2]];assert entry['quantity']==int(r[1]) and entry['value']==r[3] and entry['bom_order_code']==r[6]
+        assert entry['documents'] and all(p in manifest for p in entry['documents'])
+    for name,entry in manifest.items():
+        path=ROOT/'datasheets'/name
+        with pymupdf.open(path) as pdf:assert len(pdf)==entry['pages']
+        assert digest(path)==entry['sha256'] and path.stat().st_size==entry['bytes']
+    assert (ROOT/'datasheets/SHA256SUMS').read_text().splitlines()==[f"{v['sha256']}  {p}" for p,v in sorted(manifest.items())]
+    previous=json.loads(git('show',f'{BASE}:datasheets/manifest.json'))
+    assert all(manifest[p]==v for p,v in previous.items())
+    report['bom']={'purchase_rows':136,'original_129_quantities_values_and_mpns_preserved':True,'all_positions_indexed':True,'pdfs_verified':47,'new_pdfs':3}
+    sources=data('rom/src/manifest.json')['files']
+    for name,expected in sources.items():assert digest(ROOT/'rom/src/alpine-1.10b'/name)==expected
+    # Compare only baseline paths: newly added ROM tools/images are allowed.
+    oldrom=git('ls-tree','-r','--name-only',BASE,'--','rom').decode().splitlines()
+    protected=oldrom+[f'gerber/543xVL-{r}{suffix}' for r in ['001','002','003','004'] for suffix in
+        (['.zip','.csv'] if r=='001' else ['.csv','-U7-DW.zip','-U7-NS.zip'])]
+    git('diff','--exit-code',BASE,'--',*protected)
+    report['original_rom_source_files_verified']=len(sources);report['old_rom_files_and_release_archives_unchanged']=True
+    bank=(ROOT/'rom/rebuilt/alpine-1.10b-vlb.bin').read_bytes();flash=(ROOT/'rom/rebuilt/alpine-1.10b-vlb-dual.bin').read_bytes()
+    assert len(bank)==32768 and bank[:3]==bytes.fromhex('55 AA 40') and sum(bank)%256==0 and flash==bank*2
+    flashmeta=data('rom/rebuilt/alpine-1.10b-vlb-dual.json');assert sha256(flash).hexdigest()==flashmeta['sha256']
+    diag=data('diagnostics/bin/build.json')
+    assert digest(ROOT/'diagnostics/bin/DIAG543X.COM')==diag['sha256'] and digest(ROOT/'diagnostics/DIAG543X.ASM')==diag['source_sha256']
+    assert (ROOT/'diagnostics/bin/DIAG543X.COM').stat().st_size==diag['size'] and diag['emulator_tests']['dos_return_codes_verified']==[0,1,2]
+    assert diag['physical_hardware_tested'] is False
+    report['rom_flash']={'sha256':flashmeta['sha256'],'identical_32k_banks':True}
+    report['dos_diagnostic']={'sha256':diag['sha256'],'size':diag['size'],'emulator_tests':diag['emulator_tests'],'physical_hardware_tested':False}
+    board=data('assembly/board-data.json');assert len(board['parts'])==136 and len(board['footprints'])==143
+    for path,expected in board['source_hashes'].items():assert digest(ROOT/path)==expected,path
+    html=(ROOT/'assembly/assembly.html').read_text(encoding='utf8')
+    embedded=re.search(r'<script id="assembly-data" type="application/json">(.*?)</script>',html,re.S).group(1)
+    compiled=json.loads(embedded);assert {k:v for k,v in compiled.items() if k!='drawings'}==board
+    template=(ROOT/'assembly/template.html').read_text(encoding='utf8')
+    expected=template.replace('/*__ENGINE__*/',(ROOT/'assembly/engine.js').read_text(encoding='utf8')).replace('/*__APP__*/',(ROOT/'assembly/app.js').read_text(encoding='utf8')).replace('__DATA__',embedded)
+    assert html==expected,'Rebuild assembly.html after editing its scripts/template'
+    browser=data('assembly/browser-check.json');assert browser['status']=='PASS'
+    assert browser['html_sha256']==digest(ROOT/'assembly/assembly.html') and browser['test_sha256']==digest(ROOT/'assembly/test_browser.cjs')
+    for test in ['assembly/test_variants.py','rom/test_pack_flash.py']:
+        run=subprocess.run([sys.executable,str(ROOT/test)],cwd=ROOT,text=True,encoding='utf8',capture_output=True)
+        assert run.returncode==0,run.stdout+run.stderr
+    report['assembly']={'python_js_combinations':1152,'valid':576,'rejected':576,'browser_checks':browser['checks'],'source_hashes':board['source_hashes']}
+    links=0
+    docs=['readme.md','kicad/README.md','kicad/SERVICE.md','datasheets/README.md','rom/BUILD.md','rom/VLB.md',
+          'rom/FLASH.md','assembly/README.md','diagnostics/README.md','gerber/ORDERING-JLCPCB.md','gerber/MECHANICAL.md']
+    for name in docs:
+        md=ROOT/name
+        for raw in re.findall(r'\]\(([^)]+)\)',md.read_text(encoding='utf8')):
+            if raw.startswith(('http:','https:','mailto:')):continue
+            target,_,anchor=raw.partition('#');path=(md.parent/target if target else md).resolve()
+            assert path==OUT.resolve() or path.exists(),(name,raw)
+            if anchor and path.suffix.lower()=='.md':
+                heads=re.findall(r'^#{1,6}\s+(.+)$',path.read_text(encoding='utf8'),re.M)
+                assert anchor in {re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-') for h in heads},(name,raw)
+            links+=1
+    report['relative_document_links_verified']=links;report['renders']={}
+    for name in ['perspective','top','bottom','bare','dual-bios','jumper-bios']:
+        path=ROOT/f'kicad/renders/543xVL-{name}.png'
+        with Image.open(path) as im:
+            im.load();assert im.width==2968 and im.height>=1400
+            report['renders'][name]={'size_px':list(im.size),'sha256':digest(path)}
+    report['remaining_physical_checks']=['Factory finished-hole tolerance/CAM confirmation','Actual bracket/chassis and selector access',
+        'Assembled-card operation, both BIOS banks, rebuilt VLB BIOS and DOS utility on Cirrus hardware']
+    report['status']='PASS - local CAD/CAM/BOM/software/document checks; physical qualification pending'
+    OUT.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8',newline='\n')
+    print(f'PASS: DRC/ERC 0; 136 BOM rows; 47 PDFs; 1152 population cases; ROM packer/DOS evidence; {links} local links; six renders.')
+
+if __name__=='__main__':main()

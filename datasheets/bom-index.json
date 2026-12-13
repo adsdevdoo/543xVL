@@ -566,7 +566,7 @@
   {
     "reference": "FB1",
     "quantity": 1,
-    "value": "10µH",
+    "value": "10\u00b5H",
     "footprint_or_package": "0805",
     "bom_order_code": "MLZ2012N100LTD25",
     "documents": [
@@ -1287,7 +1287,7 @@
     "reference": "U7",
     "quantity": 1,
     "value": "74LS245",
-    "footprint_or_package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 004)",
+    "footprint_or_package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 005)",
     "bom_order_code": "SN74LS245DWR",
     "documents": [
       "ti/SN74LS245.pdf",
@@ -1428,5 +1428,83 @@
       "harwin/M7565-M7571.pdf"
     ],
     "scope": "Buy five; fit 0-5 according to JP1/JP2/JP3 settings. Harwin red/gold open-top."
+  },
+  {
+    "reference": "D3",
+    "quantity": 1,
+    "value": "Green power LED",
+    "footprint_or_package": "0805",
+    "bom_order_code": "APT2012SGC",
+    "documents": [
+      "kingbright/APT2012SGC.pdf"
+    ],
+    "scope": "Optional with R102; green +5 V indicator, not a GPU-ready indication."
+  },
+  {
+    "reference": "R102",
+    "quantity": 1,
+    "value": "1k",
+    "footprint_or_package": "0805",
+    "bom_order_code": "CRCW08051K00FKEAC",
+    "documents": [
+      "vishay/CRCW-C.pdf"
+    ],
+    "scope": "Power LED series resistor; omit together with D3 if not required."
+  },
+  {
+    "reference": "R103",
+    "quantity": 1,
+    "value": "0R",
+    "footprint_or_package": "0805",
+    "bom_order_code": "CRCW08050000Z0EAC",
+    "documents": [
+      "vishay/CRCW-C.pdf"
+    ],
+    "scope": "EPROM: 0R connects U8 VPP to VCC. Flash: replace with 10k CRCW080510K0FKEAC. Fitted on solder side."
+  },
+  {
+    "reference": "R104",
+    "quantity": 0,
+    "value": "1k",
+    "footprint_or_package": "0805",
+    "bom_order_code": "CRCW08051K00FKEAC",
+    "documents": [
+      "vishay/CRCW-C.pdf"
+    ],
+    "scope": "Fit with optional SW1; limits bank-0 pull-down current."
+  },
+  {
+    "reference": "SW1",
+    "quantity": 0,
+    "value": "BIOS bank select",
+    "footprint_or_package": "SW_SPDT_CK_JS102011SAQN",
+    "bom_order_code": "JS102011SAQN",
+    "documents": [
+      "ck/JS-series-2022.pdf"
+    ],
+    "scope": "Optional with SST27SF512 and R104. Contacts 1-2 select bank 0; 2-3 or omitted switch selects bank 1. Power OFF before switching."
+  },
+  {
+    "reference": "U8_FLASH",
+    "quantity": 0,
+    "value": "SST27SF512",
+    "footprint_or_package": "DIP-28_W15.24mm",
+    "bom_order_code": "SST27SF512-70-3C-PGE",
+    "documents": [
+      "sst/SST27SF256-512-010-2005.pdf"
+    ],
+    "scope": "NOS/obsolete DIP-28 option, 70 ns, 5 V read; use U8 socket, R103=10k. Erase/program OFF BOARD with exact device profile. Two 32 KiB banks; not compatible with revision 004 bank switching."
+  },
+  {
+    "reference": "JP4",
+    "quantity": 0,
+    "value": "BIOS bank jumper",
+    "footprint_or_package": "PinHeader_1x02_P2.54mm",
+    "bom_order_code": "M20-9990245",
+    "documents": [
+      "harwin/M20-999.pdf",
+      "harwin/M7565-M7571.pdf"
+    ],
+    "scope": "Optional 2.54 mm header instead of SW1; closed bank 0, open bank 1. Requires R104=1k and R103=10k; change with power off."
   }
 ]

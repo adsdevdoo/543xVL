@@ -178,4 +178,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if '(rev "005")' in (ROOT/'GD5434.kicad_pcb').read_text(encoding='utf8'):
+        from validate_revision005 import main as current_revision
+        current_revision()
+    else:
+        main()

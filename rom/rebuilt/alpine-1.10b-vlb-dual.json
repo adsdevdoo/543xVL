@@ -1,0 +1,16 @@
+{
+  "device": "SST27SF512-70-3C-PGE",
+  "length": 65536,
+  "sha256": "1bc3e138b0d546ded36b52f694cde098ab1d9a2af160e819e8a20fac7c23ddbf",
+  "bank0": {
+    "offset": 0,
+    "sha256": "8300ac5eae62695da4db9262a7bb21bf2377ef0cdc426357575ce5e93b1cf9d4"
+  },
+  "bank1": {
+    "offset": 32768,
+    "sha256": "8300ac5eae62695da4db9262a7bb21bf2377ef0cdc426357575ce5e93b1cf9d4"
+  },
+  "default_without_SW1": 1,
+  "identical_banks": true,
+  "programming": "Off-board only. Use the exact programmer device profile; read back and compare all 65536 bytes."
+}

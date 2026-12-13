@@ -1,0 +1,201 @@
+{
+  "revision": "005",
+  "defaults": {
+    "gpu": "5434",
+    "gpu_mpn": "",
+    "rom": "dip",
+    "u7": "dw",
+    "socket": true,
+    "dual_bios": false,
+    "feature": false,
+    "eeprom": false,
+    "led": true,
+    "boards": 1,
+    "bank_select": "jumper"
+  },
+  "choices": {
+    "gpu": [
+      "5434",
+      "5430",
+      "5440"
+    ],
+    "rom": [
+      "dip",
+      "plcc",
+      "flash"
+    ],
+    "u7": [
+      "dw",
+      "ns"
+    ],
+    "bank_select": [
+      "jumper",
+      "switch"
+    ]
+  },
+  "mapping": {
+    "U8_socket": "U8",
+    "U8_EPROM": "U8",
+    "U8A1_EPROM": "U8A1",
+    "U8_FLASH": "U8",
+    "Slot-bracket": null,
+    "Shunts": null
+  },
+  "rules": [
+    {
+      "when": {
+        "gpu": [
+          "5430",
+          "5440"
+        ]
+      },
+      "set": {
+        "RAS0": {
+          "qty": 1,
+          "note": "Fit for GD5430/GD5440; omit RAS1."
+        },
+        "RAS1": {
+          "qty": 0,
+          "note": "Omit for GD5430/GD5440; fit RAS0 instead."
+        }
+      }
+    },
+    {
+      "when": {
+        "u7": "dw"
+      },
+      "set": {
+        "U7": {
+          "package": "SOIC-20 DW, 7.5 x 12.8 mm",
+          "note": "Wide U7; use DW stencil. Shared copper also accepts NS, but paste apertures differ."
+        }
+      }
+    },
+    {
+      "when": {
+        "u7": "ns"
+      },
+      "set": {
+        "U7": {
+          "mpn": "SN74LS245NSR",
+          "package": "SOP-20 NS, 5.3 x 12.6 mm",
+          "note": "Narrow U7; use NS stencil. DB/DBR and TSSOP do not fit."
+        }
+      }
+    },
+    {
+      "when": {
+        "rom": "plcc"
+      },
+      "set": {
+        "U8_socket": {
+          "qty": 0
+        },
+        "U8_EPROM": {
+          "qty": 0
+        },
+        "U8A1_EPROM": {
+          "qty": 1,
+          "note": "100 ns PLCC-32 OTP; direct solder. Omit U8 and its socket. Not UV-erasable."
+        }
+      }
+    },
+    {
+      "when": {
+        "rom": "flash"
+      },
+      "set": {
+        "U8_EPROM": {
+          "qty": 0
+        },
+        "U8_FLASH": {
+          "qty": 1
+        },
+        "R103": {
+          "value": "10k",
+          "mpn": "CRCW080510K0FKEAC",
+          "note": "Flash A15 pull-up. Default/omitted-switch bank 1 = upper 32 KiB. Do not fit 0R with Flash bank switching."
+        }
+      }
+    },
+    {
+      "when": {
+        "socket": false
+      },
+      "set": {
+        "U8_socket": {
+          "qty": 0
+        }
+      }
+    },
+    {
+      "when": {
+        "feature": true
+      },
+      "set": {
+        "J2": {
+          "qty": 1
+        }
+      }
+    },
+    {
+      "when": {
+        "eeprom": true
+      },
+      "set": {
+        "U11": {
+          "qty": 1
+        }
+      }
+    },
+    {
+      "when": {
+        "led": false
+      },
+      "set": {
+        "D3": {
+          "qty": 0
+        },
+        "R102": {
+          "qty": 0
+        }
+      }
+    },
+    {
+      "when": {
+        "dual_bios": true
+      },
+      "set": {
+        "R104": {
+          "qty": 1
+        }
+      }
+    },
+    {
+      "when": {
+        "dual_bios": true,
+        "bank_select": "switch"
+      },
+      "set": {
+        "SW1": {
+          "qty": 1
+        }
+      }
+    },
+    {
+      "when": {
+        "dual_bios": true,
+        "bank_select": "jumper"
+      },
+      "set": {
+        "JP4": {
+          "qty": 1
+        },
+        "Shunts": {
+          "qty": 6,
+          "note": "Buy five JP1/JP2/JP3 shunts plus one JP4 bank shunt. JP4 closed = bank 0; open = bank 1. Fit only the selected general straps. Power OFF before changing JP4."
+        }
+      }
+    }
+  ]
+}

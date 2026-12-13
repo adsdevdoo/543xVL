@@ -1,17 +1,19 @@
 
 
-![543xVL revision 004 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
+![543xVL revision 005 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
 
-![543xVL revision 004 — bare board without components](kicad/renders/543xVL-bare.png)
+![543xVL revision 005 — bare board without components](kicad/renders/543xVL-bare.png)
 
-![543xVL revision 004 — top view](kicad/renders/543xVL-top.png)
+![543xVL revision 005 — top view](kicad/renders/543xVL-top.png)
 
-![543xVL revision 004 — bottom view](kicad/renders/543xVL-bottom.png)
+![543xVL revision 005 — bottom view](kicad/renders/543xVL-bottom.png)
 
 [KiCad 9 project and verification](kicad/README.md) ·
 [Bare board](kicad/renders/543xVL-bare.png) ·
 [Top view](kicad/renders/543xVL-top.png) ·
-[Bottom view](kicad/renders/543xVL-bottom.png)
+[Bottom view](kicad/renders/543xVL-bottom.png) ·
+[Optional SW1 assembly](kicad/renders/543xVL-dual-bios.png) ·
+[Optional JP4 assembly](kicad/renders/543xVL-jumper-bios.png)
 
 
 # 543xVL — Cirrus Logic Alpine VLB graphics card
@@ -20,7 +22,15 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-The photographs below show the original author's hardware, not revision 004.
+Current release: **MK-543xVL-005**. [Assembly map and population generator](assembly/README.md) ·
+[Flash BIOS / two banks](rom/FLASH.md) · [Test points and power LED](kicad/SERVICE.md) ·
+[DOS diagnostic](diagnostics/README.md).
+
+The new hardware is a checked prototype. CAD checks and emulator tests are
+complete; factory hole-tolerance confirmation and physical card tests remain pending.
+
+
+The photographs below show the original author's hardware, not revision 005.
 
 ![543xVL component side](photo/543xVL_1.jpg)
 ![543xVL solder side](photo/543xVL_2.jpg)
@@ -28,11 +38,44 @@ The photographs below show the original author's hardware, not revision 004.
 
 # PCB Revision History
 
+## MK-543xVL-005 — 2026-12-13
+
+Added service access, electrically erasable BIOS support, optional bank selection,
+and tools for purchasing, assembly and diagnosis. Use the **005 BOM and Gerber
+archives** below. Previous release archives and original ROM source bytes are preserved.
+
+| Change | Details |
+| --- | --- |
+| Test points TP1-TP8 | Eight exposed **0.8 mm back-side pads**: +5 V, three GND returns, RESET, EROM, 14.31818 MHz OSC and VLB LCLK. Signal pads sit on existing vias; no clock branch traces were added. They are PCB features, not purchase parts. Locations and probe guidance are in [SERVICE.md](kicad/SERVICE.md). |
+| Electrically erasable ROM | Added the **SST27SF512-70-3C-PGE**, 5 V / 70 ns / 64 KiB DIP-28 donor/NOS option, erased/programmed in an external programmer. It uses the existing U8 socket position. There is no in-system flashing circuit. DIP and PLCC remain mutually exclusive. |
+| R103 and U8 pin 1 | Isolated U8 pin 1 from its old direct VCC connection. New back-side **R103 = 0 ohm for EPROM** (VPP=VCC), or **10 kohm for Flash** (A15 pull-up). U8 symbol pin 1 is labelled VPP/A15; silk lists both DIP device families. Three old VCC segments were replaced; existing address/data/clock routing was preserved. |
+| Optional two-bank selector | Added **SW1 JS102011SAQN** and **R104 1 kohm**, default DNP. Contacts 1-2 select lower bank 0; 2-3 or omitted SW1 select upper bank 1. The 10k/1k divider makes A15 low; R104 limits current if the EPROM population is mistakenly used. Switch only with power off. Two new **0.9 mm NPTH** locating holes match the switch drawing. |
+| JP4 jumper alternative | Added **M20-9990245**, 1 x 2 / 2.54 mm, as an alternative to SW1 on the same PCB. Shunt fitted selects bank 0; open selects bank 1. Requires R104=1k and R103=10k. Fit one selector only. The generator adds a sixth M7566-05 shunt for this population. |
+| Power indicator | Added **D3 APT2012SGC** green 0805 LED and **R102 1 kohm**, default fitted. Approximately 3 mA indicates +5 V supply presence, not GPU readiness. The generator can omit both together. |
+| Routing and project integrity | Added 14 physical footprints/symbols, including the eight TP pads, and four vias. All 129 old component values, positions, pad geometry and drills are preserved. Replaced **211 duplicate legacy UUID definitions** with unique internal IDs without moving geometry. Board/schematic marking is now **005**; project-local libraries match. |
+| BOM and datasheets | **136 purchase rows** including Flash and optional bank/LED parts. Archived SST, Kingbright and C&K manufacturer PDFs: **47 PDFs**, with provenance, hashes and a complete purchase-position index. Flash availability remains NOS-dependent. |
+| Offline assembly map | Self-contained HTML using actual KiCad geometry; front/back view, pan/zoom, search, component selection, IC pad-1 markers, DNP display and datasheet links. Bought/fitted marks are saved per population and board instance, with JSON backup/restore. |
+| Population generator | Shared rules for Python and browser: GPU donor marking/RAS strap, ROM/socket, U7 DW/NS, optional J2/U11, LED, two-bank Flash and switch/jumper selector. Exports grouped purchase CSV, full fit/DNP CSV and configuration JSON. All **1152** option combinations checked across both engines; **576 valid / 576 rejected**. |
+| ROM bank packer | Validates 32 KiB header/length/checksum and builds a 64 KiB image with bank 0 then bank 1. Included image duplicates the rebuilt VLB BIOS in both banks so the default upper bank is usable. Existing PCI/VLB single-bank images are unchanged. |
+| DOS diagnostic | New source and reproducible TASM/LINK build of **DIAG543X.COM**: ROM/VBE information, guarded Cirrus ID, VGA and banked VRAM tests, RGB/gray/grid patterns. Emulator tests cover PASS, unsupported VBE and injected corruption with return-code checks. Real Cirrus operation remains untested. |
+| Manufacturing and renders | Regenerated both DW/NS archives: **426 PTH + 2 NPTH**; original 420 holes retained; two new 1.02 mm JP4 holes added. Included **B.Paste** as well as U7-specific F.Paste; mask DNP apertures for the selected assembly. Updated four native renders plus separate optional switch/jumper assembly renders. |
+| Verification | **DRC 0, ERC 0, unconnected 0, schematic parity 0**. All **366** current schematic/PCB pin groups match. Independent CAM parsing checks outline, finger setbacks/windows, added holes and all eight TP mask openings. Browser tests cover offline use, backup/restore, exports, selection and mobile layout. |
+
+Evidence: [hardware change audit](kicad/validation/revision-005-changes.json),
+[JLCPCB geometry](kicad/validation/jlcpcb-005.json),
+[mechanics](kicad/validation/mechanical-005.json),
+[CAM](kicad/validation/manufacturing-005.json),
+[release checks](kicad/validation/release-005.json),
+[DOS build/tests](diagnostics/bin/build.json).
+These checks do not establish physical bracket fit, factory acceptance, or
+successful operation of an assembled 005 card and its rebuilt VLB BIOS.
+
 ## MK-543xVL-004 — 2026-12-13
 
 Reconciled connector mechanics and the purchase BOM with manufacturer drawings.
-Use the **004 BOM and Gerber ZIPs** linked below. Revision 003 and all earlier
-release archives remain unchanged.
+The [004 BOM](gerber/543xVL-004.csv) and [DW](gerber/543xVL-004-U7-DW.zip) /
+[NS](gerber/543xVL-004-U7-NS.zip) archives are preserved as historical releases.
+Use revision 005 for the current board.
 
 | Change | Details |
 | --- | --- |
@@ -91,7 +134,7 @@ This fork's first revised PCB after the KiCad 9 migration. The board marking and
 both CAD title blocks identified **002**. It included the hardware, schematic,
 BOM, ROM and documentation work below. The original 001 archive is retained
 unchanged for comparison. The retained 002 Gerber archives predate the JLCPCB
-preparation above; the current KiCad project and ordering files are revision 004.
+preparation above; the current KiCad project and ordering files are revision 005.
 
 ### PCB and assembly changes
 
@@ -231,12 +274,12 @@ change list is available in the supplied history.
 The original author reports 50 MHz VLB operation with zero wait states on an
 ASUS 486 VLB motherboard (report dated 2025-12-05), and successful operation on
 an Alaris Leopard 486SLC2 system. These are historical reports for the original
-hardware, not a tested frequency or motherboard compatibility guarantee for 004.
+hardware, not a tested frequency or motherboard compatibility guarantee for 005.
 
 The upstream notes also report lower performance with GD5430 than with S3 Trio
 cards and occasional stripes/noise on TFT displays with some donor chips.
 This repository does not contain a controlled benchmark or a verified fix for
-that analogue-output issue. No physical tests of revision 004 have been run.
+that analogue-output issue. No physical tests of revision 005 have been run.
 
 
 # Assembly notes
@@ -247,10 +290,23 @@ that analogue-output issue. No physical tests of revision 004 have been run.
 - U11 is an optional 93C46A **Microwire (3-wire)** EEPROM, separate from the video BIOS EPROM. Use **93C46AT-I/SN** with the standard SOIC-8 pinout. The **93C46AX** rotated-pinout variant does not fit electrically.
 - J2 is an optional 26-pin VGA Feature Connector carrying digital pixel data and timing/control signals for compatible video add-ons. It is not required for normal VGA output and may be left unpopulated. Add-on compatibility has not been tested; verify its pinout before connecting anything.
 - Electrolytic labels match the BOM ratings: C1/C3/C7 **10 uF, 16 V**; C4 **33 uF, 25 V**; C90/C91/C92 **47 uF, 16 V**. The specified EEEHP1C100R parts at C1/C3/C7 are **bipolar**. C4 and C90-C92 are polarized; follow their polarity marks. The original CAD symbols and pads retain their polarity markings.
-- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revisions 002, 003 and 004**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
+- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revisions 002–005**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
 - The selected ROMs are **M27C256B-10F1** (100 ns, UV-erasable FDIP-28) or **M27C256B-10C1** (100 ns, OTP PLCC-32). The PLCC part cannot be UV-erased. The optional DIP socket is **ICO-628-SGT**, without a locking-lead suffix.
-- Fit one BIOS EPROM: U8 (27C256, DIP-28, 15.24 mm row spacing) or U8A1 (27C256, PLCC-32). The footprints overlap and are alternatives. U8A1 is a direct-solder PLCC footprint; the project does not specify a compatible socket. The unsupported PLCC socket purchase row has been removed from the BOM.
+- Fit one BIOS ROM: U8 (27C256 or SST27SF512, DIP-28, 15.24 mm row spacing) or U8A1 (27C256, PLCC-32). The footprints overlap and are alternatives. U8A1 is a direct-solder PLCC footprint; the project does not specify a compatible socket. The unsupported PLCC socket purchase row has been removed from the BOM.
+- For Flash, fit **SST27SF512-70-3C-PGE** in the U8 socket and **R103 = 10 kohm**. For either EPROM option, retain **R103 = 0 ohm**. Optional **SW1 or JP4**, with R104, selects two banks. See [population and off-board programming](rom/FLASH.md); U11 is separate from this BIOS storage.
+- D3/R102 are the optional +5 V indicator pair. TP1-TP8 are exposed copper pads on the back and require no fitted components. See [service features](kicad/SERVICE.md).
 - X1 requires a **5 V**, 14.31818 MHz, 7.0 x 5.08 mm SMD oscillator. Pin 1 is enable, pin 2 GND, pin 3 output and pin 4 VCC. The footprint name contains `ASV`, but the 3.3 V Abracon ASV series is not suitable for this board's 5 V supply. The BOM specifies the 5 V ASL series with the matching pinout; the complete ASL-14.31818MHZ code uses the default +/-100 ppm, -10 to +70 C, tri-state, bulk configuration.
+
+## Jumper settings
+
+JP1 connects the card IRQ to the ISA interrupt line when closed; leave it open
+unless the intended software needs that interrupt. JP2 is the original **>33 MHz**
+bus-timing strap; its label is not a guarantee that a particular motherboard or
+chip will run above 33 MHz. JP3 uses three independent pairs, **1-2, 3-4, 5-6**;
+follow the PCB's **64 MB / 32 MB / 2 GB LFB address** diagram. Those labels are
+linear-framebuffer base addresses, not fitted DRAM capacities. Choose an address
+compatible with the system memory map and driver. The generator buys five shunts
+but does not choose or certify a motherboard-specific strap combination.
 
 ## Chipset compatibility
 
@@ -275,20 +331,20 @@ before committing to a large PCB batch.
 
 # Bill of materials and design files
 
-- [Revision 004 bill of materials (CSV)](gerber/543xVL-004.csv)
+- [Revision 005 bill of materials (CSV)](gerber/543xVL-005.csv)
 - [Connector mechanics and purchasing details](gerber/MECHANICAL.md)
 - [JLCPCB ordering settings and fabrication notes](gerber/ORDERING-JLCPCB.md)
 - [Component datasheets, drawings and complete BOM index](datasheets/README.md)
 - [KiCad 9 project, local libraries, 3D renders and validation](kicad/README.md)
-- [Revision 004 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-004-U7-DW.zip)
-- [Revision 004 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-004-U7-NS.zip)
+- [Revision 005 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-005-U7-DW.zip)
+- [Revision 005 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-005-U7-NS.zip)
 - [Historical revision 001 archive: Gerbers, KiCad 5 sources and PDFs](gerber/543xVL-001.zip)
 
 The BOM was initially reconciled on 2026-12-13 against **both** `GD5434.sch` and
 `GD5434.kicad_pcb` inside the revision 001 archive. The archive contains older
 documentation too. The revision 002 BOM carries these corrections forward and
 adds U7's narrow NS package and corrects U11's pinout-specific order code for
-the current KiCad 9 PCB. Revision 003 retained those selections; revision 004 adds exact connector, memory, ROM and passive order codes plus removable shunts.
+the current KiCad 9 PCB. Revision 003 retained those selections; revision 004 adds exact connector, memory, ROM and passive order codes plus removable shunts. Revision 005 adds the service/Flash/LED parts and explicit population rules.
 
 | References | Value/package in the schematic and PCB | Corrected manufacturer part |
 | --- | --- | --- |
@@ -301,8 +357,12 @@ the current KiCad 9 PCB. Revision 003 retained those selections; revision 004 ad
 | C4 | 33 uF, 5 x 5.8 mm can | EEEFPE330UAR (25 V, polarized) |
 | C90-C92 | 47 uF, 5 x 5.8 mm can | EEEFPC470UAR (16 V, polarized) |
 | D1 | FDLL457A, MiniMELF / SOD-80 | FDLL457A |
-| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002/003/004 PCB) | SN74LS245DWR **or** SN74LS245NSR |
+| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002–005 PCB) | SN74LS245DWR **or** SN74LS245NSR |
 | U11 | Optional 93C46A, standard SOIC-8 pinout | 93C46AT-I/SN; do not use the rotated-pinout AX variant |
+| D3, R102 | Optional green 0805 power LED, 1 kohm series resistor | APT2012SGC, CRCW08051K00FKEAC |
+| R103 | Back-side 0805: 0 ohm EPROM / 10 kohm Flash | CRCW08050000Z0EAC / CRCW080510K0FKEAC |
+| SW1, R104 | Optional Flash bank selector, 1 kohm pull-down | JS102011SAQN, CRCW08051K00FKEAC |
+| U8 Flash alternative | 64 KiB, 70 ns, 5 V read, DIP-28 | SST27SF512-70-3C-PGE (obsolete/NOS) |
 | X1 | 14.318 MHz label, 7.0 x 5.1 mm SMD footprint | ASL-14.31818MHZ (5 V; full frequency retained from the original BOM) |
 
 The capacitor replacements preserve the 5 mm can diameter and 5.8 mm height;
@@ -320,10 +380,10 @@ the ambiguity in the old `~500mA` description.
 
 The CSV keeps its export metadata before the `Item,Qty,Reference(s),...` header.
 Import the component table starting at that header; each subsequent non-empty
-row has **eight comma-separated fields**. There are **129 purchase rows**, including
+row has **eight comma-separated fields**. There are **136 purchase rows**, including
 optional/alternative devices, the bracket and five removable shunts. This is not
-129 simultaneously fitted PCB components. The item and quantity columns describe
-the GD5434 + DIP population; Qty 0 marks DNP/optional/alternative rows. The MPN
+136 simultaneously fitted PCB components. The item and quantity columns describe
+the GD5434 + DIP/socket + LED population; Qty 0 marks DNP/optional/alternative rows. The MPN
 column contains manufacturer codes, and the final column explains population
 choices. Retain the same DRAM type/speed across U2-U5. GPU and DRAM entries are
 donor/NOS targets; actual stock and assembled-board operation are not guaranteed.
@@ -342,14 +402,36 @@ selections have not been bench-tested on an assembled card. References used:
 - [Littelfuse 0805L hold/trip current definitions](https://www.littelfuse.com/assetdocs/littelfuse_ptc_0805l_datasheet.pdf?assetguid=3b1fa5dc-24aa-4363-b543-edb057c2fffa)
 - [Microchip 93C46A, Microwire EEPROM](https://www.microchip.com/en-us/product/93C46A)
 
+# Assembly tools and diagnostics
+
+[Download the self-contained assembly map](https://github.com/adsdevdoo/543xVL/raw/refs/heads/main/assembly/assembly.html)
+and open the saved HTML locally. GitHub's file preview does not execute it.
+The [map/generator instructions](assembly/README.md) cover component search,
+front/back views, saved mounting progress and purchase/fit CSV exports.
+
+[![Interactive assembly map](assembly/preview.png)](assembly/README.md)
+
+```sh
+python assembly/generate.py --rom flash --dual-bios --u7 ns --output assembly/generated/dual
+```
+
+Use [DIAG543X.COM and its source](diagnostics/README.md) from real DOS for ROM/VBE
+information, VGA/banked VRAM checks and visual patterns. These destructive VRAM
+tests clear the screen and do not replace physical prototype qualification.
+
 # Drivers and ROM
 
 - [Cirrus Logic BIOS dumps from PCI donor cards (ZIP)](rom/rom.zip)
 
 The original project lists Windows 3.1, Windows 9x, Windows NT 3.51 and NT 4.0
 drivers. Driver packages are **not included** in this repository and have not
-been tested with revision 004 in this work. Select drivers for the installed
+been tested with revision 005 in this work. Select drivers for the installed
 chip and operating system. The files linked below are BIOS ROMs, not drivers.
+
+For the new electrically erasable DIP option, follow [Flash population, bank
+packing and programmer instructions](rom/FLASH.md). The supplied
+[64 KiB image](rom/rebuilt/alpine-1.10b-vlb-dual.bin) contains two identical VLB
+banks; the ordinary 27C256 preparation instructions below still use 32 KiB.
 
 ## ROM source code
 

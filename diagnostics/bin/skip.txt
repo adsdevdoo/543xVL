@@ -1,0 +1,2 @@
+DIAG543X 1.0 - MK-543xVL diagnostic utility
+SKIP: unsupported VBE mode/window/granularity/memory size.

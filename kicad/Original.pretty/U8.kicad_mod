@@ -305,7 +305,7 @@
 			)
 		)
 	)
-	(fp_text user "27C256 DIP"
+	(fp_text user "27C256 / 27SF512 DIP"
 		(at -4.33 11.155 90)
 		(layer "F.SilkS")
 		(uuid "cbdc7c15-b120-4c3a-b5c0-79cdccc9f2b5")

@@ -1,0 +1,20 @@
+{
+  "revision": "005",
+  "status": "PASS",
+  "html_sha256": "627924b3eee95fb564121b9ee922232d9fccbcb7f2d0977c52072485178144e8",
+  "test_sha256": "06199d77a8e9441931e105581c6a880f6f803e80df7569c731d8dbc906b62eea",
+  "browser": "158.0.8127.89",
+  "checks": [
+    "offline file loading",
+    "localStorage persistence",
+    "progress backup/restore",
+    "foreign backup rejected",
+    "purchase CSV matches engine",
+    "switch/jumper alternatives",
+    "backside selection",
+    "overlapping DIP/PLCC selection",
+    "blocked storage",
+    "390px mobile layout",
+    "no page errors"
+  ]
+}

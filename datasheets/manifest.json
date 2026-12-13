@@ -352,5 +352,31 @@
     "sha256": "e13323e5674984ef8bd0266e5c20d947bf5b97c861b3fb7ccdc99d4b0a3ed99b",
     "bytes": 250098,
     "pages": 2
+  },
+  "sst/SST27SF256-512-010-2005.pdf": {
+    "source_url": "https://www.batronix.com/pdf/SST27SF.pdf",
+    "download_url": "https://www.batronix.com/pdf/SST27SF.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "cd1cdda709c82a23342fdcd3d48f48c2ab25bf00f635e6f549e078df71bc29de",
+    "bytes": 342996,
+    "pages": 23,
+    "provenance": "SST manufacturer datasheet S71152-11-000, September 2005, archived by Batronix. This revision includes the obsolete DIP-28 PGE ordering option."
+  },
+  "kingbright/APT2012SGC.pdf": {
+    "source_url": "https://www.kingbrightusa.com/images/catalog/spec/APT2012SGC.pdf",
+    "download_url": "https://www.kingbrightusa.com/images/catalog/spec/APT2012SGC.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "f61f118b37f1bcbea22aae58711aaf6041f63dfd86837b69f9d4bb6a336bb7f2",
+    "bytes": 647019,
+    "pages": 4
+  },
+  "ck/JS-series-2022.pdf": {
+    "source_url": "https://www.official.cz/static/_dokumenty/3/7/8/6/5/JS202011CQN.pdf",
+    "download_url": "https://www.official.cz/static/_dokumenty/3/7/8/6/5/JS202011CQN.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "a0efe336122d5e084a118dcf3f14ae753b26e457d41a80a127fbf978289134cf",
+    "bytes": 2080768,
+    "pages": 15,
+    "provenance": "C&K manufacturer JS series datasheet, 8 Apr 2022, archived by distributor Official Electronic. JS102011SAQN is on PDF page 5; filename names another series member."
   }
 }

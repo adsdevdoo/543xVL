@@ -1,0 +1,25 @@
+{
+  "sha256": "35dfaac6d1c7fffbd537ba3cc2528e8662cbcd5d2608a29430b9e6c6be530cfe",
+  "size": 3300,
+  "source_sha256": "ab719e8bed686563330e425b0fe9f58d28858ee3c5afd35ad3c8017d33c64226",
+  "tools": {
+    "TASM.EXE": "cafc42bbd1df39ab36e775be74ccb82c0a80da7d2a6dff4dcc2f16ba0e220f95",
+    "LINK.EXE": "124a3c800edc16b60f696d35a9dfec798b68b78fe2ca90c5988ea76bdeab1a8a",
+    "EXE2BIN.EXE": "a66a3875d7f310d95312651f38d0b43246d3bacfa720f28c49445fcc10bbfa8f",
+    "dosbox-x.exe": "54348b10dad4286619b8e778ed670a46e3f77160fc3a27fb146ef485d09cbe4d"
+  },
+  "physical_hardware_tested": false,
+  "emulator_tests": {
+    "machine": "DOSBox-X svga_s3 / vgaonly",
+    "mode13_test": "PASS",
+    "banked_vram_test": "PASS",
+    "auto": "PASS",
+    "unsupported_vbe": "SKIP as expected",
+    "injected_vga_and_banked_corruption": "FAIL as expected",
+    "dos_return_codes_verified": [
+      0,
+      1,
+      2
+    ]
+  }
+}

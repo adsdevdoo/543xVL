@@ -6,3 +6,16 @@ rom/rebuilt/build-*.log -text whitespace=-blank-at-eol
 *.json text eol=lf
 # Preserve downloaded manufacturer PDFs byte-for-byte, including older ASCII PDFs.
 *.pdf binary
+*.js text eol=lf
+*.cjs text eol=lf
+*.html text eol=lf
+diagnostics/*.ASM text eol=lf
+diagnostics/bin/*.COM binary
+diagnostics/bin/build.log -text whitespace=-blank-at-eol
+kicad/*.kicad_pcb text eol=lf
+kicad/*.kicad_sch text eol=lf
+kicad/*.kicad_pro text eol=lf
+kicad/*.kicad_dru text eol=lf
+kicad/*.kicad_sym text eol=lf
+kicad/Original.pretty/*.kicad_mod text eol=lf
+gerber/543xVL-005.csv text eol=lf

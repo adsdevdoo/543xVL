@@ -1,15 +1,15 @@
 # Component datasheets
 
-Manufacturer documents for the **revision 004 BOM**, checked 2026-12-13.
-The archive contains **44 original PDFs**. The [position index](bom-index.json)
-covers **all 129 BOM purchase rows**, including removable jumper shunts.
+Manufacturer documents for the **revision 005 BOM**, checked 2026-12-13.
+The archive contains **47 original PDFs**. The [position index](bom-index.json)
+covers **all 136 BOM purchase rows**, including removable jumper shunts.
 The BOM specifies full manufacturer codes; Qty describes the GD5434 + DIP-ROM
 population, and Qty 0 identifies DNP/optional/alternative rows.
 Repeated parts share family documents. A family PDF does not approve every
 package or substitute it lists. Mechanical selection and remaining physical
 checks are detailed in [MECHANICAL.md](../gerber/MECHANICAL.md).
 
-Printed J0A1/J0B1 edge contacts, NT1 and logos are PCB features, not purchase parts.
+Printed J0A1/J0B1 edge contacts, NT1, TP1-TP8 and logos are PCB features, not purchase parts.
 Old Wurth header examples and old Amphenol socket documents remain as historical
 references; they are not the selected revision 004 headers/socket.
 
@@ -24,12 +24,16 @@ references; they are not the selected revision 004 headers/socket.
 | C8, C9, C10, C11, C12, C13, C14, C15 | C0805C221J1GACAUTO, C0805C220J1GACAUTO, C0805C330J1GACAUTO | [C0G-automotive](kemet/C0G-automotive.pdf) |
 | C20, C21, C22, C23, C24, C25, C40, C41, C42, C43, C44, C45, C50, C51, C52, C53, C54, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68 | 08055C104KAT2A | [X7R](avx/X7R.pdf) |
 | D1 | FDLL457A | [FDLL457A](onsemi/FDLL457A.pdf) |
+| D3 | APT2012SGC | [Kingbright LED](kingbright/APT2012SGC.pdf) |
+| R102, R103, R104 | CRCW08051K00FKEAC, CRCW08050000Z0EAC, CRCW080510K0FKEAC | [CRCW-C](vishay/CRCW-C.pdf) |
+| SW1 | JS102011SAQN | [C&K JS, PDF page 5](ck/JS-series-2022.pdf#page=5) |
+| U8_FLASH | SST27SF512-70-3C-PGE | [SST September 2005](sst/SST27SF256-512-010-2005.pdf) |
 | D2 | TMMBAT42FILM | [TMMBAT42-43](st/TMMBAT42-43.pdf) |
 | F1 | 0805L020/16YR | [0805L](littelfuse/0805L.pdf) |
 | FB1 | MLZ2012N100LTD25 | [MLZ2012](tdk/MLZ2012.pdf) |
 | J1 | L77HDE15SD1CH4FVGA | [L77HDE15SD1CH4FVGA](amphenol/L77HDE15SD1CH4FVGA.pdf); [L77HDE15SD1CH4R](amphenol/L77HDE15SD1CH4R.pdf) |
 | J2 | TST-113-01-L-D | [TST-drawing](samtec/TST-drawing.pdf); [TST-footprint](samtec/TST-footprint.pdf) |
-| JP1, JP2 | M20-9990245 | [M20-999](harwin/M20-999.pdf); [M7565-M7571](harwin/M7565-M7571.pdf) |
+| JP1, JP2, JP4 | M20-9990245 | [M20-999](harwin/M20-999.pdf); [M7565-M7571](harwin/M7565-M7571.pdf) |
 | JP3 | M20-9980345 | [M20-998](harwin/M20-998.pdf); [M7565-M7571](harwin/M7565-M7571.pdf) |
 | L1, L2, L3 | AIML-0805-R10KT | [AIML-0805](abracon/AIML-0805.pdf) |
 | R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R52, R100, R101, RAS0, RAS1 | CRCW08056K80JNEAC, CRCW080522R0FKEAC, CRCW080533R0FKEAC, CRCW080575R0FKEAC, CRCW08051K00FKEAC, CRCW080510K0FKEAC, CRCW0805100RFKEAC, CRCW0805150RFKEAC, CRCW080515R0FKEAC, CRCW080512K0FKEAC, CRCW08050000Z0EAC | [CRCW-C](vishay/CRCW-C.pdf) |
@@ -48,6 +52,21 @@ references; they are not the selected revision 004 headers/socket.
 | X1 | ASL-14.31818MHZ | [ASL](abracon/ASL.pdf) |
 | Slot-bracket | 9200-1 | [computer-brackets](keystone/computer-brackets.pdf) |
 | Shunts | M7566-05 | [M7565-M7571](harwin/M7565-M7571.pdf) |
+
+## Revision 005 additions
+
+- **SST27SF512:** the manufacturer September 2005 PDF includes 28-pin PGE;
+  this obsolete/NOS option is not a current-stock claim. It is programmed outside
+  the card. See [Flash instructions](../rom/FLASH.md) for exact population rules.
+- **JP4:** M20-9990245 and M7566-05 are the existing Harwin header/shunt types;
+  no new manufacturer PDF is needed. Fit JP4 instead of SW1, not alongside it.
+- **JS102011SAQN:** the C&K 8 Apr 2022 manufacturer PDF is preserved from a
+  distributor mirror. Its filename names another JS device, but PDF page 5
+  explicitly covers the selected right-angle SMD switch, 2.5 mm signal pitch
+  and two 0.9 mm locating holes. The through-hole CQN version is not a substitute.
+- **APT2012SGC:** manufacturer green-LED datasheet; the default 1k resistor
+  gives about 3 mA at 5 V. R102/R103/R104 use the existing Vishay family document.
+  R103 is 0 ohm for EPROM or 10k for Flash; the default index reflects EPROM.
 
 ## Selection details and historical documents
 
@@ -69,9 +88,9 @@ references; they are not the selected revision 004 headers/socket.
   100 ns PLCC-32 **OTP**, not UV-erasable. Fit only one ROM. Device programming
   voltages and algorithms come from the ST datasheet and the programmer profile.
 - **U1/U2-U5:** CL-GD5434-QC-F and KM416C256BJ-6 are donor/NOS targets, not a claim
-  of current stock. Cirrus section 9 explains QC and the silicon-revision suffix;
-  Samsung documents 5 V FPM timing and the SOJ package. These selections have not
-  been qualified by running an assembled revision 004 card.
+  of current stock. Check the full QC-package donor marking rather than guessing a silicon-revision
+  suffix; the archived Cirrus volume is not a complete ordering catalog. Samsung documents 5 V FPM timing and the SOJ package. These selections have not
+  been qualified by running an assembled revision 005 card.
 - **C2/C6:** selected **C0805C225K4RACAUTO**, standard automotive grade,
   2.2 uF, 16 V, X7R, 10%, 0805. It replaces the legacy custom `3123` purchase
   suffix while retaining the required electrical values and package.
