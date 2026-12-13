@@ -289,8 +289,8 @@
 		(uuid "25bee1de-b4bc-449e-9f7f-34ff22178efd")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -300,8 +300,8 @@
 		(uuid "8dc82cc8-15ac-475b-806c-0e0147bd4897")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)

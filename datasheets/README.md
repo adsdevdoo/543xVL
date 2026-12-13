@@ -1,6 +1,6 @@
 # Component datasheets
 
-Local manufacturer documents for the revision 002 BOM, collected 2026-12-13.
+Local manufacturer documents for the revision 002/003 BOM, collected 2026-12-13.
 Repeated components share one family document. This archive includes **31 PDFs**;
 the [complete position index](bom-index.json) accounts for **all 128 BOM rows**.
 Family coverage is not a claim that every package or suffix in a PDF fits this PCB.
@@ -17,7 +17,7 @@ not separately purchased components, and have no manufacturer datasheet.
 | --- | --- | --- |
 | U1 | Cirrus Alpine GPU: [CL-GD543X-4X-v6-1996](cirrus/CL-GD543X-4X-v6-1996.pdf) | Covers the specified GD5430/GD5434/GD5440 family. The separate GD5446 manual is reference material, not an approved substitute. |
 | U2, U3, U4, U5 | 256K x 16 FPM DRAM: [KM416C256B](samsung/KM416C256B.pdf) | Samsung B/BL/BLL family reference; choose the 40-pin SOJ package. The BOM does not fix a speed/temperature suffix. |
-| U7 | 74LS245 bus transceiver: [SN74LS245](ti/SN74LS245.pdf); [NS-SOP20-drawing](ti/NS-SOP20-drawing.pdf) | Both DW and NS packages are supported by PCB 002; use the matching paste export. |
+| U7 | 74LS245 bus transceiver: [SN74LS245](ti/SN74LS245.pdf); [NS-SOP20-drawing](ti/NS-SOP20-drawing.pdf) | Both DW and NS packages are supported by PCB 002/003; use the matching paste export. |
 | U8_EPROM, U8A1_EPROM | 27C256 EPROM alternatives: [M27C256B](st/M27C256B.pdf) | ST M27C256B is a documented example for the generic 27C256 selection; DIP-28 or PLCC-32, fit one. Follow the exact installed device programming specification. |
 | U8_socket | DIP-28 socket: [DILB-sockets](amphenol/DILB-sockets.pdf) | Archived FCI drawing 10052485, revision C. Its 28-pin B-dimension table entry is inconsistent with 13 x 2.54 mm = 33.02 mm; use the pin grid and obtain the current drawing for procurement. |
 | U9 | Adjustable current source: [LM134-LM234-LM334](ti/LM134-LM234-LM334.pdf) | Specified device or manufacturer family. |

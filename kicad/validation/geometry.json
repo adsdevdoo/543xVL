@@ -26,7 +26,7 @@
       "sha256": "09794990b50d16865b2b9c4b448fc454b9f61f302640b71f02cc881b1f987b77"
     }
   },
-  "revision": "002",
+  "revision": "003",
   "reviewed_geometry_delta_matches": true,
   "tracks_vias_after": 3857,
   "pin1_markers_verified": 14

@@ -1,17 +1,19 @@
-# MK-543xVL-002 — KiCad 9
+# MK-543xVL-003 — KiCad 9
 
-Open **[`GD5434.kicad_pro`](GD5434.kicad_pro)** in KiCad 9. This is revision 002,
-with the reviewed DRC/ERC corrections and a shared wide/narrow U7 footprint.
+Open **[`GD5434.kicad_pro`](GD5434.kicad_pro)** in KiCad 9. This is revision 003,
+with JLCPCB contact/mask/silk preparation, the reviewed DRC/ERC corrections
+and a shared wide/narrow U7 footprint. Use the
+[JLCPCB ordering guide](../gerber/ORDERING-JLCPCB.md) for manufacturing settings.
 The complete change history is in the main
 [PCB Revision History](../readme.md#pcb-revision-history).
 
-![Revision 002 perspective](renders/543xVL-perspective.png)
+![Revision 003 perspective](renders/543xVL-perspective.png)
 
-![Revision 002 bare board](renders/543xVL-bare.png)
+![Revision 003 bare board](renders/543xVL-bare.png)
 
-![Revision 002 top](renders/543xVL-top.png)
+![Revision 003 top](renders/543xVL-top.png)
 
-![Revision 002 bottom](renders/543xVL-bottom.png)
+![Revision 003 bottom](renders/543xVL-bottom.png)
 
 ## Opening the project
 
@@ -26,6 +28,8 @@ The [original 001 archive](../gerber/543xVL-001.zip), saved in KiCad 5.1.5,
 remains unchanged. The initial migration preserved its copper geometry and
 component values. Revision 002 subsequently changes U7 lands, mask, zone fill,
 redundant routing and markings as recorded in the reviewed change ledger.
+Revision 003 additionally prepares ISA contact ends, continuous contact mask
+windows and printable silk. Routing and electrical connections are retained.
 
 ## U7 packages and fabrication
 
@@ -35,14 +39,14 @@ It connects the BIOS ROM data pins to ISA D0-D7. `/MEMR` controls direction and
 
 | U7 device | Body | Lead pitch | Use this archive |
 | --- | --- | --- | --- |
-| SN74LS245DW / SN74LS245DWR | Wide SOIC-20, 7.5 x 12.8 mm | 1.27 mm | [002 with DW paste apertures](../gerber/543xVL-002-U7-DW.zip) |
-| SN74LS245NSR | Narrow SOP-20, 5.3 x 12.6 mm | 1.27 mm | [002 with NS paste apertures](../gerber/543xVL-002-U7-NS.zip) |
+| SN74LS245DW / SN74LS245DWR | Wide SOIC-20, 7.5 x 12.8 mm | 1.27 mm | [003 with DW paste apertures](../gerber/543xVL-003-U7-DW.zip) |
+| SN74LS245NSR | Narrow SOP-20, 5.3 x 12.6 mm | 1.27 mm | [003 with NS paste apertures](../gerber/543xVL-003-U7-NS.zip) |
 
 **DB/DBR SSOP-20 and PW TSSOP-20 do not fit.** Their lead pitch is different.
 Revision 001 supports only the wide DW package. Package compatibility here does
 not qualify substitutions from other logic families such as HC/HCT.
 
-The 002 lands are 2.975 x 0.60 mm, centred at ±4.1875 mm across the package.
+The shared 002/003 lands are 2.975 x 0.60 mm, centred at ±4.1875 mm across the package.
 They cover both lead spans, extending from ±2.70 to ±5.675 mm. Pin numbering,
 component centre, rotation and net assignments are unchanged. The shared lands
 needed no rerouting of connected signals; the finished board passes clearance
@@ -63,9 +67,9 @@ Run from the repository root:
 ```
 
 Each ZIP contains two copper layers, two mask layers, two silkscreen layers,
-Edge.Cuts, F.Paste, separate plated/non-plated drill files, and assembly notes.
+Edge.Cuts, F.Paste, separate plated/non-plated drill files, assembly notes, and fabrication notes.
 The two ZIPs describe the **same PCB**; only U7 paste apertures and the assembly
-note differ. Use the [002 BOM](../gerber/543xVL-002.csv) and the main
+note differ. Use the [003 BOM](../gerber/543xVL-003.csv) and the main
 [assembly notes](../readme.md#assembly-notes) when selecting optional parts.
 
 For U1, the PCB uses 0.04 mm solder-mask expansion and a 0.10 mm minimum web.
@@ -81,7 +85,7 @@ and [TI NS mechanical drawing MSOP002A](https://www.ti.com/lit/ml/msop002a/msop0
 
 Checked with **KiCad 9.0.2** on 2026-12-13.
 
-| Check | Revision 002 result |
+| Check | Revision 003 result |
 | --- | --- |
 | DRC findings | **0** |
 | ERC findings | **0** |
@@ -93,18 +97,23 @@ Checked with **KiCad 9.0.2** on 2026-12-13.
 | Electrical pin groups vs original board | 362 / all identical |
 | Track/via objects | 3,857 / 68 redundant objects removed |
 | Component positions | All preserved |
-| Pad geometry | Preserved except the 20 explicitly revised U7 lands |
+| Pad geometry | Preserved except the 20 shared U7 lands and 62 shortened ISA contacts |
 | Zone boundaries | 4 / preserved; copper fills recalculated |
-| Board drawings | 108 / revision and selector text updated |
+| Board drawings | 108 / revision, selectors and LFB table placement updated |
 | IC type labels | All 14 IC footprints labelled |
 | IC orientation markers | All 14 checked against pad 1 |
 | Electrolytic capacitor labels | All seven labelled with capacity and BOM voltage rating |
-| D1 type label | FDLL457A; reference and polarity marking preserved |
+| Diode type labels | D1 FDLL457A and D2 TMMBAT42; polarity markings retained |
+| Silkscreen | 176 visible texts checked: height >=1 mm, stroke >=0.15 mm; 0.15 mm clearance |
+| Contact setbacks | ISA 1.25 mm / VLB >=1.652 mm |
+| Contact mask windows | Six, continuous, verified in both PCB and Gerber |
 | 3D models | 127 references / resolve with installed standard libraries |
 
 There is **one narrow custom rule** in [`GD5434.kicad_dru`](GD5434.kicad_dru):
 the mutually exclusive U8/U8A1 ROM courtyards may overlap. No global DRC/ERC
-severity was disabled to achieve these results. Before revision 002, the
+severity was disabled to achieve these results. The only footprints permitted
+to share mask apertures are **J0A1/J0B1**, for the deliberately open, unsoldered
+contact areas. All other mask-bridge checks remain active. Before revision 002, the
 converted project had 297 DRC and 279 ERC findings; their full disposition is
 recorded in the main [revision history](../readme.md#pcb-revision-history).
 
@@ -112,11 +121,15 @@ Evidence:
 
 - Current [DRC](validation/drc.json), [ERC](validation/erc.json),
   [geometry](validation/geometry.json) and [netlist](validation/netlist.json).
-- [Release checks](validation/release-002.json): README ROM-preparation example,
-  archived source hashes, ROM byte comparisons, local documentation links and
-  the two Gerber/stencil variants.
+- [003 release checks](validation/release-003.json),
+  [JLCPCB geometry](validation/jlcpcb-003.json) and
+  [independent Gerber/Excellon checks](validation/manufacturing-003.json).
+- [002 ROM/source release evidence](validation/release-002.json); the ROM files
+  are unchanged in 003. [Preserved 002 CAD reports](validation/revision-002/).
 - [Preserved migration baseline reports](validation/migration-001/).
-- [Exact reviewed 002 geometry delta](validation/revision-002-delta.json),
+- [Exact reviewed 003 cumulative delta](validation/revision-003-delta.json),
+  [changes from 002](validation/revision-003-changes.json),
+  [historical 002 delta](validation/revision-002-delta.json),
   [removed routing objects](validation/removed-routing-002.json) and
   [002 net-name mapping](validation/net-renames-002.json).
 - [Initial migration name mapping](validation/net-renames.json) and
@@ -126,16 +139,21 @@ The 001 migration renamed 106 generated nets. The ERC corrections renamed nine
 more in 002. Both operations matched complete physical `(reference, pin)` sets.
 The validator compares the current schematic and board with the original ZIP,
 requiring all 129 component values and all 362 pin groups to match. It also
-requires geometry differences to match the reviewed 002 delta exactly; it no
+requires geometry differences to match the reviewed 003 delta exactly; it no
 longer incorrectly expects all 001 geometry to be unchanged.
 
 ```powershell
 & 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/validate_conversion.py
+& 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/validate_jlcpcb.py
 & 'C:/Program Files/KiCad/9.0/bin/kicad-cli.exe' pcb drc --schematic-parity --exit-code-violations --format json --output kicad/validation/drc.json kicad/GD5434.kicad_pcb
 & 'C:/Program Files/KiCad/9.0/bin/kicad-cli.exe' sch erc --exit-code-violations --format json --output kicad/validation/erc.json kicad/GD5434.kicad_sch
 ```
 
-**CAD checks do not replace a physical prototype test.** Revision 002, its U7
+For the independent CAM check, install `gerbonara==1.6.3` in a Python 3.10+
+environment and run `python kicad/validate_manufacturing.py`. It checks both
+archives, mask-window polygons, copper setbacks, outline and drill identity.
+
+**CAD checks do not replace a physical prototype test.** Revision 003, its U7
 package alternatives and the rebuilt VLB ROM have not yet been bench-tested.
 
 ## Rendering and assembly shown

@@ -1,4 +1,4 @@
-"""Check revision 002 against the untouched KiCad 5 archive and reviewed delta.
+"""Check revision 003 against the untouched KiCad 5 archive and reviewed delta.
 
 Run with KiCad 9's bundled Python (pcbnew + wx required). Writes compact JSON
 evidence to validation/. Does not modify the board or refill zones.
@@ -103,12 +103,11 @@ def main():
                   'sha256':sha256(json.dumps(before[key],sort_keys=True).encode()).hexdigest()}
             for key in before
         }
-        approved = json.loads((evidence/'revision-002-delta.json').read_text(encoding='utf-8'))
+        approved = json.loads((evidence/'revision-003-delta.json').read_text(encoding='utf-8'))
         assert geometry_delta(before,after) == approved['geometry_differences'], 'Unreviewed geometry change'
         assert len(before['tracks_vias'])-len(after['tracks_vias']) == 68
         assert comparisons['zone_boundaries']['identical']
-        assert len(approved['geometry_differences']['footprints']['removed']) == 1
-        assert approved['geometry_differences']['footprints']['removed'][0][0] == 'U7'
+        assert {f[0] for f in approved['geometry_differences']['footprints']['removed']} == {'U7','J0A1'}
         footprints = {f.GetReference():f for f in converted.GetFootprints()}
         assert footprints['U1'].GetLocalSolderMaskMargin() == pcbnew.FromMM(.04)
         assert converted.GetDesignSettings().m_SolderMaskMinWidth == pcbnew.FromMM(.1)
@@ -121,7 +120,7 @@ def main():
                            'U13':'TPD4E1U06','U14':'74F260',
                            'C1':'10uF 16V','C3':'10uF 16V','C7':'10uF 16V',
                            'C4':'33uF 25V','C90':'47uF 16V','C91':'47uF 16V',
-                           'C92':'47uF 16V','D1':'FDLL457A'}
+                           'C92':'47uF 16V','D1':'FDLL457A','D2':'TMMBAT42'}
         for ref,label in expected_labels.items():
             assert any(isinstance(g,pcbnew.PCB_TEXT) and g.GetLayer()==pcbnew.F_SilkS
                        and g.GetText()==label for g in footprints[ref].GraphicalItems()), ref
@@ -143,7 +142,7 @@ def main():
                   'net_names_normalized_by_identical_pin_groups':True,
                   'renamed_nets':sum(old != new for new,old in aliases.items()),
                   'checks':comparisons,
-                  'revision':'002', 'reviewed_geometry_delta_matches':True,
+                  'revision':'003', 'reviewed_geometry_delta_matches':True,
                   'tracks_vias_after':len(after['tracks_vias']), 'pin1_markers_verified':14}
         (evidence/'geometry.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
@@ -174,7 +173,7 @@ def main():
                 'component_values_identical':True,'original_nets':len(board_nets),
                 'converted_schematic_nets':len(sch_nets),'electrical_pin_groups_identical':True}
         (evidence/'netlist.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
-    print('PASS: geometry changes exactly match the reviewed revision 002 delta; zone boundaries preserved')
+    print('PASS: geometry changes exactly match the reviewed revision 003 delta; zone boundaries preserved')
     print('PASS: all 129 component values and 362 electrical pin groups match the original board')
 
 

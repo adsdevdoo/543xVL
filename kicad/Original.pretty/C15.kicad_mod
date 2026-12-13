@@ -6,7 +6,7 @@
 	(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 	(tags "capacitor")
 	(property "Reference" "C15"
-		(at 0 -1.65 0)
+		(at 0 -1.38 0)
 		(layer "F.SilkS")
 		(uuid "0dd8ce6d-06bc-4244-abe0-9bb2e4b00959")
 		(effects
@@ -53,20 +53,10 @@
 	)
 	(attr smd)
 	(fp_line
-		(start -0.258578 -0.71)
-		(end 0.258578 -0.71)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "d2bb01f6-e2db-43fb-b023-68ce0d1a97bf")
-	)
-	(fp_line
 		(start -0.258578 0.71)
 		(end 0.258578 0.71)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -131,6 +121,16 @@
 		)
 		(layer "F.Fab")
 		(uuid "3671e48b-b723-4ad2-bed4-51a0c6c829a9")
+	)
+	(fp_line
+		(start -0.258578 -0.71)
+		(end 0.258578 -0.71)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d2bb01f6-e2db-43fb-b023-68ce0d1a97bf")
 	)
 	(fp_line
 		(start 1 -0.6)

@@ -6,7 +6,7 @@
 	(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal with elongated pad for handsoldering. (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 	(tags "inductor handsolder")
 	(property "Reference" "L2"
-		(at 0 -1.65 0)
+		(at 0 -1.432 0)
 		(layer "F.SilkS")
 		(uuid "c0e3479c-2cc4-4bae-9860-098456c0bf3d")
 		(effects
@@ -53,20 +53,10 @@
 	)
 	(attr smd)
 	(fp_line
-		(start -0.261252 -0.71)
-		(end 0.261252 -0.71)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "db0f83ca-6330-4820-86e8-5174a890bbd9")
-	)
-	(fp_line
 		(start -0.261252 0.71)
 		(end 0.261252 0.71)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -131,6 +121,16 @@
 		)
 		(layer "F.Fab")
 		(uuid "88038788-3ce2-431d-902b-dece04e88722")
+	)
+	(fp_line
+		(start -0.261252 -0.71)
+		(end 0.261252 -0.71)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "db0f83ca-6330-4820-86e8-5174a890bbd9")
 	)
 	(fp_line
 		(start 1 -0.6)

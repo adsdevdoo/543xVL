@@ -6,7 +6,7 @@
 	(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 	(tags "resistor")
 	(property "Reference" "R13"
-		(at 0 -2.159 90)
+		(at 0 -2.494 90)
 		(layer "F.SilkS")
 		(uuid "8289d5a8-7e48-45e3-8793-cfbfcc627f30")
 		(effects
@@ -56,7 +56,7 @@
 		(start -0.258578 -0.71)
 		(end 0.258578 -0.71)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -66,7 +66,7 @@
 		(start -0.258578 0.71)
 		(end 0.258578 0.71)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")

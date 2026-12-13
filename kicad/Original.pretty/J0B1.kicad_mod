@@ -51,7 +51,51 @@
 			)
 		)
 	)
-	(attr exclude_from_pos_files exclude_from_bom)
+	(attr exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)
+	(fp_rect
+		(start -6.61 -3.77)
+		(end 7.94 3.33)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "2f45c20b-89ed-49b2-a9cd-23d92196639c")
+	)
+	(fp_rect
+		(start 9.84 -3.77)
+		(end 67.57 3.33)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "f0f7b415-8ce9-42b7-8613-d73b58e88def")
+	)
+	(fp_rect
+		(start -6.61 -3.77)
+		(end 7.94 3.33)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "78c45da5-f1ee-40b7-af4b-9a5cd10a70e4")
+	)
+	(fp_rect
+		(start 9.84 -3.77)
+		(end 67.57 3.33)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "9e4412d7-d473-40fb-92ce-5c12ffe8401f")
+	)
 	(fp_line
 		(start -6.85 3.62)
 		(end -6.85 -5.14)

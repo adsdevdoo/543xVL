@@ -1,0 +1,33 @@
+{
+  "kicad_version": "9.0.2",
+  "source_zip_sha256": "f776815397e0889da37bc82ab611f0dcc08436532440943f9e513e216b7d5b8d",
+  "original_board_sha256": "84a8995bfe99271e2ee3cb05385b510570cdf68ec3eb5090f65e7e8542ffc837",
+  "net_names_normalized_by_identical_pin_groups": true,
+  "renamed_nets": 114,
+  "checks": {
+    "footprints": {
+      "count": 131,
+      "identical": false,
+      "sha256": "2c1ce1277a897f190be1a3855e15ec0a6d9c28c8dd0242465f39b7dacba9d4f2"
+    },
+    "tracks_vias": {
+      "count": 3925,
+      "identical": false,
+      "sha256": "21c4bcb3b56d2620d80777b3b4dbaa9cd91db4996f5c0d9d61a7e91c2ff0b646"
+    },
+    "drawings": {
+      "count": 108,
+      "identical": false,
+      "sha256": "23e3a520338b7476c602e9c268f99529294df49f670d8517339f7ca7244c9042"
+    },
+    "zone_boundaries": {
+      "count": 4,
+      "identical": true,
+      "sha256": "09794990b50d16865b2b9c4b448fc454b9f61f302640b71f02cc881b1f987b77"
+    }
+  },
+  "revision": "002",
+  "reviewed_geometry_delta_matches": true,
+  "tracks_vias_after": 3857,
+  "pin1_markers_verified": 14
+}

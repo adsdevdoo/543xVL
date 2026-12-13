@@ -180,8 +180,8 @@
 		(uuid "6b3c03f0-38ae-4bc0-b27a-617516947503")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -191,8 +191,8 @@
 		(uuid "9fab4a7a-9fed-44a9-bfef-77820c5847ea")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)

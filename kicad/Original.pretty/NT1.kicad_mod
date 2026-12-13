@@ -6,7 +6,7 @@
 	(descr "Net tie, 2 pin, 0.5mm square SMD pads")
 	(tags "net tie")
 	(property "Reference" "NT1"
-		(at 0 -1.2 180)
+		(at 0 -0.664 180)
 		(layer "F.SilkS")
 		(uuid "3f3c7700-44c4-47b2-9e0a-381a8455401b")
 		(effects

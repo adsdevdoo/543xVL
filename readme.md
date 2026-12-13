@@ -1,12 +1,12 @@
 
 
-![543xVL revision 002 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
+![543xVL revision 003 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
 
-![543xVL revision 002 — bare board without components](kicad/renders/543xVL-bare.png)
+![543xVL revision 003 — bare board without components](kicad/renders/543xVL-bare.png)
 
-![543xVL revision 002 — top view](kicad/renders/543xVL-top.png)
+![543xVL revision 003 — top view](kicad/renders/543xVL-top.png)
 
-![543xVL revision 002 — bottom view](kicad/renders/543xVL-bottom.png)
+![543xVL revision 003 — bottom view](kicad/renders/543xVL-bottom.png)
 
 [KiCad 9 project and verification](kicad/README.md) ·
 [Bare board](kicad/renders/543xVL-bare.png) ·
@@ -20,7 +20,7 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-The photographs below show the original author's hardware, not revision 002.
+The photographs below show the original author's hardware, not revision 003.
 
 ![543xVL component side](photo/543xVL_1.jpg)
 ![543xVL solder side](photo/543xVL_2.jpg)
@@ -28,13 +28,40 @@ The photographs below show the original author's hardware, not revision 002.
 
 # PCB Revision History
 
+## MK-543xVL-003 — 2026-12-13
+
+Prepared the current board for a **JLCPCB 2-layer, 1.6 mm, 1 oz, green-mask,
+ENIG order with 30-degree finger bevels**. Use the
+[003 ordering guide](gerber/ORDERING-JLCPCB.md) and the 003 Gerber archives below.
+The 001/002 archives remain unchanged as historical releases.
+
+| Change | Details |
+| --- | --- |
+| ISA bevel clearance | Shortened the insertion ends of all **62 ISA contacts**. Copper-to-edge setback is now **1.25 mm**, increased from 0.127 mm. Each finger is **1.78 x 6.497 mm**, with its trace-side boundary fixed at Y=124.206 mm. Pitch, numbering, connected nets, board outline and key slot are unchanged. The remaining contact length needs verification in the first physical prototype. |
+| VLB contact geometry | Retained the original VLB copper geometry; its minimum insertion-edge setback is **1.652 mm**, already above the JLCPCB drawing's approximately 1.13 mm for a 1.6 mm board and 30-degree bevel. |
+| Continuous contact mask openings | Added **six filled mask windows**: front and back of the ISA tongue and both VLB tongues. There are no mask bridges between fingers. Enabled KiCad's bridged-aperture permission **only on J0A1/J0B1**, since these are unsoldered card contacts. Global bridge checking and soldered-component mask checks remain enabled. |
+| Printable text | Enlarged all **39 undersized labels** to at least **1.0 mm text height / 0.15 mm stroke**, including IC types, orientation numerals, electrolytic ratings, diode types and both RAS selector labels. D1 remains vertical beside the diode; FDLL457A remains horizontal below it. |
+| Printable outlines and spacing | Increased **352 unfilled silk outline strokes** from 0.12 to 0.15 mm. Repositioned crowded references/type labels and moved six competing passive-outline strokes to F.Fab. Moved two out-of-board connector construction lines to F.Fab. Shifted the complete LFB address legend down **0.6 mm** to make room below U14. |
+| Manufacturing constraints | Enforced **0.15 mm silk clearance**, **1.0 mm minimum text height**, **0.15 mm text stroke**, **0.10 mm minimum copper clearance** and **0.09 mm mask-to-other-copper clearance**. Existing larger netclass clearances are retained. U1 still has nominal 0.12 mm mask dams; use green mask and 1 oz copper. |
+| Revision and release files | Board marking and both CAD title blocks now identify **003**. Added 003 BOM and DW/NS Gerber archives with fabrication notes and an ordering guide. Regenerated all four native KiCad renders, including the bare-board view. BOM selections are unchanged from 002. |
+| Regression checks | **DRC 0, ERC 0, unconnected items 0, schematic parity 0.** All 129 component values, 362 electrical pin groups, 3,857 track/via objects and 420 drill holes are preserved. Only ISA pad-end geometry changed electrically from 002. Independent Gerber/Excellon parsing verifies both setbacks, all six mask windows, unchanged outline/drills and matching DW/NS PCB layers. |
+
+Evidence: [JLCPCB geometry checks](kicad/validation/jlcpcb-003.json),
+[independent CAM checks](kicad/validation/manufacturing-003.json),
+[reviewed changes from 002](kicad/validation/revision-003-changes.json),
+[cumulative geometry delta](kicad/validation/revision-003-delta.json).
+The fabrication notes identify the three bevel segments; the bevel must be
+selected as an order option and is not simulated by the KiCad 3D renderer.
+**This is a locally checked prototype release, not factory CAM approval or a
+bench-tested card.** JLCPCB's ENIG contacts are intended for occasional insertion.
+
 ## MK-543xVL-002 — 2026-12-13
 
 This fork's first revised PCB after the KiCad 9 migration. The board marking and
-both CAD title blocks now identify **002**. It includes the hardware, schematic,
+both CAD title blocks identified **002**. It included the hardware, schematic,
 BOM, ROM and documentation work below. The original 001 archive is retained
-unchanged for comparison; manufacture 002 from the current KiCad project or the
-new 002 Gerber archives.
+unchanged for comparison. The retained 002 Gerber archives predate the JLCPCB
+preparation above; the current KiCad project and ordering files are revision 003.
 
 ### PCB and assembly changes
 
@@ -142,8 +169,8 @@ patterns by **identical `(reference, pin)` sets**, not by similar names. The
 | Electrical pin groups matching the original board | 362 | **362** |
 | Original component values preserved | 129 | **129** |
 
-The [validation reports and repeatable checks](kicad/README.md#verification)
-record both the migration baseline and the reviewed 002 geometry changes.
+The [preserved 002 validation reports](kicad/validation/revision-002/)
+record the status of this historical release.
 **Revision 002 and the rebuilt VLB ROM have not been tested on a physical card.**
 The upstream 50 MHz and motherboard reports below describe earlier hardware.
 
@@ -174,12 +201,12 @@ change list is available in the supplied history.
 The original author reports 50 MHz VLB operation with zero wait states on an
 ASUS 486 VLB motherboard (report dated 2025-12-05), and successful operation on
 an Alaris Leopard 486SLC2 system. These are historical reports for the original
-hardware, not a tested frequency or motherboard compatibility guarantee for 002.
+hardware, not a tested frequency or motherboard compatibility guarantee for 003.
 
 The upstream notes also report lower performance with GD5430 than with S3 Trio
 cards and occasional stripes/noise on TFT displays with some donor chips.
 This repository does not contain a controlled benchmark or a verified fix for
-that analogue-output issue. No physical tests of revision 002 have been run.
+that analogue-output issue. No physical tests of revision 003 have been run.
 
 
 # Assembly notes
@@ -190,7 +217,7 @@ that analogue-output issue. No physical tests of revision 002 have been run.
 - U11 is an optional 93C46A **Microwire (3-wire)** EEPROM, separate from the video BIOS EPROM. Use **93C46AT-I/SN** with the standard SOIC-8 pinout. The **93C46AX** rotated-pinout variant does not fit electrically.
 - J2 is an optional 26-pin VGA Feature Connector carrying digital pixel data and timing/control signals for compatible video add-ons. It is not required for normal VGA output and may be left unpopulated. Add-on compatibility has not been tested; verify its pinout before connecting anything.
 - Electrolytic labels match the BOM ratings: C1/C3/C7 **10 uF, 16 V**; C4 **33 uF, 25 V**; C90/C91/C92 **47 uF, 16 V**. The specified EEEHP1C100R parts at C1/C3/C7 are **bipolar**. C4 and C90-C92 are polarized; follow their polarity marks. The original CAD symbols and pads retain their polarity markings.
-- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revision 002**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
+- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revisions 002 and 003**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
 - Fit one BIOS EPROM: U8 (27C256, DIP-28, 15.24 mm row spacing) or U8A1 (27C256, PLCC-32). The footprints overlap and are alternatives. U8A1 is a direct-solder PLCC footprint; the project does not specify a compatible socket. The unsupported PLCC socket purchase row has been removed from the BOM.
 - X1 requires a **5 V**, 14.31818 MHz, 7.0 x 5.08 mm SMD oscillator. Pin 1 is enable, pin 2 GND, pin 3 output and pin 4 VCC. The footprint name contains `ASV`, but the 3.3 V Abracon ASV series is not suitable for this board's 5 V supply. The BOM specifies the 5 V ASL series with the matching pinout; confirm the frequency/order configuration and availability with the supplier.
 
@@ -208,18 +235,19 @@ No additional chipset has been validated on this board as part of this review.
 
 # Bill of materials and design files
 
-- [Revision 002 bill of materials (CSV)](gerber/543xVL-002.csv)
+- [Revision 003 bill of materials (CSV)](gerber/543xVL-003.csv)
+- [JLCPCB ordering settings and fabrication notes](gerber/ORDERING-JLCPCB.md)
 - [Component datasheets, drawings and complete BOM index](datasheets/README.md)
 - [KiCad 9 project, local libraries, 3D renders and validation](kicad/README.md)
-- [Revision 002 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-002-U7-DW.zip)
-- [Revision 002 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-002-U7-NS.zip)
+- [Revision 003 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-003-U7-DW.zip)
+- [Revision 003 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-003-U7-NS.zip)
 - [Historical revision 001 archive: Gerbers, KiCad 5 sources and PDFs](gerber/543xVL-001.zip)
 
 The BOM was initially reconciled on 2026-12-13 against **both** `GD5434.sch` and
 `GD5434.kicad_pcb` inside the revision 001 archive. The archive contains older
 documentation too. The revision 002 BOM carries these corrections forward and
 adds U7's narrow NS package and corrects U11's pinout-specific order code for
-the current KiCad 9 PCB.
+the current KiCad 9 PCB. Revision 003 retains the same component selections.
 
 | References | Value/package in the schematic and PCB | Corrected manufacturer part |
 | --- | --- | --- |
@@ -232,7 +260,7 @@ the current KiCad 9 PCB.
 | C4 | 33 uF, 5 x 5.8 mm can | EEEFPE330UAR (25 V, polarized) |
 | C90-C92 | 47 uF, 5 x 5.8 mm can | EEEFPC470UAR (16 V, polarized) |
 | D1 | FDLL457A, MiniMELF / SOD-80 | FDLL457A |
-| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002 PCB) | SN74LS245DWR **or** SN74LS245NSR |
+| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002/003 PCB) | SN74LS245DWR **or** SN74LS245NSR |
 | U11 | Optional 93C46A, standard SOIC-8 pinout | 93C46AT-I/SN; do not use the rotated-pinout AX variant |
 | X1 | 14.318 MHz label, 7.0 x 5.1 mm SMD footprint | ASL-14.31818MHZ (5 V; full frequency retained from the original BOM) |
 
@@ -277,7 +305,7 @@ selections have not been bench-tested on an assembled card. References used:
 
 The original project lists Windows 3.1, Windows 9x, Windows NT 3.51 and NT 4.0
 drivers. Driver packages are **not included** in this repository and have not
-been tested with revision 002 in this work. Select drivers for the installed
+been tested with revision 003 in this work. Select drivers for the installed
 chip and operating system. The files linked below are BIOS ROMs, not drivers.
 
 ## ROM source code

@@ -1162,13 +1162,13 @@
   {
     "reference": "U7",
     "value": "74LS245",
-    "footprint_or_package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 002)",
+    "footprint_or_package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 003)",
     "bom_order_code": "SN74LS245DWR or SN74LS245NSR (fit one)",
     "documents": [
       "ti/SN74LS245.pdf",
       "ti/NS-SOP20-drawing.pdf"
     ],
-    "scope": "Both DW and NS packages are supported by PCB 002; use the matching paste export."
+    "scope": "Both DW and NS packages are supported by PCB 002/003; use the matching paste export."
   },
   {
     "reference": "U8_socket",

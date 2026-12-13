@@ -1,0 +1,33 @@
+{
+  "revision": "003",
+  "date": "2026-12-13",
+  "members_per_zip": 12,
+  "archive_sha256": {
+    "DW": "65a0adf7055f8db68091463b4c303fa167dd4c8948d55a4e651a49552539a19e",
+    "NS": "6b588ced78cc42f6e21414f5036b2a87984e89623ebfd2e017dbcc297fda9246"
+  },
+  "variant_differences": [
+    "ASSEMBLY.txt",
+    "GD5434-F_Paste.gtp"
+  ],
+  "outline_and_drills_match_revision_002": true,
+  "copper_setback_mm": {
+    "F_ISA": 1.25,
+    "F_VLB": 1.652,
+    "B_ISA": 1.25,
+    "B_VLB": 1.652
+  },
+  "mask_windows_per_side": 3,
+  "pth_holes": 420,
+  "npth_holes": 0,
+  "drill_diameters_mm": {
+    "0.3": 335,
+    "0.35": 3,
+    "0.6": 1,
+    "0.8": 28,
+    "1.0": 25,
+    "1.016": 26,
+    "3.2": 2
+  },
+  "status": "PASS - independent CAM parsing, not factory acceptance"
+}

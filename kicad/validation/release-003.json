@@ -1,0 +1,63 @@
+{
+  "revision": "003",
+  "date": "2026-12-13",
+  "baseline_commit": "389a4b9882f27ba1d71c7339951b587aaa255940",
+  "cad_sha256": {
+    "GD5434.kicad_pcb": "f2d6abe014001e7baa326bedea780e888933cd184921868b65cc79602e600744",
+    "GD5434.kicad_sch": "c8979c1e8e89751726e5bad2bb5dc1daab5a4966fdee9f11c16c04dc53157cdc",
+    "GD5434.kicad_pro": "ebe83a4925bdebed27f39cc24dc072f42dd13849f3eb1936bb3c06ad6d3f0308",
+    "GD5434.kicad_dru": "8a0435eb83be8140c8d50d684bdeae206476b4f879843d10441a6e09aa35582d"
+  },
+  "drc_findings": 0,
+  "unconnected_items": 0,
+  "schematic_parity_findings": 0,
+  "erc_findings": 0,
+  "historical_002_reports_preserved": true,
+  "manufacturing": {
+    "archive_sha256": {
+      "DW": "65a0adf7055f8db68091463b4c303fa167dd4c8948d55a4e651a49552539a19e",
+      "NS": "6b588ced78cc42f6e21414f5036b2a87984e89623ebfd2e017dbcc297fda9246"
+    },
+    "u7_paste_pads_per_variant": 20,
+    "outline_drills_and_stencils_match_002": true
+  },
+  "bom": {
+    "rows": 128,
+    "component_selections_identical_to_002": true
+  },
+  "datasheet_pdf_hashes_verified": 31,
+  "rom_source_hashes_verified": 88,
+  "rom_and_previous_releases_unchanged": true,
+  "relative_document_links_verified": 127,
+  "renders": {
+    "perspective": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "0d1589ca9a288f15207bb798acda2520e5670728cfcb0ae1f483d86a5ae56936"
+    },
+    "top": {
+      "size_px": [
+        2968,
+        1432
+      ],
+      "sha256": "70d95fdcf78213cefd7cc4496d41bab787eb49def1e6a3baa526c760352ae12e"
+    },
+    "bottom": {
+      "size_px": [
+        2968,
+        1432
+      ],
+      "sha256": "7edc0a63d4b834df3542225bea20b5452f55874185214b8d0e15d0839d21e736"
+    },
+    "bare": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "59be8832d93e227d630a845b1309d90cfb8974afb7492e4064038e6bc9fad34d"
+    }
+  },
+  "status": "PASS - local CAD/CAM and release checks; factory CAM review and prototype test pending"
+}

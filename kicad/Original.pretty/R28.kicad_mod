@@ -6,7 +6,7 @@
 	(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal with elongated pad for handsoldering. (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 	(tags "resistor handsolder")
 	(property "Reference" "R28"
-		(at 3.311 0 0)
+		(at 3.731 0 0)
 		(layer "F.SilkS")
 		(uuid "010b2c4a-706d-4dc0-991e-d2cc4d0aa74f")
 		(effects
@@ -56,7 +56,7 @@
 		(start -0.261252 -0.71)
 		(end 0.261252 -0.71)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -66,7 +66,7 @@
 		(start -0.261252 0.71)
 		(end 0.261252 0.71)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
