@@ -12,6 +12,11 @@ Two clean builds produced identical results. A byte comparison against
 reproduces Cirrus's VL/ISA release; physical operation on this board has not
 been tested in this work.
 
+The [reproducible 86Box bench](../emulator/README.md) now boots this exact image
+on GD5430 VLB and GD5434 VLB models. Both pass INFO, AUTO, DEEP, MODES and MODETEST
+with DIAG543X 1.3 and 2 MiB VRAM. This validates those emulated configurations;
+it does not establish POST, timing or video quality on a physical 005 card.
+
 ## Build and program
 
 Use native Python 3.10+ on 64-bit Windows, from the repository root:

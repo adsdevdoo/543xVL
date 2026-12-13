@@ -1,7 +1,7 @@
 {
-  "sha256": "b8c13c10fd5f17d194495e079467aa6d34e9950fe336049b9cd7f6b883de56c2",
-  "size": 7470,
-  "source_sha256": "dbae343a22ca9ffc88e2d2506e1f8434e2f4566d2d11661a44604cc5f3099af3",
+  "sha256": "99be35b085e65bc77fcd52f299eff1940e1527b6adcb7dc2dc57c624827a82a3",
+  "size": 7548,
+  "source_sha256": "76e268645f6afd047591ccf112081f2e4202863c132b4c267ff73cffe9b3aba7",
   "tools": {
     "TASM.EXE": "cafc42bbd1df39ab36e775be74ccb82c0a80da7d2a6dff4dcc2f16ba0e220f95",
     "LINK.EXE": "124a3c800edc16b60f696d35a9dfec798b68b78fe2ca90c5988ea76bdeab1a8a",
@@ -24,6 +24,7 @@
     "no_testable_graphics_modes": "SKIP as expected",
     "walking_random_word_march": "PASS; injected errors detected in every algorithm",
     "histogram_and_samples": "bank totals match mismatch count; injected XOR bit 0 identified",
+    "bank_selection_readback": "truncated bank rejected; mode 107 fallback tested",
     "dos_return_codes_verified": [
       0,
       1,

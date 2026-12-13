@@ -1,4 +1,4 @@
-# DIAG543X 1.2 — real-mode DOS diagnostic
+# DIAG543X 1.3 — real-mode DOS diagnostic
 
 [DIAG543X.COM](bin/DIAG543X.COM) is a small **386-or-newer, real-mode DOS** utility
 with [assembly source](DIAG543X.ASM). Run from real DOS on the test machine;
@@ -9,7 +9,7 @@ physical card. It does not program a ROM or change card clock/voltage settings.
 | --- | --- |
 | `DIAG543X` or `DIAG543X INFO` | C000 ROM header, declared size and checksum; VBE-reported memory/OEM; guarded Cirrus CR27 identification |
 | `DIAG543X TEST` | Destructive **64 KiB** mode-13h video-memory test, five passes |
-| `DIAG543X VBE` | Destructive test of all VBE-reported banked memory, up to **4 MiB**, via mode 101h |
+| `DIAG543X VBE` | Destructive test of all VBE-reported banked memory, up to **4 MiB**, via mode 101h or the verified-bank fallback 107h |
 | `DIAG543X WALK` | 32 walking-one/walking-zero 16-bit patterns across the VBE-reported banked memory |
 | `DIAG543X RANDOM` | Deterministic bank-seeded xorshift32 data; write and regenerate to verify |
 | `DIAG543X MARCH` | Word-oriented March C- with ascending and descending logical addresses |
@@ -79,7 +79,7 @@ Convert on the modern workstation (Python 3.10+):
 python diagnostics/report.py BURN.TXT --output burn.json --csv burn.csv
 ```
 
-[report.py](report.py) accepts 1.1 and 1.2 logs and reads `RESULT`, `MODE`,
+[report.py](report.py) accepts 1.1–1.3 logs and reads `RESULT`, `MODE`,
 `BANK`, `BIT`, `ERROR` and `SUMMARY` CSV records
 among the human-readable lines. It rejects missing/duplicate summaries so a
 truncated or concatenated capture cannot silently become a valid report.
@@ -146,7 +146,24 @@ The injected-error build exists only in the temporary test directory; the
 published COM is the normal build. Automated checks assert output and DOS
 return codes **0–5**, including invalid/overflowing arguments, injected BIOS failure and cancellation. BURN runs two complete cycles in the regression test; MODETEST exercises the BIOS set/query path. Fault-injected executables remain in the ignored build directory.
 
-Validation used DOSBox-X **svga_s3** and **vgaonly**. These tests exercise software
-control flow, memory patterns and error reporting; they do **not** qualify
-real Cirrus hardware, the Cirrus-register branch, signal integrity, temperature,
-50 MHz operation, or the rebuilt VLB BIOS. Physical testing remains pending.
+DOSBox-X **svga_s3** and **vgaonly** exercise control flow, memory patterns and
+error reporting. The separate [86Box bench](../emulator/README.md) boots the
+rebuilt VLB BIOS on **GD5430 VLB and GD5434 VLB**, verifies CR27 identification
+and passes INFO/AUTO/DEEP/MODES/MODETEST with 2 MiB on each model. Neither bench
+qualifies physical hardware, signal integrity, temperature or 50 MHz operation.
+
+## Version 1.3: bank aliasing found on the Cirrus bench
+
+Alpine 1.10B mode 101h uses 4 KiB granularity with an 8-bit bank register: it
+wraps after 1 MiB even when VBE reports 2 MiB. Version 1.2 therefore reported
+aliased memory as mismatches. Version 1.3 reads back each bank with VBE 4F05h,
+probes the final required bank before writing, and falls back to **107h** with
+16 KiB granularity if 101h cannot address it. A mismatched bank in the fallback
+is a BIOS error (exit 3), never a silently truncated memory test.
+
+Mode 107h is 1280×1024×8; a physical display must accept the selected mode.
+The previous mode is restored after completion/error/cancellation. Unsupported
+mode/window capabilities remain SKIP. Regression evidence:
+[forced bank failure](bin/bankwrap.json), [forced 101h fallback](bin/fallback.json),
+[actual two-chip Cirrus runs](../emulator/evidence/results.json). ROM source and
+binary bytes are unchanged; only the diagnostic's bank handling changed.

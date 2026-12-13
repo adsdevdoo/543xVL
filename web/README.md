@@ -2,7 +2,9 @@
 
 The [GitHub Pages site](https://adsdevdoo.github.io/543xVL/) brings together the
 assembly map, browser passport, nominal mechanical viewer, compatibility matrix,
-printable guide and versioned kit downloads. The tools also work from saved files.
+printable guide and versioned kit downloads. Version 1.3 adds seven cards for
+the Cirrus bench, electrical audit, linked schematic, full kit generator, ROM
+inspector, troubleshooting wizard and revision comparison. The tools also work from saved files.
 The passport does not upload records; publication of test results is explicit.
 
 Build from the checked assets in the repository root:
@@ -29,3 +31,10 @@ an existing release. Hardware remains revision 005 for this tools-only update.
 The [initial compatibility matrix](../compatibility/README.md) intentionally has
 no physical test records. CAD, emulator tests and nominal dimensions do not
 substitute for measurements on the assembled card.
+
+The kit page loads the version-matched `kit-library.zip` on request and verifies
+its SHA-256 before use. Saved-file use requires choosing that ZIP locally.
+The build allowlist includes six standalone engineering pages and three browser
+kit assets; it never publishes emulator downloads, system BIOS or private board
+passports. Electrical REVIEW_REQUIRED items appear on the landing page and in
+the audit; a successful deployment does not change hardware qualification.

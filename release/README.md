@@ -92,7 +92,9 @@ outputs as a completed release.
 [Verify and package revision 005](../.github/workflows/release-checks.yml) runs
 on pushes to main, pull requests and manual dispatch. Its Windows job rebuilds
 PCI/VLB ROMs and DIAG543X with original hash-pinned TASM/LINK tools, checks the
-published diagnostic binary and runs emulator tests. Its dependent Ubuntu job
+published diagnostic binary, runs DOSBox-X regressions, then boots both Cirrus
+VLB models in the pinned 86Box bench. Its dependent Ubuntu job imports the fresh
+Cirrus evidence, verifies its hashes, and
 installs KiCad 9, runs fresh CAD/CAM/software/document checks and packages kits.
 The Linux runner's `--prebuilt-dos` flag means the Windows job already passed;
 it is not a substitute for an original-tool rebuild when used independently.
@@ -124,7 +126,7 @@ unknown/unattributed objects rather than guessing. Tests compare retained apertu
 primitives and positions against the original DW/NS plots, including PLCC, LED
 and selector alternatives. Copper, mask and drilling are unaffected.
 
-[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v005-tools-1.2.0)
+[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v005-tools-1.3.0)
 assets outlive the 30-day Actions artifact retention. `release/version.json`
 defines the tooling tag; `release/NOTES.md` defines its notes. To change published
 kit contents, increment the tooling version/tag and update the notes and download
@@ -141,3 +143,34 @@ The pipeline also checks the committed mechanical models and their source
 hashes. To change them, rebuild explicitly with KiCad and FreeCAD as described
 in [mechanical/README.md](../mechanical/README.md); CI does not silently regenerate
 a new mechanical model from changed dimensions.
+
+## Browser kits and engineering tools (1.3.0)
+
+Open the [complete browser generator](https://adsdevdoo.github.io/543xVL/kit.html),
+load its SHA-256-pinned library, choose a population and download a full ZIP.
+For offline use save `kit.html` and `kit-library.zip`; the page accepts the ZIP
+through its local file field. Current Chrome/Edge with native
+`DecompressionStream('deflate-raw')` is required. ROM files stay in the browser.
+Python remains available for other environments and batch use.
+
+`python release/build_browser_library.py` builds the library after the map,
+engineering pages, Gerbers and printable documents have been regenerated.
+Its **192 recipes** include GPU-dependent RAS0/RAS1 paste. Python and JavaScript
+share population rules, a START-HERE template and the same archived payloads.
+Integration tests verify both ZIP manifests and compare binary/text payloads
+byte-for-byte and JSON semantically. Browser ZIPs use stored entries; Python
+uses deflate, so whole-archive hashes differ.
+
+The release runner also rebuilds the linked schematic, electrical calculations,
+ROM inspector, troubleshooting wizard, emulator results page and default
+004-to-005 visual diff. It tests their offline UI, malformed inputs, exported
+passports, full readback differences and configuration-specific ZIPs. Kits
+include all six engineering pages; the full generator/library are separate
+assets to avoid recursively packaging a generator inside its own library.
+
+`pipeline.json: PASS` means the listed checks completed as designed.
+It explicitly retains **electrical_qualification: REVIEW_REQUIRED** and
+**physical_hardware_tested: false**. Read the
+[audit findings](../engineering/README.md#electrical-audit) before ordering.
+Portable `emulator/run.py --verify` checks recorded evidence; repeat the actual
+emulation on Windows with `python emulator/run.py` (see [bench](../emulator/README.md)).

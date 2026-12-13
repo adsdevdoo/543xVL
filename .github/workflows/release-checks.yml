@@ -16,7 +16,7 @@ concurrency:
 jobs:
   original-dos-tools:
     runs-on: windows-2022
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:
@@ -35,6 +35,8 @@ jobs:
           python diagnostics/build.py --test
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((Get-FileHash diagnostics/bin/DIAG543X.COM -Algorithm SHA256).Hash -ne $before) { throw 'Published diagnostic binary differs from clean build' }
+      - name: Boot the original VLB ROM on both Cirrus models in 86Box
+        run: python emulator/run.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,6 +45,7 @@ jobs:
             diagnostics/bin/
             rom/build/vlb/*.json
             rom/build/pci/*.json
+            emulator/evidence/
           if-no-files-found: error
 
   cad-and-kits:
@@ -59,6 +62,12 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-tool-evidence
+          path: ci-evidence
+      - name: Use the fresh Windows Cirrus evidence
+        run: cp -r ci-evidence/emulator/evidence/. emulator/evidence/
       - name: Install KiCad 9 and build dependencies
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
@@ -113,7 +122,7 @@ jobs:
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Version already published; existing release and assets are preserved."
           else
-            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-005 tooling 1.2.0" --notes-file release/NOTES.md --prerelease
+            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-005 tooling 1.3.0" --notes-file release/NOTES.md --prerelease
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

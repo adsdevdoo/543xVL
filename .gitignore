@@ -16,3 +16,4 @@ node_modules/
 
 mechanical/*.FCBak
 mechanical/*.FCStd1
+emulator/.cache/

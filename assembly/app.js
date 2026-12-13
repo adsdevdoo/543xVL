@@ -3,6 +3,8 @@
   const data=JSON.parse(document.getElementById('assembly-data').textContent), $=id=>document.getElementById(id);
   const ns='http://www.w3.org/2000/svg', svg=$('board'), full=data.bounds;
   let selectedNet='';
+  let probing=false;
+  function probe(kind,value){if(!probing&&window.parent!==window)window.parent.postMessage({namespace:'543xvl-probe-1',kind,value},'*');}
   let result=null, marks={}, selected=null, side='F', view=[...full], storageOK=true;
   const fields=Object.keys(data.spec.defaults), bools=['socket','dual_bios','feature','eeprom','led'];
   const svgNode=(name,attrs={})=>{const el=document.createElementNS(ns,name);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);return el;};
@@ -24,6 +26,7 @@
   function matchingRows(ref){return result.rows.filter(r=>r.ref===ref);}
   function select(ref){
     selected=ref;
+    probe('ref',ref);
     const fp=data.footprints[ref];
     if(fp&&fp.side!==side&&!fp.pads.some(p=>p.through))side=fp.side;
     renderTable();renderBoard();showDetails();showNet();
@@ -130,6 +133,7 @@
   function chooseNet(name){
     if(!data.nets[name]){message('Цепь не найдена: '+name,true);return;}
     selectedNet=name;$('net-search').value=name;renderBoard();showNet();
+    probe('net',name);
   }
   function showNet(){
     const panel=$('net-details');panel.replaceChildren();
@@ -170,4 +174,14 @@
   try{const saved=JSON.parse(localStorage.getItem('543xVL:last:005')||'null');if(saved){setControls(Assembly.normalize(data.spec,saved.options));if(typeof saved.build==='string')$('build').value=saved.build.slice(0,80);}}catch(e){/* A changed or blocked storage profile starts with the explicit defaults. */}
   if(data.bundle_configuration)setControls(Assembly.normalize(data.spec,data.bundle_configuration));
   syncControls();update();
+  window.addEventListener('message',event=>{
+    const m=event.data;
+    if(event.source!==window.parent||window.parent===window||m?.namespace!=='543xvl-probe-1'||typeof m.value!=='string')return;
+    probing=true;
+    try{
+      if(m.kind==='ref'&&data.footprints[m.value]){select(m.value);$('focus').click();}
+      if(m.kind==='net'&&data.nets[m.value])chooseNet(m.value);
+    }finally{probing=false;}
+  });
+  probe('ready','');
 })();

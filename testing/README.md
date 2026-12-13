@@ -14,7 +14,7 @@ python testing/passport.py validate testing/boards/005-001/passport.json
 
 `--config` is optional; it accepts the assembly generator's exported JSON or
 a plain option object. `new` refuses to overwrite an existing passport.
-`attach` parses one DIAG543X 1.1 or 1.2 capture, copies it into an adjacent `evidence/`
+`attach` parses one DIAG543X 1.1–1.3 capture, copies it into an adjacent `evidence/`
 directory, records SHA-256 and embeds its structured report. Identical
 attachments are not duplicated. `validate` verifies attachment bytes and
 parsed content when the files are present beside the passport.

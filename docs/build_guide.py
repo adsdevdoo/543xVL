@@ -71,7 +71,7 @@ def guide(path):
         Spacer(1, 5*mm), para('<b>Before soldering</b>'),
         para('Generate the configuration for the actual GPU donor, ROM and U7 package. Use its purchase.csv and population.csv throughout assembly. The pictures show an illustrative JP4 Flash population; optional J2/U11 may be omitted.'),
         para('This guide contains both mounting sides and the complete native schematic as vector PDF appendices. The back mounting view is mirrored as seen from the solder side. All footprints are shown, including alternatives; the population manifest decides what to fit.'),
-        para('<b>Hardware status:</b> CAD and software checks do not certify an assembled card. Revision 005 still requires physical qualification. Keep the factory hole-tolerance confirmation and first-board measurements with its passport.'),
+        para('<b>Hardware status:</b> Prototype; electrical audit REVIEW_REQUIRED. LS38 pull-up HIGH margins, GPU/DRAM levels and VDD drop remain open (engineering/electrical.html). CAD and emulated BIOS tests do not close these items. Keep factory hole-tolerance confirmation and physical measurements with the passport.'),
         para('Project: github.com/adsdevdoo/543xVL', 'Small005'), PageBreak(),
         para('01 / Assembly sequence', 'Head005')]
     rows = [['Stage', 'Work and inspection']]
@@ -101,7 +101,7 @@ def guide(path):
         para('For a Flash image with one BIOS, both 32 KiB banks are duplicated. For two different images, verify their hashes and boot each bank separately. ROM shadowing can affect what INFO reads at C000.'), PageBreak(),
         para('03 / First boot and diagnosis', 'Head005'),
         para('Use a suitable test motherboard and known display. Record the board identity, ROM hashes, VLB frequency and wait-state settings before testing. Start with a conservative motherboard configuration.'),
-        table([['Point', 'Measurement'], ['TP1 / TP2', '+5 V supply / local ground return. Record idle and loaded readings.'],
+        table([['Point', 'Measurement'], ['TP1 / TP2', '+5 V supply / local ground. Record idle/load; also measure VDD at U1 after R50/R51.'],
             ['TP3', 'RESET activity at power-up and reset.'], ['TP4 / TP7', 'EROM activity during boot / nearby ground.'],
             ['TP5 / TP7', 'OSC nominal 14.31818 MHz / nearby ground.'], ['TP6 / TP8', 'LCLK from motherboard / nearby ground.']], [35*mm, 139*mm]),
         Spacer(1, 4*mm), para('Use a high-impedance, low-capacitance probe and short ground spring for clocks. These pads are measurement access, not power inputs. Record waveforms rather than assigning PASS from frequency alone.'),
@@ -111,7 +111,7 @@ def guide(path):
             ['DIAG543X MODES > MODES.TXT', 'List BIOS-reported mode capabilities.'],
             ['DIAG543X MODETEST > MODTEST.TXT', 'Set/query supported graphics modes; previous mode restored. This does not inspect image quality.'],
             ['DIAG543X PATTERN', 'Manually inspect ramps, colours and grid.']], [70*mm, 104*mm]),
-        Spacer(1, 3*mm), para('Memory/display tests clear screen contents. Exit codes: 0 completed, 1 ROM/data mismatch, 2 unsupported/skipped, 3 BIOS failure, 4 invalid command, 5 cancelled. Convert captured output using diagnostics/report.py and attach it to the passport with the actual bank and environment.'),
+        Spacer(1, 3*mm), para('DIAG543X 1.3 verifies VBE banks and may use 107h (1280x1024x8) if 101h wraps. Use a compatible display. Tests clear VRAM. Exit: 0 complete, 1 mismatch, 2 skip, 3 BIOS error, 4 bad argument, 5 Esc. Convert logs with diagnostics/report.py; attach with the actual bank/environment.'),
         para('Cold-boot each BIOS bank after changing the selector with power off. A passing emulator log or CAD report is not a physical-board result. Use testing/passport.html or passport.py for the board record; unresolved tests remain NOT_RUN.'),
         para('Appendices: front assembly view, mirrored back assembly view, full schematic. Drawings are vector exports; zoom or print the large schematic on an appropriate sheet.', 'Small005')]
     document(path, story, 'MK-543xVL-005 assembly guide')

@@ -25,3 +25,12 @@ gerber/543xVL-005.csv text eol=lf
 # Keep FreeCAD/OpenCASCADE exports byte-for-byte, including generated trailing spaces.
 *.step -text whitespace=-blank-at-eol
 *.FCStd binary
+emulator/evidence/**/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
+emulator/evidence/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
+emulator/evidence/**/*.cfg text eol=lf
+engineering/*.css text eol=lf
+engineering/*.svg text eol=lf
+# Native KiCad SVG markup, also embedded verbatim in the schematic page.
+engineering/schematic.svg whitespace=-blank-at-eol
+engineering/schematic.html whitespace=-blank-at-eol
+release/start-here.md text eol=lf

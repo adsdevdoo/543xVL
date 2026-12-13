@@ -85,7 +85,7 @@ def main():
         for name in ['FAILTEST','FAILVBE','FAILWALK','FAILRAND','FAILMARC']:
             log=(fault/f'{name}.TXT').read_text(encoding='cp437');assert 'FAIL: mismatching words' in log
             (output/f'{name.lower()}.txt').write_text(log,encoding='utf8')
-        for define,name,command,code in [('INJECT_BIOS_ERROR','BIOSFAIL','VBE',3),('INJECT_ABORT','ABORT','BURN 2',5),('INJECT_NO_GRAPHICS','NOMODES','MODETEST',2)]:
+        for define,name,command,code in [('INJECT_BIOS_ERROR','BIOSFAIL','VBE',3),('INJECT_ABORT','ABORT','BURN 2',5),('INJECT_NO_GRAPHICS','NOMODES','MODETEST',2),('INJECT_BANK_WRAP','BANKWRAP','VBE',3),('INJECT_FIRST_MODE_WRAP','FALLBACK','VBE',0)]:
             special=Path(tempfile.mkdtemp(prefix=name.lower()+'-',dir=work))
             for file in ['DIAG543X.ASM','TASM.EXE','LINK.EXE','EXE2BIN.EXE']:shutil.copyfile(stage/file,special/file)
             (special/'BUILD.BAT').write_bytes(batch.replace('TASM /m5','TASM /d'+define+' /m5').encode('ascii'))
@@ -94,7 +94,8 @@ def main():
             checked_tests(tools,special,[(name,command,code)])
             (output/f'{name.lower()}.txt').write_text((special/f'{name}.TXT').read_text(encoding='cp437'),encoding='utf8')
         from report import parse
-        for name in ['info','test','vbe','auto','burn','modes','modetest','failtest','failvbe','skip','biosfail','abort','nomodes','walk','random','march','deep','failwalk','failrand','failmarc']:
+        assert 'RESULT,VBE,1,0107,' in (output/'fallback.txt').read_text()
+        for name in ['info','test','vbe','auto','burn','modes','modetest','failtest','failvbe','skip','biosfail','abort','nomodes','walk','random','march','deep','failwalk','failrand','failmarc','bankwrap','fallback']:
             parsed=parse((output/f'{name}.txt').read_text(encoding='utf8'))
             (output/f'{name}.json').write_text(json.dumps(parsed,indent=2)+'\n',encoding='utf8')
         first=parse((output/'failtest.txt').read_text())['results'][0]
@@ -111,6 +112,7 @@ def main():
             'injected_bios_failure_and_escape':'ERROR / ABORT as expected','invalid_arguments':'code 4 as expected','no_testable_graphics_modes':'SKIP as expected',
             'walking_random_word_march':'PASS; injected errors detected in every algorithm',
             'histogram_and_samples':'bank totals match mismatch count; injected XOR bit 0 identified',
+            'bank_selection_readback':'truncated bank rejected; mode 107 fallback tested',
             'dos_return_codes_verified':[0,1,2,3,4,5]}
     (output/'build.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print('DIAG543X.COM:',len(image),'bytes;',report['sha256'])

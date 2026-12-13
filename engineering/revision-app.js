@@ -1,0 +1,8 @@
+(function(){'use strict';const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),r=data.report;let zoom=100;
+ $('identity').textContent='PCB '+r.before.revision+' ('+r.before.commit.slice(0,12)+') → PCB '+r.after.revision+' ('+r.after.commit.slice(0,12)+')';
+ function draw(){const layer=$('layer').value;$('old').src=data.plots[0][layer];$('new').src=data.plots[1][layer];$('new').style.opacity=Number($('opacity').value)/100;}
+ $('layer').onchange=draw;$('opacity').oninput=draw;$('zoom-in').onclick=()=>{$('canvas').style.width=(zoom=Math.min(800,zoom*1.5))+'%';};$('zoom-out').onclick=()=>{$('canvas').style.width=(zoom=Math.max(100,zoom/1.5))+'%';};$('fit').onclick=()=>{$('canvas').style.width='100%';zoom=100;};
+ for(const[k,d]of Object.entries(r.differences)){const details=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('pre');s.textContent=k+': +'+Object.keys(d.added).length+' / −'+Object.keys(d.removed).length+(d.changed?' / изменено '+Object.keys(d.changed).length:'');p.textContent=JSON.stringify(d,null,2);details.append(s,p);$('summary').append(details);}
+ $('gerber').textContent=r.gerber.status+'\nАрхив SHA-256: '+r.gerber.archive_sha256+'\n'+Object.entries(r.gerber.layers).map(([n,v])=>n+': '+v.status+' ('+v.selected_primitives+' / '+v.rebuilt_primitives+' примитивов)').join('\n');
+ $('download').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='revision-diff.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};draw();
+})();

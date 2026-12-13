@@ -1,0 +1,5 @@
+{
+  "86box.zip": {"url":"https://github.com/86Box/86Box/releases/download/v6.0/86Box-Windows-64-b9001.zip","sha256":"b86722ed547089f095e8875805411f83c76aafd7d318f67286a5a69aecdd7644"},
+  "freedos.zip": {"url":"https://download.freedos.org/1.4/FD14-FloppyEdition.zip","sha256":"45b1fa7c52dd996c3bfa5e352ffcd410781b952a6ad629f15a4c9ec4bbaefc5a"},
+  "SIS471BE.AMI": {"url":"https://raw.githubusercontent.com/86Box/roms/v6.0/machines/ami471/SIS471BE.AMI","sha256":"5cc2345324431e77c995dfb00516108483d6616cf53847fc8daa978f8590fe28"}
+}

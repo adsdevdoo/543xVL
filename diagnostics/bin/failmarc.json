@@ -17,9 +17,9 @@
   "summary": {
     "completed_burn_cycles": 0,
     "mismatching_words": 160,
-    "bios_ticks": 32,
+    "bios_ticks": 36,
     "exit_code": 1,
-    "elapsed_seconds_approx": 1.758
+    "elapsed_seconds_approx": 1.977
   },
   "bank_errors": [
     {

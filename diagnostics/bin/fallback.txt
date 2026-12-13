@@ -1,0 +1,6 @@
+DIAG543X 1.3 - MK-543xVL diagnostic utility
+Banked VRAM test; reported memory KiB = 2048
+Banked VRAM test; reported memory KiB = 2048
+PASS: no mismatching words.
+RESULT,VBE,1,0107,0000,0000,0000,0000,0,PASS
+SUMMARY,0,0,67,0

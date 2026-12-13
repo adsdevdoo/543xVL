@@ -3,8 +3,8 @@ Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
 Assembling file:   DIAG543X.ASM
 Error messages:    None
 Warning messages:  None
-Passes:            4
-Remaining memory:  410k
+Passes:            3
+Remaining memory:  409k
 
 
 Microsoft (R) Overlay Linker  Version 3.65   

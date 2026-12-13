@@ -70,12 +70,14 @@ def main():
     report['bom']={'purchase_rows':136,'original_129_quantities_values_and_mpns_preserved':True,'all_positions_indexed':True,'pdfs_verified':47,'new_pdfs':3}
     sources=data('rom/src/manifest.json')['files']
     for name,expected in sources.items():assert digest(ROOT/'rom/src/alpine-1.10b'/name)==expected
-    # Compare only baseline paths: newly added ROM tools/images are allowed.
+    # Preserve baseline code, images, build evidence and archives. VLB.md is
+    # living documentation: tooling 1.3 adds the new emulator results there.
     oldrom=git('ls-tree','-r','--name-only',BASE,'--','rom').decode().splitlines()
-    protected=oldrom+[f'gerber/543xVL-{r}{suffix}' for r in ['001','002','003','004'] for suffix in
+    protected=[p for p in oldrom if p!='rom/VLB.md']+[f'gerber/543xVL-{r}{suffix}' for r in ['001','002','003','004'] for suffix in
         (['.zip','.csv'] if r=='001' else ['.csv','-U7-DW.zip','-U7-NS.zip'])]
     git('diff','--exit-code',BASE,'--',*protected)
-    report['original_rom_source_files_verified']=len(sources);report['old_rom_files_and_release_archives_unchanged']=True
+    report['original_rom_source_files_verified']=len(sources);report['old_rom_files_and_release_archives_unchanged_except_documentation']=True
+    report['allowed_rom_documentation_updates']=['rom/VLB.md']
     bank=(ROOT/'rom/rebuilt/alpine-1.10b-vlb.bin').read_bytes();flash=(ROOT/'rom/rebuilt/alpine-1.10b-vlb-dual.bin').read_bytes()
     assert len(bank)==32768 and bank[:3]==bytes.fromhex('55 AA 40') and sum(bank)%256==0 and flash==bank*2
     flashmeta=data('rom/rebuilt/alpine-1.10b-vlb-dual.json');assert sha256(flash).hexdigest()==flashmeta['sha256']
@@ -102,7 +104,8 @@ def main():
     links=0
     docs=['readme.md','kicad/README.md','kicad/SERVICE.md','datasheets/README.md','rom/BUILD.md','rom/VLB.md',
           'rom/FLASH.md','assembly/README.md','diagnostics/README.md','gerber/ORDERING-JLCPCB.md','gerber/MECHANICAL.md',
-          'docs/README.md','testing/README.md','release/README.md','mechanical/README.md','compatibility/README.md','web/README.md']
+          'docs/README.md','testing/README.md','release/README.md','mechanical/README.md','compatibility/README.md','web/README.md',
+          'engineering/README.md','emulator/README.md']
     for name in docs:
         md=ROOT/name
         for raw in re.findall(r'\]\(([^)]+)\)',md.read_text(encoding='utf8')):
@@ -127,9 +130,14 @@ def main():
         with Image.open(path) as im:
             im.load();assert im.width==2968 and im.height>=1400
             report['renders'][name]={'size_px':list(im.size),'sha256':digest(path)}
-    report['remaining_physical_checks']=['Factory finished-hole tolerance/CAM confirmation','Actual bracket/chassis and selector access',
+    electrical=data('engineering/electrical.json')
+    for name,expected in electrical['source_sha256'].items():assert digest(ROOT/name)==expected,('stale electrical source',name)
+    assert electrical['status']=='REVIEW_REQUIRED' and not electrical['physical_hardware_tested']
+    report['electrical_qualification']={'status':electrical['status'],'open_items':electrical['open_items']}
+    report['remaining_physical_checks']=['Resolve electrical audit findings: LS38 pull-ups, GPU/DRAM levels and filtered VDD',
+        'Factory finished-hole tolerance/CAM confirmation','Actual bracket/chassis and selector access',
         'Assembled-card operation, both BIOS banks, rebuilt VLB BIOS and DOS utility on Cirrus hardware']
-    report['status']='PASS - local CAD/CAM/BOM/software/document checks; physical qualification pending'
+    report['status']='PASS - local CAD/CAM/BOM/software/document checks; electrical REVIEW_REQUIRED; physical qualification pending'
     OUT.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8',newline='\n')
     print(f'PASS: DRC/ERC 0; 136 BOM rows; 47 PDFs; 1152 population cases; ROM packer/DOS evidence; {links} local links; six renders.')
 

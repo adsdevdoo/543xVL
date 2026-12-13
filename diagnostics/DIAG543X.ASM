@@ -7,7 +7,7 @@
 org 100h
 start: jmp main
 
-banner db 'DIAG543X 1.2 - MK-543xVL diagnostic utility',13,10,'$'
+banner db 'DIAG543X 1.3 - MK-543xVL diagnostic utility',13,10,'$'
 helpmsg db 'Usage: DIAG543X [INFO | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST | WALK | RANDOM | MARCH | DEEP]',13,10
  db 'INFO    ROM header/checksum, VBE memory and Cirrus ID (default)',13,10
  db 'TEST    destructive 64 KiB VGA mode 13h memory test',13,10
@@ -408,11 +408,33 @@ setbank proc near
  mov ax,bank
  mul stride
  mov dx,ax
+ push dx ; requested 16-bit VBE bank, not only DL
  xor bx,bx ; window A, set bank
  mov ax,4f05h
  int 10h
  cmp ax,004fh
+ jne banksetfailed
+ mov bx,0100h ; window A, get bank: reject silent truncation/aliasing
+ mov ax,4f05h
+ int 10h
+ pop cx
+ cmp ax,004fh
+ jne bankinvalid
+ IFDEF INJECT_BANK_WRAP
+ xor dx,1
+ ENDIF
+ IFDEF INJECT_FIRST_MODE_WRAP
+ cmp reportedmode,101h
+ jne banknotinjected
+ xor dx,1
+banknotinjected:
+ ENDIF
+ cmp dx,cx
  je bankpop
+ jmp bankinvalid
+banksetfailed:
+ pop cx
+bankinvalid:
  mov fatal,1
 bankpop:
  pop bp
@@ -839,11 +861,13 @@ vbeselected:
  cmp ax,64
  ja unsupported
  mov banks,ax
+querytestmode:
+ mov fatal,0
  push ds
  pop es
  mov di,offset modeinfo
  mov ax,4f01h
- mov cx,101h ; standard 640x480x8 banked packed-pixel mode
+ mov cx,reportedmode ; try 640x480x8, then 1280x1024x8 if bank range is truncated
  int 10h
  cmp ax,004fh
  jne unsupported
@@ -884,7 +908,7 @@ vbeselected:
  call newline
  call savemode
  mov ax,4f02h
- mov bx,101h
+ mov bx,reportedmode
  int 10h
  IFDEF INJECT_BIOS_ERROR
  xor ax,ax
@@ -892,6 +916,21 @@ vbeselected:
  cmp ax,004fh
  jne modefailed
  mov usevbe,1
+ ; Alpine 1.10B mode 101h uses an 8-bit 4 KiB bank register (1 MiB).
+ ; Mode 107h has 16 KiB granularity. Probe the last bank before writing
+ ; memory, and fall back only when the first mode cannot select it.
+ mov ax,banks
+ dec ax
+ mov bank,ax
+ call setbank
+ cmp fatal,0
+ je bankrangeok
+ cmp reportedmode,101h
+ jne modefailed
+ call restoremode
+ mov reportedmode,107h
+ jmp querytestmode
+bankrangeok:
  call memorytest
  call restoremode
  call reporttest

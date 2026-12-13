@@ -21,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--u7-package', choices=('dw', 'ns'), required=True)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--source', type=Path, help='Alternative checked KiCad 9 PCB (for source/Gerber comparison)')
     args = parser.parse_args()
     assert pcbnew.Version().startswith('9.'), 'Use KiCad 9 Python'
     cli = Path(sys.executable).with_name('kicad-cli.exe')
@@ -29,7 +30,7 @@ def main():
     output = args.output or ROOT.parent/'gerber'/f'543xVL-005-U7-{args.u7_package.upper()}.zip'
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    source = ROOT/'GD5434.kicad_pcb'
+    source = args.source.resolve() if args.source else ROOT/'GD5434.kicad_pcb'
     with tempfile.TemporaryDirectory(prefix='543xvl-gerbers-') as tmp:
         tmp = Path(tmp)
         plots = tmp/'plots'

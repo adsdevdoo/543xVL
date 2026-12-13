@@ -25,9 +25,9 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current PCB revision: **MK-543xVL-005**; tools **1.2.0**.
+Current PCB revision: **MK-543xVL-005**; tools **1.3.0**.
 [Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
-[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v005-tools-1.2.0) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v005-tools-1.3.0) ·
 [Mechanical model and 1:1 template](mechanical/README.md) ·
 [Physical compatibility records](compatibility/README.md).
  [Assembly map and population generator](assembly/README.md) ·
@@ -36,8 +36,20 @@ Current PCB revision: **MK-543xVL-005**; tools **1.2.0**.
 [Printable assembly guide](docs/print/assembly-guide-005.pdf) ·
 [Configuration kits and release checks](release/README.md) · [Board test passport](testing/README.md).
 
-The new hardware is a checked prototype. CAD checks and emulator tests are
-complete; factory hole-tolerance confirmation and physical card tests remain pending.
+The hardware remains a prototype. CAD and software checks pass, including
+booting the rebuilt VLB ROM on two emulated Cirrus models. The new
+[electrical audit](engineering/README.md#electrical-audit) is **REVIEW_REQUIRED**:
+LS38 pull-up HIGH margins, GPU-to-DRAM noise margin and the filtered VDD supply
+drop remain unresolved. Factory hole-tolerance confirmation and physical card
+tests are also pending. Passing DRC or emulation does not close these items.
+
+[Schematic ↔ PCB](https://adsdevdoo.github.io/543xVL/schematic.html) ·
+[Full kit generator](https://adsdevdoo.github.io/543xVL/kit.html) ·
+[ROM inspector](https://adsdevdoo.github.io/543xVL/rom.html) ·
+[Troubleshooting wizard](https://adsdevdoo.github.io/543xVL/troubleshooting.html) ·
+[86Box results](https://adsdevdoo.github.io/543xVL/emulator.html) ·
+[Electrical calculations](https://adsdevdoo.github.io/543xVL/electrical.html) ·
+[Revision comparison](https://adsdevdoo.github.io/543xVL/revision-diff.html).
 
 
 The photographs below show the original author's hardware, not revision 005.
@@ -67,13 +79,49 @@ archives** below. Previous release archives and original ROM source bytes are pr
 | Offline assembly map | Self-contained HTML using actual KiCad geometry and pad/net names; pin picking, exact net search, connected-pad highlighting across both sides and DNP endpoint lists; front/back view, pan/zoom, search, component selection, IC pad-1 markers, DNP display and datasheet links. Bought/fitted marks are saved per population and board instance, with JSON backup/restore. |
 | Population generator | Shared rules for Python and browser: GPU donor marking/RAS strap, ROM/socket, U7 DW/NS, optional J2/U11, LED, two-bank Flash and switch/jumper selector. Exports grouped purchase CSV, full fit/DNP CSV and configuration JSON. All **1152** option combinations checked across both engines; **576 valid / 576 rejected**. |
 | ROM bank packer | Validates 32 KiB header/length/checksum and builds a 64 KiB image with bank 0 then bank 1. Included image duplicates the rebuilt VLB BIOS in both banks so the default upper bank is usable. Existing PCI/VLB single-bank images are unchanged. |
-| DOS diagnostic | **DIAG543X 1.2**, built with original TASM/LINK: VGA/banked VRAM tests, configurable BURN cycles, first-mismatch bank/offset/expected/actual, cumulative errors, elapsed BIOS ticks and Esc cancellation. MODES enumerates VBE modes; MODETEST sets/queries supported graphics modes. JSON/CSV conversion of structured output. Emulator tests cover exit codes **0–5**, injected corruption/BIOS failure/cancellation and argument overflow. Real Cirrus operation remains untested. |
+| DOS diagnostic | **DIAG543X 1.3**, built with original TASM/LINK: VGA/banked VRAM tests, configurable BURN cycles, first-mismatch bank/offset/expected/actual, cumulative errors, elapsed BIOS ticks and Esc cancellation. MODES enumerates VBE modes; MODETEST sets/queries supported graphics modes. JSON/CSV conversion of structured output. Emulator tests cover exit codes **0–5**, injected corruption/BIOS failure/cancellation, bank readback/fallback and argument overflow. See the 1.3 history below for the Cirrus bench results; physical operation remains untested. |
 | Configuration kits | Generates a ZIP for the actual population: purchase/fit CSVs, matching DW/NS Gerber, 32 KiB EPROM or 64 KiB Flash programming image, preset offline map, PDFs, diagnostic and blank passport. Complete SHA-256 manifest, deterministic archive metadata and a verifier. |
 | Printable documentation | Added a seven-page assembly guide with polarity/strap notes and native vector CAD appendices, separate front/back mounting views and schematic, plus a three-page test worksheet. Source/PDF hashes and page counts are recorded. |
 | Physical test passport | Per-board JSON template and evidence attachment tool. Records donor/system/jumper identity, measurements, ROM hashes and diagnostics by bank/environment. Every check starts NOT_RUN; emulator logs never silently qualify hardware. |
 | Automated release | Fresh ERC/DRC, geometry/parity, CAM, BOM/datasheet, original ROM/DOS builds, browser, PDF and kit checks in one runner. GitHub Actions uses Windows for original tools and Ubuntu/KiCad 9 for checks and three configuration artifacts. Hardware revision remains 005. |
 | Manufacturing and renders | Regenerated both DW/NS archives: **426 PTH + 2 NPTH**; original 420 holes retained; two new 1.02 mm JP4 holes added. Included **B.Paste** as well as U7-specific F.Paste; mask DNP apertures for the selected assembly. Regenerated all six native KiCad renders. The main perspective/top/bottom views now show JP4/R104 fitted with SW1 omitted; the switch remains a separate alternative image. The bare-board view shows both footprints. |
 | Verification | **DRC 0, ERC 0, unconnected 0, schematic parity 0**. All **366** current schematic/PCB pin groups match. Independent CAM parsing checks outline, finger setbacks/windows, added holes and all eight TP mask openings. Browser tests cover offline use, backup/restore, exports, selection and mobile layout. |
+
+### Tools 1.3.0 — 2026-12-13
+
+Seven additions that can be implemented and checked without a physical card.
+PCB/schematic, component values, manufacturing geometry and the original BIOS
+images remain unchanged; hardware revision stays **005**.
+
+| Addition | Implementation, evidence and limits |
+| --- | --- |
+| Original BIOS in 86Box | Pinned **86Box 6.0 build 9001**, FreeDOS 1.4 and AMI SiS471 / i486DX2-66 configuration. Both **GD5430 VLB and GD5434 VLB**, with 2 MiB VRAM, boot the unmodified rebuilt VLB image. INFO, AUTO, DEEP, MODES and MODETEST return zero on both models. Scripts, exact DOS logs, configuration and dependency/source hashes are in [emulator/](emulator/README.md). The Windows CI job repeats both runs. |
+| Datasheet electrical audit | **16 calculations**, source PDF pages/test conditions, resistor tolerance/TCR and active net endpoints for DIP, PLCC and Flash. Covers Flash bank levels, LED/current limits, ROM fanout and local access times, LS38 pull-ups, GPU/DRAM levels, oscillator load and VDD drop. [JSON and explanation](engineering/README.md#electrical-audit) explicitly distinguish PASS, CONDITIONAL, OPEN and REVIEW_REQUIRED. Full timing, signal integrity and power/thermal qualification remain open. |
+| Linked schematic and PCB | Native KiCad schematic SVG with **149 symbol units and 366 nets**. Component and pin/net selection propagates in both directions to the existing board map, including back-side/DNP endpoints. Search, pan/zoom and deep links; all data is embedded for offline use. |
+| Complete browser ZIP generator | Builds the same configuration payload as Python, including ROM, BOM, matching DW/NS Gerber, DNP-filtered stencil, documents, tools and an untested passport. A SHA-256-pinned downloadable library provides **192 stencil recipes**, including GPU-dependent RAS0/RAS1 straps. Custom ROMs remain local. Browser/Python tests compare payload bytes and JSON contents; ZIP compression/JSON whitespace can differ. |
+| Browser ROM workbench | Checks 32/64 KiB images, signatures, declared size, checksums and SHA-256; identifies the included PCI/VLB images. Compares every byte, exports changed ranges, extracts banks and packs a two-bank Flash image. Whole-device readback catches errors in either bank. Structural validity is not hardware compatibility. |
+| Troubleshooting wizard | Four paths: no POST/video, stripes/noise, VRAM errors and BIOS-bank failure. Steps link to actual components/nets and record observations. Export adds notes to a new or existing passport while preserving check statuses/evidence; it never sets PASS. Without physical measurements the steps remain NOT_RUN. |
+| Visual revision comparison | Reads two Git commits without checking them out or executing historical scripts. Compares footprints/values/pads/nets, holes, tracks/vias, silk, zones and BOM. Four native layer overlays and machine-readable differences. The included **004 → 005** comparison verifies all **11 Gerber/drill layers** against a fresh export of the selected source, ignoring metadata only. |
+
+The Cirrus bench exposed a real diagnostic bug: **DIAG543X 1.2** treated mode
+101h's 8-bit, 4 KiB bank selector as if it could address all 2 MiB. The upper
+megabyte aliased the lower one. **DIAG543X 1.3** verifies each bank via VBE 4F05h
+readback and switches to mode **107h** (16 KiB granularity) when 101h cannot
+represent the final bank. Both emulated cards now pass AUTO/DEEP over all 2 MiB.
+New injected-wrap and fallback regressions accompany the original TASM/LINK build;
+the BIOS bytes are unchanged. Physical Cirrus operation remains untested.
+
+The electrical audit found no guaranteed HIGH margin for R33=10k and the
+R31/R35=12k MID branches under conservative LS38 leakage limits; the latter also
+depend on the external monitor. Generic GPU VOH equals DRAM VIH (zero computed
+HIGH noise margin), and R50||R51 drops VDD below VCC under load. These are
+documented design-review items, not observed board failures or silently approved
+component substitutions. No new PCB revision or render is claimed for this tools update.
+
+Reproduction and limits: [engineering tools](engineering/README.md),
+[86Box bench](emulator/README.md), [diagnostic changes](diagnostics/README.md),
+[release pipeline](release/README.md). The site, printable guide, kits and
+prerelease **v005-tools-1.3.0** carry these limits forward.
 
 ### Tools 1.2.0 — 2026-12-13
 
@@ -605,6 +653,9 @@ python release/verify_bundle.py release/generated/my-kit.zip
 ```
 
 Or export configuration JSON from the map and pass `--config configuration.json`.
+The [browser kit generator](https://adsdevdoo.github.io/543xVL/kit.html) creates
+the complete ZIP without installing Python. For offline use, save its HTML and
+the matching `kit-library.zip`; select that library in the page.
 The [release instructions](release/README.md) describe custom ROM banks, archive
 contents and the full local/CI validation pipeline. Kits use the rebuilt VLB
 BIOS by default; Flash is always programmed off-board.

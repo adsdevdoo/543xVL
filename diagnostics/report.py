@@ -1,4 +1,4 @@
-"""Convert redirected DIAG543X 1.1/1.2 output, including bounded error samples."""
+"""Convert redirected DIAG543X 1.1/1.2/1.3 output, including bounded error samples."""
 import argparse
 import csv
 import io

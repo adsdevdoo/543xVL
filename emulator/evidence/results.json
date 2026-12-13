@@ -1,0 +1,163 @@
+{
+  "format": "543xvl-emulator-1",
+  "emulator": "86Box 6.0 build 9001",
+  "system": "AMI SiS471, i486DX2/66, 16 MiB RAM; FreeDOS 1.4",
+  "physical_hardware_tested": false,
+  "dependencies": {
+    "86box.zip": {
+      "url": "https://github.com/86Box/86Box/releases/download/v6.0/86Box-Windows-64-b9001.zip",
+      "sha256": "b86722ed547089f095e8875805411f83c76aafd7d318f67286a5a69aecdd7644"
+    },
+    "freedos.zip": {
+      "url": "https://download.freedos.org/1.4/FD14-FloppyEdition.zip",
+      "sha256": "45b1fa7c52dd996c3bfa5e352ffcd410781b952a6ad629f15a4c9ec4bbaefc5a"
+    },
+    "SIS471BE.AMI": {
+      "url": "https://raw.githubusercontent.com/86Box/roms/v6.0/machines/ami471/SIS471BE.AMI",
+      "sha256": "5cc2345324431e77c995dfb00516108483d6616cf53847fc8daa978f8590fe28"
+    }
+  },
+  "source_sha256": {
+    "rom/rebuilt/alpine-1.10b-vlb.bin": "8300ac5eae62695da4db9262a7bb21bf2377ef0cdc426357575ce5e93b1cf9d4",
+    "diagnostics/bin/DIAG543X.COM": "99be35b085e65bc77fcd52f299eff1940e1527b6adcb7dc2dc57c624827a82a3",
+    "diagnostics/DIAG543X.ASM": "76e268645f6afd047591ccf112081f2e4202863c132b4c267ff73cffe9b3aba7",
+    "emulator/run.py": "fe65fba8d7acf83c3691bd113e5fa18c0a53824003c5401ca54404e4f38fe4e3",
+    "emulator/fat12.py": "2223e55aef9a14486fccdb79201c0acc5b5289195f0032b8793d2a4a11ea140b",
+    "emulator/dependencies.json": "e087e102656a331b8926531b65e6bd0a6d6d6cf32fd03e825a4fa958d319fa50"
+  },
+  "runs": [
+    {
+      "card": "GD5434 VLB",
+      "vram_mib": 2,
+      "status": "PASS",
+      "boot_complete": true,
+      "initial_floppy_sha256": "710c8afe0d080927b7f45487755d91cd37cc21191b6f1fc97d41dc798d31183f",
+      "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
+      "configuration_sha256": "6957e04de4445e83074b73d309fc47ffea5cf948240a378a13ddc234c2265f29",
+      "commands": {
+        "INFO": {
+          "sha256": "cbdced8d88b1edcb33859ad316ec1297b063a3074b5602af32f7ba1d5cb53f71",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 1,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.055
+          }
+        },
+        "AUTO": {
+          "sha256": "7e9bd8aff961ff025f596bd0a69bf77a681b1c29a0820cc4d558506a320d699a",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 317,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 17.411
+          }
+        },
+        "DEEP": {
+          "sha256": "ab5a64aa7f57d4c7f58d5728c736954354ac069f40c0ef99915c661ecffd33da",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 2147,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 117.925
+          }
+        },
+        "MODES": {
+          "sha256": "187874e8a347f3a97528154b55df546ce4307c109c32d40fb086d1fddc5ebdbf",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 3,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.165
+          }
+        },
+        "MODETEST": {
+          "sha256": "6bb2cd54687536284a0fa1a7324fe826c9bfc32358bdb7115972362ffecf1365",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 265,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 14.555
+          }
+        }
+      }
+    },
+    {
+      "card": "GD5430 VLB",
+      "vram_mib": 2,
+      "status": "PASS",
+      "boot_complete": true,
+      "initial_floppy_sha256": "710c8afe0d080927b7f45487755d91cd37cc21191b6f1fc97d41dc798d31183f",
+      "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
+      "configuration_sha256": "d70b90f8d2c8d67fa50b91e806216d0d01c4c49dcbc2d3a7bb889f1da2a7a180",
+      "commands": {
+        "INFO": {
+          "sha256": "84534bb4ceb2ae0ac4f193052ac40d2e228e0bf99c71dec0f9539194735866d8",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 1,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.055
+          }
+        },
+        "AUTO": {
+          "sha256": "af8b32d87a0d59003dd04148d53a42503747065ac10e7b06050f757608bc5d44",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 319,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 17.521
+          }
+        },
+        "DEEP": {
+          "sha256": "e0550fcab4eee78dc809e118fe25a9c214a34a179f3ef4849e6b830bf7d5a388",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 2148,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 117.98
+          }
+        },
+        "MODES": {
+          "sha256": "22c7f40fd88b1bf32fe48350bc3c20b3c46849efdea8ac1357b83e12731c3a11",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 2,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.11
+          }
+        },
+        "MODETEST": {
+          "sha256": "f364c24cf1e5f9b5ef020e81602ba6e184caf08727f08bed16b24abf7aad129f",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 258,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 14.171
+          }
+        }
+      }
+    }
+  ],
+  "status": "PASS"
+}

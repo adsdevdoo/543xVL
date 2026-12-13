@@ -24,6 +24,16 @@ def json_bytes(data):
     return (json.dumps(data, indent=2, ensure_ascii=False)+'\n').encode('utf8')
 
 
+def render_start(result, image):
+    c=result['configuration']
+    selector=('JP4: closed=bank 0, open=bank 1' if c['bank_select']=='jumper' else 'SW1: contacts 1-2=bank 0, 2-3=bank 1') if c['dual_bios'] else 'No bank selector; Flash defaults to upper bank 1'
+    values=dict(gpu_mpn=c['gpu_mpn'],rom=c['rom'],u7=c['u7'].upper(),boards=c['boards'],gerber=result['gerber'],
+                r103='10 kohm' if c['rom']=='flash' else '0 ohm',selector=selector,r104='1 kohm fitted' if c['dual_bios'] else 'omitted',
+                image_bytes=len(image),rom_sha256=sha256(image).hexdigest())
+    text=(ROOT/'release/start-here.md').read_text(encoding='utf8')
+    return re.sub(r'\{\{([a-z0-9_]+)\}\}',lambda m:str(values[m.group(1)]),text)
+
+
 def verify_inputs():
     if (ROOT/'testing/passport.html').read_text(encoding='utf8')!=compile_editor():
         raise ValueError('Rebuild passport.html after editing its sources')
@@ -92,6 +102,8 @@ def build(options, output, bank0=None, bank1=None):
     add('diagnostics/report.py', ROOT/'diagnostics/report.py')
     add('diagnostics/README.md', ROOT/'diagnostics/README.md')
     add('rom/FLASH.md', ROOT/'rom/FLASH.md')
+    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md']:
+        add('engineering/'+name,ROOT/'engineering'/name)
     add('LICENSE',ROOT/'LICENSE')
     for name in ['testing/passport.py','assembly/generate.py','assembly/variants.json']:
         add(name,ROOT/name)
@@ -117,27 +129,7 @@ def build(options, output, bank0=None, bank1=None):
     html = html[:match.start(2)] + payload + html[match.end(2):]
     html = html.replace('https://github.com/adsdevdoo/543xVL/blob/main/datasheets/', 'datasheets/')
     files['assembly.html'] = html.encode('utf8')
-    selector = ('JP4: closed=bank 0, open=bank 1' if c['bank_select']=='jumper' else 'SW1: contacts 1-2=bank 0, 2-3=bank 1') if c['dual_bios'] else 'No bank selector; Flash defaults to upper bank 1'
-    files['START-HERE.md'] = (f'''# MK-543xVL-005 assembly kit
-
-Configuration: {c['gpu_mpn']}; ROM {c['rom']}; U7 {c['u7'].upper()}; {c['boards']} board(s).
-
-1. Extract this ZIP completely. Open assembly.html locally; it starts with this kit's configuration.
-2. Buy from purchase.csv, fit according to population.csv. Configuration changes in the map do not update this ZIP: generate a new kit.
-3. Order manufacturing/{result['gerber']}; confirm the documented JLCPCB hole tolerances. For the stencil use manufacturing/stencil/; its paste files exclude DNP apertures.
-4. Read documents/assembly-guide-005.pdf. Set R103 to {'10 kohm' if c['rom']=='flash' else '0 ohm'}.
-5. Bank selection: {selector}. R104 {'1 kohm fitted' if c['dual_bios'] else 'omitted'}. Change the selector only with power off.
-6. Program rom/program.bin ({len(image)} bytes) off-board using the exact device profile. Read back and compare every byte.
-7. Set JP1/JP2/JP3 for the actual motherboard/software using the PCB diagram and guide; their settings are not inferred by the generator.
-8. Open passport.html, fill identity/measurements, import DOS logs and save the resulting self-contained passport JSON. The printed worksheet and CLI helper remain available.
-9. Use mechanical/viewer.html and its actual-size template for connector/bracket inspection; actual chassis fit remains pending.
-
-ROM SHA-256: {sha256(image).hexdigest()}
-This is a prototype kit, not a hardware qualification or turnkey PCBA order. Custom ROMs receive structural checks only.
-All archived component PDFs are included so DNP datasheet links also work offline. The GitHub instruction link needs a network connection.
-The printed guide/drawings show all alternatives; the configuration-specific population.csv is authoritative for what to fit.
-MANIFEST.json and SHA256SUMS cover every payload file. Use release/verify_bundle.py from the repository to verify this ZIP.
-''').encode('utf8')
+    files['START-HERE.md'] = render_start(result, image).encode('utf8')
     for name,source in doc_sources.items():
         def link(match):
             target=match.group(1)

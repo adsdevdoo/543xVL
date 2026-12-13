@@ -66,6 +66,11 @@ def main():
         run('map',[kp,ROOT/'assembly/build_map.py'])
         run('browser',['node',ROOT/'assembly/test_browser.cjs'])
         run('passport-web',[py,ROOT/'testing/build_web.py'])
+        run('schematic',[py,ROOT/'engineering/export_schematic.py','--cli',cli])
+        run('electrical',[py,ROOT/'engineering/electrical.py'])
+        run('cirrus-evidence',[py,ROOT/'emulator/run.py','--verify'])
+        run('engineering-web',[py,ROOT/'engineering/build_web.py'])
+        run('revision-diff',[py,ROOT/'engineering/revision_diff.py','--cli',cli,'--kicad-python',kp])
         run('mechanical-audit',[py,ROOT/'mechanical/check.py'])
         os.environ['PYTHON']=py
         run('workbench-browser',['node',ROOT/'testing/test_web.cjs'])
@@ -79,12 +84,15 @@ def main():
             run('verify-'+archive.stem,[py,ROOT/'release/verify_bundle.py',archive])
         os.environ['PYTHON']=py
         run('kit-browser',['node',ROOT/'release/test_bundle_browser.cjs',*sorted(output.glob('543xVL-005-*.zip'))])
+        run('browser-kit-library',[py,ROOT/'release/build_browser_library.py'])
+        run('engineering-browser',['node',ROOT/'engineering/test_browser.cjs'])
         run('website',[py,ROOT/'web/build_site.py','--output',output/'site'])
         run('site-browser',['node',ROOT/'web/test_site.cjs',output/'site'])
         for name in ['release-005.json','drc.json','erc.json','manufacturing-005.json']:
             shutil.copyfile(ROOT/'kicad/validation'/name,output/name)
         report['kits']={p.name:sha256(p.read_bytes()).hexdigest() for p in sorted(output.glob('543xVL-005-*.zip'))}
         report['status']='PASS'
+        report['electrical_qualification']='REVIEW_REQUIRED; see engineering/electrical.json'
     except Exception as e:
         report['status']='FAIL';report['error']=str(e)
         raise

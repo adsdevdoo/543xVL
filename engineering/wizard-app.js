@@ -1,0 +1,16 @@
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),template=JSON.parse($('passport-template').textContent),spec=JSON.parse($('spec').textContent);
+  let scenario=data.scenarios[0],index=0,observations={},passport=structuredClone(template);
+  function message(s,error=false){$('status').textContent=s;$('status').className='status'+(error?' error':'');}
+  function save(){const id=scenario.steps[index];observations[id]={answer:$('answer').value,note:$('note').value.trim()};}
+  function show(){const id=scenario.steps[index],s=data.steps[id],o=observations[id]||{answer:'NOT_RUN',note:''};$('step-title').textContent=(index+1)+' / '+scenario.steps.length+' · '+s.title;$('phase').textContent=s.phase;$('instruction').textContent=s.text;$('answer').value=o.answer;$('note').value=o.note;$('advice').textContent=o.answer==='DEVIATION'?s.abnormal:'Запишите только реально выполненные наблюдения.';$('probe').href='schematic.html#'+new URLSearchParams({ref:s.ref,...(s.net?{net:s.net}:{})});$('probe').textContent='Открыть '+s.ref+(s.net?' · '+s.net:'')+' на схеме и плате';$('previous').disabled=index===0;$('next').disabled=index===scenario.steps.length-1;$('next').textContent=o.answer==='DEVIATION'?'После устранения / для анализа →':'Следующий шаг →';}
+  for(const s of data.scenarios){const o=document.createElement('option');o.value=s.id;o.textContent=s.title;$('scenario').append(o);}
+  $('scenario').onchange=()=>{save();scenario=data.scenarios.find(s=>s.id===$('scenario').value);index=0;show();};
+  $('previous').onclick=()=>{save();index--;show();};$('next').onclick=()=>{save();index++;show();};$('answer').onchange=()=>{save();show();};
+  function download(name,value){const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
+  $('export-observations').onclick=()=>{save();download('troubleshooting-005.json',{format:'543xvl-observations-1',revision:'005',scenario:scenario.id,observations});};
+  $('import').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>60*1024*1024)throw Error('Паспорт больше 60 MiB');const p=JSON.parse(await f.text());await Passport.validate(p,template,spec);passport=p;message('Загружен паспорт '+(p.board_id||'без номера')+'. Существующие измерения и вложения сохраняются.');}catch(e){message(e.message,true);}finally{e.target.value='';}};
+  $('export-passport').onclick=async()=>{save();try{const p=structuredClone(passport);let count=0;for(const[id,o]of Object.entries(observations)){if(o.answer==='NOT_RUN'&&!o.note)continue;if(o.answer!=='NOT_RUN'&&!o.note)throw Error(data.steps[id].title+': добавьте фактическое наблюдение / измерение');const c=p.checks.find(c=>c.id===data.steps[id].check),line='[Мастер: '+data.steps[id].title+'; '+o.answer+'] '+o.note;if(!c.notes.includes(line))c.notes+=(c.notes?'\n':'')+line;count++;}if(count)p.qualification='IN_PROGRESS';await Passport.validate(p,template,spec);download('passport-with-observations.json',p);message('Заметки добавлены. Статусы проверок сохранены; PASS не выставляется мастером.');}catch(e){message(e.message,true);}};
+  show();
+})();

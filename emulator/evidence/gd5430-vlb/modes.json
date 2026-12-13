@@ -1,0 +1,169 @@
+{
+  "format": "diag543x-report-1",
+  "results": [],
+  "modes": [
+    {
+      "mode": 20,
+      "width": 132,
+      "height": 25,
+      "bpp": 4,
+      "attributes": 15,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 266,
+      "width": 132,
+      "height": 43,
+      "bpp": 4,
+      "attributes": 15,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 265,
+      "width": 132,
+      "height": 25,
+      "bpp": 4,
+      "attributes": 15,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 258,
+      "width": 800,
+      "height": 600,
+      "bpp": 4,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 259,
+      "width": 800,
+      "height": 600,
+      "bpp": 8,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 260,
+      "width": 1024,
+      "height": 768,
+      "bpp": 4,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 256,
+      "width": 640,
+      "height": 400,
+      "bpp": 8,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 257,
+      "width": 640,
+      "height": 480,
+      "bpp": 8,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 261,
+      "width": 1024,
+      "height": 768,
+      "bpp": 8,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 273,
+      "width": 640,
+      "height": 480,
+      "bpp": 16,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 276,
+      "width": 800,
+      "height": 600,
+      "bpp": 16,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 272,
+      "width": 640,
+      "height": 480,
+      "bpp": 15,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 275,
+      "width": 800,
+      "height": 600,
+      "bpp": 15,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 278,
+      "width": 1024,
+      "height": 768,
+      "bpp": 15,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 258,
+      "width": 800,
+      "height": 600,
+      "bpp": 4,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 262,
+      "width": 1280,
+      "height": 1024,
+      "bpp": 4,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 263,
+      "width": 1280,
+      "height": 1024,
+      "bpp": 8,
+      "attributes": 31,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 274,
+      "width": 640,
+      "height": 480,
+      "bpp": 24,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    },
+    {
+      "mode": 279,
+      "width": 1024,
+      "height": 768,
+      "bpp": 16,
+      "attributes": 27,
+      "status": "AVAILABLE"
+    }
+  ],
+  "summary": {
+    "completed_burn_cycles": 0,
+    "mismatching_words": 0,
+    "bios_ticks": 2,
+    "exit_code": 0,
+    "elapsed_seconds_approx": 0.11
+  },
+  "bank_errors": [],
+  "bit_errors": [],
+  "error_samples": [],
+  "hardware_identity": "Not recorded by the utility; attach the board test passport."
+}
