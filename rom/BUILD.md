@@ -8,6 +8,10 @@ No JWasm compatibility edits or binary patches are applied.
 The 32 KiB result matches `japan.BIN[0:32768]`. Appending 32 KiB of erased `FF`
 bytes also reproduces the complete 64 KiB `japan.BIN` dump exactly.
 
+This is the default **PCI** build. The same script also reproduces the original
+**VL/ISA** image using `--variant vlb`. See [VLB instructions and differences
+from PCI](VLB.md) for its binary, checks and source-level comparison.
+
 ## Run the verified build
 
 Requirements: **64-bit Windows** and native **Python 3.10+**. Tested with Python
@@ -97,8 +101,10 @@ Only the fresh build directory is mounted as DOS drive C. It contains:
 DOSBox. Python reads `japan.BIN` only after compilation, linking and checksumming
 have completed, for the final comparison.
 
-The configuration is `AVGA/54XX-046`, with `ADAPTER`, `ANALOG`, `NO_EMUL` and
-`PCI` defined. Each of the 28 modules is assembled from `C:\SRC`, for example:
+The PCI configuration is `AVGA/54XX-046`, with `ADAPTER`, `ANALOG`, `NO_EMUL` and
+`PCI` defined. The VLB configuration omits `/dPCI` entirely; `PCI=0` would still
+activate `IFDEF (PCI)` and is incorrect. Each of the 28 modules is assembled
+from `C:\SRC`, for example for PCI:
 
 ```text
 tasm /w0 /Zd /iAVGA /iAVGA\54XX-046 /dADAPTER /dANALOG /dNO_EMUL /dPCI VGAPOD,C:\OUT\VGAPOD
@@ -126,7 +132,8 @@ The archive's makefile names `link4` and passes `/w`. This verified recipe uses
 Microsoft LINK 3.65; its unsupported `/w` option is omitted. The original
 `COMMON` end segment works without modification. The generated MZ executable
 has zero relocations, and EXE2BIN produces 32,767 bytes. Cirrus CHKSUM appends
-the final byte `21`, yielding a 32,768-byte ROM with a zero checksum.
+the final byte `21` for PCI or `CA` for VL/ISA, yielding a 32,768-byte ROM
+with a zero checksum.
 
 TASM reports some "Instruction can be compacted with override" warnings, and
 LINK reports L4021 (no stack segment). These occur in the successful matching

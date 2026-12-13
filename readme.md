@@ -136,6 +136,13 @@ matches the first half of `japan.BIN` **byte for byte**. The
 **zero differing bytes**; see the [report](rom/rebuilt/comparison.json) and
 [original tool output](rom/rebuilt/build-original.log).
 
+The [32 KiB VLB ROM](rom/rebuilt/alpine-1.10b-vlb.bin) is also rebuilt with the
+same original tools. It matches the archive's **VL/ISA `VGA.BIN` byte for byte**.
+Build it with `py -3 rom/build_rom.py --variant vlb`; see the
+[VLB build instructions and PCI comparison](rom/VLB.md). This image already
+has the correct size and checksum for a 27C256; no trimming is necessary.
+It has not yet been tested on a physical 543xVL board.
+
 The first 32 KiB of this repository's `japan.BIN` match
 `AVGA/54XX-046/VGAPCI34.BIN` and `AVGA/54XX-046/VGA_PCI.BIN` in that archive
 **byte for byte** (SHA-256

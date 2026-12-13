@@ -1,0 +1,92 @@
+{
+  "configuration": "Alpine 1.10B, AVGA/54XX-046, ADAPTER ANALOG NO_EMUL (PCI undefined: VL/ISA)",
+  "source_archive_sha256": "a7981559f6f6d83e44257d45dd02f7170558f70c9cd86dc63ee5cfeb69e37ffd",
+  "source_files_verified": 88,
+  "source_modifications": [],
+  "modules_assembled": 28,
+  "tools": {
+    "TASM.EXE": {
+      "version": "Borland Turbo Assembler 4.1",
+      "url": "https://ftp.utcluj.ro/pub/users/cemil/asm/ALP4STUDents/Kit_Tasm/Kit_Tasm/TASM.EXE",
+      "sha256": "cafc42bbd1df39ab36e775be74ccb82c0a80da7d2a6dff4dcc2f16ba0e220f95"
+    },
+    "LINK.EXE": {
+      "version": "Microsoft Overlay Linker 3.65",
+      "url": "https://raw.githubusercontent.com/microsoft/MS-DOS/2d04cacc5322951f187bb17e017c12920ac8ebe2/v4.0/src/TOOLS/LINK.EXE",
+      "sha256": "124a3c800edc16b60f696d35a9dfec798b68b78fe2ca90c5988ea76bdeab1a8a"
+    },
+    "EXE2BIN.EXE": {
+      "version": "Microsoft MS-DOS 4.0 tool distribution",
+      "url": "https://raw.githubusercontent.com/microsoft/MS-DOS/2d04cacc5322951f187bb17e017c12920ac8ebe2/v4.0/src/TOOLS/EXE2BIN.EXE",
+      "sha256": "a66a3875d7f310d95312651f38d0b43246d3bacfa720f28c49445fcc10bbfa8f"
+    },
+    "CHKSUM.COM": {
+      "version": "Cirrus Logic Eagle VGA ROM Check Sum 1.30",
+      "url": "https://www.dosdays.co.uk/media/cirrus_logic/CL543X110B_Firmware.ZIP",
+      "archive_sha256": "a7981559f6f6d83e44257d45dd02f7170558f70c9cd86dc63ee5cfeb69e37ffd",
+      "member": "CLTOOLS/CHKSUM.COM",
+      "sha256": "9bfddf831db777948992474abc5a8b1773eeabb8574d371a7f04823f36abfaec"
+    },
+    "dosbox-x.exe": {
+      "version": "DOSBox-X 2026.12.01, Windows x64 Release",
+      "url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-vsbuild-win64-2026.12.01-portable.zip",
+      "archive_sha256": "631ec7d088e60695bedf567b02d586fc0d8217b6b144588a3992064200141ab6",
+      "member": "bin/x64/Release/dosbox-x.exe",
+      "sha256": "54348b10dad4286619b8e778ed670a46e3f77160fc3a27fb146ef485d09cbe4d",
+      "license_member": "COPYING"
+    }
+  },
+  "exe2bin_bytes": 32767,
+  "exe_relocations": 0,
+  "checksum_byte_appended_by_chksum": "0xCA",
+  "header": "55 AA 40",
+  "checksum_mod_256": 0,
+  "rom32_vs_japan_first_32k": {
+    "identical": false,
+    "different_bytes": 29417,
+    "rebuilt_bytes": 32768,
+    "reference_bytes": 32768,
+    "rebuilt_sha256": "8300ac5eae62695da4db9262a7bb21bf2377ef0cdc426357575ce5e93b1cf9d4",
+    "reference_sha256": "c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d",
+    "first_differing_offsets": [
+      "0x0004",
+      "0x0006",
+      "0x0007",
+      "0x0008",
+      "0x000C",
+      "0x000D",
+      "0x000E",
+      "0x000F",
+      "0x0010",
+      "0x0011",
+      "0x0012",
+      "0x0013",
+      "0x0018",
+      "0x0019",
+      "0x001C",
+      "0x0034",
+      "0x0043",
+      "0x0044",
+      "0x0045",
+      "0x0047",
+      "0x0048",
+      "0x0049",
+      "0x004A",
+      "0x004B",
+      "0x004C",
+      "0x004D",
+      "0x004E",
+      "0x004F",
+      "0x0050",
+      "0x0051",
+      "0x0052",
+      "0x0053"
+    ]
+  },
+  "upstream_reference": {
+    "member": "AVGA/54XX-046/VGA.BIN",
+    "sha256": "8300ac5eae62695da4db9262a7bb21bf2377ef0cdc426357575ce5e93b1cf9d4",
+    "rebuilt_sha256": "8300ac5eae62695da4db9262a7bb21bf2377ef0cdc426357575ce5e93b1cf9d4",
+    "hash_matches": true
+  }
+}

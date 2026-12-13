@@ -1,0 +1,331 @@
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   PROMVGA.ASM  to  C:\OUT\PROMVGA.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module PROMVGA
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  431k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAPOD.ASM  to  C:\OUT\VGAPOD.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Power On Diagnostics
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  405k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAA.ASM  to  C:\OUT\VGAA.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module A
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  416k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAB.ASM  to  C:\OUT\VGAB.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module B
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  388k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAC.ASM  to  C:\OUT\VGAC.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module C
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  428k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAD.ASM  to  C:\OUT\VGAD.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module D
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  423k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAE.ASM  to  C:\OUT\VGAE.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module E
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  420k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAF.ASM  to  C:\OUT\VGAF.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module F
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  422k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAG.ASM  to  C:\OUT\VGAG.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module G
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  407k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAH.ASM  to  C:\OUT\VGAH.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module H
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  406k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAI.ASM  to  C:\OUT\VGAI.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module I
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  419k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAUTIL.ASM  to  C:\OUT\VGAUTIL.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Utility Routines
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  404k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAJ.ASM  to  C:\OUT\VGAJ.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module J
+Assembling VGA Mode Table
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  396k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAK.ASM  to  C:\OUT\VGAK.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module K
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  410k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   VGAL.ASM  to  C:\OUT\VGAL.OBJ
+Assembling VGA BIOS Data Area
+Assembling VGA BIOS Module L
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  422k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\VCP.ASM  to  C:\OUT\VCP.OBJ
+Assembling VGA BIOS Data Area
+Assembling Standard VGA OEM Configuration Module
+*Warning* AVGA\VCP.ASM(343) Instruction can be compacted with override
+*Warning* AVGA\VCP.ASM(350) Instruction can be compacted with override
+Error messages:    None
+Warning messages:  2
+Passes:            1
+Remaining memory:  408k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\AVGA.ASM  to  C:\OUT\AVGA.OBJ
+Assembling VGA BIOS Data Area
+Assembling Standard VGA Chip Set Module
+*Warning* AVGA\AVGA.ASM(1354) Instruction can be compacted with override
+*Warning* AVGA\AVGA.ASM(1360) Instruction can be compacted with override
+*Warning* AVGA\AVGA.ASM(1363) Instruction can be compacted with override
+*Warning* AVGA\AVGA.ASM(1369) Instruction can be compacted with override
+*Warning* AVGA\AVGA.ASM(1374) Instruction can be compacted with override
+*Warning* AVGA\AVGA.ASM(1380) Instruction can be compacted with override
+*Warning* AVGA\AVGA.ASM(1431) Instruction can be compacted with override
+Error messages:    None
+Warning messages:  7
+Passes:            1
+Remaining memory:  383k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\OPTIONS.ASM  to  C:\OUT\OPTIONS.OBJ
+Assembling VGA BIOS Data Area
+Assembling OPTIONS
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  403k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\REGTBL.ASM  to  C:\OUT\REGTBL.OBJ
+Assembling VGA BIOS Data Area
+Assembling REGTBL
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  397k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\XALTSEL.ASM  to  C:\OUT\XALTSEL.OBJ
+Assembling VGA BIOS Data Area
+Assembling REGTBL
+*Warning* AVGA\XALTSEL.ASM(1125) Instruction can be compacted with override
+*Warning* AVGA\XALTSEL.ASM(1144) Instruction can be compacted with override
+Error messages:    None
+Warning messages:  2
+Passes:            1
+Remaining memory:  388k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\BIOSDATA.ASM  to  C:\OUT\BIOSDATA.OBJ
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  435k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\CLUTIL.ASM  to  C:\OUT\CLUTIL.OBJ
+Assembling VGA BIOS Data Area
+Assembling CLUTIL
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  390k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\FONT.ASM  to  C:\OUT\FONT.OBJ
+Assembling VGA BIOS Data Area
+Assembling FONT
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  415k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\OEM.ASM  to  C:\OUT\OEM.OBJ
+Assembling VGA BIOS Data Area
+Assembling OEM
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  415k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\EXT.ASM  to  C:\OUT\EXT.OBJ
+Assembling VGA BIOS Data Area
+Assembling Standard EXT Module
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  384k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\ANA_EXT.ASM  to  C:\OUT\ANA_EXT.OBJ
+Assembling VGA BIOS Data Area
+Assembling ana_ext
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  395k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\RW_STATE.ASM  to  C:\OUT\RW_STATE.OBJ
+Error messages:    None
+Warning messages:  None
+Passes:            1
+Remaining memory:  410k
+
+Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
+
+Assembling file:   AVGA\CLVESA.ASM  to  C:\OUT\CLVESA.OBJ
+Assembling VGA BIOS Data Area
+Assembling CLVESA
+*Warning* AVGA\CLVESA.ASM(645) Instruction can be compacted with override
+Error messages:    None
+Warning messages:  1
+Passes:            1
+Remaining memory:  371k
+
+
+Microsoft (R) Overlay Linker  Version 3.65   
+Copyright (C) Microsoft Corp 1983-1988.  All rights reserved.
+
+Object Modules [.OBJ]: PROMVGA.OBJ +
+Object Modules [.OBJ]: VCP.OBJ +
+Object Modules [.OBJ]: AVGA.OBJ +
+Object Modules [.OBJ]: OPTIONS.OBJ +
+Object Modules [.OBJ]: REGTBL.OBJ +
+Object Modules [.OBJ]: XALTSEL.OBJ +
+Object Modules [.OBJ]: BIOSDATA.OBJ +
+Object Modules [.OBJ]: CLUTIL.OBJ +
+Object Modules [.OBJ]: FONT.OBJ +
+Object Modules [.OBJ]: OEM.OBJ +
+Object Modules [.OBJ]: EXT.OBJ +
+Object Modules [.OBJ]: ANA_EXT.OBJ +
+Object Modules [.OBJ]: RW_STATE.OBJ +
+Object Modules [.OBJ]: CLVESA.OBJ +
+Object Modules [.OBJ]: VGAPOD.OBJ +
+Object Modules [.OBJ]: VGAA.OBJ +
+Object Modules [.OBJ]: VGAB.OBJ +
+Object Modules [.OBJ]: VGAC.OBJ +
+Object Modules [.OBJ]: VGAD.OBJ +
+Object Modules [.OBJ]: VGAE.OBJ +
+Object Modules [.OBJ]: VGAF.OBJ +
+Object Modules [.OBJ]: VGAG.OBJ +
+Object Modules [.OBJ]: VGAH.OBJ +
+Object Modules [.OBJ]: VGAI.OBJ +
+Object Modules [.OBJ]: VGAUTIL.OBJ +
+Object Modules [.OBJ]: VGAJ.OBJ +
+Object Modules [.OBJ]: VGAK.OBJ +
+Object Modules [.OBJ]: VGAL.OBJ
+Run File [PROMVGA.EXE]: ROM.EXE
+List File [C:ROM.MAP]: ROM.MAP
+Libraries [.LIB]: ;
+LINK : warning L4021: no stack segment
+CHKSUM, Eagle VGA Video ROM BIOS Check Sum Program Version 1.30
+(C) Copyright Cirrus Logic Inc. 1988, 1989.  All rights reserved.
+
+Processing file ROM.BIN.
+Calculating single byte check sum for NORMAL ADAPTER.
+File check summed sucessfully.

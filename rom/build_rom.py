@@ -1,4 +1,4 @@
-"""Rebuild Alpine 1.10B with original DOS tools; require an exact japan.BIN match.
+"""Rebuild Alpine 1.10B PCI or VL/ISA ROM with the original DOS tools.
 
 Run with native Windows Python 3.10+. All downloads are hash-pinned and cached
 locally. The emulator sees only pristine sources and build tools, never a ROM
@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE_ARCHIVE_SHA256 = "a7981559f6f6d83e44257d45dd02f7170558f70c9cd86dc63ee5cfeb69e37ffd"
 IMAGE_SHA256 = "c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d"
 DUMP_SHA256 = "eb94c0429e842287503bb2af8ab92d3756b6a195e4a94e536418dbf379e76447"
+VLB_SHA256 = "8300ac5eae62695da4db9262a7bb21bf2377ef0cdc426357575ce5e93b1cf9d4"
 MSDOS_REV = "2d04cacc5322951f187bb17e017c12920ac8ebe2"
 TOOLS = {
     "TASM.EXE": {
@@ -92,12 +93,13 @@ def get_tool(name, cache, offline):
     return target
 
 
-def batch_and_response():
+def batch_and_response(variant):
     lines = ["@echo off", "set PATH=C:\\TOOLS", "C:", "cd \\SRC"]
+    defines = "/dADAPTER /dANALOG /dNO_EMUL" + (" /dPCI" if variant == "pci" else "")
     for name in CORE + CHIP:
         source = name if name in CORE else "AVGA\\" + name
         lines.extend([
-            "tasm /w0 /Zd /iAVGA /iAVGA\\54XX-046 /dADAPTER /dANALOG /dNO_EMUL /dPCI "
+            f"tasm /w0 /Zd /iAVGA /iAVGA\\54XX-046 {defines} "
             f"{source},C:\\OUT\\{name} >> C:\\BUILD.LOG",
             "if errorlevel 1 goto failed",
         ])
@@ -137,7 +139,9 @@ def compare(image, reference):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "build")
+    parser.add_argument("--variant", choices=("pci", "vlb"), default="pci",
+                        help="pci reproduces japan.BIN; vlb builds the original VL/ISA configuration")
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--tools-dir", type=Path, default=ROOT / ".tools/original")
     parser.add_argument("--offline", action="store_true", help="Use only already cached, verified tools")
     args = parser.parse_args()
@@ -154,7 +158,8 @@ def main():
         sources[name] = data
     cache = args.tools_dir.resolve()
     executables = {name: get_tool(name, cache, args.offline) for name in TOOLS}
-    output = args.output_dir.resolve()
+    default_output = ROOT / "build" if args.variant == "pci" else ROOT / "build/vlb"
+    output = (args.output_dir or default_output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix="dos-", dir=output)).resolve()
     if stage.parent != output:
@@ -173,14 +178,14 @@ def main():
     for name, path in executables.items():
         if name != "dosbox-x.exe":
             shutil.copyfile(path, stage / "TOOLS" / name)
-    batch, response = batch_and_response()
+    batch, response = batch_and_response(args.variant)
     (stage / "BUILD.BAT").write_bytes(batch)
     (stage / "OUT/LINK.RSP").write_bytes(response)
     config = ("[sdl]\noutput=surface\n[dosbox]\nmemsize=16\n"
               "[cpu]\ncore=normal\ncycles=max\n[mixer]\nnosound=true\n"
               "[autoexec]\nmount c .\nc:\ncall BUILD.BAT\nexit\n")
     (stage / "dosbox.conf").write_text(config, encoding="ascii", newline="\n")
-    print("Assembling 28 pristine modules with TASM, then LINK / EXE2BIN / CHKSUM", flush=True)
+    print(f"Assembling {args.variant.upper()}: 28 pristine modules with TASM, then LINK / EXE2BIN / CHKSUM", flush=True)
     with (stage / "emulator.log").open("wb") as log:
         result = subprocess.run(
             [str(executables["dosbox-x.exe"]), "-silent", "-fastlaunch", "-defaultconf",
@@ -215,7 +220,8 @@ def main():
     comparison32 = compare(image, reference[:32768])
     comparison64 = compare(full_dump, reference)
     report = {
-        "configuration": "Alpine 1.10B, AVGA/54XX-046, ADAPTER ANALOG NO_EMUL PCI",
+        "configuration": "Alpine 1.10B, AVGA/54XX-046, ADAPTER ANALOG NO_EMUL" +
+                         (" PCI" if args.variant == "pci" else " (PCI undefined: VL/ISA)"),
         "source_archive_sha256": SOURCE_ARCHIVE_SHA256,
         "source_files_verified": len(sources),
         "source_modifications": [],
@@ -227,19 +233,35 @@ def main():
         "header": image[:3].hex(" ").upper(),
         "checksum_mod_256": sum(image) % 256,
         "rom32_vs_japan_first_32k": comparison32,
-        "dump64_vs_complete_japan": comparison64,
     }
+    if args.variant == "pci":
+        report["dump64_vs_complete_japan"] = comparison64
+    else:
+        report["upstream_reference"] = {
+            "member": "AVGA/54XX-046/VGA.BIN",
+            "sha256": VLB_SHA256,
+            "rebuilt_sha256": digest(image),
+            "hash_matches": digest(image) == VLB_SHA256,
+        }
     report_data = json.dumps(report, indent=2) + "\n"
     (stage / "comparison.json").write_text(report_data, encoding="utf-8", newline="\n")
-    if not comparison32["identical"] or not comparison64["identical"]:
+    if args.variant == "pci" and (not comparison32["identical"] or not comparison64["identical"]):
         raise ValueError(f"Rebuild differs from japan.BIN; see {stage / 'comparison.json'}")
-    (output / "alpine-1.10b-pci.bin").write_bytes(image)
-    (output / "japan-rebuilt.bin").write_bytes(full_dump)
-    (output / "comparison.json").write_text(report_data, encoding="utf-8", newline="\n")
-    shutil.copyfile(stage / "BUILD.LOG", output / "build-original.log")
+    if args.variant == "vlb" and digest(image) != VLB_SHA256:
+        raise ValueError(f"Rebuild differs from original VL/ISA VGA.BIN; see {stage / 'comparison.json'}")
+    (output / f"alpine-1.10b-{args.variant}.bin").write_bytes(image)
+    report_name = "comparison.json" if args.variant == "pci" else "vlb-comparison.json"
+    log_name = "build-original.log" if args.variant == "pci" else "build-vlb.log"
+    (output / report_name).write_text(report_data, encoding="utf-8", newline="\n")
+    shutil.copyfile(stage / "BUILD.LOG", output / log_name)
     print(f"32 KiB ROM: {digest(image)}")
-    print(f"64 KiB dump: {digest(full_dump)}")
-    print("PASS: both byte comparisons are identical (0 differing bytes)")
+    if args.variant == "pci":
+        (output / "japan-rebuilt.bin").write_bytes(full_dump)
+        print(f"64 KiB dump: {digest(full_dump)}")
+        print("PASS: both byte comparisons are identical (0 differing bytes)")
+    else:
+        print("PASS: SHA-256 matches the original VL/ISA VGA.BIN")
+        print(f"VLB vs PCI japan.BIN first 32 KiB: {comparison32['different_bytes']} differing bytes")
     print(f"Results: {output}")
     print(f"Pristine sources, commands, objects, map and logs: {stage}")
 
