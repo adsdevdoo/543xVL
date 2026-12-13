@@ -1,0 +1,11 @@
+{
+  "P1": "/P1",
+  "P3": "/P3",
+  "Net-(U1-VSS6)": "/GNDA",
+  "/SA30": "unconnected-(J0B1-A30-PadA21)",
+  "/SA28": "unconnected-(J0B1-A28-PadA22)",
+  "/SA29": "unconnected-(J0B1-A29-PadB23)",
+  "/SA27": "unconnected-(J0B1-A27-PadB24)",
+  "/A16_ISA": "unconnected-(J0A1-BA16-Pad46)",
+  "/A15_ISA": "unconnected-(J0A1-BA15-Pad47)"
+}

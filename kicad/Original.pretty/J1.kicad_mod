@@ -7,7 +7,7 @@
 	(descr "15-pin D-Sub connector, horizontal/angled (90 deg), THT-mount, female, pitch 2.29x1.98mm, pin-PCB-offset 8.35mm, distance of mounting holes 25mm, distance of mounting holes to PCB edge 10.889999999999999mm, see https://disti-assets.s3.amazonaws.com/tonar/files/datasheets/16730.pdf")
 	(tags "15-pin D-Sub connector horizontal angled 90deg THT female pitch 2.29x1.98mm pin-PCB-offset 8.35mm mounting-holes-distance 25mm mounting-hole-offset 25mm")
 	(property "Reference" "J1"
-		(at 0.076 -3.533 90)
+		(at -1.089 -8.898 90)
 		(layer "F.SilkS")
 		(uuid "a63a37c1-cd6e-4cef-bf02-af7633b2860b")
 		(effects
@@ -54,26 +54,6 @@
 	)
 	(attr through_hole)
 	(fp_line
-		(start -19.8 -1.64)
-		(end 11.17 -1.64)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "549196c3-13ca-40e7-8650-c2fc1b95a07e")
-	)
-	(fp_line
-		(start -19.8 12.25)
-		(end -19.8 -1.64)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9c58057f-9905-43db-b43e-c4aaf4301ed3")
-	)
-	(fp_line
 		(start -0.25 -2.534338)
 		(end 0.25 -2.534338)
 		(stroke
@@ -102,16 +82,6 @@
 		)
 		(layer "F.SilkS")
 		(uuid "7d4f06e8-3038-4d20-ad6a-a1554bad6db5")
-	)
-	(fp_line
-		(start 11.17 -1.64)
-		(end 11.17 12.25)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "1b024f97-32e2-454b-a1d2-3073799eddda")
 	)
 	(fp_line
 		(start -20.25 -2.1)
@@ -152,6 +122,26 @@
 		)
 		(layer "F.CrtYd")
 		(uuid "5276d404-237c-4847-b1c4-9dae9be4d871")
+	)
+	(fp_line
+		(start -19.8 -1.64)
+		(end 11.17 -1.64)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "549196c3-13ca-40e7-8650-c2fc1b95a07e")
+	)
+	(fp_line
+		(start -19.8 12.25)
+		(end -19.8 -1.64)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9c58057f-9905-43db-b43e-c4aaf4301ed3")
 	)
 	(fp_line
 		(start -19.74 -1.58)
@@ -383,6 +373,16 @@
 		(layer "F.Fab")
 		(uuid "e9be7dd0-6c92-4345-b170-606fa4f72568")
 	)
+	(fp_line
+		(start 11.17 -1.64)
+		(end 11.17 12.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1b024f97-32e2-454b-a1d2-3073799eddda")
+	)
 	(fp_arc
 		(start -18.415 1.42)
 		(mid -16.815 -0.18)
@@ -521,6 +521,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(zone_connect 2)
 		(uuid "f831845d-992c-47e5-90d1-6ff8539b020b")
 	)
 	(pad "11" thru_hole circle

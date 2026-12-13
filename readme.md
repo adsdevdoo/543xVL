@@ -1,42 +1,178 @@
 
 
-![543xVL revision 001 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
+![543xVL revision 002 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
+
+![543xVL revision 002 — top view](kicad/renders/543xVL-top.png)
+
+![543xVL revision 002 — bottom view](kicad/renders/543xVL-bottom.png)
 
 [KiCad 9 project and verification](kicad/README.md) ·
 [Top view](kicad/renders/543xVL-top.png) ·
 [Bottom view](kicad/renders/543xVL-bottom.png)
 
 
-# Project  Cirrus Logic Alpine video card
+# 543xVL — Cirrus Logic Alpine VLB graphics card
 
-History: i feel like doing make a underdog-videocard.
+A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
+with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
+information and reproducible builds of the original Alpine BIOS sources.
+
+The photographs below show the original author's hardware, not revision 002.
 
 ![543xVL component side](photo/543xVL_1.jpg)
 ![543xVL solder side](photo/543xVL_2.jpg)
-![grafik](https://github.com/user-attachments/assets/5fa25b01-7b75-47cd-9980-3ad1fd9e3056)
 
 
-# PCB Revision History  
-- 543xVL-000 initial draft
-- 543xVL-001 few minor bug fixing (wrong config strap and modified RAS0/1 selector)
+# PCB Revision History
 
-# Features
-- Cirrus Logic Alpine (CL-GD5430/5434/5440) video chipset 
-- one of very modern video card for VESA local bus platform
-- 2 MB DRAM
-- 135 MHz integrated RAMDAC (5434)
-- rock solid  50 MHz bus-clock with zero wait-state (confirmed since 05.12.2025 on Asus VL/I-486SVGO4x )
-- Win 3.1, Win9x, Win NT 3.51 & 4 driver available
-- cheap GD5430 PCI card as compoment donor.
-- cheap 2 layer platine layout 
-- very good VLB bus compatibly (Video card works fine on Alaris Leopard (486SLC2 Motherboard))
+## MK-543xVL-002 — 2026-12-13
 
+This fork's first revised PCB after the KiCad 9 migration. The board marking and
+both CAD title blocks now identify **002**. It includes the hardware, schematic,
+BOM, ROM and documentation work below. The original 001 archive is retained
+unchanged for comparison; manufacture 002 from the current KiCad project or the
+new 002 Gerber archives.
 
-  
-# Issues 
-- GD5430 is not fast, much slower than S3 Trio family.   
-- GD5434 isn't easy & cheap find
-- some Chip has noisy VGA output (stripe on TFT display)
+### PCB and assembly changes
+
+| Change | Details |
+| --- | --- |
+| U7 supports two package widths | Replaced the wide-only land pattern with shared lands for **SN74LS245DW/DWR (SOIC-20, 7.5 x 12.8 mm)** and **SN74LS245NSR (SOP-20, 5.3 x 12.6 mm)**. Both have 1.27 mm pitch and the same pin numbering. Each 0.60 mm-wide land extends from 2.70 to 5.675 mm from the package centre. Component centre, rotation and all 20 signal assignments are preserved. SSOP DB and TSSOP PW do not fit. |
+| U7 solder paste | The shared source footprint has no U7 paste apertures to avoid printing paste across the whole elongated land. The export script generates **separate DW and NS stencil variants**. Copper, solder mask, silk and drilling are the same for both packages. Hand soldering works with either package. |
+| QFP solder mask | Fixed 199 mask-bridge findings around U1. U1 now uses 0.04 mm mask expansion; minimum mask web is 0.10 mm. At 0.50 mm lead pitch and 0.30 mm pad width this leaves nominal **0.12 mm mask dams**. The fabricator must support these mask dimensions. Copper clearance rules were not relaxed. |
+| Copper zones | Refilled the four legacy zones in KiCad 9, removing 36 clearance findings caused by the old fill. Zone outlines and net assignments are preserved. J1 ground pad 10 now has a solid zone connection, fixing the single-spoke thermal revealed by the refill. |
+| Routing cleanup | The initial report contained **31 dangling-track and 12 dangling-via findings**. Removing their connected redundant tails required deleting **68 objects in total: 56 track segments and 12 vias**, including unassigned copper remnants and zero-length segments. Cleanup was checked after every pass: no pad-to-pad connection was lost. The PCB now has 3,857 track/via objects. The exact [removal ledger](kicad/validation/removed-routing-002.json) is retained. |
+| Silkscreen cleanup | Moved 13 edge-clipped and two mask-clipped outline segments to F.Fab. Enlarged both RAS selector labels from 0.5 to 0.8 mm and repositioned them clear of the pads. Mirrored the existing back-side copper layer-number text. |
+| IC type labels | Added visible type labels for **all 14 IC footprints**: U1 CL-GD5434; U2-U5 KM416C256; U7 74LS245; U8 27C256 DIP; U8A1 27C256 PLCC; U9 LM334M; U10 74LS38; U11 93C46A; U12/U13 TPD4E1U06; U14 74F260. U11 remains optional; U8/U8A1 remain mutually exclusive. |
+| Label placement | Moved U3 and U9-U14 type labels below their packages, making the four DRAM labels consistent. Moved the J1 reference away from the connector body. Retained both ROM type labels because both alternative footprints are on the same PCB. |
+| Electrolytic capacitor labels | Added capacity and rated-voltage labels for all seven electrolytics, matching the selected BOM parts: **C1/C3/C7 10uF 16V**, **C4 33uF 25V**, **C90/C91/C92 47uF 16V**. Original reference and polarity markings are retained. These are capacitor ratings, not the voltage of the connected rail. |
+| D1 identification | Added **FDLL457A** beside D1 while retaining its reference and polarity marking. |
+| IC orientation markings | Added clear pin-1 dots and numerals beside all 14 IC footprints, including the alternative ROM footprint, and checked their positions against the actual pad numbering. |
+| Alternative ROM courtyard | Added one explicitly scoped rule allowing only the U8/U8A1 courtyards to overlap. This models the existing choice of **one** DIP or PLCC ROM. It does not disable electrical clearance or other courtyard checks. |
+
+### Schematic and ERC corrections
+
+| Finding in the converted 001 schematic | Correction |
+| --- | --- |
+| 216 bus-membership warnings | Defined unprefixed MEMORY, VLB, ISA and FEATURE bus aliases with their complete member names. Existing signal connections are preserved. |
+| 16 unconnected and 16 undriven DRAM NC pins | Corrected U2-U5 pins 11, 12, 15 and 30 to no-connect type. Also corrected DRAM DQ pins to bidirectional and VCC/VSS pins to power-input types using the Samsung pinout. The project library and embedded symbols agree. |
+| Five other unconnected pins | Marked unused U14 pin 6, RN1 pin 8 and ISA connector pins 11/13/14 explicitly NC. No functional signal was disconnected. |
+| Seven undriven power nets | Added supply declarations for the external 5 V/GND rails and the downstream passive-filter/net-tie rails. VLB connector supply contacts are passive contacts, rather than bidirectional logic pins. |
+| GND/GNDA name conflict | Replaced the old GNDA power symbols on the already-common ground with GND and named the separate NT1 pin-2/U1 pin-104 net `/GNDA`. This clarifies the original circuit without splitting or merging any physical pin group. |
+| Seven dangling-end and two dangling-wire warnings | Removed five unused short wire segments; the warning counts overlapped on two isolated segments. |
+| Six dangling address labels | Removed unused stubs on SA27-SA30 and ISA A15/A16 contacts and marked those contacts NC. Each was already a single-contact net. |
+| Two local/global label conflicts | Made P1 and P3 local labels consistently on this single-sheet schematic. |
+| One unattached no-connect marker | Removed the marker that was not attached to a pin. |
+
+Nine resulting net-name changes were synchronized with the PCB and netclass
+patterns by **identical `(reference, pin)` sets**, not by similar names. The
+[002 name mapping](kicad/validation/net-renames-002.json) records them.
+
+### KiCad 9 migration, models and renders
+
+- Converted the archived KiCad 5.1.5 schematic, board and symbol cache to native
+  KiCad 9, with project-local symbol and footprint libraries. The initial
+  migration preserved all routed geometry before the 002 edits above.
+- Preserved 129 physical component values and 362 electrical pin groups.
+  Synchronized 106 automatically generated net names during migration, corrected
+  symbol paths, assigned unique hidden IDs to the two board-only logos and
+  aligned the edge-connector/net-tie BOM flags.
+- Updated 3D model paths, aligned the VGA connector model, added local SOJ-40
+  memory and PLCC-32 models, and selected a GD5434/RAS1/DIP-ROM render population.
+  Simplified local models illustrate placement; they are not qualified package
+  drawings. The oscillator BOM specifies the required 5 V part.
+- Regenerated **all three** KiCad raytraced views after the 002 edits and embedded
+  the perspective, top and bottom images directly in this README.
+
+### BOM, documentation and ROM work included in this fork
+
+- Reconciled resistor values and packages against both schematic and PCB:
+  R23 100 ohm; R29 15 ohm; R16-R18/R30/R34 1 kohm;
+  R19/R26/R27/R33/R41 10 kohm; R31/R35 12 kohm; R52 0 ohm.
+  Corrected their manufacturer order codes.
+- Corrected C4 to a 33 uF 5 x 5.8 mm can and C90-C92 to 47 uF cans of the same
+  size, D1 to the MiniMELF FDLL457A, U7 to the specified LS family, and X1 to a
+  5 V ASL oscillator. Clarified F1 hold/trip ratings, configuration straps,
+  optional Microwire EEPROM and mutually exclusive ROM packages. Removed the
+  unsupported PLCC socket purchase row. The 002 BOM adds the U7 NS alternative
+  in the same purchase row; choose one device.
+- Corrected U11's purchase code from **93C46AXT-I/SN** to
+  **93C46AT-I/SN**. The X variant has rotated pin assignments and does not match
+  this PCB. The required standard pinout is CS=1, CLK=2, DI=3, DO=4, GND=5,
+  NC=6/7 and VCC=8. No schematic or copper change is needed.
+- Archived component datasheets and mechanical drawings in
+  [datasheets/](datasheets/README.md), with a complete BOM-to-document index,
+  source URLs and SHA-256 checksums. Distinguished generic header examples from
+  specified purchase parts. Confirmed that C1/C3/C7's EEEHP1C100R parts are
+  **bipolar**, despite the original polarized CAD symbol.
+- Fixed download links that were incorrectly rendered as images. Added chipset
+  compatibility notes distinguishing the project's GD5430/5434/5440 options from
+  unqualified substitutes.
+- Reviewed the complete README against the current CAD, BOM and ROM files.
+  Replaced vague price/performance claims with factual descriptions, identified
+  historical motherboard reports as upstream results, clarified driver status,
+  documented optional J2, and removed an inaccessible external image embed.
+- Added the original Cirrus/Quadtel Alpine BIOS 1.10B assembly sources with their
+  copyright notices and provenance, plus repeatable Windows build instructions.
+- Rebuilt the PCI ROM using original **TASM 4.1 / Microsoft LINK 3.65 / EXE2BIN /
+  Cirrus CHKSUM 1.30**. The 32 KiB image matches the first half of `japan.BIN`,
+  and the padded 64 KiB dump matches all of `japan.BIN`, with zero differing bytes.
+- Rebuilt the **VLB/ISA** variant with the same tools; it matches the archived
+  `VGA.BIN` byte for byte. Documented the source switches and byte-level
+  differences from the PCI variant in [rom/VLB.md](rom/VLB.md).
+- Added 27C256 preparation, header/checksum verification, correct handling of
+  the two 64 KiB donor dumps, programming offsets and read-back comparison.
+  ROM reproduction is a software verification result, not a hardware test.
+
+### Verification status
+
+| Check | Converted 001 | Revision 002 |
+| --- | ---: | ---: |
+| DRC findings | 297 (236 errors, 61 warnings) | **0** with the one documented alternative-ROM courtyard rule |
+| ERC findings | 279 (52 errors, 227 warnings) | **0** |
+| Unconnected PCB items | 0 | **0** |
+| PCB/schematic parity findings | 0 | **0** |
+| Electrical pin groups matching the original board | 362 | **362** |
+| Original component values preserved | 129 | **129** |
+
+The [validation reports and repeatable checks](kicad/README.md#verification)
+record both the migration baseline and the reviewed 002 geometry changes.
+**Revision 002 and the rebuilt VLB ROM have not been tested on a physical card.**
+The upstream 50 MHz and motherboard reports below describe earlier hardware.
+
+## 543xVL-001 — upstream revision
+
+Corrected a configuration strap and modified the RAS0/RAS1 selector. This is the
+revision supplied in the [original source/Gerber archive](gerber/543xVL-001.zip).
+The upstream history does not identify further changes in detail. It is the
+baseline used for our schematic, BOM and connectivity comparisons.
+
+## 543xVL-000 — upstream initial draft
+
+Initial board draft, as recorded by the original author. No more detailed
+change list is available in the supplied history.
+
+# Features and limitations
+
+- VESA Local Bus interface and a two-layer PCB.
+- CL-GD5430, CL-GD5434 or CL-GD5440, as specified by the upstream design;
+  see the compatibility and RAS-selector notes below.
+- **2 MiB DRAM** with four 256K x 16-bit memory chips.
+- Integrated VGA RAMDAC. The GD5434 data book specifies pixel clocks up to
+  135 MHz; supported display modes depend on the chip, memory and driver.
+- Components may be sourced from suitable PCI donor cards. Check each donor's
+  part number, package, memory and supply requirements against the BOM.
+- Optional internal VGA Feature Connector J2; external VGA output is J1.
+
+The original author reports 50 MHz VLB operation with zero wait states on an
+ASUS 486 VLB motherboard (report dated 2025-12-05), and successful operation on
+an Alaris Leopard 486SLC2 system. These are historical reports for the original
+hardware, not a tested frequency or motherboard compatibility guarantee for 002.
+
+The upstream notes also report lower performance with GD5430 than with S3 Trio
+cards and occasional stripes/noise on TFT displays with some donor chips.
+This repository does not contain a controlled benchmark or a verified fix for
+that analogue-output issue. No physical tests of revision 002 have been run.
 
 
 # Assembly notes
@@ -44,7 +180,10 @@ History: i feel like doing make a underdog-videocard.
 - Use CL-GD5430, CL-GD5434 or CL-GD5440; see the chipset compatibility notes below before choosing a donor.
 - R1-R5, R100 and R101 are configuration straps. Fit R1-R4, R100 and R101; leave R5 unpopulated.
 - Fit only one RAS selector: RAS0 for GD5430/GD5440, or RAS1 for GD5434. Both are listed in the BOM to cover the chipset variants.
-- U11 is an optional 93C46A **Microwire (3-wire)** EEPROM, separate from the video BIOS EPROM.
+- U11 is an optional 93C46A **Microwire (3-wire)** EEPROM, separate from the video BIOS EPROM. Use **93C46AT-I/SN** with the standard SOIC-8 pinout. The **93C46AX** rotated-pinout variant does not fit electrically.
+- J2 is an optional 26-pin VGA Feature Connector carrying digital pixel data and timing/control signals for compatible video add-ons. It is not required for normal VGA output and may be left unpopulated. Add-on compatibility has not been tested; verify its pinout before connecting anything.
+- Electrolytic labels match the BOM ratings: C1/C3/C7 **10 uF, 16 V**; C4 **33 uF, 25 V**; C90/C91/C92 **47 uF, 16 V**. The specified EEEHP1C100R parts at C1/C3/C7 are **bipolar**. C4 and C90-C92 are polarized; follow their polarity marks. The original CAD symbols and pads retain their polarity markings.
+- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revision 002**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
 - Fit one BIOS EPROM: U8 (27C256, DIP-28, 15.24 mm row spacing) or U8A1 (27C256, PLCC-32). The footprints overlap and are alternatives. U8A1 is a direct-solder PLCC footprint; the project does not specify a compatible socket. The unsupported PLCC socket purchase row has been removed from the BOM.
 - X1 requires a **5 V**, 14.31818 MHz, 7.0 x 5.08 mm SMD oscillator. Pin 1 is enable, pin 2 GND, pin 3 output and pin 4 VCC. The footprint name contains `ASV`, but the 3.3 V Abracon ASV series is not suitable for this board's 5 V supply. The BOM specifies the 5 V ASL series with the matching pinout; confirm the frequency/order configuration and availability with the supplier.
 
@@ -62,13 +201,18 @@ No additional chipset has been validated on this board as part of this review.
 
 # Bill of materials and design files
 
-- [Bill of materials (CSV)](gerber/543xVL-001.csv)
+- [Revision 002 bill of materials (CSV)](gerber/543xVL-002.csv)
+- [Component datasheets, drawings and complete BOM index](datasheets/README.md)
 - [KiCad 9 project, local libraries, 3D renders and validation](kicad/README.md)
-- [Gerber files, KiCad sources and schematic PDFs (ZIP)](gerber/543xVL-001.zip)
+- [Revision 002 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-002-U7-DW.zip)
+- [Revision 002 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-002-U7-NS.zip)
+- [Historical revision 001 archive: Gerbers, KiCad 5 sources and PDFs](gerber/543xVL-001.zip)
 
-The BOM was reconciled on 2026-12-13 against **both** `GD5434.sch` and
+The BOM was initially reconciled on 2026-12-13 against **both** `GD5434.sch` and
 `GD5434.kicad_pcb` inside the revision 001 archive. The archive contains older
-documentation too; use these CAD files for the values and footprints below.
+documentation too. The revision 002 BOM carries these corrections forward and
+adds U7's narrow NS package and corrects U11's pinout-specific order code for
+the current KiCad 9 PCB.
 
 | References | Value/package in the schematic and PCB | Corrected manufacturer part |
 | --- | --- | --- |
@@ -81,12 +225,13 @@ documentation too; use these CAD files for the values and footprints below.
 | C4 | 33 uF, 5 x 5.8 mm can | EEEFPE330UAR (25 V, polarized) |
 | C90-C92 | 47 uF, 5 x 5.8 mm can | EEEFPC470UAR (16 V, polarized) |
 | D1 | FDLL457A, MiniMELF / SOD-80 | FDLL457A |
-| U7 | 74LS245, SOIC-20 wide | SN74LS245DWR |
+| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002 PCB) | SN74LS245DWR **or** SN74LS245NSR |
+| U11 | Optional 93C46A, standard SOIC-8 pinout | 93C46AT-I/SN; do not use the rotated-pinout AX variant |
 | X1 | 14.318 MHz label, 7.0 x 5.1 mm SMD footprint | ASL-14.31818MHZ (5 V; full frequency retained from the original BOM) |
 
 The capacitor replacements preserve the 5 mm can diameter and 5.8 mm height;
-observe polarity when assembling them. C1, C3 and C7 retain the original 10 uF
-EEEHP1C100R parts. U7 now specifies the LS device shown in the CAD files instead
+observe polarity when assembling C4 and C90-C92. C1, C3 and C7 retain the original
+bipolar 10 uF EEEHP1C100R parts. U7 now specifies the LS device shown in the CAD files instead
 of silently substituting the HCT device from the old BOM.
 
 Some schematic symbols do not specify an exact orderable device. FB1 is labelled
@@ -110,6 +255,7 @@ selections have not been bench-tested on an assembled card. References used:
 
 - [Vishay CRCW-C resistor values, size codes and ordering information](https://www.vishay.com/docs/28773/crcwce3.pdf)
 - [Panasonic EEEFPE330UAR: 33 uF, 25 V, 5 x 5.8 mm](https://industrial.panasonic.com/ww/products/pt/aluminum-cap-smd/models/EEEFPE330UAR)
+- [Panasonic EEEHP1C100R: 10 uF, 16 V, 5 x 5.8 mm](https://industrial.panasonic.com/ww/products/pt/aluminum-cap-smd/models/EEEHP1C100R)
 - [Panasonic EEEFPC470UAR: 47 uF, 16 V, 5 x 5.8 mm](https://industrial.panasonic.com/ww/products/pt/aluminum-cap-smd/models/EEEFPC470UAR)
 - [onsemi FDLL457A, MiniMELF / SOD-80](https://www.onsemi.com/download/data-sheet/pdf/fdll457a-d.pdf)
 - [Texas Instruments SN74LS245DWR, SOIC-20](https://www.ti.com/product/SN74LS245/part-details/SN74LS245DWR)
@@ -122,6 +268,11 @@ selections have not been bench-tested on an assembled card. References used:
 
 - [Cirrus Logic BIOS dumps from PCI donor cards (ZIP)](rom/rom.zip)
 
+The original project lists Windows 3.1, Windows 9x, Windows NT 3.51 and NT 4.0
+drivers. Driver packages are **not included** in this repository and have not
+been tested with revision 002 in this work. Select drivers for the installed
+chip and operating system. The files linked below are BIOS ROMs, not drivers.
+
 ## ROM source code
 
 The [Cirrus/Quadtel Alpine BIOS 1.10B sources](rom/src/alpine-1.10b/) are now
@@ -130,8 +281,8 @@ preserved. They come from the
 [archive hosted by DOS Days](https://www.dosdays.co.uk/media/cirrus_logic/CL543X110B_Firmware.ZIP).
 Its `ALPBIOS.DOC` release notes date version 1.10B to 1994-06-28.
 
-See [the build instructions and comparison results](rom/BUILD.md). On Windows
-with Python installed, run `py -3 rom/build_rom.py` from the repository root.
+See [the build instructions and comparison results](rom/BUILD.md). On 64-bit
+Windows with native **Python 3.10+**, run `py -3 rom/build_rom.py` from the repository root.
 The script fetches hash-pinned original **TASM 4.1, Microsoft LINK 3.65,
 EXE2BIN and Cirrus CHKSUM 1.30**, runs them in DOSBox-X, and builds all 28 linked
 assembly modules without source changes. The [32 KiB rebuilt ROM](rom/rebuilt/alpine-1.10b-pci.bin)

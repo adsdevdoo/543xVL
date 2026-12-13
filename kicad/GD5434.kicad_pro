@@ -364,11 +364,11 @@
       },
       {
         "netclass": "Default",
-        "pattern": "/A15_ISA"
+        "pattern": "unconnected-(J0A1-BA15-Pad47)"
       },
       {
         "netclass": "Default",
-        "pattern": "/A16_ISA"
+        "pattern": "unconnected-(J0A1-BA16-Pad46)"
       },
       {
         "netclass": "Default",
@@ -1044,15 +1044,15 @@
       },
       {
         "netclass": "Default",
-        "pattern": "/SA27"
+        "pattern": "unconnected-(J0B1-A27-PadB24)"
       },
       {
         "netclass": "Default",
-        "pattern": "/SA28"
+        "pattern": "unconnected-(J0B1-A28-PadA22)"
       },
       {
         "netclass": "Default",
-        "pattern": "/SA29"
+        "pattern": "unconnected-(J0B1-A29-PadB23)"
       },
       {
         "netclass": "Default",
@@ -1060,7 +1060,7 @@
       },
       {
         "netclass": "Default",
-        "pattern": "/SA30"
+        "pattern": "unconnected-(J0B1-A30-PadA21)"
       },
       {
         "netclass": "Default",
@@ -1604,7 +1604,7 @@
       },
       {
         "netclass": "Default",
-        "pattern": "Net-(U1-VSS6)"
+        "pattern": "/GNDA"
       },
       {
         "netclass": "Default",
@@ -1768,11 +1768,11 @@
       },
       {
         "netclass": "Default",
-        "pattern": "P1"
+        "pattern": "/P1"
       },
       {
         "netclass": "Default",
-        "pattern": "P3"
+        "pattern": "/P3"
       },
       {
         "netclass": "Default",

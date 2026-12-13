@@ -163,6 +163,39 @@
 		(layer "F.SilkS")
 		(uuid "516ff128-6ac5-4958-ae81-95d2b2db1178")
 	)
+	(fp_circle
+		(center -14.207 7.1)
+		(end -14.457 7.1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "82bdf2d5-4a1c-42d2-a605-fae202c2d420")
+	)
+	(fp_text user "KM416C256"
+		(at -0.007 -7.4 180)
+		(layer "F.SilkS")
+		(uuid "6b3c03f0-38ae-4bc0-b27a-617516947503")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -15.407 7.1 180)
+		(layer "F.SilkS")
+		(uuid "9fab4a7a-9fed-44a9-bfef-77820c5847ea")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
 	(pad "1" smd rect
 		(at -12.7 5.58)
 		(size 0.508 2.778)

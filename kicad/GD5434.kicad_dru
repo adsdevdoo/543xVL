@@ -1,0 +1,8 @@
+(version 1)
+
+# Fit exactly one BIOS ROM: U8 (DIP-28) OR U8A1 (PLCC-32).
+# Their existing overlapping courtyards are intentional assembly alternatives.
+# All other courtyard and all electrical clearance checks remain enabled.
+(rule "Mutually exclusive DIP and PLCC BIOS ROM"
+    (condition "(A.Reference == 'U8' && B.Reference == 'U8A1') || (A.Reference == 'U8A1' && B.Reference == 'U8')")
+    (constraint courtyard_clearance (min -1mm)))

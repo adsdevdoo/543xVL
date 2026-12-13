@@ -1,0 +1,1022 @@
+[
+  {
+    "uuid": "089fb976-ea2e-47ca-9454-2c01947d2e8e",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      92706909,
+      96195513
+    ],
+    "end": [
+      92710000,
+      97790000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "631755fb-45e8-4b84-8fbd-ccc2359c66ff",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      115443000,
+      75692000
+    ],
+    "end": [
+      107696000,
+      75692000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "6d7a5434-bd69-469d-8741-75f5a87f5816",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      92710000,
+      102235000
+    ],
+    "end": [
+      88900000,
+      102235000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "86e35b66-126c-4506-8e5e-fa90d04d59cc",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      132080000,
+      66802000
+    ],
+    "end": [
+      132080000,
+      61722000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "90161723-30c0-4a12-a5ff-66de9bccddad",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      124460000,
+      75565000
+    ],
+    "end": [
+      124460000,
+      71755000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "adfda1f9-fcf1-428f-af52-56bd147e82d6",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      115824000,
+      75692000
+    ],
+    "end": [
+      115443000,
+      75692000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "eff33a7b-b22c-4da6-82dc-b10f9b4cf98b",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      112776000,
+      59690000
+    ],
+    "end": [
+      109474000,
+      62992000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-00006167285c",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      89523983,
+      122549003
+    ],
+    "end": [
+      89523983,
+      122549003
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "7e53554b-21f2-40a0-bb82-7b366a488e0e",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      223139000,
+      81407000
+    ],
+    "end": [
+      223139000,
+      80899000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "c6d40f91-5893-4abc-8362-5e592f5b331b",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      125095000,
+      72263000
+    ],
+    "end": [
+      121412000,
+      72263000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "fbd8489f-5461-43a8-b08a-dc36b19b1dcc",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      249114490,
+      83076930
+    ],
+    "end": [
+      248010710,
+      84180710
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "0f523cef-afd1-4dae-8f08-14d4c395a1e9",
+    "kind": "PCB_VIA",
+    "net": "GND",
+    "start": [
+      243332000,
+      121869200
+    ],
+    "end": [
+      243332000,
+      121869200
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "24bb4218-aa91-4300-b2ec-8f09b8cdba41",
+    "kind": "PCB_VIA",
+    "net": "GND",
+    "start": [
+      243332000,
+      122478800
+    ],
+    "end": [
+      243332000,
+      122478800
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "11cfb53c-1f30-4a15-b2db-2a43a3660ebe",
+    "kind": "PCB_TRACK",
+    "net": "Net-(U1-AVDD1)",
+    "start": [
+      108561500,
+      70617000
+    ],
+    "end": [
+      111344000,
+      70617000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "f542b792-bc7d-410d-8a17-0c174b772f1a",
+    "kind": "PCB_VIA",
+    "net": "RED",
+    "start": [
+      227203000,
+      81407000
+    ],
+    "end": [
+      227203000,
+      81407000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "c848373a-f4e2-4a23-8b66-12e9c859f28d",
+    "kind": "PCB_VIA",
+    "net": "GREEN",
+    "start": [
+      227203000,
+      84582000
+    ],
+    "end": [
+      227203000,
+      84582000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "779e8182-2435-4ea5-8d80-60cccdaf570d",
+    "kind": "PCB_VIA",
+    "net": "BLUE",
+    "start": [
+      227203000,
+      87630000
+    ],
+    "end": [
+      227203000,
+      87630000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-0000616726b4",
+    "kind": "PCB_TRACK",
+    "net": "/RESET",
+    "start": [
+      44273883,
+      115983103
+    ],
+    "end": [
+      44273883,
+      116000117
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-000061672690",
+    "kind": "PCB_TRACK",
+    "net": "VCC",
+    "start": [
+      86475983,
+      121914003
+    ],
+    "end": [
+      86475983,
+      121914003
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "197bbd98-8f7e-4687-8d78-bfb8a0f6069e",
+    "kind": "PCB_VIA",
+    "net": "VCC",
+    "start": [
+      141478000,
+      101854000
+    ],
+    "end": [
+      141478000,
+      101854000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "ba7c66b8-bd17-4e85-a0e6-3feb8360717d",
+    "kind": "PCB_VIA",
+    "net": "VCC",
+    "start": [
+      206121000,
+      69596000
+    ],
+    "end": [
+      206121000,
+      69596000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-00006167269a",
+    "kind": "PCB_TRACK",
+    "net": "VCC",
+    "start": [
+      42976982,
+      121217004
+    ],
+    "end": [
+      42976982,
+      121214002
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "b34f90c7-4291-4a87-aa8d-6c519bb09cff",
+    "kind": "PCB_VIA",
+    "net": "/LRDY",
+    "start": [
+      104849000,
+      92509000
+    ],
+    "end": [
+      104849000,
+      92509000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-000061672823",
+    "kind": "PCB_TRACK",
+    "net": "/SA24",
+    "start": [
+      70473983,
+      126994003
+    ],
+    "end": [
+      70473983,
+      124454003
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-000061672763",
+    "kind": "PCB_TRACK",
+    "net": "/SD7",
+    "start": [
+      95873983,
+      121735001
+    ],
+    "end": [
+      95873983,
+      121660003
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "64b309e4-64f0-4467-9f6b-f140d40ee956",
+    "kind": "PCB_VIA",
+    "net": "/RDYRTN",
+    "start": [
+      103849000,
+      92493000
+    ],
+    "end": [
+      103849000,
+      92493000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "fd6fefc0-8b20-4a08-9566-3369f2b36c61",
+    "kind": "PCB_TRACK",
+    "net": "/SA17",
+    "start": [
+      100648980,
+      103696980
+    ],
+    "end": [
+      100648980,
+      103814940
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-00006167280f",
+    "kind": "PCB_TRACK",
+    "net": "/SA23",
+    "start": [
+      69203983,
+      126994003
+    ],
+    "end": [
+      69203983,
+      124454003
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "442100e3-237c-4e32-b9c1-af6fc5f20e43",
+    "kind": "PCB_TRACK",
+    "net": "/MA0",
+    "start": [
+      72644000,
+      77724000
+    ],
+    "end": [
+      71646000,
+      77724000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-0000616e0ca9",
+    "kind": "PCB_TRACK",
+    "net": "/MD49",
+    "start": [
+      55753000,
+      88265000
+    ],
+    "end": [
+      55753000,
+      88265000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "aaf580d0-0df4-4529-958e-fb0f3dcba078",
+    "kind": "PCB_TRACK",
+    "net": "/MD48",
+    "start": [
+      57023000,
+      88773000
+    ],
+    "end": [
+      57023000,
+      88773000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "f45c9d32-145e-4c10-bbe8-f10f7ee1e581",
+    "kind": "PCB_TRACK",
+    "net": "/RWE",
+    "start": [
+      43053000,
+      72263000
+    ],
+    "end": [
+      43053000,
+      72263000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-0000616f30d5",
+    "kind": "PCB_TRACK",
+    "net": "/RWE",
+    "start": [
+      66294000,
+      71120000
+    ],
+    "end": [
+      66294000,
+      71120000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "c30b3c7d-891a-48d5-87c0-8c670115e2ff",
+    "kind": "PCB_TRACK",
+    "net": "/MD42",
+    "start": [
+      68452960,
+      85913980
+    ],
+    "end": [
+      68166470,
+      86200470
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-0000616a5636",
+    "kind": "PCB_TRACK",
+    "net": "/MD50",
+    "start": [
+      54483000,
+      88265000
+    ],
+    "end": [
+      54483000,
+      88265000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "22358b8e-182b-4066-b9ff-2c6b4d660d5f",
+    "kind": "PCB_TRACK",
+    "net": "/MD18",
+    "start": [
+      87774978,
+      55090050
+    ],
+    "end": [
+      87630002,
+      55090050
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-0000616c8cce",
+    "kind": "PCB_TRACK",
+    "net": "/EROM",
+    "start": [
+      97282000,
+      96520000
+    ],
+    "end": [
+      97282000,
+      96520000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "f58c2c8b-de4f-452f-9dc4-80ae059d0a2c",
+    "kind": "PCB_TRACK",
+    "net": "/OSC",
+    "start": [
+      138684000,
+      98298000
+    ],
+    "end": [
+      138785600,
+      98298000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "c25bfeba-975e-41ce-9889-bd0687b3be10",
+    "kind": "PCB_VIA",
+    "net": "/OSC",
+    "start": [
+      149098000,
+      101854000
+    ],
+    "end": [
+      149098000,
+      101854000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-0000616caba0",
+    "kind": "PCB_TRACK",
+    "net": "/OSC",
+    "start": [
+      131318000,
+      98298000
+    ],
+    "end": [
+      131318000,
+      98298000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "7b9c4837-acd0-45af-95c7-54552d6fdd35",
+    "kind": "PCB_VIA",
+    "net": "unconnected-(U1-MCLK-Pad16)",
+    "start": [
+      88646000,
+      92202000
+    ],
+    "end": [
+      88646000,
+      92202000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "171c1f21-2764-48fa-ae8a-ff2fe81516b9",
+    "kind": "PCB_TRACK",
+    "net": "/XD4",
+    "start": [
+      196342000,
+      110236000
+    ],
+    "end": [
+      196342000,
+      110236000
+    ],
+    "layer": "B.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "ae65f514-8736-449c-8976-b7423b1114f5",
+    "kind": "PCB_VIA",
+    "net": "Net-(X1-Tri-State)",
+    "start": [
+      141478000,
+      109474000
+    ],
+    "end": [
+      141478000,
+      109474000
+    ],
+    "layer": "F.Cu",
+    "reason": "Legacy dangling routing residue; connectivity checked after removal"
+  },
+  {
+    "uuid": "201e8d2f-c6b7-4365-b339-f31c29426491",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      130048000,
+      59690000
+    ],
+    "end": [
+      112776000,
+      59690000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "50598aab-2eb2-4c29-8586-05415b8c672a",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      115443000,
+      75692000
+    ],
+    "end": [
+      119507000,
+      75692000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "69b53da9-4961-4743-a476-ee190e59a69a",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      93345000,
+      101600000
+    ],
+    "end": [
+      92710000,
+      102235000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "8ffa8372-883b-4fee-a07b-3f1e00ec9421",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      123190000,
+      76835000
+    ],
+    "end": [
+      124460000,
+      75565000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "abed5505-52ae-4005-a946-16b19ca6bd14",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      92710000,
+      97790000
+    ],
+    "end": [
+      93345000,
+      98425000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "d3633f74-c63e-4ac1-8556-69023c98f8ca",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      132080000,
+      61722000
+    ],
+    "end": [
+      130048000,
+      59690000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "dc110c23-576b-4f69-a04b-d669022656da",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      249114490,
+      82296000
+    ],
+    "end": [
+      249114490,
+      83076930
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-0000616f35ca",
+    "kind": "PCB_TRACK",
+    "net": "RED",
+    "start": [
+      227203000,
+      81407000
+    ],
+    "end": [
+      227203000,
+      81407000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "95eea45d-1b23-473d-bf7f-d8219243b6e0",
+    "kind": "PCB_TRACK",
+    "net": "VCC",
+    "start": [
+      207769000,
+      69596000
+    ],
+    "end": [
+      206121000,
+      69596000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "b4d20fb8-b738-44b0-86fe-fa20419f22d9",
+    "kind": "PCB_TRACK",
+    "net": "VCC",
+    "start": [
+      141145500,
+      102186500
+    ],
+    "end": [
+      141478000,
+      101854000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-00006173cd5f",
+    "kind": "PCB_TRACK",
+    "net": "/LRDY",
+    "start": [
+      104849000,
+      92509000
+    ],
+    "end": [
+      104849000,
+      92509000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "00000000-0000-0000-0000-00006173cd5d",
+    "kind": "PCB_TRACK",
+    "net": "/RDYRTN",
+    "start": [
+      103849000,
+      92493000
+    ],
+    "end": [
+      103849000,
+      92493000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "6d866200-295b-463a-bbe5-02ef740f5d16",
+    "kind": "PCB_TRACK",
+    "net": "/RWE",
+    "start": [
+      65786000,
+      70612000
+    ],
+    "end": [
+      66294000,
+      71120000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "6b26ef53-4d70-408d-b45d-2fbc99ca69d8",
+    "kind": "PCB_TRACK",
+    "net": "unconnected-(U1-MCLK-Pad16)",
+    "start": [
+      88646000,
+      92202000
+    ],
+    "end": [
+      88349000,
+      92753000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "0a4e3315-f7a3-46bf-bdfb-caa75113ccd3",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      119507000,
+      75692000
+    ],
+    "end": [
+      120650000,
+      76835000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "97632418-f581-4b56-b584-3edf36086886",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      120650000,
+      76835000
+    ],
+    "end": [
+      123190000,
+      76835000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "d45c04a4-11bb-4899-88b9-df74c89aaf6f",
+    "kind": "PCB_TRACK",
+    "net": "",
+    "start": [
+      93345000,
+      98425000
+    ],
+    "end": [
+      93345000,
+      101600000
+    ],
+    "layer": "B.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "ee3f8ca5-f271-4c0f-880b-1e03ad78adb6",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      249114490,
+      82296000
+    ],
+    "end": [
+      249114490,
+      82253000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "00f03511-8d89-40c7-b822-9da0a3243e3c",
+    "kind": "PCB_TRACK",
+    "net": "/LRDY",
+    "start": [
+      104849000,
+      93829500
+    ],
+    "end": [
+      104849000,
+      92509000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "9abfae72-b04c-4862-ad5e-123548b263ac",
+    "kind": "PCB_TRACK",
+    "net": "/RDYRTN",
+    "start": [
+      103849000,
+      93829500
+    ],
+    "end": [
+      103849000,
+      92493000
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "b4b1c2de-6fd4-4c1a-af12-f60cdae81ee4",
+    "kind": "PCB_TRACK",
+    "net": "unconnected-(U1-MCLK-Pad16)",
+    "start": [
+      88349000,
+      92753000
+    ],
+    "end": [
+      88349000,
+      93829500
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "f0ec65ef-3393-4b34-8183-ad2990a10be3",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      249114490,
+      82253000
+    ],
+    "end": [
+      248920000,
+      82058510
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "695c18ea-2624-4eb5-a52c-75a00a5c6585",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      247904000,
+      82058510
+    ],
+    "end": [
+      248920000,
+      82058510
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "5904efb3-6295-48e3-8427-4f19293d2f33",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      241324070,
+      82058510
+    ],
+    "end": [
+      247904000,
+      82058510
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  },
+  {
+    "uuid": "31d4c0b4-77e9-49b7-8acc-e61b13a6cddc",
+    "kind": "PCB_TRACK",
+    "net": "GND",
+    "start": [
+      239415290,
+      83967290
+    ],
+    "end": [
+      241324070,
+      82058510
+    ],
+    "layer": "F.Cu",
+    "reason": "Continuation of a dangling routing residue; no remaining pad disconnects"
+  }
+]

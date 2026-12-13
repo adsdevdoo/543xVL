@@ -1,9 +1,9 @@
-"""Check the KiCad 9 migration against the untouched KiCad 5 archive.
+"""Check revision 002 against the untouched KiCad 5 archive and reviewed delta.
 
 Run with KiCad 9's bundled Python (pcbnew + wx required). Writes compact JSON
 evidence to validation/. Does not modify the board or refill zones.
 """
-from collections import defaultdict
+from collections import defaultdict, Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -50,13 +50,26 @@ def geometry(board, net_aliases=None):
             [type(d).__name__, d.GetLayer(), str(d.GetShape()) if hasattr(d,'GetShape') else '',
              xy(d.GetStart()) if hasattr(d,'GetStart') else xy(d.GetPosition()),
              xy(d.GetEnd()) if hasattr(d,'GetEnd') else [],
-             d.GetText() if hasattr(d,'GetText') else '']
+             d.GetText() if hasattr(d,'GetText') else '',
+             [xy(d.GetTextSize()),d.GetTextThickness(),d.IsMirrored(),d.GetTextAngleDegrees()]
+             if isinstance(d,pcbnew.PCB_TEXT) else []]
             for d in board.GetDrawings()]),
         'zone_boundaries': sorted([
             [net_name(z), z.GetLayerSet().FmtHex(), z.GetNumCorners(),
              [[z.GetCornerPosition(i).x,z.GetCornerPosition(i).y] for i in range(z.GetNumCorners())]]
             for z in board.Zones()]),
     }
+
+
+def geometry_delta(before, after):
+    """Keep duplicate objects significant while recording the exact reviewed edits."""
+    result = {}
+    for key in before:
+        a = Counter(json.dumps(x,sort_keys=True) for x in before[key])
+        b = Counter(json.dumps(x,sort_keys=True) for x in after[key])
+        result[key] = {'removed':[json.loads(x) for x in sorted((a-b).elements())],
+                       'added':[json.loads(x) for x in sorted((b-a).elements())]}
+    return result
 
 
 def main():
@@ -90,13 +103,48 @@ def main():
                   'sha256':sha256(json.dumps(before[key],sort_keys=True).encode()).hexdigest()}
             for key in before
         }
-        assert all(v['identical'] for v in comparisons.values()), comparisons
+        approved = json.loads((evidence/'revision-002-delta.json').read_text(encoding='utf-8'))
+        assert geometry_delta(before,after) == approved['geometry_differences'], 'Unreviewed geometry change'
+        assert len(before['tracks_vias'])-len(after['tracks_vias']) == 68
+        assert comparisons['zone_boundaries']['identical']
+        assert len(approved['geometry_differences']['footprints']['removed']) == 1
+        assert approved['geometry_differences']['footprints']['removed'][0][0] == 'U7'
+        footprints = {f.GetReference():f for f in converted.GetFootprints()}
+        assert footprints['U1'].GetLocalSolderMaskMargin() == pcbnew.FromMM(.04)
+        assert converted.GetDesignSettings().m_SolderMaskMinWidth == pcbnew.FromMM(.1)
+        assert footprints['J1'].FindPadByNumber('10').GetLocalZoneConnection() == pcbnew.ZONE_CONNECTION_FULL
+        assert not any(p.IsOnLayer(pcbnew.F_Paste) for p in footprints['U7'].Pads())
+        expected_labels = {'U1':'CL-GD5434','U2':'KM416C256','U3':'KM416C256',
+                           'U4':'KM416C256','U5':'KM416C256','U7':'74LS245',
+                           'U8':'27C256 DIP','U8A1':'27C256 PLCC','U9':'LM334M',
+                           'U10':'74LS38','U11':'93C46A','U12':'TPD4E1U06',
+                           'U13':'TPD4E1U06','U14':'74F260',
+                           'C1':'10uF 16V','C3':'10uF 16V','C7':'10uF 16V',
+                           'C4':'33uF 25V','C90':'47uF 16V','C91':'47uF 16V',
+                           'C92':'47uF 16V','D1':'FDLL457A'}
+        for ref,label in expected_labels.items():
+            assert any(isinstance(g,pcbnew.PCB_TEXT) and g.GetLayer()==pcbnew.F_SilkS
+                       and g.GetText()==label for g in footprints[ref].GraphicalItems()), ref
+        markers = json.loads((evidence/'pin1-markers.json').read_text(encoding='utf-8'))
+        assert len(markers) == 14 and len({m['ref'] for m in markers}) == 14
+        for marker in markers:
+            fp = footprints[marker['ref']]
+            pad = fp.FindPadByNumber('1')
+            assert xy(pad.GetPosition()) == marker['pad_position_nm']
+            graphics = {g.m_Uuid.AsString():g for g in fp.GraphicalItems()}
+            dot, label = graphics[marker['dot_uuid']], graphics[marker['label_uuid']]
+            assert dot.GetLayer() == label.GetLayer() == pcbnew.F_SilkS
+            assert dot.GetShape() == pcbnew.SHAPE_T_CIRCLE and dot.IsFilled()
+            assert label.GetText() == '1'
+            assert (dot.GetPosition()-pad.GetPosition()).EuclideanNorm() < pcbnew.FromMM(4)
         report = {'kicad_version':pcbnew.Version(),
                   'source_zip_sha256':sha256(archive_path.read_bytes()).hexdigest(),
                   'original_board_sha256':sha256(source).hexdigest(),
                   'net_names_normalized_by_identical_pin_groups':True,
                   'renamed_nets':sum(old != new for new,old in aliases.items()),
-                  'checks':comparisons}
+                  'checks':comparisons,
+                  'revision':'002', 'reviewed_geometry_delta_matches':True,
+                  'tracks_vias_after':len(after['tracks_vias']), 'pin1_markers_verified':14}
         (evidence/'geometry.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
         subprocess.run([str(cli),'sch','export','netlist','--format','kicadxml',
@@ -108,7 +156,8 @@ def main():
                 if p.GetNetCode():
                     groups[p.GetNetname()].add((f.GetReference(),p.GetNumber()))
         board_nets = sorted(sorted(g) for g in groups.values())
-        sch_nets = sorted(sorted(set((n.get('ref'),n.get('pin')) for n in net.findall('node')))
+        sch_nets = sorted(sorted(set((n.get('ref'),n.get('pin')) for n in net.findall('node')
+                                    if not n.get('ref').startswith('#')))
                           for net in schematic.findall('nets/net'))
         board_values = sorted((f.GetReference(),f.GetValue()) for f in original.GetFootprints()
                               if f.GetReference())
@@ -125,7 +174,7 @@ def main():
                 'component_values_identical':True,'original_nets':len(board_nets),
                 'converted_schematic_nets':len(sch_nets),'electrical_pin_groups_identical':True}
         (evidence/'netlist.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
-    print('PASS: footprint/pad geometry, tracks/vias, drawings and zone boundaries preserved')
+    print('PASS: geometry changes exactly match the reviewed revision 002 delta; zone boundaries preserved')
     print('PASS: all 129 component values and 362 electrical pin groups match the original board')
 
 

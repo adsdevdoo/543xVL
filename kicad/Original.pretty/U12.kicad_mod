@@ -72,6 +72,17 @@
 		(layer "F.SilkS")
 		(uuid "8f621687-082f-42f0-9cb3-2764d437c204")
 	)
+	(fp_circle
+		(center -3.384 -1.94)
+		(end -3.134 -1.94)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "8bc2cc7a-1cc2-497f-92c1-a7ac28b6a762")
+	)
 	(fp_line
 		(start -2.4 -1.8)
 		(end 2.4 -1.8)
@@ -161,6 +172,28 @@
 		)
 		(layer "F.Fab")
 		(uuid "0a9771ad-f813-4991-ac1d-e86de22f9961")
+	)
+	(fp_text user "TPD4E1U06"
+		(at 0 2.76 0)
+		(layer "F.SilkS")
+		(uuid "b9a3fe20-73ee-49ed-9d29-e91ec7792169")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -4.484 -1.94 0)
+		(layer "F.SilkS")
+		(uuid "f3b985f1-4ee9-4e44-8f38-f24405e9b42d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 90)

@@ -232,6 +232,17 @@
 		(layer "F.Fab")
 		(uuid "1def2764-e760-4382-a8b4-10c4b0d18ac4")
 	)
+	(fp_text user "FDLL457A"
+		(at -0.044 4.571 270)
+		(layer "F.SilkS")
+		(uuid "362984e1-76a7-4430-94ab-e0e520f789e6")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
 	(fp_text user "${REFERENCE}"
 		(at 0 -2 0)
 		(layer "F.Fab")

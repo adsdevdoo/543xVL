@@ -51,6 +51,7 @@
 			)
 		)
 	)
+	(solder_mask_margin 0.04)
 	(attr smd)
 	(fp_line
 		(start -14.11 -14.11)
@@ -141,6 +142,17 @@
 		)
 		(layer "F.SilkS")
 		(uuid "e3d226f5-bb1d-4664-afd7-38d4c16d607f")
+	)
+	(fp_circle
+		(center -17.133 -12.749)
+		(end -17.133 -12.499)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "cfe45e27-7e2a-404a-97d9-e3b0812bca22")
 	)
 	(fp_line
 		(start -15.95 -13.15)
@@ -431,6 +443,28 @@
 		)
 		(layer "F.Fab")
 		(uuid "c3de6780-df01-41d7-a013-eaf9bb0f8d74")
+	)
+	(fp_text user "1"
+		(at -17.133 -11.599 270)
+		(layer "F.SilkS")
+		(uuid "db04d3c0-b9a6-4bec-a9d8-59d6922ee04a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "CL-GD5434"
+		(at -19.133 3.901 270)
+		(layer "F.SilkS")
+		(uuid "fbd79919-55c1-4645-beca-aa5742be11d7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)

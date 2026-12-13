@@ -383,6 +383,17 @@
 		(layer "F.Fab")
 		(uuid "91bf1d22-56cb-4c20-91a6-3729663ee48b")
 	)
+	(fp_text user "47uF 16V"
+		(at 0 4.784 0)
+		(layer "F.SilkS")
+		(uuid "8c9442db-5212-4162-9390-f384425f8826")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")

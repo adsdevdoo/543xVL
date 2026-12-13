@@ -1,0 +1,142 @@
+[
+  {
+    "ref": "U1",
+    "pin": "1",
+    "pad_position_nm": [
+      80849000,
+      93829500
+    ],
+    "dot_uuid": "cfe45e27-7e2a-404a-97d9-e3b0812bca22",
+    "label_uuid": "db04d3c0-b9a6-4bec-a9d8-59d6922ee04a"
+  },
+  {
+    "ref": "U2",
+    "pin": "1",
+    "pad_position_nm": [
+      58293000,
+      96020000
+    ],
+    "dot_uuid": "82bdf2d5-4a1c-42d2-a605-fae202c2d420",
+    "label_uuid": "9fab4a7a-9fed-44a9-bfef-77820c5847ea"
+  },
+  {
+    "ref": "U3",
+    "pin": "1",
+    "pad_position_nm": [
+      58293000,
+      47633000
+    ],
+    "dot_uuid": "9c707325-48a7-4fdf-92dc-29d13b854a57",
+    "label_uuid": "060f8935-87f1-4c36-ab76-99e266aceb96"
+  },
+  {
+    "ref": "U4",
+    "pin": "1",
+    "pad_position_nm": [
+      58293000,
+      79721666
+    ],
+    "dot_uuid": "1d6ff1bb-ebea-4a45-846c-3b0159a8222f",
+    "label_uuid": "1a98de63-5dd1-4f35-bf59-9b934ba80f24"
+  },
+  {
+    "ref": "U5",
+    "pin": "1",
+    "pad_position_nm": [
+      58293000,
+      63677333
+    ],
+    "dot_uuid": "bb2bc3e5-ff22-4486-8a09-6acbe94782f3",
+    "label_uuid": "f7091da8-8255-45cb-a792-45d1726c9727"
+  },
+  {
+    "ref": "U7",
+    "pin": "1",
+    "pad_position_nm": [
+      229235000,
+      114042500
+    ],
+    "dot_uuid": "319d478e-3fbd-4b43-a429-db9c554a826e",
+    "label_uuid": "8dc82cc8-15ac-475b-806c-0e0147bd4897"
+  },
+  {
+    "ref": "U8",
+    "pin": "1",
+    "pad_position_nm": [
+      224155000,
+      100330000
+    ],
+    "dot_uuid": "d5d76103-77b5-4a64-a4ea-d9e80aafef59",
+    "label_uuid": "8791c2af-6685-4929-bbc2-7aaa94cca368"
+  },
+  {
+    "ref": "U10",
+    "pin": "1",
+    "pad_position_nm": [
+      192216000,
+      65786000
+    ],
+    "dot_uuid": "d375611c-0c1f-4ab5-a5d5-98b704c40710",
+    "label_uuid": "61d5a8e0-f603-4521-8cf5-62e5b1b29ab0"
+  },
+  {
+    "ref": "U11",
+    "pin": "1",
+    "pad_position_nm": [
+      202819000,
+      69596000
+    ],
+    "dot_uuid": "7e93705e-f2ae-4eb2-ad59-b945e9263633",
+    "label_uuid": "4823607c-c5fc-4d31-9ba1-ae9e03d99fd2"
+  },
+  {
+    "ref": "U12",
+    "pin": "1",
+    "pad_position_nm": [
+      243934000,
+      83190000
+    ],
+    "dot_uuid": "8bc2cc7a-1cc2-497f-92c1-a7ac28b6a762",
+    "label_uuid": "f3b985f1-4ee9-4e44-8f38-f24405e9b42d"
+  },
+  {
+    "ref": "U13",
+    "pin": "1",
+    "pad_position_nm": [
+      241681000,
+      93096000
+    ],
+    "dot_uuid": "caf2ad52-7956-447b-a297-9b26fca033fd",
+    "label_uuid": "3f30aee7-66ab-4d14-9b3f-3c3f000dda89"
+  },
+  {
+    "ref": "U9",
+    "pin": "1",
+    "pad_position_nm": [
+      124714000,
+      61087000
+    ],
+    "dot_uuid": "756d6f1f-4a2e-43d0-a8aa-4ef0bd2cba6c",
+    "label_uuid": "230418e0-bd39-4e95-9e15-80c90d1f6e5c"
+  },
+  {
+    "ref": "U14",
+    "pin": "1",
+    "pad_position_nm": [
+      113284000,
+      103254000
+    ],
+    "dot_uuid": "a6725629-7440-43b5-a8a8-0721c00f6e2f",
+    "label_uuid": "eff13da2-e313-414a-b536-2e9beea89573"
+  },
+  {
+    "ref": "U8A1",
+    "pin": "1",
+    "pad_position_nm": [
+      213847500,
+      108204000
+    ],
+    "dot_uuid": "c9c886aa-0c36-47f1-9284-d3385715ec26",
+    "label_uuid": "bcc1038b-1357-49ab-a9be-0d0c42203f21"
+  }
+]

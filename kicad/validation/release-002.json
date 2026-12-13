@@ -1,0 +1,31 @@
+{
+  "readme_rom_preparation_example": {
+    "CL_GD5430PCI_generic_27C256.bin": "465469bfcc0da7f60fef98b223010a995926c618aefabcc94217c1a676dc78f8",
+    "japan_27C256.bin": "c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d"
+  },
+  "rom": {
+    "source_files_verified": 88,
+    "pci_vs_japan_identical": true,
+    "vlb_vs_archive_identical": true,
+    "pci_vlb_different_bytes": 29417,
+    "relocated_fonts_identical": true
+  },
+  "relative_document_links_verified": 108,
+  "manufacturing": {
+    "members_per_zip": 11,
+    "common_layers_and_drills_identical_ignoring_creation_timestamps": true,
+    "different_members": [
+      "GD5434-F_Paste.gtp",
+      "ASSEMBLY.txt"
+    ],
+    "u7_paste_pads_per_variant": 20
+  },
+  "drc_findings": 0,
+  "erc_findings": 0,
+  "datasheets": {
+    "pdfs": 31,
+    "bom_rows_indexed": 128
+  },
+  "revision": "002",
+  "date": "2026-12-13"
+}

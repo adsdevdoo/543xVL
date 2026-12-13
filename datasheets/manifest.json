@@ -1,0 +1,252 @@
+{
+  "cirrus/CL-GD543X-4X-v6-1996.pdf": {
+    "source_url": "https://www.dosdays.co.uk/media/cirrus_logic/CL-GD543X_Preliminary_Data_Book_V6.0_Jan1996.pdf",
+    "download_url": "https://www.dosdays.co.uk/media/cirrus_logic/CL-GD543X_Preliminary_Data_Book_V6.0_Jan1996.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "d3101f5cfd8277d344d55862c7e49231016c5e7854a1d239a2dc7a32aae72618",
+    "bytes": 3157151,
+    "pages": 95
+  },
+  "cirrus/CL-GD5446-1996.pdf": {
+    "source_url": "https://vgamuseum.info/images/doc/cirrus/cl-gd5446technical.pdf",
+    "download_url": "https://vgamuseum.info/images/doc/cirrus/cl-gd5446technical.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "7994ed1b0e38f839e08c8b6caafd64550f39be84a114f1a6b33840e1856896e0",
+    "bytes": 3674993,
+    "pages": 641
+  },
+  "samsung/KM416C256B.pdf": {
+    "source_url": "https://www.ardent-tool.com/datasheets/Samsung_KM416C256B.pdf",
+    "download_url": "https://www.ardent-tool.com/datasheets/Samsung_KM416C256B.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "2b9cf2e44d53f0cce7c100bbacf921dc6dcec2770f30e158cf3aaae63c934934",
+    "bytes": 776083,
+    "pages": 22
+  },
+  "ti/SN74LS245.pdf": {
+    "source_url": "https://www.ti.com/lit/ds/symlink/sn74ls245.pdf",
+    "download_url": "https://www.ti.com/lit/ds/symlink/sn74ls245.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "4303dec02451c832ff5e17495e1a2cea2a3a988868c6b9490349e39ec463eebc",
+    "bytes": 1584111,
+    "pages": 31
+  },
+  "ti/NS-SOP20-drawing.pdf": {
+    "source_url": "https://www.ti.com/lit/ml/msop002a/msop002a.pdf",
+    "download_url": "https://www.ti.com/lit/ml/msop002a/msop002a.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "04057dab55a815e7641014c76d5476f255eff934585465070a8eb967b9d7e96c",
+    "bytes": 81681,
+    "pages": 2
+  },
+  "ti/LM134-LM234-LM334.pdf": {
+    "source_url": "https://www.ti.com/lit/ds/symlink/lm334.pdf",
+    "download_url": "https://www.ti.com/lit/ds/symlink/lm334.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "69c23db7227e75e6703c5c6d3f0e70b1cb7f3dabe83b8de0ad84f2c19f10a9dc",
+    "bytes": 1119609,
+    "pages": 31
+  },
+  "ti/SN74LS38.pdf": {
+    "source_url": "https://www.ti.com/lit/ds/symlink/sn74ls38.pdf",
+    "download_url": "https://www.ti.com/lit/ds/symlink/sn74ls38.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "d9f437af1d36e42983e726b3fa393797d039ad42545948ad1fb10f00a20259be",
+    "bytes": 1586727,
+    "pages": 27
+  },
+  "ti/SN74F260.pdf": {
+    "source_url": "https://www.ti.com/lit/ds/symlink/sn74f260.pdf",
+    "download_url": "https://www.ti.com/lit/ds/symlink/sn74f260.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "e45aaf2307dd3ddbea0fcdec3acd90e5aa7f9b03ebe03b7ac9ef3c9918297f82",
+    "bytes": 473583,
+    "pages": 11
+  },
+  "ti/TPD4E1U06.pdf": {
+    "source_url": "https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf",
+    "download_url": "https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "660abb5e6cedbf35e16ec865510f0e628dd2c101ff5de20bcf1500d035553909",
+    "bytes": 1301015,
+    "pages": 27
+  },
+  "onsemi/FDLL457A.pdf": {
+    "source_url": "https://www.onsemi.com/download/data-sheet/pdf/fdll457a-d.pdf",
+    "download_url": "https://www.onsemi.com/download/data-sheet/pdf/fdll457a-d.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "41a6b854e7c1c9eb1d29e119070eca0730b7b2fb7d2a013be0dd2af34097be13",
+    "bytes": 142442,
+    "pages": 3
+  },
+  "st/TMMBAT42-43.pdf": {
+    "source_url": "https://www.st.com/resource/en/datasheet/tmmbat42.pdf",
+    "download_url": "https://www.st.com/resource/en/datasheet/tmmbat42.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "f2515486d4377ef5a883b95a3d6273beb6e615fb75c6ab2c21d612b5d98c4703",
+    "bytes": 129681,
+    "pages": 7
+  },
+  "microchip/93AA46A-93LC46A-93C46A.pdf": {
+    "source_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001749K.pdf",
+    "download_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001749K.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "979133d99be10a4839c438e3c6d8a45ee861f94289722210a92b94b5434c042b",
+    "bytes": 1131506,
+    "pages": 38
+  },
+  "avx/X7R.pdf": {
+    "source_url": "https://datasheets.kyocera-avx.com/X7RDielectric.pdf",
+    "download_url": "https://datasheets.kyocera-avx.com/X7RDielectric.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "cc5baef8b4faebe44199bafc5a0977ae204428e2b202fdba770e6814896a54e3",
+    "bytes": 696506,
+    "pages": 4
+  },
+  "vishay/CRCW-C.pdf": {
+    "source_url": "https://www.vishay.com/docs/28773/crcwce3.pdf",
+    "download_url": "https://www.vishay.com/docs/28773/crcwce3.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "7071b1a94ab823ccbe1007b02e482dfe14dc990b109074530ab97a5a8453edf8",
+    "bytes": 95346,
+    "pages": 5
+  },
+  "bourns/CAT-CAY16.pdf": {
+    "source_url": "https://bourns.com/docs/Product-Datasheets/CATCAY.pdf",
+    "download_url": "https://bourns.com/docs/Product-Datasheets/CATCAY.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "db7e8f2080cbfd4d7c5efbde99738dcd6cbc25ea614a39d23f6f22bdd848b4c8",
+    "bytes": 521195,
+    "pages": 4
+  },
+  "abracon/AIML-0805.pdf": {
+    "source_url": "https://abracon.com/Magnetics/chips/AIML-0805.pdf",
+    "download_url": "https://abracon.com/Magnetics/chips/AIML-0805.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "c98dc6ba09e9896b666d0a84fda6533512fbaa79657f616e121ca47954ccf4e5",
+    "bytes": 664835,
+    "pages": 5
+  },
+  "abracon/ASL.pdf": {
+    "source_url": "https://abracon.com/Oscillators/ASL.pdf",
+    "download_url": "https://abracon.com/Oscillators/ASL.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "1d47b65a58225d6873c0edd9bb7f41d280f1b1111fa82e89d822adf90ba19943",
+    "bytes": 522177,
+    "pages": 5
+  },
+  "amphenol/L77HDE15SD1CH4R.pdf": {
+    "source_url": "https://4donline.ihs.com/images/VipMasterIC/IC/AMPH/AMPHS10127/AMPHS10127-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0",
+    "download_url": "https://4donline.ihs.com/images/VipMasterIC/IC/AMPH/AMPHS10127/AMPHS10127-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0",
+    "retrieved": "2026-12-13",
+    "sha256": "edfa362578611b1b9d2531c61f712ba73597c5d50456b061d11cfe6de48c7265",
+    "bytes": 159222,
+    "pages": 1
+  },
+  "keystone/computer-brackets.pdf": {
+    "source_url": "https://www.keystone-europe.com/wp-content/uploads/2025/08/multi-purpose-hardware.pdf",
+    "download_url": "https://www.keystone-europe.com/wp-content/uploads/2025/08/multi-purpose-hardware.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "7593e7e80dac7caf05e51bbd344eb57a7d413cf2950c2daeee2851e8675a2052",
+    "bytes": 6583166,
+    "pages": 20
+  },
+  "kemet/C0G-automotive.pdf": {
+    "source_url": "https://content.kemet.com/datasheets/KEM_C1022_C0G_AUTO_SMD.pdf",
+    "download_url": "https://content.kemet.com/datasheets/KEM_C1022_C0G_AUTO_SMD.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "9d65e0ff54f4f1c111dc024c92816122712649c91239877212016d4b130caf4c",
+    "bytes": 768757,
+    "pages": 18,
+    "tls_verified": false
+  },
+  "kemet/X7R-automotive.pdf": {
+    "source_url": "https://content.kemet.com/datasheets/KEM_C1023_X7R_AUTO_SMD.pdf",
+    "download_url": "https://content.kemet.com/datasheets/KEM_C1023_X7R_AUTO_SMD.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "9e6e7512f14ad7f09f4ea8f226bdd0a5b6e5f551f60f39aeafa451a5f1052edf",
+    "bytes": 3068707,
+    "pages": 26,
+    "tls_verified": false
+  },
+  "panasonic/HB-bipolar.pdf": {
+    "source_url": "http://industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/ABA0000C1157.pdf",
+    "download_url": "http://industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/ABA0000C1157.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "73601c2c34722b7da8b9ead7bcaa04d53f87fce898ceee556d7a303fdd7d991a",
+    "bytes": 906992,
+    "pages": 11
+  },
+  "panasonic/FP-high-temp-reflow.pdf": {
+    "source_url": "http://industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/ABA0000C1184.pdf",
+    "download_url": "http://industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/ABA0000C1184.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "58f2ec610e03cbad28a61f8bc740521df5d03e27a6dfee92a583f2747b99c981",
+    "bytes": 837527,
+    "pages": 11
+  },
+  "littelfuse/0805L.pdf": {
+    "source_url": "https://datasheet.lcsc.com/datasheet/pdf/fcaab2ff473aaf143174ccc974e7aa4f.pdf?productCode=C21714345",
+    "download_url": "https://datasheet.lcsc.com/datasheet/pdf/fcaab2ff473aaf143174ccc974e7aa4f.pdf?productCode=C21714345",
+    "retrieved": "2026-12-13",
+    "sha256": "76d7ae836f2840f06a5c7ce6a4774ecc8a464bdbee7ebedfefe1feb124c3becd",
+    "bytes": 500725,
+    "pages": 5
+  },
+  "tdk/MLZ2012.pdf": {
+    "source_url": "https://product.tdk.com/system/files/dam/doc/product/inductor/inductor/smd/catalog/inductor_automotive_decoupling_mlz2012_en.pdf",
+    "download_url": "https://product.tdk.com/system/files/dam/doc/product/inductor/inductor/smd/catalog/inductor_automotive_decoupling_mlz2012_en.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "bd33a947a9b6ec9f009b03eb9e7fd53944631f6353d40a9b00c1b8a95720006b",
+    "bytes": 432571,
+    "pages": 12
+  },
+  "wurth/61300211121-header-example.pdf": {
+    "source_url": "https://www.we-online.com/katalog/datasheet/61300211121.pdf",
+    "download_url": "https://www.we-online.com/components/products/datasheet/61300211121.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "a054dde42f94b42e1f34117df97a37071aa9e57febcb8375058a3fb7dbae6dbe",
+    "bytes": 383644,
+    "pages": 6
+  },
+  "wurth/61300621121-header-example.pdf": {
+    "source_url": "https://www.we-online.com/katalog/datasheet/61300621121.pdf",
+    "download_url": "https://www.we-online.com/components/products/datasheet/61300621121.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "21cc762a0e34eaaadc3de7924bc13ee7607d18421a53965770c53762cb4844ca",
+    "bytes": 289611,
+    "pages": 6
+  },
+  "wurth/61202621621-box-header-example.pdf": {
+    "source_url": "https://www.we-online.com/katalog/datasheet/61202621621.pdf",
+    "download_url": "https://www.we-online.com/components/products/datasheet/61202621621.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "38509e478ba394d0c87d25b3d16442d8f77d0eb3ccb90357a5a4639010fcc248",
+    "bytes": 947291,
+    "pages": 8
+  },
+  "st/M27C256B.pdf": {
+    "source_url": "https://elparts.mekweb.eu/ds/M27C256B-60F1.pdf",
+    "download_url": "https://elparts.mekweb.eu/ds/M27C256B-60F1.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "83c6b79ab632eaba3e820515d63891a9bc1f405c3d5328007286ab5925171732",
+    "bytes": 152485,
+    "pages": 16
+  },
+  "amphenol/DILB-sockets.pdf": {
+    "source_url": "https://www.farnell.com/datasheets/669510.pdf",
+    "download_url": "https://www.farnell.com/datasheets/669510.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "4d9014772f79681316ebe5ff610704afdb7a67b413229d16d36a0f613af9230e",
+    "bytes": 148890,
+    "pages": 2
+  },
+  "vishay/CRCW-HP-e3.pdf": {
+    "source_url": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+    "download_url": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "d0602851ec34164cb5e1320e704829a42d32b079e320c49b4ab0aa1393f516e8",
+    "bytes": 153511,
+    "pages": 11
+  }
+}
