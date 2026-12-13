@@ -28,7 +28,10 @@ def main():
             assert z.testzip() is None
             contents[name]={n:z.read(n) for n in z.namelist()}
         assert len(contents[name])==12
-        assert contents[name]['FABRICATION.txt']==(ROOT.parent/'gerber/543xVL-003-FABRICATION.txt').read_bytes()
+        # Git may check the text file out with CRLF on Windows; line endings
+        # do not change the fabrication instructions stored in the ZIP.
+        assert contents[name]['FABRICATION.txt'].decode('utf-8').splitlines()==(
+            ROOT.parent/'gerber/543xVL-003-FABRICATION.txt').read_text(encoding='utf-8').splitlines()
     a,b=contents['DW'],contents['NS']
     assert a.keys()==b.keys()
     differences=sorted(n for n in a if normal(a[n])!=normal(b[n]))
