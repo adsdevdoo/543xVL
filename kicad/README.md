@@ -7,6 +7,8 @@ The complete change history is in the main
 
 ![Revision 002 perspective](renders/543xVL-perspective.png)
 
+![Revision 002 bare board](renders/543xVL-bare.png)
+
 ![Revision 002 top](renders/543xVL-top.png)
 
 ![Revision 002 bottom](renders/543xVL-bottom.png)
@@ -138,12 +140,14 @@ package alternatives and the rebuilt VLB ROM have not yet been bench-tested.
 
 ## Rendering and assembly shown
 
-All three images come directly from KiCad's raytracer at 2,968 pixels wide.
+All four images come directly from KiCad's raytracer at 2,968 pixels wide.
 The [render script](render_board.py) records camera, size and lighting settings.
 No generated or painted component imagery is used.
 
 ```powershell
 py -3 kicad/render_board.py
+# Bare board (requires the Python bundled with KiCad):
+& 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/render_board.py --bare
 # For another KiCad installation:
 py -3 kicad/render_board.py --cli 'D:/KiCad/9.0/bin/kicad-cli.exe'
 ```
@@ -152,6 +156,10 @@ The render shows GD5434 with **RAS1**, optional U11, **U8 DIP ROM and socket**,
 and the **wide U7**. RAS0, R5 and U8A1 models are hidden; their footprints remain
 available. These visibility settings do not set BOM/DNP flags. Follow the
 assembly notes to select a population.
+
+The bare-board view uses the same camera and lighting as the populated
+perspective. The script removes all component models from a temporary PCB copy;
+the source PCB and its model assignments are unchanged.
 
 The four SOJ-40 packages and hidden PLCC alternative use simplified local models
 from [`models/generate_models.py`](models/generate_models.py). They show

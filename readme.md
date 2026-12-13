@@ -2,11 +2,14 @@
 
 ![543xVL revision 002 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
 
+![543xVL revision 002 — bare board without components](kicad/renders/543xVL-bare.png)
+
 ![543xVL revision 002 — top view](kicad/renders/543xVL-top.png)
 
 ![543xVL revision 002 — bottom view](kicad/renders/543xVL-bottom.png)
 
 [KiCad 9 project and verification](kicad/README.md) ·
+[Bare board](kicad/renders/543xVL-bare.png) ·
 [Top view](kicad/renders/543xVL-top.png) ·
 [Bottom view](kicad/renders/543xVL-bottom.png)
 
@@ -46,7 +49,7 @@ new 002 Gerber archives.
 | IC type labels | Added visible type labels for **all 14 IC footprints**: U1 CL-GD5434; U2-U5 KM416C256; U7 74LS245; U8 27C256 DIP; U8A1 27C256 PLCC; U9 LM334M; U10 74LS38; U11 93C46A; U12/U13 TPD4E1U06; U14 74F260. U11 remains optional; U8/U8A1 remain mutually exclusive. |
 | Label placement | Moved U3 and U9-U14 type labels below their packages, making the four DRAM labels consistent. Moved the J1 reference away from the connector body. Retained both ROM type labels because both alternative footprints are on the same PCB. |
 | Electrolytic capacitor labels | Added capacity and rated-voltage labels for all seven electrolytics, matching the selected BOM parts: **C1/C3/C7 10uF 16V**, **C4 33uF 25V**, **C90/C91/C92 47uF 16V**. Original reference and polarity markings are retained. These are capacitor ratings, not the voltage of the connected rail. |
-| Diode identification | Added **FDLL457A** horizontally below D1 and **TMMBAT42** below D2, matching the selected BOM parts. Moved the D2 reference above its body; retained both polarity markings. |
+| Diode identification | Added **FDLL457A** horizontally below D1 and **TMMBAT42** below D2, matching the selected BOM parts. Placed the D1 reference vertically to the right of its body and the D2 reference above its body; retained both polarity markings. |
 | C92 label placement | Moved the **47uF 16V** label closer to the lower edge of the C92 body. |
 | IC orientation markings | Added clear pin-1 dots and numerals beside all 14 IC footprints, including the alternative ROM footprint, and checked their positions against the actual pad numbering. |
 | Alternative ROM courtyard | Added one explicitly scoped rule allowing only the U8/U8A1 courtyards to overlap. This models the existing choice of **one** DIP or PLCC ROM. It does not disable electrical clearance or other courtyard checks. |
@@ -84,6 +87,9 @@ patterns by **identical `(reference, pin)` sets**, not by similar names. The
   drawings. The oscillator BOM specifies the required 5 V part.
 - Regenerated **all three** KiCad raytraced views after the 002 edits and embedded
   the perspective, top and bottom images directly in this README.
+- Added a **bare-board render** alongside the populated perspective, using the
+  same camera and lighting. Models are removed only from a temporary render copy;
+  the source PCB retains its component models.
 
 ### BOM, documentation and ROM work included in this fork
 

@@ -6,7 +6,7 @@
 	(descr "Diode Mini-MELF")
 	(tags "Diode Mini-MELF")
 	(property "Reference" "D1"
-		(at 0 -2 0)
+		(at 0 2 0)
 		(layer "F.SilkS")
 		(uuid "1575a744-d46b-4f15-92f0-175ad8fb9759")
 		(effects
