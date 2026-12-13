@@ -1,0 +1,1272 @@
+[
+  {
+    "reference": "C1",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C10",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C11",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C12",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C13",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C14",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C15",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C2",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C20",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C21",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C22",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C23",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C24",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C25",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C3",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C4",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_Elec_5x5.8.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C40",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C41",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C42",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C43",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C44",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C45",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C5",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C50",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C51",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C52",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C53",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C54",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C56",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C57",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C58",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C59",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C6",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C60",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C61",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C62",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C63",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C64",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C65",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C66",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C67",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C68",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C7",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C8",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C9",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C90",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C91",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "C92",
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "D1",
+    "model": "${KICAD9_3DMODEL_DIR}/Diode_SMD.3dshapes/D_MiniMELF.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "D2",
+    "model": "${KICAD9_3DMODEL_DIR}/Diode_SMD.3dshapes/D_MiniMELF.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "F1",
+    "model": "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "FB1",
+    "model": "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "J1",
+    "model": "${KICAD9_3DMODEL_DIR}/Connector_Dsub.3dshapes/DSUB-15-HD_Socket_Horizontal_P2.29x2.54mm_EdgePinOffset8.35mm_Housed_MountingHolesOffset10.89mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      1.12,
+      0.0
+    ]
+  },
+  {
+    "reference": "J2",
+    "model": "${KICAD9_3DMODEL_DIR}/Connector_IDC.3dshapes/IDC-Header_2x13_P2.54mm_Vertical.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "JP1",
+    "model": "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "JP2",
+    "model": "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "JP3",
+    "model": "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x03_P2.54mm_Vertical.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "L1",
+    "model": "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "L2",
+    "model": "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "L3",
+    "model": "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R1",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R10",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R100",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R101",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R11",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R12",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R13",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R14",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R15",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R16",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R17",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R18",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R19",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R2",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R20",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R21",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R23",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R24",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R25",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R26",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R27",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R28",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R29",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R3",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R30",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R31",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R32",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R33",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R34",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R35",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R36",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R37",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R38",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R39",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R4",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R40",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R41",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R5",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": false,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R50",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R51",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R52",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R6",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R7",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R8",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "R9",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "RAS0",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": false,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "RAS1",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "RN1",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Concave_4x0603.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "RN2",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Concave_4x0603.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "RN3",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Concave_4x0603.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "RN4",
+    "model": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Concave_4x0603.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U1",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_QFP.3dshapes/PQFP-208_28x28mm_P0.5mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U10",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U11",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U12",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U13",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U14",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U2",
+    "model": "${KIPRJMOD}/models/SOJ-40.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U3",
+    "model": "${KIPRJMOD}/models/SOJ-40.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U4",
+    "model": "${KIPRJMOD}/models/SOJ-40.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U5",
+    "model": "${KIPRJMOD}/models/SOJ-40.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U7",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-20W_7.5x12.8mm_P1.27mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U8",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-28_W15.24mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      3.2
+    ]
+  },
+  {
+    "reference": "U8",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-28_W15.24mm_Socket.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U8A1",
+    "model": "${KIPRJMOD}/models/PLCC-32.wrl",
+    "shown": false,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "U9",
+    "model": "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "reference": "X1",
+    "model": "${KICAD9_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_Abracon_ASV-4Pin_7.0x5.1mm.wrl",
+    "shown": true,
+    "offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+]

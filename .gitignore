@@ -2,3 +2,7 @@ rom/.tools/
 rom/build/
 rom/prepared/
 __pycache__/
+kicad/*.kicad_prl
+kicad/*.lck
+kicad/*-backups/
+kicad/renders/*.log

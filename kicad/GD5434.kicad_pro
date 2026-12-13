@@ -1,0 +1,1811 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {
+        "apply_defaults_to_fp_fields": false,
+        "apply_defaults_to_fp_shapes": false,
+        "apply_defaults_to_fp_text": false,
+        "board_outline_line_width": 0.155,
+        "copper_line_width": 0.2,
+        "copper_text_italic": false,
+        "copper_text_size_h": 1.5,
+        "copper_text_size_v": 1.5,
+        "copper_text_thickness": 0.3,
+        "copper_text_upright": false,
+        "courtyard_line_width": 0.05,
+        "dimension_precision": 4,
+        "dimension_units": 3,
+        "dimensions": {
+          "arrow_length": 1270000,
+          "extension_offset": 500000,
+          "keep_text_aligned": true,
+          "suppress_zeroes": true,
+          "text_position": 0,
+          "units_format": 0
+        },
+        "fab_line_width": 0.1,
+        "fab_text_italic": false,
+        "fab_text_size_h": 1.0,
+        "fab_text_size_v": 1.0,
+        "fab_text_thickness": 0.15,
+        "fab_text_upright": false,
+        "other_line_width": 0.1,
+        "other_text_italic": false,
+        "other_text_size_h": 1.0,
+        "other_text_size_v": 1.0,
+        "other_text_thickness": 0.15,
+        "other_text_upright": false,
+        "pads": {
+          "drill": 0.0,
+          "height": 0.76,
+          "width": 0.51
+        },
+        "silk_line_width": 0.155,
+        "silk_text_italic": false,
+        "silk_text_size_h": 1.0,
+        "silk_text_size_v": 1.0,
+        "silk_text_thickness": 0.155,
+        "silk_text_upright": false,
+        "zones": {
+          "min_clearance": 0.2
+        }
+      },
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "meta": {
+        "filename": "board_design_settings.json",
+        "version": 2
+      },
+      "rule_severities": {
+        "annular_width": "error",
+        "clearance": "error",
+        "connection_width": "warning",
+        "copper_edge_clearance": "error",
+        "copper_sliver": "warning",
+        "courtyards_overlap": "error",
+        "creepage": "error",
+        "diff_pair_gap_out_of_range": "error",
+        "diff_pair_uncoupled_length_too_long": "error",
+        "drill_out_of_range": "error",
+        "duplicate_footprints": "warning",
+        "extra_footprint": "warning",
+        "footprint": "error",
+        "footprint_filters_mismatch": "ignore",
+        "footprint_symbol_mismatch": "warning",
+        "footprint_type_mismatch": "ignore",
+        "hole_clearance": "error",
+        "hole_to_hole": "warning",
+        "holes_co_located": "warning",
+        "invalid_outline": "error",
+        "isolated_copper": "warning",
+        "item_on_disabled_layer": "error",
+        "items_not_allowed": "error",
+        "length_out_of_range": "error",
+        "lib_footprint_issues": "warning",
+        "lib_footprint_mismatch": "warning",
+        "malformed_courtyard": "error",
+        "microvia_drill_out_of_range": "error",
+        "mirrored_text_on_front_layer": "warning",
+        "missing_courtyard": "ignore",
+        "missing_footprint": "warning",
+        "net_conflict": "warning",
+        "nonmirrored_text_on_back_layer": "warning",
+        "npth_inside_courtyard": "ignore",
+        "padstack": "warning",
+        "pth_inside_courtyard": "ignore",
+        "shorting_items": "error",
+        "silk_edge_clearance": "warning",
+        "silk_over_copper": "warning",
+        "silk_overlap": "warning",
+        "skew_out_of_range": "error",
+        "solder_mask_bridge": "error",
+        "starved_thermal": "error",
+        "text_height": "warning",
+        "text_on_edge_cuts": "error",
+        "text_thickness": "warning",
+        "through_hole_pad_without_hole": "error",
+        "too_many_vias": "error",
+        "track_angle": "error",
+        "track_dangling": "warning",
+        "track_segment_length": "error",
+        "track_width": "error",
+        "tracks_crossing": "error",
+        "unconnected_items": "error",
+        "unresolved_variable": "error",
+        "via_dangling": "warning",
+        "zones_intersect": "error"
+      },
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.0,
+        "min_connection": 0.0,
+        "min_copper_edge_clearance": 0.5,
+        "min_groove_width": 0.0,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_microvia_diameter": 0.2,
+        "min_microvia_drill": 0.2,
+        "min_resolved_spokes": 2,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.08,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.1524,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.2,
+        "solder_mask_to_copper_clearance": 0.0,
+        "use_height_for_length_calcs": true
+      },
+      "teardrop_options": [
+        {
+          "td_onpthpad": true,
+          "td_onroundshapesonly": false,
+          "td_onsmdpad": true,
+          "td_ontrackend": false,
+          "td_onvia": true
+        }
+      ],
+      "teardrop_parameters": [
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_round_shape",
+          "td_width_to_size_filter_ratio": 0.9
+        },
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_rect_shape",
+          "td_width_to_size_filter_ratio": 0.9
+        },
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_track_end",
+          "td_width_to_size_filter_ratio": 0.9
+        }
+      ],
+      "track_widths": [
+        0.0,
+        0.2,
+        0.25,
+        0.381,
+        0.5,
+        0.635,
+        1.016,
+        1.524,
+        2.032
+      ],
+      "tuning_pattern_settings": {
+        "diff_pair_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 1.0
+        },
+        "diff_pair_skew_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 0.6
+        },
+        "single_track_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 0.6
+        }
+      },
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.45,
+          "drill": 0.2
+        },
+        {
+          "diameter": 1.2,
+          "drill": 0.6
+        }
+      ],
+      "zones_allow_external_fillets": false
+    },
+    "ipc2581": {
+      "dist": "",
+      "distpn": "",
+      "internal_id": "",
+      "mfg": "",
+      "mpn": ""
+    },
+    "layer_pairs": [],
+    "layer_presets": [],
+    "viewports": []
+  },
+  "boards": [],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "GD5434.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.254,
+        "line_style": 0,
+        "microvia_diameter": 0.45,
+        "microvia_drill": 0.2,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.254,
+        "line_style": 0,
+        "microvia_diameter": 0.45,
+        "microvia_drill": 0.2,
+        "name": "VGA",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.18,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.254,
+        "line_style": 0,
+        "microvia_diameter": 0.45,
+        "microvia_drill": 0.2,
+        "name": "data",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1524,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.25,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.254,
+        "line_style": 0,
+        "microvia_diameter": 0.45,
+        "microvia_drill": 0.2,
+        "name": "memory",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "Default",
+        "pattern": "/A0_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A10_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A11_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A12_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A13_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A14_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A15_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A16_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A1_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A2_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A3_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A4_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A5_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A6_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A7_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A8_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/A9_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/ADS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/BE0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/BE1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/BE2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/BE3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/CAS0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/CAS1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/CAS2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/CAS3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/CAS4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/CAS5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/CAS6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/CAS7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/D0_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/D1_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/D2_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/D3_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/D4_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/D5_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/D6_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/D7_ISA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/EROM"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/HIMEM"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/IRQ"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/LCLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/LDEV"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/LRDY"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/LRESET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MA8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD13"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD14"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD15"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD16"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD17"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD18"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD19"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD20"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD21"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD22"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD23"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD24"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD25"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD26"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD27"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD28"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD29"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD30"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD31"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD32"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD33"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD34"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD35"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD36"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD37"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD38"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD39"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD40"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD41"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD42"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD43"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD44"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD45"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD46"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD47"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD48"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD49"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD50"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD51"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD52"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD53"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD54"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD55"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD56"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD57"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD58"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD59"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD60"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD61"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD62"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD63"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MD9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/MEMR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/M_IO"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NOR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NOR_1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NOR_2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/OSC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/P0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/P2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/P4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/P5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/P6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/P7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RAS0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RAS1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RBE0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RBE1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RBE2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RBE3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RCAS0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RCAS1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RCAS2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RCAS3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RCAS4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RCAS5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RCAS6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RCAS7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RDYRTN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RESET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RMA8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RRAS0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RRAS1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RWE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA13"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA14"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA15"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA16"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA17"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA18"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA19"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA20"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA21"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA22"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA23"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA24"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA25"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA26"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA27"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA28"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA29"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA30"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA31"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SA9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD13"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD14"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD15"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD16"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD17"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD18"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD19"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD20"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD21"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD22"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD23"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD24"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD25"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD26"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD27"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD28"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD29"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD30"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD31"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/SD9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/WE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/W_R"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/XD0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/XD1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/XD2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/XD3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/XD4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/XD5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/XD6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/XD7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BLANK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BLUE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "DCLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EDCLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "ESYNC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EVIDEO"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "GREEN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "MID1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "MID3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-AVDD4)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C13-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C14-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C15-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C2-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-MFILTER)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-AVDD2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-AVDD1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-VFILTER)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-IREF)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C6-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C68-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J2-Pin_24)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J2-Pin_22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(D1-A)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(D2-K)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(F1-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-~{SMEMW}-Pad11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-~{IOW}-Pad13)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-~{IOR}-Pad14)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-~{DACK3}-Pad15)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-DRQ3-Pad16)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-~{DACK1}-Pad17)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-DRQ1-Pad18)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-~{DACK0}-Pad19)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-RESET-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-CLK-Pad20)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-IRQ7-Pad21)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-IRQ6-Pad22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-IRQ5-Pad23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-IRQ4-Pad24)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-IRQ3-Pad25)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-~{DACK2}-Pad26)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-TC-Pad27)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-ALE-Pad28)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-OSC-Pad30)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-IO-Pad32)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J0A1-INQ2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-IO_READY-Pad41)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-AEN-Pad42)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-BA19-Pad43)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-BA18-Pad44)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-BA17-Pad45)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1--5V-Pad5)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-DRQ2-Pad6)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1--12V-Pad7)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-UNUSED-Pad8)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0A1-+12V-Pad9)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-WB-PadA38)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-LREQ-PadA50)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-LGNT-PadA52)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-ID2-PadA54)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-ID3-PadA55)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-ID4-PadA56)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-LKEN-PadA57)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-LEADS-PadA58)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-NC-PadB41)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-DC-PadB43)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-IRQ9-PadB50)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-BRDY-PadB51)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-BLAST-PadB52)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-ID0-PadB53)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-ID1-PadB54)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J0B1-LCLK)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J0B1-LBS_16-PadB58)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J1-Pad11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J1-Pad12)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J1-Pad15)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J1-Pad4)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J2-Pin_11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J2-Pin_13-Pad13)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J2-Pin_23-Pad23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(J2-Pin_25-Pad25)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J2-Pin_7)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(J2-Pin_9)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(JP2-A)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-VSS6)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-TWR)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R28-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R33-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-VSYNC)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-HSYNC)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(X1-Tri-State)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(RN1-R1.2-Pad8)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-EEDI)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-EECS)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U1-NC-Pad108)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U1-OVRW-Pad109)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U1-MCLK-Pad16)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U1-MA9-Pad190)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U10-Pad11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U11-NC-Pad6)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U11-NC-Pad7)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U12-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U12-Pad5)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U13-Pad5)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U14-Pad6)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U2-NC-Pad11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U2-NC-Pad12)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U2-NC-Pad15)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U2-NC-Pad30)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U3-NC-Pad11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U3-NC-Pad12)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U3-NC-Pad15)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U3-NC-Pad30)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U4-NC-Pad11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U4-NC-Pad12)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U4-NC-Pad15)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U4-NC-Pad30)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U5-NC-Pad11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U5-NC-Pad12)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U5-NC-Pad15)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U5-NC-Pad30)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U8A1-NC-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U8A1-NC-Pad12)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U8A1-NC-Pad17)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "unconnected-(U8A1-NC-Pad26)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "P1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "P3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "RED"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "VCC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "VDD"
+      }
+    ]
+  },
+  "pcbnew": {
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "netlist": "",
+      "plot": "",
+      "pos_files": "",
+      "specctra_dsn": "",
+      "step": "",
+      "svg": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [],
+  "text_variables": {}
+}

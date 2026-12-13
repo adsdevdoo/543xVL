@@ -1,6 +1,10 @@
 
 
-![grafik](https://github.com/matt1187/543xVL/assets/155289528/43506921-22c4-47fc-8ca6-a63f27ec4e19)
+![543xVL revision 001 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
+
+[KiCad 9 project and verification](kicad/README.md) ·
+[Top view](kicad/renders/543xVL-top.png) ·
+[Bottom view](kicad/renders/543xVL-bottom.png)
 
 
 # Project  Cirrus Logic Alpine video card
@@ -59,6 +63,7 @@ No additional chipset has been validated on this board as part of this review.
 # Bill of materials and design files
 
 - [Bill of materials (CSV)](gerber/543xVL-001.csv)
+- [KiCad 9 project, local libraries, 3D renders and validation](kicad/README.md)
 - [Gerber files, KiCad sources and schematic PDFs (ZIP)](gerber/543xVL-001.zip)
 
 The BOM was reconciled on 2026-12-13 against **both** `GD5434.sch` and

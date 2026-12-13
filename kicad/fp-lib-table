@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "Original")(type "KiCad")(uri "${KIPRJMOD}/Original.pretty")(options "")(descr "Exact as-routed footprints from 543xVL-001"))
+)

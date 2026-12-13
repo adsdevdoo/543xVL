@@ -1,0 +1,336 @@
+(footprint "X1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Miniature Crystal Clock Oscillator Abracon ASV series, http://www.abracon.com/Oscillators/ASV.pdf, hand-soldering, 7.0x5.1mm^2 package")
+	(tags "SMD SMT crystal oscillator hand-soldering")
+	(property "Reference" "X1"
+		(at 0 -5 0)
+		(layer "F.SilkS")
+		(uuid "951596f8-f5a3-4f4f-b080-3bcfc24a281f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "14.318Mhz"
+		(at 0 5 0)
+		(layer "F.Fab")
+		(uuid "80dc90b6-6957-43d6-b6a2-974b173644b1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "37aa4a8b-1392-49f3-9a13-8f2bbd255bf7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "66453795-ceac-4dd0-bce1-87b551c922a6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3.94 0.8)
+		(end -3.7 0.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cf502883-038c-4eba-8c14-b7a6ca578220")
+	)
+	(fp_line
+		(start -3.7 0.8)
+		(end -3.7 -0.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "92a4913a-8669-4717-aa28-4ffd03f94cf8")
+	)
+	(fp_line
+		(start -1.44 -2.74)
+		(end 1.44 -2.74)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1eab9e77-c01b-4824-ac4e-1b5c7ba117c7")
+	)
+	(fp_line
+		(start -1.44 2.74)
+		(end -1.44 4.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9c0fe96a-29b8-4f5f-9d92-253ee9cd9c2f")
+	)
+	(fp_line
+		(start 1.44 2.74)
+		(end -1.44 2.74)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3fb6a166-ab42-448b-803b-fd5709468628")
+	)
+	(fp_line
+		(start 3.7 -0.8)
+		(end 3.7 0.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3ad896f0-0278-43a9-8643-e3885bb52aa4")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.233333 0)
+		(stroke
+			(width 0.466667)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Adhes")
+		(uuid "0c518f75-4afb-426f-a3b1-fae2c46725e7")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.533333 0)
+		(stroke
+			(width 0.333333)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Adhes")
+		(uuid "944e41ca-8af9-4344-9fa0-639f3a0c49ed")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.833333 0)
+		(stroke
+			(width 0.333333)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Adhes")
+		(uuid "dc857d91-a0c5-4073-b964-5043825dec90")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 1 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Adhes")
+		(uuid "d317a0b4-976d-4f18-8a9d-e6704d387c92")
+	)
+	(fp_line
+		(start -3.9 -4.3)
+		(end -3.9 4.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "03272ee9-29da-468f-b0f8-235268ba6d85")
+	)
+	(fp_line
+		(start -3.9 4.3)
+		(end 3.9 4.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "049d97aa-fcfd-4b02-904e-d783b0b9fdf3")
+	)
+	(fp_line
+		(start 3.9 -4.3)
+		(end -3.9 -4.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "020760e2-050d-47bb-bb39-232bea5f6c48")
+	)
+	(fp_line
+		(start 3.9 4.3)
+		(end 3.9 -4.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "13f29bce-7b6e-48d9-8122-acd02810feaa")
+	)
+	(fp_line
+		(start -3.5 -2.44)
+		(end -3.4 -2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d601a21f-1169-4415-9040-4a67f921b962")
+	)
+	(fp_line
+		(start -3.5 1.54)
+		(end -2.5 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9f0fcaa8-81ae-4b63-be06-4a9e7ce806e6")
+	)
+	(fp_line
+		(start -3.5 2.44)
+		(end -3.5 -2.44)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f9a16561-854b-4d6f-a8fd-8047a411bb47")
+	)
+	(fp_line
+		(start -3.4 -2.54)
+		(end 3.4 -2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5967f8a9-7f34-451b-9fce-09ce82fd8622")
+	)
+	(fp_line
+		(start -3.4 2.54)
+		(end -3.5 2.44)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4d0ee80e-7a14-4316-943f-978ed88bb52d")
+	)
+	(fp_line
+		(start 3.4 -2.54)
+		(end 3.5 -2.44)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "18ccbdbf-b400-48cb-996e-42c97ae69b3d")
+	)
+	(fp_line
+		(start 3.4 2.54)
+		(end -3.4 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fc5646f9-f03d-40d2-affe-3123072f26af")
+	)
+	(fp_line
+		(start 3.5 -2.44)
+		(end 3.5 2.44)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b95c58f1-834e-4c8d-958b-42c83bb590ff")
+	)
+	(fp_line
+		(start 3.5 2.44)
+		(end 3.4 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3c32df7e-b08e-4820-b472-71a27e5fb9bb")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "b2f5fb4a-2c0c-4cc6-a680-4d4f588e4ac4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.63 2.5)
+		(size 1.98 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "61874773-c0d7-4507-9158-99f5d8ae8205")
+	)
+	(pad "2" smd rect
+		(at 2.63 2.5)
+		(size 1.98 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "392e920c-01b7-4305-a437-3787f89d4f52")
+	)
+	(pad "3" smd rect
+		(at 2.63 -2.5)
+		(size 1.98 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "70e7eec5-8333-41a6-9010-e12e611e1dd5")
+	)
+	(pad "4" smd rect
+		(at -2.63 -2.5)
+		(size 1.98 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "04e0a5ba-a529-47e8-9cf5-6ed463446171")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_Abracon_ASV-4Pin_7.0x5.1mm.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
