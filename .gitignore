@@ -1,0 +1,4 @@
+rom/.tools/
+rom/build/
+rom/prepared/
+__pycache__/

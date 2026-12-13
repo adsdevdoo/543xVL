@@ -1,0 +1,120 @@
+#****************************************************************
+#
+#	$Workfile:   makefile  $
+# 
+# 	Copyright 1989, 1990 Quadtel Corporation.
+# 	All rights reserved.
+# 
+#	Contents:
+#	Makefile for OEM level of VGA BIOS
+#
+# 	Modification History:
+# 	$Log:   E:/vcs/vga/vga/oem/makefile.__v  $
+#	
+#	   Rev 1.0   24 Dec 1990 04:19:16   Darryl
+#	Initial checkin to VCS.
+#	
+#****************************************************************
+
+OPT1	= ADAPTER		# ADAPTER or SYSTEM
+OPT2	= ANALOG		# DIGITAL or ANALOG
+OPT3	= NO_EMUL		# EMULATE or NO_EMUL
+#FILE	= VGA			# The end result of this make
+LINK	= link4 /m /l /w /noe
+MASM	= tasm /w0 /Zd /m2
+
+CHIP	= avga
+OEM	= 54xx46mb
+VGADIR	= ..\..
+
+CHIPDIR = $(VGADIR)\$(CHIP)
+OEMDIR	= $(CHIPDIR)\$(OEM)
+INC	= /I$(VGADIR) /I$(OEMDIR) /I$(CHIPDIR)
+OPTIONS = /D$(OPT1) /D$(OPT2) /D$(OPT3) /D$(OPT0)
+
+# Force a rebuild if the options have changed
+
+#$(VGADIR)\$(OEM).oem:
+#	del $(OEMDIR)\*.obj
+#	del $(VGADIR)\*.oem
+#	echo $(OEM) > $(VGADIR)\$(OEM).oem
+
+#$(VGADIR)\$(CHIP).chp:
+#	del $(CHIPDIR)\*.obj
+#	del $(VGADIR)\*.chp
+#	echo $(CHIP) > $(VGADIR)\$(CHIP).chp
+
+$(VGADIR)\$(OPT1).opt:
+#	del $(VGADIR)\*.obj
+#	del $(CHIPDIR)\*.obj
+#	del $(OEMDIR)\*.obj
+#	del $(VGADIR)\*.opt
+#	echo $(OPT1) > $(VGADIR)\$(OPT1).opt
+#	echo $(OPT2) > $(VGADIR)\$(OPT2).opt
+#	echo $(OPT3) > $(VGADIR)\$(OPT3).opt
+
+#$(VGADIR)\$(OPT2).opt:
+#	del $(VGADIR)\*.obj
+#	del $(CHIPDIR)\*.obj
+#	del $(OEMDIR)\*.obj
+#	del $(VGADIR)\*.opt
+#	echo $(OPT1) > $(VGADIR)\$(OPT1).opt
+#	echo $(OPT2) > $(VGADIR)\$(OPT2).opt
+#	echo $(OPT3) > $(VGADIR)\$(OPT3).opt
+
+#$(VGADIR)\$(OPT3).opt:
+#	del $(VGADIR)\*.obj
+#	del $(CHIPDIR)\*.obj
+#	del $(OEMDIR)\*.obj
+#	del $(VGADIR)\*.opt
+#	echo $(OPT1) > $(VGADIR)\$(OPT1).opt
+#	echo $(OPT2) > $(VGADIR)\$(OPT2).opt
+#	echo $(OPT3) > $(VGADIR)\$(OPT3).opt
+
+# Make VGA level
+
+
+vga:
+	cd $(VGADIR)
+	make opt0=$(OPT0) opt1=$(OPT1) opt2=$(OPT2) opt3=$(OPT3) oemdir=$(CHIP)\$(OEM) chipdir=$(CHIP) CHIP_TYPE=$(CHIP_TYPE) chip_rev=$(CHIP_REV) vgabios
+	cd $(CHIP)\$(OEM)
+
+# Make CHIP level
+
+chip:
+	cd ..
+	make opt0=$(OPT0) opt1=$(OPT1) opt2=$(OPT2) opt3=$(OPT3) oemdir=$(OEM) chipdir=. CHIP_TYPE=$(CHIP_TYPE) chip_rev=$(CHIP_REV) $(CHIP)
+	cd $(OEM)
+
+# Make OEM level
+
+$(OEMNAME).obj: $(OEMNAME).asm $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		..\..\config.inc ..\..\options.inc
+	$(MASM) $(INC) $(OPTIONS) $(OEMNAME),$(OEMDIR)\$(OEMNAME);
+
+# Now put it all together
+
+bios:
+	$(LINK) promvga+vcp+ \
+	     @$(CHIPDIR)\$(CHIP).lnk+ \
+	     @$(VGADIR)\newvga.lnk+ \
+	     vgak+vgal;
+	exe2bin promvga.exe vga$(CHTYPE).bin
+	erase promvga.exe
+	chksum vga$(CHTYPE).bin
+	ren promvga.map romvga$(CHTYPE).map
+	msym romvga$(CHTYPE).map
+#	echo	CHIP_TYPE = $(CHIP_TYPE) BIOS_PRODUCT = $(BIOS_PRODUCT)  CHIP_REV=$(CHIP_REV)
+
+rbios:
+	$(LINK) ramvga+vcp+ \
+	     @$(CHIPDIR)\$(CHIP).lnk+ \
+	     @$(VGADIR)\newvga.lnk+ \
+	     vgak+vgal;
+	copy ramvga.exe vga$(CHTYPE).exe
+	erase ramvga.exe
+	ren ramvga.map ramvga$(CHTYPE).map
+	msym ramvga$(CHTYPE).map
+#	echo	CHIP_TYPE = $(CHIP_TYPE) BIOS_PRODUCT = $(BIOS_PRODUCT)  CHIP_REV=$(CHIP_REV)
+
+

@@ -1,0 +1,105 @@
+#****************************************************************
+#
+#	$Workfile:   54xx  $
+# 
+# 	Copyright 1989, 1990 Quadtel Corporation.
+# 	All rights reserved.
+# 
+#	Contents:
+#	Makefile for chip level of VGA BIOS
+#
+# 	Modification History:
+# 	$Log:   E:/vcs/vga/vga/54xx.__v  $
+#	
+#	   Rev 1.0   21 Dec 1990 14:03:48   Darryl
+#	Initial checkin to VCS.
+#	
+#****************************************************************
+
+CHIP	= avga
+VGADIR	= ..
+OPTIONS = /D$(OPT1) /D$(OPT2) /D$(OPT3) /D$(OPT0)
+#OPTIONS = /DPort80Status /D$(OPT1) /D$(OPT2) /D$(OPT3)
+#OPTIONS = /D$(OPT1) /D$(OPT2) /D$(OPT3) /DCHIP_TYPE=$(CHIP_TYPE) /DCHIP_REV=$(CHIP_REV) /DBIOS_PRODUCT=$(BIOS_PRODUCT)
+INC	= /I$(VGADIR) /I$(CHIPDIR) /I$(OEMDIR)
+
+MASM	= tasm /w0 /Zd 
+
+$(OEMDIR)\$(CHIP).obj:	$(CHIP).asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) $(CHIP),$(OEMDIR)\$(CHIP);
+
+$(OEMDIR)\vcp.obj:	vcp.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) vcp,$(OEMDIR)\vcp;
+
+$(OEMDIR)\regtbl.obj:	regtbl.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) regtbl,$(OEMDIR)\regtbl;
+
+$(OEMDIR)\options.obj:	options.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) options,$(OEMDIR)\options;
+
+$(OEMDIR)\xaltsel.obj:	xaltsel.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) xaltsel,$(OEMDIR)\xaltsel;
+
+$(OEMDIR)\biosdata.obj:	biosdata.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) biosdata,$(OEMDIR)\biosdata;
+
+$(OEMDIR)\clutil.obj:	clutil.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) clutil,$(OEMDIR)\clutil;
+
+$(OEMDIR)\font.obj:	font.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) font,$(OEMDIR)\font;
+
+$(OEMDIR)\oem.obj:	oem.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) oem,$(OEMDIR)\oem;
+
+$(OEMDIR)\ext.obj:	ext.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		$(CHIPDIR)\options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) ext,$(OEMDIR)\ext;
+
+$(OEMDIR)\ana_ext.obj:	ana_ext.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc ana_ext.inc
+	$(MASM) $(INC) $(OPTIONS) ana_ext,$(OEMDIR)\ana_ext;
+
+$(OEMDIR)\rw_state.obj:	rw_state.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) rw_state,$(OEMDIR)\rw_state;
+
+$(OEMDIR)\clvesa.obj:	clvesa.asm  $(VGADIR)\vgadata.inc $(VGADIR)\version.inc \
+		options.inc $(CHIPDIR)\struc.inc $(VGADIR)\font.inc \
+		$(VGADIR)\biosdata.inc $(VGADIR)\config.inc \
+		$(VGADIR)\argframe.inc
+	$(MASM) $(INC) $(OPTIONS) clvesa,$(OEMDIR)\clvesa;
+

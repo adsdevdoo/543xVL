@@ -1,0 +1,4 @@
+# Preserve the archived Cirrus/Quadtel source bytes, including DOS line endings.
+rom/src/alpine-1.10b/** -text
+*.py text eol=lf
+*.json text eol=lf

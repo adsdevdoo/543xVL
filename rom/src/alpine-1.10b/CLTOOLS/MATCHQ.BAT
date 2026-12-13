@@ -1,0 +1,3 @@
+call match *.asm . ..\..\vga
+
+

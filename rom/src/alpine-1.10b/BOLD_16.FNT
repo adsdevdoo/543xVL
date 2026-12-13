@@ -1,0 +1,512 @@
+		db	000h,000h,000h,000h,000h,000h,000h,000h	; '^@'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,07Eh,081h,081h,081h,0A5h,081h,081h	; '^A'
+		db	081h,0BDh,099h,081h,07Eh,000h,000h,000h
+		db	000h,07Eh,0FFh,0FFh,099h,099h,0FFh,0FFh	; '^B'
+		db	081h,0C3h,0E7h,0FFh,07Eh,000h,000h,000h
+		db	000h,000h,066h,0FFh,0FFh,0FFh,0FFh,07Eh	; '^C'
+		db	07Eh,03Ch,03Ch,018h,018h,000h,000h,000h
+		db	000h,018h,018h,03Ch,03Ch,07Eh,07Eh,0FFh	; '^D'
+		db	07Eh,07Eh,03Ch,03Ch,018h,018h,000h,000h
+		db	000h,000h,018h,03Ch,03Ch,018h,066h,0FFh	; '^E'
+		db	0FFh,066h,018h,03Ch,07Eh,000h,000h,000h
+		db	000h,000h,018h,018h,03Ch,03Ch,07Eh,0FFh	; '^F'
+		db	0FFh,0FFh,07Eh,018h,03Ch,07Eh,000h,000h
+		db	000h,000h,000h,000h,000h,018h,03Ch,03Ch	; '^G'
+		db	03Ch,018h,000h,000h,000h,000h,000h,000h
+		db	0FFh,0FFh,0FFh,0FFh,0E7h,0C3h,0C3h,0C3h	; '^H'
+		db	0E7h,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh
+		db	000h,000h,000h,03Ch,066h,042h,042h,042h	; '^I'
+		db	066h,03Ch,000h,000h,000h,000h,000h,000h
+		db	0FFh,0FFh,0FFh,0C3h,099h,0BDh,0BDh,0BDh	; '^J'
+		db	099h,0C3h,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh
+		db	000h,01Eh,00Eh,01Ah,032h,078h,0CCh,0CCh	; '^K'
+		db	0CCh,0CCh,078h,000h,000h,000h,000h,000h
+		db	000h,03Ch,066h,066h,066h,066h,03Ch,018h	; '^L'
+		db	07Eh,018h,018h,000h,000h,000h,000h,000h
+		db	000h,03Fh,033h,033h,03Fh,030h,030h,030h	; '^M'
+		db	070h,0F0h,0E0h,000h,000h,000h,000h,000h
+		db	000h,07Fh,063h,063h,07Fh,063h,063h,063h	; '^N'
+		db	067h,0E7h,0E6h,0C0h,000h,000h,000h,000h
+		db	000h,018h,018h,0DBh,03Ch,0E7h,0E7h,03Ch	; '^O'
+		db	0DBh,018h,018h,000h,000h,000h,000h,000h
+		db	000h,080h,0C0h,0E0h,0F8h,0FEh,0FEh,0F8h	; '^P'
+		db	0E0h,0C0h,080h,000h,000h,000h,000h,000h
+		db	000h,002h,006h,00Eh,03Eh,0FEh,0FEh,03Eh	; '^Q'
+		db	00Eh,006h,002h,000h,000h,000h,000h,000h
+		db	038h,07Ch,0FEh,038h,038h,038h,038h,038h	; '^R'
+		db	038h,038h,038h,038h,038h,0FEh,07Ch,038h
+		db	000h,066h,066h,066h,066h,066h,066h,066h	; '^S'
+		db	066h,066h,000h,066h,066h,000h,000h,000h
+		db	000h,07Fh,0DBh,0DBh,0DBh,0DBh,0DBh,07Bh	; '^T'
+		db	01Bh,01Bh,01Bh,01Bh,01Bh,000h,000h,000h
+		db	000h,07Ch,0C6h,060h,038h,06Ch,0C6h,0C6h	; '^U'
+		db	06Ch,038h,00Ch,0C6h,07Ch,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,000h	; '^V'
+		db	0FEh,0FEh,0FEh,0FEh,0FEh,000h,000h,000h
+		db	000h,018h,03Ch,07Eh,018h,018h,018h,018h	; '^W'
+		db	018h,07Eh,03Ch,018h,07Eh,000h,000h,000h
+		db	038h,038h,07Ch,07Ch,0FEh,0FEh,038h,038h	; '^X'
+		db	038h,038h,038h,038h,038h,038h,038h,038h
+		db	038h,038h,038h,038h,038h,038h,038h,038h	; '^Y'
+		db	038h,038h,0FEh,0FEh,07Ch,07Ch,038h,038h
+		db	000h,000h,000h,000h,008h,00Ch,00Eh,0FFh	; '^Z'
+		db	0FFh,00Eh,00Ch,008h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,010h,030h,070h,0FFh	; '^['
+		db	0FFh,070h,030h,010h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,0C0h,0C0h,0C0h,0C0h	; '^\'
+		db	0FEh,0FEh,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,024h,066h,0FFh	; '^]'
+		db	0FFh,066h,024h,000h,000h,000h,000h,000h
+		db	000h,000h,010h,010h,038h,038h,07Ch,07Ch	; '^^'
+		db	0FEh,0FEh,000h,000h,000h,000h,000h,000h
+		db	000h,000h,0FEh,0FEh,07Ch,07Ch,038h,038h	; '^_'
+		db	010h,010h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,000h	; ' '
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,038h,07Ch,07Ch,07Ch,07Ch,038h,038h	; '!'
+		db	038h,038h,000h,038h,038h,000h,000h,000h
+		db	000h,077h,077h,077h,0EEh,0EEh,000h,000h	; '"'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	06Ch,06Ch,06Ch,0FEh,0FEh,06Ch,06Ch,06Ch	; '#'
+		db	0FEh,0FEh,06Ch,06Ch,06Ch,000h,000h,000h
+		db	038h,038h,07Ch,0FEh,0E0h,0E0h,0F0h,07Ch	; '$'
+		db	01Eh,00Eh,00Eh,0FEh,07Ch,038h,038h,000h
+		db	000h,0EEh,0EEh,0EEh,01Ch,01Ch,01Ch,070h	; '%'
+		db	070h,070h,0EEh,0EEh,0EEh,000h,000h,000h
+		db	038h,038h,038h,07Ch,07Ch,070h,07Ch,07Ch	; '&'
+		db	070h,07Ch,07Ch,038h,038h,038h,000h,000h
+		db	000h,038h,038h,038h,070h,070h,000h,000h	; '''
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	01Ch,038h,038h,070h,070h,070h,070h,070h	; '('
+		db	070h,070h,070h,038h,038h,01Ch,000h,000h
+		db	070h,038h,038h,01Ch,01Ch,01Ch,01Ch,01Ch	; ')'
+		db	01Ch,01Ch,01Ch,038h,038h,070h,000h,000h
+		db	000h,000h,000h,000h,000h,066h,066h,03Ch	; '*'
+		db	0FFh,0FFh,03Ch,066h,066h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,038h,038h,0FEh	; '+'
+		db	0FEh,0FEh,038h,038h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,000h	; ','
+		db	000h,000h,038h,038h,038h,070h,070h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,0FEh	; '-'
+		db	0FEh,0FEh,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,000h	; '.'
+		db	000h,000h,038h,038h,038h,000h,000h,000h
+		db	000h,01Ch,01Ch,01Ch,038h,038h,038h,070h	; '/'
+		db	070h,070h,0E0h,0E0h,0E0h,000h,000h,000h
+		db	000h,07Ch,0EEh,0EEh,0EEh,0EEh,0EEh,0EEh	; '0'
+		db	0EEh,0EEh,0EEh,0EEh,07Ch,000h,000h,000h
+		db	000h,01Ch,03Ch,07Ch,01Ch,01Ch,01Ch,01Ch	; '1'
+		db	01Ch,01Ch,01Ch,01Ch,01Ch,000h,000h,000h
+		db	000h,0FCh,0FEh,00Eh,00Eh,01Ch,038h,070h	; '2'
+		db	0E0h,0E0h,0E0h,0FEh,0FEh,000h,000h,000h
+		db	000h,0FEh,0FEh,00Eh,01Ch,038h,038h,01Ch	; '3'
+		db	00Eh,00Eh,00Eh,0FCh,0F8h,000h,000h,000h
+		db	000h,01Eh,01Eh,03Eh,03Eh,07Eh,06Eh,0EEh	; '4'
+		db	0FEh,0FEh,00Eh,00Eh,00Eh,000h,000h,000h
+		db	000h,0FCh,0FCh,0E0h,0E0h,0F8h,0FCh,00Eh	; '5'
+		db	00Eh,00Eh,00Eh,0FCh,0F8h,000h,000h,000h
+		db	000h,03Ch,07Ch,0E0h,0E0h,0FCh,0FEh,0EEh	; '6'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,0FEh,0FEh,00Eh,00Eh,01Ch,01Ch,038h	; '7'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,07Ch,0EEh,0EEh,0EEh,0EEh,07Ch,07Ch	; '8'
+		db	0EEh,0EEh,0EEh,0EEh,07Ch,000h,000h,000h
+		db	000h,07Ch,0FEh,0EEh,0EEh,0EEh,0EEh,0FEh	; '9'
+		db	07Eh,00Eh,00Eh,07Ch,078h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,038h,038h,038h	; ':'
+		db	000h,000h,038h,038h,038h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,038h,038h,038h	; ';'
+		db	000h,000h,038h,038h,038h,070h,070h,000h
+		db	000h,000h,000h,000h,00Eh,01Ch,038h,070h	; '<'
+		db	0E0h,070h,038h,01Ch,00Eh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Eh,07Eh,07Eh	; '='
+		db	000h,07Eh,07Eh,07Eh,000h,000h,000h,000h
+		db	000h,000h,000h,000h,0E0h,070h,038h,01Ch	; '>'
+		db	00Eh,01Ch,038h,070h,0E0h,000h,000h,000h
+		db	000h,07Ch,0FEh,0EEh,0EEh,00Eh,01Ch,01Ch	; '?'
+		db	038h,038h,000h,038h,038h,000h,000h,000h
+		db	000h,000h,000h,07Ch,0C6h,0C6h,0DEh,0DEh	; '@'
+		db	0DEh,0DCh,0C0h,0C0h,07Ch,000h,000h,000h
+		db	000h,010h,038h,07Ch,0FEh,0EEh,0EEh,0EEh	; 'A'
+		db	0FEh,0FEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,0FCh,0FEh,0EEh,0EEh,0EEh,0FCh,0FCh	; 'B'
+		db	0EEh,0EEh,0EEh,0FEh,0FCh,000h,000h,000h
+		db	000h,07Ch,0FEh,0EEh,0EEh,0E0h,0E0h,0E0h	; 'C'
+		db	0E0h,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,0FCh,0FEh,0EEh,0EEh,0EEh,0EEh,0EEh	; 'D'
+		db	0EEh,0EEh,0EEh,0FEh,0FCh,000h,000h,000h
+		db	000h,0FEh,0FEh,0E0h,0E0h,0E0h,0F8h,0F8h	; 'E'
+		db	0E0h,0E0h,0E0h,0FEh,0FEh,000h,000h,000h
+		db	000h,0FEh,0FEh,0E0h,0E0h,0E0h,0F8h,0F8h	; 'F'
+		db	0E0h,0E0h,0E0h,0E0h,0E0h,000h,000h,000h
+		db	000h,07Ch,0FEh,0EEh,0EEh,0E0h,0E0h,0FEh	; 'G'
+		db	0FEh,0EEh,0EEh,0FEh,076h,000h,000h,000h
+		db	000h,0EEh,0EEh,0EEh,0EEh,0EEh,0FEh,0FEh	; 'H'
+		db	0EEh,0EEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,07Ch,07Ch,038h,038h,038h,038h,038h	; 'I'
+		db	038h,038h,038h,07Ch,07Ch,000h,000h,000h
+		db	000h,00Eh,00Eh,00Eh,00Eh,00Eh,00Eh,00Eh	; 'J'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,0EEh,0EEh,0EEh,0EEh,0EEh,0FCh,0FCh	; 'K'
+		db	0EEh,0EEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,0E0h,0E0h,0E0h,0E0h,0E0h,0E0h,0E0h	; 'L'
+		db	0E0h,0E0h,0E0h,0FEh,0FEh,000h,000h,000h
+		db	000h,0C6h,0EEh,0FEh,0FEh,0FEh,0FEh,0FEh	; 'M'
+		db	0EEh,0EEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,0CEh,0CEh,0EEh,0EEh,0FEh,0FEh,0FEh	; 'N'
+		db	0FEh,0EEh,0EEh,0E6h,0E6h,000h,000h,000h
+		db	000h,07Ch,0FEh,0EEh,0EEh,0EEh,0EEh,0EEh	; 'O'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,0FCh,0FEh,0EEh,0EEh,0EEh,0FEh,0FCh	; 'P'
+		db	0E0h,0E0h,0E0h,0E0h,0E0h,000h,000h,000h
+		db	000h,07Ch,0FEh,0EEh,0EEh,0EEh,0EEh,0EEh	; 'Q'
+		db	0EEh,0EEh,0FEh,0FEh,07Ch,01Ch,01Eh,000h
+		db	000h,0FCh,0FEh,0EEh,0EEh,0EEh,0FCh,0FCh	; 'R'
+		db	0EEh,0EEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,07Ch,0FEh,0E6h,0E0h,0E0h,078h,03Ch	; 'S'
+		db	00Eh,00Eh,0CEh,0FEh,07Ch,000h,000h,000h
+		db	000h,0FEh,0FEh,038h,038h,038h,038h,038h	; 'T'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,0EEh,0EEh,0EEh,0EEh,0EEh,0EEh,0EEh	; 'U'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,0EEh,0EEh,0EEh,0EEh,0EEh,0EEh,0EEh	; 'V'
+		db	0EEh,0EEh,07Ch,038h,010h,000h,000h,000h
+		db	000h,0EEh,0EEh,0EEh,0EEh,0FEh,0FEh,0FEh	; 'W'
+		db	0FEh,0FEh,0FEh,0EEh,0C6h,000h,000h,000h
+		db	000h,0EEh,0EEh,0EEh,0EEh,07Ch,038h,038h	; 'X'
+		db	07Ch,0EEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,0EEh,0EEh,0EEh,0EEh,0EEh,0FEh,07Ch	; 'Y'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,0FEh,0FEh,00Eh,01Ch,01Ch,038h,038h	; 'Z'
+		db	070h,070h,0E0h,0FEh,0FEh,000h,000h,000h
+		db	000h,07Ch,07Ch,070h,070h,070h,070h,070h	; '['
+		db	070h,070h,070h,07Ch,07Ch,000h,000h,000h
+		db	000h,0E0h,0E0h,0E0h,070h,070h,070h,038h	; '\'
+		db	038h,038h,01Ch,01Ch,01Ch,000h,000h,000h
+		db	000h,03Eh,03Eh,00Eh,00Eh,00Eh,00Eh,00Eh	; ']'
+		db	00Eh,00Eh,00Eh,03Eh,03Eh,000h,000h,000h
+		db	000h,010h,038h,07Ch,0EEh,000h,000h,000h	; '^'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,000h	; '_'
+		db	000h,000h,000h,000h,000h,0FFh,0FFh,000h
+		db	000h,030h,030h,018h,000h,000h,000h,000h	; '`'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Ch,07Eh,00Eh	; 'a'
+		db	07Eh,0FEh,0EEh,0FEh,07Eh,000h,000h,000h
+		db	000h,0E0h,0E0h,0E0h,0E0h,0FCh,0FEh,0EEh	; 'b'
+		db	0EEh,0EEh,0EEh,0FEh,0FCh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Ch,0FEh,0EEh	; 'c'
+		db	0E0h,0E0h,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,00Eh,00Eh,00Eh,00Eh,07Eh,0FEh,0EEh	; 'd'
+		db	0EEh,0EEh,0EEh,0FEh,07Eh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Ch,0FEh,0EEh	; 'e'
+		db	0FEh,0FEh,0E0h,0FCh,07Ch,000h,000h,000h
+		db	000h,03Ch,07Eh,076h,070h,0F8h,0F8h,070h	; 'f'
+		db	070h,070h,070h,070h,070h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Eh,0FEh,0EEh	; 'g'
+		db	0EEh,0EEh,0EEh,0EEh,07Eh,00Eh,07Eh,07Ch
+		db	000h,0E0h,0E0h,0E0h,0E0h,0FCh,0FEh,0EEh	; 'h'
+		db	0EEh,0EEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,000h,038h,038h,000h,038h,038h,038h	; 'i'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,000h,00Eh,00Eh,000h,00Eh,00Eh,00Eh	; 'j'
+		db	00Eh,00Eh,00Eh,00Eh,00Eh,0EEh,0FEh,07Ch
+		db	000h,0E0h,0E0h,0E0h,0E0h,0EEh,0EEh,0EEh	; 'k'
+		db	0FCh,0FCh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,038h,038h,038h,038h,038h,038h,038h	; 'l'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0C6h,0EEh,0FEh	; 'm'
+		db	0FEh,0FEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0DCh,0FEh,0EEh	; 'n'
+		db	0EEh,0EEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Ch,0FEh,0EEh	; 'o'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0FCh,0FEh,0EEh	; 'p'
+		db	0EEh,0EEh,0EEh,0FEh,0FCh,0E0h,0E0h,0E0h
+		db	000h,000h,000h,000h,000h,07Eh,0FEh,0EEh	; 'q'
+		db	0EEh,0EEh,0EEh,0FEh,07Eh,00Eh,00Eh,00Eh
+		db	000h,000h,000h,000h,000h,0EEh,0FEh,0F0h	; 'r'
+		db	0E0h,0E0h,0E0h,0E0h,0E0h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Ch,0FCh,0E0h	; 's'
+		db	078h,03Ch,00Eh,0FEh,0FCh,000h,000h,000h
+		db	000h,000h,070h,070h,070h,0F8h,0F8h,070h	; 't'
+		db	070h,070h,076h,07Eh,03Ch,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0EEh,0EEh,0EEh	; 'u'
+		db	0EEh,0EEh,0EEh,0FEh,076h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0EEh,0EEh,0EEh	; 'v'
+		db	0EEh,0EEh,07Ch,038h,010h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0EEh,0EEh,0EEh	; 'w'
+		db	0FEh,0FEh,0FEh,0EEh,0C6h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0EEh,0EEh,07Ch	; 'x'
+		db	038h,038h,07Ch,0EEh,0EEh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0EEh,0EEh,0EEh	; 'y'
+		db	0EEh,0EEh,0EEh,0EEh,07Eh,00Eh,07Ch,078h
+		db	000h,000h,000h,000h,000h,0FCh,0FCh,01Ch	; 'z'
+		db	038h,070h,0E0h,0FCh,0FCh,000h,000h,000h
+		db	000h,01Eh,03Eh,038h,038h,038h,070h,070h	; '{'
+		db	038h,038h,038h,03Eh,01Eh,000h,000h,000h
+		db	000h,038h,038h,038h,038h,038h,000h,000h	; '|'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,078h,07Ch,01Ch,01Ch,01Ch,00Eh,00Eh	; '}'
+		db	01Ch,01Ch,01Ch,07Ch,078h,000h,000h,000h
+		db	000h,000h,076h,0FEh,0FEh,0DCh,000h,000h	; '~'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,010h,038h,07Ch	; ''
+		db	0EEh,0EEh,0EEh,0FEh,000h,000h,000h,000h
+		db	000h,07Ch,0FEh,0EEh,0EEh,0E0h,0E0h,0E0h	; 'Ä'
+		db	0E0h,0EEh,0EEh,0FEh,07Ch,00Eh,07Eh,07Ch
+		db	000h,000h,0EEh,0EEh,000h,0EEh,0EEh,0EEh	; 'Å'
+		db	0EEh,0EEh,0EEh,0FEh,076h,000h,000h,000h
+		db	000h,01Ch,038h,070h,000h,07Ch,0FEh,0EEh	; 'Ç'
+		db	0FEh,0FEh,0E0h,0FCh,07Ch,000h,000h,000h
+		db	000h,038h,07Ch,0EEh,000h,07Ch,07Eh,00Eh	; 'É'
+		db	07Eh,0FEh,0EEh,0FEh,07Eh,000h,000h,000h
+		db	000h,000h,0EEh,0EEh,000h,07Ch,07Eh,00Eh	; 'Ñ'
+		db	07Eh,0FEh,0EEh,0FEh,07Eh,000h,000h,000h
+		db	000h,070h,038h,01Ch,000h,07Ch,07Eh,00Eh	; 'Ö'
+		db	07Eh,0FEh,0EEh,0FEh,07Eh,000h,000h,000h
+		db	000h,07Ch,0EEh,07Ch,000h,07Ch,07Eh,00Eh	; 'Ü'
+		db	07Eh,0FEh,0EEh,0FEh,07Eh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Ch,0FEh,0EEh	; 'á'
+		db	0E0h,0E0h,0EEh,0FEh,07Ch,00Eh,03Eh,03Ch
+		db	000h,038h,07Ch,0EEh,000h,07Ch,0FEh,0EEh	; 'à'
+		db	0FEh,0FEh,0E0h,0FCh,07Ch,000h,000h,000h
+		db	000h,000h,0EEh,0EEh,000h,07Ch,0FEh,0EEh	; 'â'
+		db	0FEh,0FEh,0E0h,0FCh,07Ch,000h,000h,000h
+		db	000h,070h,038h,01Ch,000h,07Ch,0FEh,0EEh	; 'ä'
+		db	0FEh,0FEh,0E0h,0FCh,07Ch,000h,000h,000h
+		db	000h,000h,0EEh,0EEh,000h,038h,038h,038h	; 'ã'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,038h,07Ch,0EEh,000h,038h,038h,038h	; 'å'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,070h,038h,01Ch,000h,038h,038h,038h	; 'ç'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	0EEh,0FEh,038h,07Ch,0FEh,0EEh,0EEh,0EEh	; 'é'
+		db	0FEh,0FEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	07Ch,06Ch,07Ch,038h,07Ch,0FEh,0EEh,0EEh	; 'è'
+		db	0FEh,0FEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	038h,070h,0FEh,0FEh,0E0h,0E0h,0F8h,0F8h	; 'ê'
+		db	0E0h,0E0h,0E0h,0FEh,0FEh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0CCh,076h,036h	; 'ë'
+		db	07Eh,0D8h,0D8h,0D8h,06Eh,000h,000h,000h
+		db	000h,03Eh,06Ch,0CCh,0CCh,0CCh,0CCh,0FEh	; 'í'
+		db	0CCh,0CCh,0CCh,0CCh,0CEh,000h,000h,000h
+		db	000h,038h,07Ch,0EEh,000h,07Ch,0FEh,0EEh	; 'ì'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,000h,0EEh,0EEh,000h,07Ch,0FEh,0EEh	; 'î'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,070h,038h,01Ch,000h,07Ch,0FEh,0EEh	; 'ï'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,038h,07Ch,0EEh,000h,0EEh,0EEh,0EEh	; 'ñ'
+		db	0EEh,0EEh,0EEh,0FEh,076h,000h,000h,000h
+		db	000h,070h,038h,01Ch,000h,0EEh,0EEh,0EEh	; 'ó'
+		db	0EEh,0EEh,0EEh,0FEh,076h,000h,000h,000h
+		db	000h,000h,0EEh,0EEh,000h,0EEh,0EEh,0EEh	; 'ò'
+		db	0EEh,0EEh,0EEh,0FEh,07Eh,00Eh,07Ch,078h
+		db	0EEh,0EEh,07Ch,0FEh,0EEh,0EEh,0EEh,0EEh	; 'ô'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	0EEh,0EEh,000h,0EEh,0EEh,0EEh,0EEh,0EEh	; 'ö'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,000h,038h,038h,038h,07Ch,0EEh,0EEh	; 'õ'
+		db	0E0h,0E0h,0EEh,0EEh,07Ch,038h,038h,038h
+		db	000h,03Ch,07Eh,076h,070h,0F8h,0F8h,070h	; 'ú'
+		db	070h,070h,078h,0FEh,0EEh,000h,000h,000h
+		db	000h,000h,0C6h,0EEh,07Ch,038h,0FEh,0FEh	; 'ù'
+		db	038h,0FEh,0FEh,038h,038h,038h,000h,000h
+		db	000h,0F8h,0FCh,0CCh,0CCh,0FCh,0F8h,0C4h	; 'û'
+		db	0CCh,0DEh,0CCh,0CCh,0C6h,000h,000h,000h
+		db	000h,000h,01Eh,03Fh,03Bh,038h,0FEh,0FEh	; 'ü'
+		db	038h,038h,038h,038h,038h,038h,0F8h,0F0h
+		db	000h,01Ch,038h,070h,000h,07Ch,07Eh,00Eh	; '†'
+		db	07Eh,0FEh,0EEh,0FEh,07Eh,000h,000h,000h
+		db	000h,01Ch,038h,070h,000h,038h,038h,038h	; '°'
+		db	038h,038h,038h,038h,038h,000h,000h,000h
+		db	000h,01Ch,038h,070h,000h,07Ch,0FEh,0EEh	; '¢'
+		db	0EEh,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,01Ch,038h,070h,000h,0EEh,0EEh,0EEh	; '£'
+		db	0EEh,0EEh,0EEh,0FEh,076h,000h,000h,000h
+		db	000h,076h,0DCh,000h,000h,0DCh,0FEh,0EEh	; '§'
+		db	0EEh,0EEh,0EEh,0EEh,0EEh,000h,000h,000h
+		db	076h,0DCh,000h,0CEh,0CEh,0EEh,0FEh,0FEh	; '•'
+		db	0FEh,0FEh,0EEh,0E6h,0E6h,000h,000h,000h
+		db	000h,03Ch,06Ch,06Ch,06Ch,03Eh,000h,07Eh	; '¶'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,038h,06Ch,06Ch,06Ch,038h,000h,07Ch	; 'ß'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,038h,038h,000h,038h,038h,070h,070h	; '®'
+		db	0E0h,0EEh,0EEh,0FEh,07Ch,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,0FEh,0FEh	; '©'
+		db	0E0h,0E0h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,0FEh,0FEh	; '™'
+		db	00Eh,00Eh,000h,000h,000h,000h,000h,000h
+		db	0C0h,0C0h,0C2h,0C6h,0CCh,0D8h,030h,060h	; '´'
+		db	0DCh,086h,00Ch,018h,030h,07Eh,000h,000h
+		db	0C0h,0C0h,0C2h,0C6h,0CCh,0D8h,030h,066h	; '¨'
+		db	0CEh,096h,026h,07Eh,006h,006h,000h,000h
+		db	000h,038h,038h,000h,038h,038h,038h,07Ch	; '≠'
+		db	07Ch,07Ch,07Ch,07Ch,038h,000h,000h,000h
+		db	000h,000h,000h,000h,036h,06Ch,0D8h,06Ch	; 'Æ'
+		db	036h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,0D8h,06Ch,036h,06Ch	; 'Ø'
+		db	0D8h,000h,000h,000h,000h,000h,000h,000h
+		db	044h,011h,044h,011h,044h,011h,044h,011h	; '∞'
+		db	044h,011h,044h,011h,044h,011h,044h,011h
+		db	0AAh,055h,0AAh,055h,0AAh,055h,0AAh,055h	; '±'
+		db	0AAh,055h,0AAh,055h,0AAh,055h,0AAh,055h
+		db	077h,0DDh,077h,0DDh,077h,0DDh,077h,0DDh	; '≤'
+		db	077h,0DDh,077h,0DDh,077h,0DDh,077h,0DDh
+		db	038h,038h,038h,038h,038h,038h,038h,038h	; '≥'
+		db	038h,038h,038h,038h,038h,038h,038h,038h
+		db	038h,038h,038h,038h,038h,038h,038h,0F8h	; '¥'
+		db	0F8h,038h,038h,038h,038h,038h,038h,038h
+		db	038h,038h,038h,038h,0F8h,0F8h,038h,0F8h	; 'µ'
+		db	0F8h,038h,038h,038h,038h,038h,038h,038h
+		db	077h,077h,077h,077h,077h,077h,077h,0F7h	; '∂'
+		db	0F7h,077h,077h,077h,077h,077h,077h,077h
+		db	000h,000h,000h,000h,000h,000h,000h,0FFh	; '∑'
+		db	0FFh,077h,077h,077h,077h,077h,077h,077h
+		db	000h,000h,000h,000h,0F8h,0F8h,038h,0F8h	; '∏'
+		db	0F8h,038h,038h,038h,038h,038h,038h,038h
+		db	077h,077h,077h,077h,0F7h,0F7h,007h,0F7h	; 'π'
+		db	0F7h,077h,077h,077h,077h,077h,077h,077h
+		db	077h,077h,077h,077h,077h,077h,077h,077h	; '∫'
+		db	077h,077h,077h,077h,077h,077h,077h,077h
+		db	000h,000h,000h,000h,0FFh,0FFh,007h,0F7h	; 'ª'
+		db	0F7h,077h,077h,077h,077h,077h,077h,077h
+		db	077h,077h,077h,077h,0F7h,0F7h,007h,0FFh	; 'º'
+		db	0FFh,000h,000h,000h,000h,000h,000h,000h
+		db	077h,077h,077h,077h,077h,077h,077h,0FFh	; 'Ω'
+		db	0FFh,000h,000h,000h,000h,000h,000h,000h
+		db	038h,038h,038h,038h,0F8h,0F8h,038h,0F8h	; 'æ'
+		db	0F8h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,0F8h	; 'ø'
+		db	0F8h,038h,038h,038h,038h,038h,038h,038h
+		db	038h,038h,038h,038h,038h,038h,038h,03Fh	; '¿'
+		db	03Fh,000h,000h,000h,000h,000h,000h,000h
+		db	038h,038h,038h,038h,038h,038h,038h,0FFh	; '¡'
+		db	0FFh,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,0FFh	; '¬'
+		db	0FFh,038h,038h,038h,038h,038h,038h,038h
+		db	038h,038h,038h,038h,038h,038h,038h,03Fh	; '√'
+		db	03Fh,038h,038h,038h,038h,038h,038h,038h
+		db	000h,000h,000h,000h,000h,000h,000h,0FFh	; 'ƒ'
+		db	0FFh,000h,000h,000h,000h,000h,000h,000h
+		db	038h,038h,038h,038h,038h,038h,038h,0FFh	; '≈'
+		db	0FFh,038h,038h,038h,038h,038h,038h,038h
+		db	038h,038h,038h,038h,03Fh,03Fh,038h,03Fh	; '∆'
+		db	03Fh,038h,038h,038h,038h,038h,038h,038h
+		db	077h,077h,077h,077h,077h,077h,077h,077h	; '«'
+		db	077h,077h,077h,077h,077h,077h,077h,077h
+		db	077h,077h,077h,077h,077h,077h,070h,07Fh	; '»'
+		db	07Fh,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,07Fh,07Fh,070h,077h	; '…'
+		db	077h,077h,077h,077h,077h,077h,077h,077h
+		db	077h,077h,077h,077h,0F7h,0F7h,000h,0FFh	; ' '
+		db	0FFh,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,0FFh,0FFh,000h,0F7h	; 'À'
+		db	0F7h,077h,077h,077h,077h,077h,077h,077h
+		db	077h,077h,077h,077h,077h,077h,070h,077h	; 'Ã'
+		db	077h,077h,077h,077h,077h,077h,077h,077h
+		db	000h,000h,000h,000h,0FFh,0FFh,000h,0FFh	; 'Õ'
+		db	0FFh,000h,000h,000h,000h,000h,000h,000h
+		db	077h,077h,077h,077h,0F7h,0F7h,000h,0F7h	; 'Œ'
+		db	0F7h,077h,077h,077h,077h,077h,077h,077h
+		db	038h,038h,038h,038h,0FFh,0FFh,000h,0FFh	; 'œ'
+		db	0FFh,000h,000h,000h,000h,000h,000h,000h
+		db	077h,077h,077h,077h,077h,077h,077h,0FFh	; '–'
+		db	0FFh,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,0FFh,0FFh,000h,0FFh	; '—'
+		db	0FFh,038h,038h,038h,038h,038h,038h,038h
+		db	000h,000h,000h,000h,000h,000h,000h,0FFh	; '“'
+		db	0FFh,077h,077h,077h,077h,077h,077h,077h
+		db	077h,077h,077h,077h,077h,077h,077h,07Fh	; '”'
+		db	07Fh,000h,000h,000h,000h,000h,000h,000h
+		db	038h,038h,038h,038h,03Fh,03Fh,038h,03Fh	; '‘'
+		db	03Fh,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,03Fh,03Fh,038h,03Fh	; '’'
+		db	03Fh,038h,038h,038h,038h,038h,038h,038h
+		db	000h,000h,000h,000h,000h,000h,000h,07Fh	; '÷'
+		db	07Fh,077h,077h,077h,077h,077h,077h,077h
+		db	077h,077h,077h,077h,077h,077h,077h,0FFh	; '◊'
+		db	0FFh,077h,077h,077h,077h,077h,077h,077h
+		db	038h,038h,038h,038h,0FFh,0FFh,038h,0FFh	; 'ÿ'
+		db	0FFh,038h,038h,038h,038h,038h,038h,038h
+		db	038h,038h,038h,038h,038h,038h,038h,0F8h	; 'Ÿ'
+		db	0F8h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,03Fh	; '⁄'
+		db	03Fh,038h,038h,038h,038h,038h,038h,038h
+		db	0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh	; '€'
+		db	0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh
+		db	000h,000h,000h,000h,000h,000h,000h,0FFh	; '‹'
+		db	0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh
+		db	0F0h,0F0h,0F0h,0F0h,0F0h,0F0h,0F0h,0F0h	; '›'
+		db	0F0h,0F0h,0F0h,0F0h,0F0h,0F0h,0F0h,0F0h
+		db	00Fh,00Fh,00Fh,00Fh,00Fh,00Fh,00Fh,00Fh	; 'ﬁ'
+		db	00Fh,00Fh,00Fh,00Fh,00Fh,00Fh,00Fh,00Fh
+		db	0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,000h	; 'ﬂ'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,076h,0DCh,0D8h	; '‡'
+		db	0D8h,0D8h,0D8h,0DCh,076h,000h,000h,000h
+		db	000h,000h,000h,000h,07Ch,0FEh,0EEh,0FCh	; '·'
+		db	0FEh,0EEh,0EEh,0EEh,0ECh,000h,000h,000h
+		db	000h,0FEh,0C6h,0C6h,0C0h,0C0h,0C0h,0C0h	; '‚'
+		db	0C0h,0C0h,0C0h,0C0h,0C0h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0FEh,06Ch,06Ch	; '„'
+		db	06Ch,06Ch,06Ch,06Ch,06Ch,000h,000h,000h
+		db	000h,000h,0FEh,0C6h,060h,030h,018h,00Ch	; '‰'
+		db	018h,030h,060h,0C6h,0FEh,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Eh,0CCh,0CCh	; 'Â'
+		db	0CCh,0CCh,0CCh,0CCh,078h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0EEh,0EEh,0EEh	; 'Ê'
+		db	0EEh,0EEh,0EEh,0FEh,0FCh,0E0h,0E0h,0C0h
+		db	000h,000h,000h,000h,000h,076h,0DCh,018h	; 'Á'
+		db	018h,018h,018h,018h,018h,000h,000h,000h
+		db	078h,030h,078h,0CCh,0CCh,0CCh,0CCh,0CCh	; 'Ë'
+		db	0CCh,0CCh,078h,030h,078h,000h,000h,000h
+		db	000h,038h,06Ch,0C6h,0C6h,0C6h,0FEh,0C6h	; 'È'
+		db	0C6h,0C6h,0C6h,06Ch,038h,000h,000h,000h
+		db	000h,038h,06Ch,0C6h,0C6h,0C6h,0C6h,0C6h	; 'Í'
+		db	0C6h,0C6h,044h,06Ch,0EEh,000h,000h,000h
+		db	000h,03Ch,060h,030h,018h,07Ch,0CCh,0CCh	; 'Î'
+		db	0CCh,0CCh,0CCh,0CCh,078h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,07Eh,0DBh,0DBh	; 'Ï'
+		db	0DBh,07Eh,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,002h,006h,07Ch,0CEh,0CEh	; 'Ì'
+		db	0D6h,0D6h,0E6h,0E6h,07Ch,0C0h,080h,000h
+		db	000h,01Ch,030h,030h,060h,060h,07Ch,07Ch	; 'Ó'
+		db	060h,060h,030h,030h,01Ch,000h,000h,000h
+		db	000h,000h,07Ch,0C6h,0C6h,0C6h,0C6h,0C6h	; 'Ô'
+		db	0C6h,0C6h,0C6h,0C6h,0C6h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,0FEh,000h,000h	; ''
+		db	0FEh,000h,000h,0FEh,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,018h,018h,07Eh	; 'Ò'
+		db	07Eh,018h,018h,000h,07Eh,000h,000h,000h
+		db	000h,000h,060h,030h,018h,00Ch,006h,00Ch	; 'Ú'
+		db	018h,030h,060h,000h,07Eh,000h,000h,000h
+		db	000h,000h,00Ch,018h,030h,060h,0C0h,060h	; 'Û'
+		db	030h,018h,00Ch,000h,07Ch,000h,000h,000h
+		db	000h,00Eh,01Bh,01Bh,018h,018h,018h,018h	; 'Ù'
+		db	018h,018h,018h,018h,018h,018h,018h,018h
+		db	018h,018h,018h,018h,018h,018h,018h,018h	; 'ı'
+		db	018h,018h,0D8h,0F8h,070h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,018h,018h,000h	; 'ˆ'
+		db	07Eh,07Eh,000h,018h,018h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,076h,0DCh,000h	; '˜'
+		db	076h,0DCh,000h,000h,000h,000h,000h,000h
+		db	000h,038h,06Ch,06Ch,06Ch,038h,000h,000h	; '¯'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,018h	; '˘'
+		db	018h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,000h	; '˙'
+		db	018h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,00Fh,00Ch,00Ch,00Ch,00Ch,00Ch,00Ch	; '˚'
+		db	00Ch,0ECh,06Ch,03Ch,01Ch,000h,000h,000h
+		db	0D8h,06Ch,06Ch,06Ch,06Ch,06Ch,06Ch,000h	; '¸'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	070h,0C8h,098h,030h,060h,0C8h,0F8h,000h	; '˝'
+		db	000h,000h,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,07Ch,07Ch,07Ch,07Ch,07Ch	; '˛'
+		db	07Ch,07Ch,000h,000h,000h,000h,000h,000h
+		db	000h,000h,000h,000h,000h,000h,000h,000h	; 'ˇ'
+		db	000h,000h,000h,000h,000h,000h,000h,000h

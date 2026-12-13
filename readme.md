@@ -119,18 +119,28 @@ selections have not been bench-tested on an assembled card. References used:
 
 ## ROM source code
 
-This repository contains binary dumps only. However, DOS Days hosts a
-[Cirrus/Quadtel Alpine BIOS 1.10B source archive](https://www.dosdays.co.uk/media/cirrus_logic/CL543X110B_Firmware.ZIP)
-with ASM/INC files, makefiles and prebuilt ROMs. Its `ALPBIOS.DOC` release notes
-date version 1.10B to 1994-06-28.
+The [Cirrus/Quadtel Alpine BIOS 1.10B sources](rom/src/alpine-1.10b/) are now
+included in this repository, with the original bytes and copyright notices
+preserved. They come from the
+[archive hosted by DOS Days](https://www.dosdays.co.uk/media/cirrus_logic/CL543X110B_Firmware.ZIP).
+Its `ALPBIOS.DOC` release notes date version 1.10B to 1994-06-28.
+
+See [the build instructions and comparison results](rom/BUILD.md). On Windows
+with Python installed, run `py -3 rom/build_rom.py` from the repository root.
+The script fetches hash-pinned JWasm/JWlink releases and builds a 32 KiB image
+from all 28 linked assembly modules. A [rebuilt ROM](rom/rebuilt/alpine-1.10b-pci.bin)
+and [comparison report](rom/rebuilt/comparison.json) are included.
 
 The first 32 KiB of this repository's `japan.BIN` match
 `AVGA/54XX-046/VGAPCI34.BIN` and `AVGA/54XX-046/VGA_PCI.BIN` in that archive
 **byte for byte** (SHA-256
 `c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d`).
-This identifies a matching prebuilt image in the source package; a reproducible
-rebuild from those sources has not yet been verified. Sources matching the
-other supplied BIOS, version 1.22, have not been located.
+This identifies a matching **prebuilt** image in the source package. The new
+JWasm/JWlink rebuild is reproducible but differs from `japan.BIN` at 28,752 byte
+positions; code placement, address fixups and alignment encodings differ.
+It has a valid header and checksum but has not been tested on hardware.
+The original TASM/LINK build has not been reproduced. Sources matching the other
+supplied BIOS, version 1.22, have not been located.
 
 The historical build uses DOS tools including TASM, `link4`, `make`, `exe2bin`
 and `chksum`. The release notes distinguish `BIOS.BAT` for VL/ISA output
