@@ -46,7 +46,8 @@ new 002 Gerber archives.
 | IC type labels | Added visible type labels for **all 14 IC footprints**: U1 CL-GD5434; U2-U5 KM416C256; U7 74LS245; U8 27C256 DIP; U8A1 27C256 PLCC; U9 LM334M; U10 74LS38; U11 93C46A; U12/U13 TPD4E1U06; U14 74F260. U11 remains optional; U8/U8A1 remain mutually exclusive. |
 | Label placement | Moved U3 and U9-U14 type labels below their packages, making the four DRAM labels consistent. Moved the J1 reference away from the connector body. Retained both ROM type labels because both alternative footprints are on the same PCB. |
 | Electrolytic capacitor labels | Added capacity and rated-voltage labels for all seven electrolytics, matching the selected BOM parts: **C1/C3/C7 10uF 16V**, **C4 33uF 25V**, **C90/C91/C92 47uF 16V**. Original reference and polarity markings are retained. These are capacitor ratings, not the voltage of the connected rail. |
-| D1 identification | Added **FDLL457A** beside D1 while retaining its reference and polarity marking. |
+| Diode identification | Added **FDLL457A** horizontally below D1 and **TMMBAT42** below D2, matching the selected BOM parts. Moved the D2 reference above its body; retained both polarity markings. |
+| C92 label placement | Moved the **47uF 16V** label closer to the lower edge of the C92 body. |
 | IC orientation markings | Added clear pin-1 dots and numerals beside all 14 IC footprints, including the alternative ROM footprint, and checked their positions against the actual pad numbering. |
 | Alternative ROM courtyard | Added one explicitly scoped rule allowing only the U8/U8A1 courtyards to overlap. This models the existing choice of **one** DIP or PLCC ROM. It does not disable electrical clearance or other courtyard checks. |
 

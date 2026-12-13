@@ -5927,7 +5927,7 @@
 		(descr "Diode Mini-MELF")
 		(tags "Diode Mini-MELF")
 		(property "Reference" "D2"
-			(at 0 -2 0)
+			(at 0 2 0)
 			(layer "F.SilkS")
 			(uuid "e83387ac-0cd7-4da3-9b82-86e7b548a575")
 			(effects
@@ -6153,6 +6153,17 @@
 			)
 			(layer "F.Fab")
 			(uuid "cbcd01a1-2a2e-4b1f-aaca-4de668bdc6ea")
+		)
+		(fp_text user "TMMBAT42"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(uuid "5a758f6d-a6fd-49d2-8732-722657bff28a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -2 0)
@@ -22184,7 +22195,7 @@
 			(uuid "474caf7f-66ab-408b-b1c6-89a6c98ff545")
 		)
 		(fp_text user "47uF 16V"
-			(at 0 7.462 0)
+			(at 0 3.662 0)
 			(layer "F.SilkS")
 			(uuid "df4e5233-d4b7-4a37-afb4-7c65de0f8079")
 			(effects
@@ -26528,7 +26539,7 @@
 			(uuid "63c20765-7f6f-4be6-a496-2951be449d7c")
 		)
 		(fp_text user "FDLL457A"
-			(at -0.044 4.571 0)
+			(at -3.944 0 0)
 			(layer "F.SilkS")
 			(uuid "362984e1-76a7-4430-94ab-e0e520f789e6")
 			(effects
