@@ -4,12 +4,14 @@ Run with Python 3.10+ and gerbonara 1.6.3 (pip install gerbonara==1.6.3).
 Does not modify CAD or archives; writes validation/manufacturing-005.json.
 """
 from collections import Counter
+from dataclasses import asdict
 from hashlib import sha256
 import json
 from pathlib import Path
 import tempfile
 from zipfile import ZipFile
 from gerbonara import GerberFile, ExcellonFile
+from gerbonara.utils import MM
 
 ROOT=Path(__file__).resolve().parent
 
@@ -18,6 +20,22 @@ def normal(data, revision=False):
     ignored=[b'CreationDate',b'Created by KiCad',b'DRILL file']
     if revision:ignored.append(b'TF.ProjectId')
     return b'\n'.join(l for l in data.splitlines() if not any(s in l for s in ignored))
+
+
+def outline_signature(data):
+    """Compare actual plotted primitives, independent of KiCad version and EOLs."""
+    primitives=[]
+    for obj in GerberFile.from_string(data.decode('utf8')).objects:
+        for primitive in obj.to_primitives(unit=MM):
+            fields=asdict(primitive)
+            for key,value in fields.items():
+                if isinstance(value,float):fields[key]=round(value,6)
+            # Direction has no meaning for a stroked line. Arc direction remains
+            # in the signature, together with its endpoints and centre.
+            if primitive.__class__.__name__=='Line' and (fields['x1'],fields['y1'])>(fields['x2'],fields['y2']):
+                fields['x1'],fields['y1'],fields['x2'],fields['y2']=fields['x2'],fields['y2'],fields['x1'],fields['y1']
+            primitives.append((primitive.__class__.__name__,json.dumps(fields,sort_keys=True)))
+    return Counter(primitives)
 
 
 def main():
@@ -38,7 +56,7 @@ def main():
     assert differences==['ASSEMBLY.txt','GD5434-F_Paste.gtp']
     with ZipFile(ROOT.parent/'gerber/543xVL-004-U7-DW.zip') as old:
         previous_drills=old.read('GD5434-PTH.drl')
-        assert normal(a['GD5434-Edge_Cuts.gm1'],True)==normal(old.read('GD5434-Edge_Cuts.gm1'),True)
+        assert outline_signature(a['GD5434-Edge_Cuts.gm1'])==outline_signature(old.read('GD5434-Edge_Cuts.gm1')),'Plotted outline geometry differs from 004'
     report={'revision':'005','date':'2026-12-13','members_per_zip':13,
             'archive_sha256':{k:sha256(v.read_bytes()).hexdigest() for k,v in archives.items()},
             'variant_differences':differences,'outline_matches_004':True,

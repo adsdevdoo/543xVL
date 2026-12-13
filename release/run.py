@@ -39,6 +39,7 @@ def main():
             result = subprocess.run(list(map(str,command)),cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
         report['stages'].append({'stage':label,'exit_code':result.returncode})
         if result.returncode:
+            print((output/(label+'.log')).read_text(encoding='utf8',errors='replace')[-8000:],flush=True)
             raise RuntimeError(label+' failed; see '+str(output/(label+'.log')))
     py=sys.executable
     try:

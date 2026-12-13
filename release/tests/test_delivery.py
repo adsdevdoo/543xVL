@@ -15,9 +15,19 @@ from bundle import build
 from verify_bundle import verify
 from passport import blank,validate
 from report import parse
+sys.path.insert(0,str(ROOT/'kicad'))
+from validate_manufacturing import outline_signature
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_outline_ignores_export_metadata_but_detects_geometry(self):
+        with ZipFile(ROOT/'gerber/543xVL-004-U7-DW.zip') as z:
+            original=z.read('GD5434-Edge_Cuts.gm1')
+        linux=b'\n'.join(line for line in original.splitlines() if line).replace(b'9.0.2',b'9.0.9')
+        self.assertEqual(outline_signature(original),outline_signature(linux))
+        changed=linux.replace(b'X101854000Y-131572000',b'X101954000Y-131572000',1)
+        self.assertNotEqual(outline_signature(original),outline_signature(changed))
+
     def test_reports_and_first_error(self):
         report=parse((ROOT/'diagnostics/bin/failtest.txt').read_text())
         self.assertEqual(report['summary']['exit_code'],1)
