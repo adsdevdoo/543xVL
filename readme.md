@@ -37,12 +37,24 @@ History: i feel like doing make a underdog-videocard.
 
 # Assembly notes
 
-- GD5436 does not have a VLB interface.
+- Use CL-GD5430, CL-GD5434 or CL-GD5440; see the chipset compatibility notes below before choosing a donor.
 - R1-R5, R100 and R101 are configuration straps. Fit R1-R4, R100 and R101; leave R5 unpopulated.
 - Fit only one RAS selector: RAS0 for GD5430/GD5440, or RAS1 for GD5434. Both are listed in the BOM to cover the chipset variants.
 - U11 is an optional 93C46A **Microwire (3-wire)** EEPROM, separate from the video BIOS EPROM.
 - Fit one BIOS EPROM: U8 (27C256, DIP-28, 15.24 mm row spacing) or U8A1 (27C256, PLCC-32). The footprints overlap and are alternatives. U8A1 is a direct-solder PLCC footprint; the project does not specify a compatible socket. The unsupported PLCC socket purchase row has been removed from the BOM.
 - X1 requires a **5 V**, 14.31818 MHz, 7.0 x 5.08 mm SMD oscillator. Pin 1 is enable, pin 2 GND, pin 3 output and pin 4 VCC. The footprint name contains `ASV`, but the 3.3 V Abracon ASV series is not suitable for this board's 5 V supply. The BOM specifies the 5 V ASL series with the matching pinout; confirm the frequency/order configuration and availability with the supplier.
+
+## Chipset compatibility
+
+| Chip | Status for this PCB |
+| --- | --- |
+| CL-GD5430 / CL-GD5434 / CL-GD5440 | The three chipsets specified by this project. Select the RAS strap for the installed chip as described above. |
+| CL-GD5436 | Not a supported substitute. The January 1996 data book explicitly excludes it from VL-Bus support. Earlier preliminary documents list VLB more broadly, so they are not sufficient evidence of compatibility. |
+| CL-GD5446 | Experimental candidate only, not a qualified substitute. Its manual describes VLB operation but explicitly states that the device is marketed as PCI-compatible only and VLB functionality is not guaranteed. Pin functions, straps, memory configuration and BIOS would need checking, followed by hardware testing. |
+
+References: Cirrus Logic [CL-GD543X/'4X Preliminary Data Book v6.0, January 1996, Features](https://www.dosdays.co.uk/media/cirrus_logic/CL-GD543X_Preliminary_Data_Book_V6.0_Jan1996.pdf#page=1)
+and [CL-GD5446 Technical Reference, November 1996, section 4.1, page 4-5](https://vgamuseum.info/images/doc/cirrus/cl-gd5446technical.pdf#page=80).
+No additional chipset has been validated on this board as part of this review.
 
 # Bill of materials and design files
 
@@ -104,6 +116,33 @@ selections have not been bench-tested on an assembled card. References used:
 # Drivers and ROM
 
 - [Cirrus Logic BIOS dumps from PCI donor cards (ZIP)](rom/rom.zip)
+
+## ROM source code
+
+This repository contains binary dumps only. However, DOS Days hosts a
+[Cirrus/Quadtel Alpine BIOS 1.10B source archive](https://www.dosdays.co.uk/media/cirrus_logic/CL543X110B_Firmware.ZIP)
+with ASM/INC files, makefiles and prebuilt ROMs. Its `ALPBIOS.DOC` release notes
+date version 1.10B to 1994-06-28.
+
+The first 32 KiB of this repository's `japan.BIN` match
+`AVGA/54XX-046/VGAPCI34.BIN` and `AVGA/54XX-046/VGA_PCI.BIN` in that archive
+**byte for byte** (SHA-256
+`c62f7aefa62a241943c56e93514d6540fed27fd727db048c249f2d155954446d`).
+This identifies a matching prebuilt image in the source package; a reproducible
+rebuild from those sources has not yet been verified. Sources matching the
+other supplied BIOS, version 1.22, have not been located.
+
+The historical build uses DOS tools including TASM, `link4`, `make`, `exe2bin`
+and `chksum`. The release notes distinguish `BIOS.BAT` for VL/ISA output
+(`VGA.BIN`) from `BIOS.BAT P` for PCI output (`VGA_PCI.BIN`). These are build
+variants, not confirmation that every resulting image works on this PCB.
+The source files retain Cirrus/Quadtel copyright notices; public availability
+does not make them open-source software or place them under this project's license.
+
+[SeaVGABIOS](https://github.com/coreboot/seabios) is an open-source alternative
+codebase, but its [Cirrus configuration](https://github.com/coreboot/seabios/blob/master/vgasrc/Kconfig)
+explicitly targets QEMU/Bochs emulation and is not intended for real Cirrus
+hardware. It is not a ready-to-program replacement for this board's BIOS.
 
 ## Preparing a 27C256 image
 
