@@ -1,12 +1,12 @@
 
 
-![543xVL revision 003 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
+![543xVL revision 004 — KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
 
-![543xVL revision 003 — bare board without components](kicad/renders/543xVL-bare.png)
+![543xVL revision 004 — bare board without components](kicad/renders/543xVL-bare.png)
 
-![543xVL revision 003 — top view](kicad/renders/543xVL-top.png)
+![543xVL revision 004 — top view](kicad/renders/543xVL-top.png)
 
-![543xVL revision 003 — bottom view](kicad/renders/543xVL-bottom.png)
+![543xVL revision 004 — bottom view](kicad/renders/543xVL-bottom.png)
 
 [KiCad 9 project and verification](kicad/README.md) ·
 [Bare board](kicad/renders/543xVL-bare.png) ·
@@ -20,7 +20,7 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-The photographs below show the original author's hardware, not revision 003.
+The photographs below show the original author's hardware, not revision 004.
 
 ![543xVL component side](photo/543xVL_1.jpg)
 ![543xVL solder side](photo/543xVL_2.jpg)
@@ -28,11 +28,41 @@ The photographs below show the original author's hardware, not revision 003.
 
 # PCB Revision History
 
+## MK-543xVL-004 — 2026-12-13
+
+Reconciled connector mechanics and the purchase BOM with manufacturer drawings.
+Use the **004 BOM and Gerber ZIPs** linked below. Revision 003 and all earlier
+release archives remain unchanged.
+
+| Change | Details |
+| --- | --- |
+| J1 VGA holes | Enlarged the 15 signal drills **1.00 -> 1.10 mm** to match the Amphenol recommended layout. Selected **L77HDE15SD1CH4FVGA**; documented the deeper R alternative. Retained the 3.20 mm mounting holes, 25.00 mm mount spacing, all pad centres, copper lands and nets. Compared the 2.29/2.54 mm grid and 1.145 mm stagger with both drawings. |
+| Jumper headers | Selected **M20-9990245** for JP1/JP2 and **M20-9980345** for JP3. Enlarged their ten holes **1.00 -> 1.02 mm**, matching Harwin's nominal recommendation. Added the manufacturer's finished-hole tolerance to fabrication notes. |
+| J2 feature connector | Selected **TST-113-01-L-D**, a complete 26-pin Samtec header matching the existing 2.54 mm grid and 1.016 mm drills. The optional `-26` suffix removes pin 26 and must not be used. No J2 CAD change. |
+| DIP ROM socket | Replaced the legacy DILB purchase selection with standard-tail **ICO-628-SGT**. Its 0.51 mm round tails suit the retained 0.80 mm holes by clearance assessment; locking `-L` versions are excluded. Archived the corrected DILB revision F drawing and end-of-life notice. |
+| Complete purchase codes | Replaced ambiguous, shortened and supplier-prefixed entries with full manufacturer codes; clarified **107 MPN cells**. Specified donor/NOS GPU and 60 ns FPM DRAM targets, 100 ns DIP/PLCC EPROM options, full KEMET/AVX capacitor and Vishay resistor codes. Capacities, resistances and CAD component values remain unchanged. |
+| C2/C6 standard grade | Selected **C0805C225K4RACAUTO** in place of the legacy custom 3123 suffix: same 2.2 uF, 16 V, X7R, 10%, 0805 requirements. The standard automotive family and PCN 083022 are archived; the unavailable 3123-specific sheet is no longer required for the selected BOM. This replacement has not been tested on an assembled card. |
+| Quantities and alternatives | Filled item/quantity columns for a GD5434 + DIP-ROM population, separated assembly notes from MPNs, and added **M7566-05 removable shunts**. The CSV now has **129 purchase rows and eight columns**; Qty 0 marks DNP/optional/alternative rows. U7 NS and PLCC ROM remain assembly alternatives. |
+| Mechanical review | Checked all connector pin grids, hole sizes and nominal body envelopes against nearby F.Fab outlines; no nominal overlap found. Recorded J1 flange overhang and bracket datums. Full case fit still requires an actual bracket/chassis check; a generic 3D render is not a dimensional approval. |
+| Datasheet archive | Added **13 original PDFs**, bringing the archive to **44**, with URLs, page counts and SHA-256 hashes. All 129 purchase rows map to the selected device or manufacturer family documents. Both J1 options, selected headers/socket/shunts and the DILB/KEMET change notices are stored locally. |
+| Revision and outputs | Updated PCB marking and both CAD title blocks to **004**; synchronized all four edited local footprints. Regenerated DW/NS Gerber archives and all four native KiCad renders. Updated assembly, purchasing and JLCPCB instructions. |
+| Regression checks | **DRC 0, ERC 0, unconnected 0, schematic parity 0.** Preserved all 129 CAD component values, 362 electrical pin groups, 3,857 track/via objects, component positions, board outline and pad copper sizes. Exactly **25 of 420 hole diameters** changed. Independent CAM checks preserve 003 copper, mask, outline, back silk and U7 stencils. |
+
+Evidence: [connector mechanics](gerber/MECHANICAL.md),
+[mechanical measurements](kicad/validation/mechanical-004.json),
+[changes from 003](kicad/validation/revision-004-changes.json),
+[CAM check](kicad/validation/manufacturing-004.json),
+[release check](kicad/validation/release-004.json).
+This is a checked **prototype release**. Factory confirmation of finished-hole
+tolerances, physical bracket fit and operation of assembled hardware remain pending.
+
+
 ## MK-543xVL-003 — 2026-12-13
 
 Prepared the current board for a **JLCPCB 2-layer, 1.6 mm, 1 oz, green-mask,
 ENIG order with 30-degree finger bevels**. Use the
-[003 ordering guide](gerber/ORDERING-JLCPCB.md) and the 003 Gerber archives below.
+[003 fabrication notes](gerber/543xVL-003-FABRICATION.txt) and the historical
+[DW](gerber/543xVL-003-U7-DW.zip) / [NS](gerber/543xVL-003-U7-NS.zip) archives.
 The 001/002 archives remain unchanged as historical releases.
 
 | Change | Details |
@@ -61,7 +91,7 @@ This fork's first revised PCB after the KiCad 9 migration. The board marking and
 both CAD title blocks identified **002**. It included the hardware, schematic,
 BOM, ROM and documentation work below. The original 001 archive is retained
 unchanged for comparison. The retained 002 Gerber archives predate the JLCPCB
-preparation above; the current KiCad project and ordering files are revision 003.
+preparation above; the current KiCad project and ordering files are revision 004.
 
 ### PCB and assembly changes
 
@@ -201,12 +231,12 @@ change list is available in the supplied history.
 The original author reports 50 MHz VLB operation with zero wait states on an
 ASUS 486 VLB motherboard (report dated 2025-12-05), and successful operation on
 an Alaris Leopard 486SLC2 system. These are historical reports for the original
-hardware, not a tested frequency or motherboard compatibility guarantee for 003.
+hardware, not a tested frequency or motherboard compatibility guarantee for 004.
 
 The upstream notes also report lower performance with GD5430 than with S3 Trio
 cards and occasional stripes/noise on TFT displays with some donor chips.
 This repository does not contain a controlled benchmark or a verified fix for
-that analogue-output issue. No physical tests of revision 003 have been run.
+that analogue-output issue. No physical tests of revision 004 have been run.
 
 
 # Assembly notes
@@ -217,9 +247,10 @@ that analogue-output issue. No physical tests of revision 003 have been run.
 - U11 is an optional 93C46A **Microwire (3-wire)** EEPROM, separate from the video BIOS EPROM. Use **93C46AT-I/SN** with the standard SOIC-8 pinout. The **93C46AX** rotated-pinout variant does not fit electrically.
 - J2 is an optional 26-pin VGA Feature Connector carrying digital pixel data and timing/control signals for compatible video add-ons. It is not required for normal VGA output and may be left unpopulated. Add-on compatibility has not been tested; verify its pinout before connecting anything.
 - Electrolytic labels match the BOM ratings: C1/C3/C7 **10 uF, 16 V**; C4 **33 uF, 25 V**; C90/C91/C92 **47 uF, 16 V**. The specified EEEHP1C100R parts at C1/C3/C7 are **bipolar**. C4 and C90-C92 are polarized; follow their polarity marks. The original CAD symbols and pads retain their polarity markings.
-- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revisions 002 and 003**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
+- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revisions 002, 003 and 004**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
+- The selected ROMs are **M27C256B-10F1** (100 ns, UV-erasable FDIP-28) or **M27C256B-10C1** (100 ns, OTP PLCC-32). The PLCC part cannot be UV-erased. The optional DIP socket is **ICO-628-SGT**, without a locking-lead suffix.
 - Fit one BIOS EPROM: U8 (27C256, DIP-28, 15.24 mm row spacing) or U8A1 (27C256, PLCC-32). The footprints overlap and are alternatives. U8A1 is a direct-solder PLCC footprint; the project does not specify a compatible socket. The unsupported PLCC socket purchase row has been removed from the BOM.
-- X1 requires a **5 V**, 14.31818 MHz, 7.0 x 5.08 mm SMD oscillator. Pin 1 is enable, pin 2 GND, pin 3 output and pin 4 VCC. The footprint name contains `ASV`, but the 3.3 V Abracon ASV series is not suitable for this board's 5 V supply. The BOM specifies the 5 V ASL series with the matching pinout; confirm the frequency/order configuration and availability with the supplier.
+- X1 requires a **5 V**, 14.31818 MHz, 7.0 x 5.08 mm SMD oscillator. Pin 1 is enable, pin 2 GND, pin 3 output and pin 4 VCC. The footprint name contains `ASV`, but the 3.3 V Abracon ASV series is not suitable for this board's 5 V supply. The BOM specifies the 5 V ASL series with the matching pinout; the complete ASL-14.31818MHZ code uses the default +/-100 ppm, -10 to +70 C, tri-state, bulk configuration.
 
 ## Chipset compatibility
 
@@ -233,21 +264,31 @@ References: Cirrus Logic [CL-GD543X/'4X Preliminary Data Book v6.0, January 1996
 and [CL-GD5446 Technical Reference, November 1996, section 4.1, page 4-5](https://vgamuseum.info/images/doc/cirrus/cl-gd5446technical.pdf#page=80).
 No additional chipset has been validated on this board as part of this review.
 
+## Connector selection and mechanics
+
+Use J1 **L77HDE15SD1CH4FVGA**, optional J2 **TST-113-01-L-D**, JP1/JP2
+**M20-9990245**, JP3 **M20-9980345**, and **M7566-05** shunts. The
+[mechanical review](gerber/MECHANICAL.md) records pin grids, body clearances,
+socket and bracket selection, and finished-hole tolerances. Revision 004 corrects
+J1 and jumper drills. Confirm the connector/bracket fit with the actual chassis
+before committing to a large PCB batch.
+
 # Bill of materials and design files
 
-- [Revision 003 bill of materials (CSV)](gerber/543xVL-003.csv)
+- [Revision 004 bill of materials (CSV)](gerber/543xVL-004.csv)
+- [Connector mechanics and purchasing details](gerber/MECHANICAL.md)
 - [JLCPCB ordering settings and fabrication notes](gerber/ORDERING-JLCPCB.md)
 - [Component datasheets, drawings and complete BOM index](datasheets/README.md)
 - [KiCad 9 project, local libraries, 3D renders and validation](kicad/README.md)
-- [Revision 003 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-003-U7-DW.zip)
-- [Revision 003 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-003-U7-NS.zip)
+- [Revision 004 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-004-U7-DW.zip)
+- [Revision 004 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-004-U7-NS.zip)
 - [Historical revision 001 archive: Gerbers, KiCad 5 sources and PDFs](gerber/543xVL-001.zip)
 
 The BOM was initially reconciled on 2026-12-13 against **both** `GD5434.sch` and
 `GD5434.kicad_pcb` inside the revision 001 archive. The archive contains older
 documentation too. The revision 002 BOM carries these corrections forward and
 adds U7's narrow NS package and corrects U11's pinout-specific order code for
-the current KiCad 9 PCB. Revision 003 retains the same component selections.
+the current KiCad 9 PCB. Revision 003 retained those selections; revision 004 adds exact connector, memory, ROM and passive order codes plus removable shunts.
 
 | References | Value/package in the schematic and PCB | Corrected manufacturer part |
 | --- | --- | --- |
@@ -260,7 +301,7 @@ the current KiCad 9 PCB. Revision 003 retains the same component selections.
 | C4 | 33 uF, 5 x 5.8 mm can | EEEFPE330UAR (25 V, polarized) |
 | C90-C92 | 47 uF, 5 x 5.8 mm can | EEEFPC470UAR (16 V, polarized) |
 | D1 | FDLL457A, MiniMELF / SOD-80 | FDLL457A |
-| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002/003 PCB) | SN74LS245DWR **or** SN74LS245NSR |
+| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002/003/004 PCB) | SN74LS245DWR **or** SN74LS245NSR |
 | U11 | Optional 93C46A, standard SOIC-8 pinout | 93C46AT-I/SN; do not use the rotated-pinout AX variant |
 | X1 | 14.318 MHz label, 7.0 x 5.1 mm SMD footprint | ASL-14.31818MHZ (5 V; full frequency retained from the original BOM) |
 
@@ -279,11 +320,13 @@ the ambiguity in the old `~500mA` description.
 
 The CSV keeps its export metadata before the `Item,Qty,Reference(s),...` header.
 Import the component table starting at that header; each subsequent non-empty
-row has seven comma-separated fields. There are 128 purchase rows, including
-alternative/optional parts and the bracket, not 128 parts to fit simultaneously.
-Apply the assembly notes above when selecting quantities. Unprefixed order codes
-in the last column are manufacturer part numbers; existing Mouser codes retain
-their supplier prefix.
+row has **eight comma-separated fields**. There are **129 purchase rows**, including
+optional/alternative devices, the bracket and five removable shunts. This is not
+129 simultaneously fitted PCB components. The item and quantity columns describe
+the GD5434 + DIP population; Qty 0 marks DNP/optional/alternative rows. The MPN
+column contains manufacturer codes, and the final column explains population
+choices. Retain the same DRAM type/speed across U2-U5. GPU and DRAM entries are
+donor/NOS targets; actual stock and assembled-board operation are not guaranteed.
 
 Component selection is based on the CAD files and manufacturer data; the changed
 selections have not been bench-tested on an assembled card. References used:
@@ -305,7 +348,7 @@ selections have not been bench-tested on an assembled card. References used:
 
 The original project lists Windows 3.1, Windows 9x, Windows NT 3.51 and NT 4.0
 drivers. Driver packages are **not included** in this repository and have not
-been tested with revision 003 in this work. Select drivers for the installed
+been tested with revision 004 in this work. Select drivers for the installed
 chip and operating system. The files linked below are BIOS ROMs, not drivers.
 
 ## ROM source code

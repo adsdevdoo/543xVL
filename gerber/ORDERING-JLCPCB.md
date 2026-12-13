@@ -1,10 +1,11 @@
-# Ordering MK-543xVL-003 from JLCPCB
+# Ordering MK-543xVL-004 from JLCPCB
 
-Use the **003** archives. The older 001/002 archives are retained for history;
-they do not contain the JLCPCB contact-area and silkscreen corrections.
+Use the **004** archives. The older 001/002/003 archives are historical releases.
+Revision 003 contains the JLCPCB contact/silk preparation; 004 additionally fixes
+VGA/header drills and selects exact purchase parts. See [mechanics](MECHANICAL.md).
 
-For bare PCBs, upload either [DW](543xVL-003-U7-DW.zip) or
-[NS](543xVL-003-U7-NS.zip). Their copper, mask, silk, outline and drills are
+For bare PCBs, upload either [DW](543xVL-004-U7-DW.zip) or
+[NS](543xVL-004-U7-NS.zip). Their copper, mask, silk, outline and drills are
 identical. If ordering a stencil, select the archive matching the U7 package.
 The two packages are assembly alternatives on the same PCB.
 
@@ -21,24 +22,26 @@ The two packages are assembly alternatives on the same PCB.
 | Bevel | 30 degrees, both faces, only the three insertion-edge segments |
 | Via covering | Tented on both sides |
 | Electrical test | Full test |
+| Finished-hole tolerance requiring CAM confirmation | J1 signal holes 1.10 +/-0.05 mm; JP1-JP3 holes 1.02 +/-0.05 mm |
 | Confirm Production File | Yes |
 | Castellated holes / edge plating / impedance control | No |
 
-The **[fabrication notes](543xVL-003-FABRICATION.txt)** are included in both ZIPs.
+The **[fabrication notes](543xVL-004-FABRICATION.txt)** are included in both ZIPs.
 The bevel is a manufacturing operation; it is not represented by a separate
 Gerber layer or simulated in the KiCad renders. Select the order option and
 identify the three segments in the order comments.
 
 Suggested order comment:
 
-> MK-543xVL-003, 1.6 mm, 1 oz, green mask, ENIG. Please bevel both faces at
+> MK-543xVL-004, 1.6 mm, 1 oz, green mask, ENIG. Please bevel both faces at
 > 30 degrees on the ISA insertion edge and both VLB insertion-edge segments,
 > following FABRICATION.txt. Preserve outline, key slot and connector pitch.
 > Keep the supplied continuous finger mask windows and 0.12 mm QFP mask dams.
 > Do not add order markings in contact areas or shorten fingers further
-> without confirmation. Please provide production files for review.
+> without confirmation. Confirm finished holes J1 1.10 +/-0.05 mm and JP1-JP3
+> 1.02 +/-0.05 mm. Please provide production files for review.
 
-Revision 003 leaves **1.25 mm** between ISA copper and the insertion edge;
+The retained revision 003 contact geometry leaves **1.25 mm** between ISA copper and the insertion edge;
 the minimum VLB setback remains **1.652 mm**. ISA fingers retain their
 trace-side boundary and have **6.497 mm** of copper length. The six mask
 windows expose all three tongues on both faces. Visible silk text is at
@@ -46,13 +49,13 @@ least 1 mm high with 0.15 mm strokes; unfilled silk outlines are also at
 least 0.15 mm wide. The project checks 0.15 mm silk clearance.
 
 Review the factory production files before release: all three bevel segments,
-remaining contact length, unchanged key slot/pitch, continuous mask windows,
+remaining contact length, unchanged key slot/pitch, J1/JP hole sizes and tolerances, continuous mask windows,
 QFP mask dams, and the absence of a factory order code on the fingers. Do not
 substitute a thicker copper or mask process without checking these dimensions.
 
 JLCPCB uses **ENIG**, not electroplated hard gold, on these contacts. Use this
 for occasional insertion; frequent mating needs a hard-gold-capable process.
-Revision 003 has passed local CAD and CAM checks but is not a factory-approved
+Revision 004 has passed local CAD and CAM checks but is not a factory-approved
 or bench-tested design. Build and test an initial prototype batch.
 
 Manufacturer references, checked 2026-12-13:

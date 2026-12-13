@@ -1,1283 +1,1432 @@
 [
   {
     "reference": "C1",
+    "quantity": 1,
     "value": "10uF",
     "footprint_or_package": "CP_Elec_5x5.8",
-    "bom_order_code": "667-EEE-HP1C100R",
+    "bom_order_code": "EEEHP1C100R",
     "documents": [
       "panasonic/HB-bipolar.pdf"
     ],
-    "scope": "EEEHP1C100R appears in the HB bipolar table; these particular parts are non-polar, although the CAD symbol includes polarity."
+    "scope": "Bipolar; 10 uF / 16 V"
   },
   {
     "reference": "C2",
+    "quantity": 1,
     "value": "2.2uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C225K4R3123",
+    "bom_order_code": "C0805C225K4RACAUTO",
     "documents": [
-      "kemet/X7R-automotive.pdf"
+      "kemet/X7R-automotive.pdf",
+      "kemet/PCN083022-X7R-automotive.pdf"
     ],
-    "scope": "Family data sheet; legacy Mouser 80-C0805C225K4R3123 refers to C0805C225K4RAC3123. The 3123 customer/packaging specification is not separately qualified here."
+    "scope": "2.2 uF / 16 V / X7R / 10%; standard automotive AUTO grade replaces legacy custom 3123 suffix. AUTO is the documented standard automotive C-spec; the old 3123-specific PDF is not required by this selection."
   },
   {
     "reference": "C3",
+    "quantity": 1,
     "value": "10uF",
     "footprint_or_package": "CP_Elec_5x5.8",
-    "bom_order_code": "667-EEE-HP1C100R",
+    "bom_order_code": "EEEHP1C100R",
     "documents": [
       "panasonic/HB-bipolar.pdf"
     ],
-    "scope": "EEEHP1C100R appears in the HB bipolar table; these particular parts are non-polar, although the CAD symbol includes polarity."
+    "scope": "Bipolar; 10 uF / 16 V"
   },
   {
     "reference": "C4",
+    "quantity": 1,
     "value": "33uF",
     "footprint_or_package": "C_Elec_5x5.8",
     "bom_order_code": "EEEFPE330UAR",
     "documents": [
       "panasonic/FP-high-temp-reflow.pdf"
     ],
-    "scope": "EEEFPE330UAR and EEEFPC470UAR, 5 x 5.8 mm. Observe polarity."
+    "scope": "Polarized; 33 uF / 25 V"
   },
   {
     "reference": "C5",
+    "quantity": 1,
     "value": "100",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C101J1GAUTO",
+    "bom_order_code": "C0805C101J1GACAUTO",
     "documents": [
+      "kemet/C0805C101J1GACAUTO.pdf",
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C6",
+    "quantity": 1,
     "value": "2.2uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C225K4R3123",
+    "bom_order_code": "C0805C225K4RACAUTO",
     "documents": [
-      "kemet/X7R-automotive.pdf"
+      "kemet/X7R-automotive.pdf",
+      "kemet/PCN083022-X7R-automotive.pdf"
     ],
-    "scope": "Family data sheet; legacy Mouser 80-C0805C225K4R3123 refers to C0805C225K4RAC3123. The 3123 customer/packaging specification is not separately qualified here."
+    "scope": "2.2 uF / 16 V / X7R / 10%; standard automotive AUTO grade replaces legacy custom 3123 suffix. AUTO is the documented standard automotive C-spec; the old 3123-specific PDF is not required by this selection."
   },
   {
     "reference": "C7",
+    "quantity": 1,
     "value": "10uF",
     "footprint_or_package": "CP_Elec_5x5.8",
-    "bom_order_code": "667-EEE-HP1C100R",
+    "bom_order_code": "EEEHP1C100R",
     "documents": [
       "panasonic/HB-bipolar.pdf"
     ],
-    "scope": "EEEHP1C100R appears in the HB bipolar table; these particular parts are non-polar, although the CAD symbol includes polarity."
+    "scope": "Bipolar; 10 uF / 16 V"
   },
   {
     "reference": "C8",
+    "quantity": 1,
     "value": "220",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C221J1GAUTO",
+    "bom_order_code": "C0805C221J1GACAUTO",
     "documents": [
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C9",
+    "quantity": 1,
     "value": "220",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C221J1GAUTO",
+    "bom_order_code": "C0805C221J1GACAUTO",
     "documents": [
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C10",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C220J1GAUTO",
+    "bom_order_code": "C0805C220J1GACAUTO",
     "documents": [
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C11",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C220J1GAUTO",
+    "bom_order_code": "C0805C220J1GACAUTO",
     "documents": [
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C12",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C220J1GAUTO",
+    "bom_order_code": "C0805C220J1GACAUTO",
     "documents": [
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C13",
+    "quantity": 1,
     "value": "33",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C330J1GAUTO",
+    "bom_order_code": "C0805C330J1GACAUTO",
     "documents": [
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C14",
+    "quantity": 1,
     "value": "33",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C330J1GAUTO",
+    "bom_order_code": "C0805C330J1GACAUTO",
     "documents": [
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C15",
+    "quantity": 1,
     "value": "33",
     "footprint_or_package": "0805",
-    "bom_order_code": "80-C0805C330J1GAUTO",
+    "bom_order_code": "C0805C330J1GACAUTO",
     "documents": [
       "kemet/C0G-automotive.pdf"
     ],
-    "scope": "0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C20",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C21",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C22",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C23",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C24",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C25",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C40",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C41",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C42",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C43",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C44",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C45",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C50",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C51",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C52",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C53",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C54",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C56",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C57",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C58",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C59",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C60",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C61",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C62",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C63",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C64",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C65",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C66",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C67",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C68",
+    "quantity": 1,
     "value": "0.1uF",
     "footprint_or_package": "0805",
-    "bom_order_code": "581-08055C104K",
+    "bom_order_code": "08055C104KAT2A",
     "documents": [
       "avx/X7R.pdf"
     ],
-    "scope": "0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "C90",
+    "quantity": 1,
     "value": "47uF",
     "footprint_or_package": "CP_Elec_5x5.8",
     "bom_order_code": "EEEFPC470UAR",
     "documents": [
       "panasonic/FP-high-temp-reflow.pdf"
     ],
-    "scope": "EEEFPE330UAR and EEEFPC470UAR, 5 x 5.8 mm. Observe polarity."
+    "scope": "Polarized; 47 uF / 16 V"
   },
   {
     "reference": "C91",
+    "quantity": 1,
     "value": "47uF",
     "footprint_or_package": "CP_Elec_5x5.8",
     "bom_order_code": "EEEFPC470UAR",
     "documents": [
       "panasonic/FP-high-temp-reflow.pdf"
     ],
-    "scope": "EEEFPE330UAR and EEEFPC470UAR, 5 x 5.8 mm. Observe polarity."
+    "scope": "Polarized; 47 uF / 16 V"
   },
   {
     "reference": "C92",
+    "quantity": 1,
     "value": "47uF",
     "footprint_or_package": "CP_Elec_5x5.8",
     "bom_order_code": "EEEFPC470UAR",
     "documents": [
       "panasonic/FP-high-temp-reflow.pdf"
     ],
-    "scope": "EEEFPE330UAR and EEEFPC470UAR, 5 x 5.8 mm. Observe polarity."
+    "scope": "Polarized; 47 uF / 16 V"
   },
   {
     "reference": "D1",
+    "quantity": 1,
     "value": "FDLL457A",
     "footprint_or_package": "MiniMELF",
     "bom_order_code": "FDLL457A",
     "documents": [
       "onsemi/FDLL457A.pdf"
     ],
-    "scope": "Specified device or manufacturer family."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "D2",
+    "quantity": 1,
     "value": "BAT42",
     "footprint_or_package": "MiniMELF",
-    "bom_order_code": "511-TMMBAT42FILM",
+    "bom_order_code": "TMMBAT42FILM",
     "documents": [
       "st/TMMBAT42-43.pdf"
     ],
-    "scope": "Use TMMBAT42FILM / MiniMELF, not a through-hole BAT42."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "F1",
+    "quantity": 1,
     "value": "Polyfuse 200mA hold / 500mA trip",
     "footprint_or_package": "0805",
-    "bom_order_code": "576-0805L020/16YR",
+    "bom_order_code": "0805L020/16YR",
     "documents": [
       "littelfuse/0805L.pdf"
     ],
-    "scope": "0805L020/16YR: 0.20 A hold, 0.50 A trip at the specified reference temperature; 16 V maximum."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "FB1",
+    "quantity": 1,
     "value": "10µH",
     "footprint_or_package": "0805",
-    "bom_order_code": "810-MLZ2012N100LTD25",
+    "bom_order_code": "MLZ2012N100LTD25",
     "documents": [
       "tdk/MLZ2012.pdf"
     ],
-    "scope": "MLZ2012N100LTD25 is an inductor. The generic Ferrite_Bead schematic label does not specify an alternative bead impedance."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "J1",
+    "quantity": 1,
     "value": "DB15_Female_HighDensity_MountingHoles",
     "footprint_or_package": "DSUB-15-HD_Female_Horizontal_P2.29x2.54mm_EdgePinOffset8.35mm_Housed_MountingHolesOffset10.89mm_wide",
-    "bom_order_code": "L77HDE15SD1CH4R or L77HDE15SD1CH4FVGA",
+    "bom_order_code": "L77HDE15SD1CH4FVGA",
     "documents": [
+      "amphenol/L77HDE15SD1CH4FVGA.pdf",
       "amphenol/L77HDE15SD1CH4R.pdf"
     ],
-    "scope": "Local drawing covers the R option. The separate FVGA alternative drawing could not be downloaded (HTTP 403); its official link is retained below. Verify connector/bracket mating dimensions before purchase."
+    "scope": "Amphenol; R option is a deeper alternative; see mechanical report. Rev 004 signal drills 1.10 mm."
   },
   {
     "reference": "J2",
+    "quantity": 0,
     "value": "Feature connector",
     "footprint_or_package": "IDC-Header_2x13_P2.54mm_Vertical",
-    "bom_order_code": "~",
+    "bom_order_code": "TST-113-01-L-D",
     "documents": [
-      "wurth/61202621621-box-header-example.pdf"
+      "samtec/TST-drawing.pdf",
+      "samtec/TST-footprint.pdf"
     ],
-    "scope": "Illustrative 2 x 13 / 2.54 mm header only. No manufacturer part is selected in the BOM. The example recommends 1.1 mm holes; the existing PCB uses 1.016 mm holes, so this is not a qualified purchasing substitute."
+    "scope": "Optional; Samtec 26-pin vertical boxed header. No -26 suffix: that removes pin 26."
   },
   {
     "reference": "JP1",
+    "quantity": 1,
     "value": "IRQ Enable",
     "footprint_or_package": "PinHeader_1x02_P2.54mm",
-    "bom_order_code": "~",
+    "bom_order_code": "M20-9990245",
     "documents": [
-      "wurth/61300211121-header-example.pdf"
+      "harwin/M20-999.pdf",
+      "harwin/M7565-M7571.pdf"
     ],
-    "scope": "Illustrative 1 x 2 / 2.54 mm header only; no exact BOM part. Check lead/hole tolerances and height; example recommends 1.1 mm holes, PCB uses 1.0 mm."
+    "scope": "Harwin 2-pin header; jumper state selects IRQ enable."
   },
   {
     "reference": "JP2",
+    "quantity": 1,
     "value": ">33Mhz",
     "footprint_or_package": "PinHeader_1x02_P2.54mm",
-    "bom_order_code": "~",
+    "bom_order_code": "M20-9990245",
     "documents": [
-      "wurth/61300211121-header-example.pdf"
+      "harwin/M20-999.pdf",
+      "harwin/M7565-M7571.pdf"
     ],
-    "scope": "Illustrative 1 x 2 / 2.54 mm header only; no exact BOM part. Check lead/hole tolerances and height; example recommends 1.1 mm holes, PCB uses 1.0 mm."
+    "scope": "Harwin 2-pin header; jumper state selects >33 MHz."
   },
   {
     "reference": "JP3",
+    "quantity": 1,
     "value": "LFB Address",
     "footprint_or_package": "PinHeader_2x03_P2.54mm",
-    "bom_order_code": "~",
+    "bom_order_code": "M20-9980345",
     "documents": [
-      "wurth/61300621121-header-example.pdf"
+      "harwin/M20-998.pdf",
+      "harwin/M7565-M7571.pdf"
     ],
-    "scope": "Illustrative 2 x 3 / 2.54 mm header only; no exact BOM part. Check lead/hole tolerances and height; example recommends 1.1 mm holes, PCB uses 1.0 mm."
+    "scope": "Harwin 2x3 header; use three independent shunts as required by the LFB address table."
   },
   {
     "reference": "L1",
+    "quantity": 1,
     "value": "100nH",
     "footprint_or_package": "0805",
-    "bom_order_code": "815-AIML-0805-R10KT",
+    "bom_order_code": "AIML-0805-R10KT",
     "documents": [
       "abracon/AIML-0805.pdf"
     ],
-    "scope": "Specified device or manufacturer family."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "L2",
+    "quantity": 1,
     "value": "100nH",
     "footprint_or_package": "0805",
-    "bom_order_code": "815-AIML-0805-R10KT",
+    "bom_order_code": "AIML-0805-R10KT",
     "documents": [
       "abracon/AIML-0805.pdf"
     ],
-    "scope": "Specified device or manufacturer family."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "L3",
+    "quantity": 1,
     "value": "100nH",
     "footprint_or_package": "0805",
-    "bom_order_code": "815-AIML-0805-R10KT",
+    "bom_order_code": "AIML-0805-R10KT",
     "documents": [
       "abracon/AIML-0805.pdf"
     ],
-    "scope": "Specified device or manufacturer family."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R1",
+    "quantity": 1,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R2",
+    "quantity": 1,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R3",
+    "quantity": 1,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R4",
+    "quantity": 1,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R5",
+    "quantity": 0,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "DNP configuration strap."
   },
   {
     "reference": "R6",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R7",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R8",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R9",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R10",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R11",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R12",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R13",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R14",
+    "quantity": 1,
     "value": "33",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080533R0FKEAC",
+    "bom_order_code": "CRCW080533R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R15",
+    "quantity": 1,
     "value": "75",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080575R0FKEAC",
+    "bom_order_code": "CRCW080575R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R16",
+    "quantity": 1,
     "value": "1k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08051K00FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R17",
+    "quantity": 1,
     "value": "1k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08051K00FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R18",
+    "quantity": 1,
     "value": "1k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08051K00FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R19",
+    "quantity": 1,
     "value": "10k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW080510K0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R20",
+    "quantity": 1,
     "value": "75",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080575R0FKEAC",
+    "bom_order_code": "CRCW080575R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R21",
+    "quantity": 1,
     "value": "33",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080533R0FKEAC",
+    "bom_order_code": "CRCW080533R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R23",
+    "quantity": 1,
     "value": "100",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW0805100RFKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R24",
+    "quantity": 1,
     "value": "33",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080533R0FKEAC",
+    "bom_order_code": "CRCW080533R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R25",
+    "quantity": 1,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R26",
+    "quantity": 1,
     "value": "10k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW080510K0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R27",
+    "quantity": 1,
     "value": "10k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW080510K0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R28",
+    "quantity": 1,
     "value": "150",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW0805150RFKEAC",
+    "bom_order_code": "CRCW0805150RFKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R29",
+    "quantity": 1,
     "value": "15",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW080515R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R30",
+    "quantity": 1,
     "value": "1k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08051K00FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R31",
+    "quantity": 1,
     "value": "12k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW080512K0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R32",
+    "quantity": 1,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R33",
+    "quantity": 1,
     "value": "10k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW080510K0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R34",
+    "quantity": 1,
     "value": "1k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08051K00FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R35",
+    "quantity": 1,
     "value": "12k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW080512K0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R36",
+    "quantity": 1,
     "value": "33",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080533R0FKEAC",
+    "bom_order_code": "CRCW080533R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R37",
+    "quantity": 1,
     "value": "33",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080533R0FKEAC",
+    "bom_order_code": "CRCW080533R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R38",
+    "quantity": 1,
     "value": "75",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080575R0FKEAC",
+    "bom_order_code": "CRCW080575R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R39",
+    "quantity": 1,
     "value": "75",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080575R0FKEAC",
+    "bom_order_code": "CRCW080575R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R40",
+    "quantity": 1,
     "value": "75",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080575R0FKEAC",
+    "bom_order_code": "CRCW080575R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R41",
+    "quantity": 1,
     "value": "10k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW080510K0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R50",
+    "quantity": 1,
     "value": "1",
     "footprint_or_package": "1206",
-    "bom_order_code": "71-CRCW12061R00FKEAH",
+    "bom_order_code": "CRCW12061R00FKEAHP",
     "documents": [
       "vishay/CRCW-HP-e3.pdf"
     ],
-    "scope": "Mouser 71-CRCW12061R00FKEAH corresponds to manufacturer CRCW12061R00FKEAHP; use the HP data sheet, not the commodity C-series sheet."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R51",
+    "quantity": 1,
     "value": "1",
     "footprint_or_package": "1206",
-    "bom_order_code": "71-CRCW12061R00FKEAH",
+    "bom_order_code": "CRCW12061R00FKEAHP",
     "documents": [
       "vishay/CRCW-HP-e3.pdf"
     ],
-    "scope": "Mouser 71-CRCW12061R00FKEAH corresponds to manufacturer CRCW12061R00FKEAHP; use the HP data sheet, not the commodity C-series sheet."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R52",
+    "quantity": 1,
     "value": "0",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08050000Z0EAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R100",
+    "quantity": 1,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "R101",
+    "quantity": 1,
     "value": "6.8k",
     "footprint_or_package": "0805",
     "bom_order_code": "CRCW08056K80JNEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "RAS0",
+    "quantity": 0,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "DNP for GD5434; fit instead of RAS1 for GD5430/GD5440."
   },
   {
     "reference": "RAS1",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "0805",
-    "bom_order_code": "71-CRCW080522R0FKEAC",
+    "bom_order_code": "CRCW080522R0FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Exact values and retained supplier codes are in the BOM and bom-index.json."
+    "scope": "Fit for GD5434; omit for GD5430/GD5440."
   },
   {
     "reference": "RN1",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "R_Array_Concave_4x0603",
-    "bom_order_code": "652-CAY16-22R0F4LF",
+    "bom_order_code": "CAY16-22R0F4LF",
     "documents": [
       "bourns/CAT-CAY16.pdf"
     ],
-    "scope": "CAY16 has convex terminals; the inherited footprint name says Concave. Both use the documented 3.2 x 1.6 mm, 0.8 mm-pitch four-element layout; the retained BOM parts are CAY16, not CAT16."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "RN2",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "R_Array_Concave_4x0603",
-    "bom_order_code": "652-CAY16-22R0F4LF",
+    "bom_order_code": "CAY16-22R0F4LF",
     "documents": [
       "bourns/CAT-CAY16.pdf"
     ],
-    "scope": "CAY16 has convex terminals; the inherited footprint name says Concave. Both use the documented 3.2 x 1.6 mm, 0.8 mm-pitch four-element layout; the retained BOM parts are CAY16, not CAT16."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "RN3",
+    "quantity": 1,
     "value": "22",
     "footprint_or_package": "R_Array_Concave_4x0603",
-    "bom_order_code": "652-CAY16-22R0F4LF",
+    "bom_order_code": "CAY16-22R0F4LF",
     "documents": [
       "bourns/CAT-CAY16.pdf"
     ],
-    "scope": "CAY16 has convex terminals; the inherited footprint name says Concave. Both use the documented 3.2 x 1.6 mm, 0.8 mm-pitch four-element layout; the retained BOM parts are CAY16, not CAT16."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "RN4",
+    "quantity": 1,
     "value": "330",
     "footprint_or_package": "R_Array_Concave_4x0603",
-    "bom_order_code": "652-CAY16-3300F4LF",
+    "bom_order_code": "CAY16-3300F4LF",
     "documents": [
       "bourns/CAT-CAY16.pdf"
     ],
-    "scope": "CAY16 has convex terminals; the inherited footprint name says Concave. Both use the documented 3.2 x 1.6 mm, 0.8 mm-pitch four-element layout; the retained BOM parts are CAY16, not CAT16."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "U1",
+    "quantity": 1,
     "value": "Cirrus Logic GD5434 Video chipset",
     "footprint_or_package": "PQFP-208",
-    "bom_order_code": "varous source",
+    "bom_order_code": "CL-GD5434-QC-F",
     "documents": [
       "cirrus/CL-GD543X-4X-v6-1996.pdf"
     ],
-    "scope": "Covers the specified GD5430/GD5434/GD5440 family. The separate GD5446 manual is reference material, not an approved substitute."
+    "scope": "Donor/NOS target; QC = 208-pin QFP/commercial; F is silicon revision, not a speed grade. No new hardware qualification."
   },
   {
     "reference": "U2",
+    "quantity": 1,
     "value": "KM416C256",
     "footprint_or_package": "SOJ-40",
-    "bom_order_code": "256k x16 FPM(not Mouser)",
+    "bom_order_code": "KM416C256BJ-6",
     "documents": [
       "samsung/KM416C256B.pdf"
     ],
-    "scope": "Samsung B/BL/BLL family reference; choose the 40-pin SOJ package. The BOM does not fix a speed/temperature suffix."
+    "scope": "5 V FPM, 256K x16, 60 ns, SOJ-40; donor/NOS; not EDO or 3.3 V. Samsung B-family timing/pinout/40-pin SOJ reference; 60 ns target does not qualify 50 MHz VLB operation."
   },
   {
     "reference": "U3",
+    "quantity": 1,
     "value": "KM416C256",
     "footprint_or_package": "SOJ-40",
-    "bom_order_code": "256k x16 FPM(not Mouser)",
+    "bom_order_code": "KM416C256BJ-6",
     "documents": [
       "samsung/KM416C256B.pdf"
     ],
-    "scope": "Samsung B/BL/BLL family reference; choose the 40-pin SOJ package. The BOM does not fix a speed/temperature suffix."
+    "scope": "Same type and speed as U2. Samsung B-family timing/pinout/40-pin SOJ reference; 60 ns target does not qualify 50 MHz VLB operation."
   },
   {
     "reference": "U4",
+    "quantity": 1,
     "value": "KM416C256",
     "footprint_or_package": "SOJ-40",
-    "bom_order_code": "256k x16 FPM(not Mouser)",
+    "bom_order_code": "KM416C256BJ-6",
     "documents": [
       "samsung/KM416C256B.pdf"
     ],
-    "scope": "Samsung B/BL/BLL family reference; choose the 40-pin SOJ package. The BOM does not fix a speed/temperature suffix."
+    "scope": "Same type and speed as U2. Samsung B-family timing/pinout/40-pin SOJ reference; 60 ns target does not qualify 50 MHz VLB operation."
   },
   {
     "reference": "U5",
+    "quantity": 1,
     "value": "KM416C256",
     "footprint_or_package": "SOJ-40",
-    "bom_order_code": "256k x16 FPM(not Mouser)",
+    "bom_order_code": "KM416C256BJ-6",
     "documents": [
       "samsung/KM416C256B.pdf"
     ],
-    "scope": "Samsung B/BL/BLL family reference; choose the 40-pin SOJ package. The BOM does not fix a speed/temperature suffix."
+    "scope": "Same type and speed as U2. Samsung B-family timing/pinout/40-pin SOJ reference; 60 ns target does not qualify 50 MHz VLB operation."
   },
   {
     "reference": "U7",
+    "quantity": 1,
     "value": "74LS245",
-    "footprint_or_package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 003)",
-    "bom_order_code": "SN74LS245DWR or SN74LS245NSR (fit one)",
+    "footprint_or_package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 004)",
+    "bom_order_code": "SN74LS245DWR",
     "documents": [
       "ti/SN74LS245.pdf",
       "ti/NS-SOP20-drawing.pdf"
     ],
-    "scope": "Both DW and NS packages are supported by PCB 002/003; use the matching paste export."
+    "scope": "Alternative SN74LS245NSR; fit one; select matching DW or NS stencil."
   },
   {
     "reference": "U8_socket",
+    "quantity": 1,
     "value": "27C256",
     "footprint_or_package": "DIP-28_W15.24mm",
-    "bom_order_code": "649-DILB28P223TLF",
+    "bom_order_code": "ICO-628-SGT",
     "documents": [
-      "amphenol/DILB-sockets.pdf"
+      "samtec/ICO-catalog.pdf",
+      "samtec/ICO-drawing-1.pdf",
+      "samtec/ICO-drawing-2.pdf"
     ],
-    "scope": "Archived FCI drawing 10052485, revision C. Its 28-pin B-dimension table entry is inconsistent with 13 x 2.54 mm = 33.02 mm; use the pin grid and obtain the current drawing for procurement."
+    "scope": "Optional for DIP ROM; Samtec round 0.51 mm solder tails; no -L locking suffix. Omit with PLCC ROM."
   },
   {
     "reference": "U8_EPROM",
+    "quantity": 1,
     "value": "27C256",
     "footprint_or_package": "DIP-28_W15.24mm",
-    "bom_order_code": "various 27C256 (not Mouser)",
+    "bom_order_code": "M27C256B-10F1",
     "documents": [
       "st/M27C256B.pdf"
     ],
-    "scope": "ST M27C256B is a documented example for the generic 27C256 selection; DIP-28 or PLCC-32, fit one. Follow the exact installed device programming specification."
+    "scope": "100 ns, 0..70 C, UV-erasable windowed FDIP-28; fit instead of U8A1."
   },
   {
     "reference": "U8A1_EPROM",
+    "quantity": 0,
     "value": "27C256PLCC",
     "footprint_or_package": "PLCC-32_11.4x14.0mm_P1.27mm",
-    "bom_order_code": "optional; alternative to U8",
+    "bom_order_code": "M27C256B-10C1",
     "documents": [
       "st/M27C256B.pdf"
     ],
-    "scope": "ST M27C256B is a documented example for the generic 27C256 selection; DIP-28 or PLCC-32, fit one. Follow the exact installed device programming specification."
+    "scope": "Alternative 100 ns PLCC-32 OTP; direct solder, not UV-erasable; omit U8 and its socket."
   },
   {
     "reference": "U9",
+    "quantity": 1,
     "value": "LM334M",
     "footprint_or_package": "SOIC-8",
-    "bom_order_code": "926-LM334MX/NOPB",
+    "bom_order_code": "LM334MX/NOPB",
     "documents": [
       "ti/LM134-LM234-LM334.pdf"
     ],
-    "scope": "Specified device or manufacturer family."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "U10",
+    "quantity": 1,
     "value": "74LS38",
     "footprint_or_package": "SOIC-14",
-    "bom_order_code": "595-SN74LS38DR",
+    "bom_order_code": "SN74LS38DR",
     "documents": [
       "ti/SN74LS38.pdf"
     ],
-    "scope": "Specified device or manufacturer family."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "U11",
+    "quantity": 0,
     "value": "93C46A",
     "footprint_or_package": "SOIC-8",
-    "bom_order_code": "579-93C46AT-I/SN (optional; standard pinout, no X suffix)",
+    "bom_order_code": "93C46AT-I/SN",
     "documents": [
       "microchip/93AA46A-93LC46A-93C46A.pdf"
     ],
-    "scope": "Standard SOIC pinout: 93C46AT-I/SN. Do not use 93C46AXT-I/SN (rotated pinout), or substitute a B/C organization without checking the interface."
+    "scope": "Optional; standard pinout, no X suffix."
   },
   {
     "reference": "U12",
+    "quantity": 1,
     "value": "TPD4E1U06DBVR",
     "footprint_or_package": "SOT-23-6",
-    "bom_order_code": "595-TPD4E1U06DBVR",
+    "bom_order_code": "TPD4E1U06DBVR",
     "documents": [
       "ti/TPD4E1U06.pdf"
     ],
-    "scope": "DBV = SOT-23-6; do not select a different package from the family data sheet."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "U13",
+    "quantity": 1,
     "value": "TPD4E1U06DBVR",
     "footprint_or_package": "SOT-23-6",
-    "bom_order_code": "595-TPD4E1U06DBVR",
+    "bom_order_code": "TPD4E1U06DBVR",
     "documents": [
       "ti/TPD4E1U06.pdf"
     ],
-    "scope": "DBV = SOT-23-6; do not select a different package from the family data sheet."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "U14",
+    "quantity": 1,
     "value": "74F260",
     "footprint_or_package": "SOIC-14",
-    "bom_order_code": "595-SN74F260DR",
+    "bom_order_code": "SN74F260DR",
     "documents": [
       "ti/SN74F260.pdf"
     ],
-    "scope": "Specified device or manufacturer family."
+    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
   },
   {
     "reference": "X1",
+    "quantity": 1,
     "value": "14.31818MHz",
     "footprint_or_package": "SMD-4_7.0x5.08mm",
     "bom_order_code": "ASL-14.31818MHZ",
     "documents": [
       "abracon/ASL.pdf"
     ],
-    "scope": "ASL, 14.31818 MHz, 7.0 x 5.08 mm, 5 V. The ASV name in the legacy footprint is not the required voltage series."
+    "scope": "5 V; default ASL order: +/-100 ppm, -10..+70 C, tri-state, bulk. ASV is not a substitute."
   },
   {
     "reference": "Slot-bracket",
+    "quantity": 1,
     "value": "PC Bracket Type 9",
     "footprint_or_package": "",
-    "bom_order_code": "534-9200-1",
+    "bom_order_code": "9200-1",
     "documents": [
       "keystone/computer-brackets.pdf"
     ],
-    "scope": "Keystone 9200-1 (9-contact D-sub-size cutout; the VGA connector uses the same shell size). Confirm the connector position and chassis fit mechanically."
+    "scope": "Keystone ISA/EISA Type 9 cutout. Chassis fit still requires physical verification; not PCI 9200-2."
+  },
+  {
+    "reference": "Shunts",
+    "quantity": 5,
+    "value": "2.54 mm removable jumper",
+    "footprint_or_package": "0.64 mm square mating pins",
+    "bom_order_code": "M7566-05",
+    "documents": [
+      "harwin/M7565-M7571.pdf"
+    ],
+    "scope": "Buy five; fit 0-5 according to JP1/JP2/JP3 settings. Harwin red/gold open-top."
   }
 ]

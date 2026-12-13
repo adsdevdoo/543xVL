@@ -248,5 +248,109 @@
     "sha256": "d0602851ec34164cb5e1320e704829a42d32b079e320c49b4ab0aa1393f516e8",
     "bytes": 153511,
     "pages": 11
+  },
+  "amphenol/L77HDE15SD1CH4FVGA.pdf": {
+    "source_url": "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/l77hde15sd1ch4fvga.pdf",
+    "download_url": "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/l77hde15sd1ch4fvga.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "c126d3f2ea941ac838361904a50bef8779aa02844f69bd4d1fe1bda38ff32e8c",
+    "bytes": 145149,
+    "pages": 2
+  },
+  "amphenol/DILB-drawing-rev-F.pdf": {
+    "source_url": "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10052485.pdf",
+    "download_url": "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10052485.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "2f8544a249454dfd84ca6d5ca0a8152b849c385aaa5440b206fa776f0450d343",
+    "bytes": 207032,
+    "pages": 2
+  },
+  "amphenol/DILB-PCN25150.pdf": {
+    "source_url": "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/pcn/pcn25150.pdf",
+    "download_url": "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/pcn/pcn25150.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "0e3eb072ba90aa491bd735744aae973e1f51ba19d011d2c57b92a6dfbed180d9",
+    "bytes": 192163,
+    "pages": 1
+  },
+  "samtec/TST-drawing.pdf": {
+    "source_url": "https://suddendocs.samtec.com/prints/tst-1xx-xx-x-x-xx-xx-mkt.pdf",
+    "download_url": "https://suddendocs.samtec.com/prints/tst-1xx-xx-x-x-xx-xx-mkt.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "56ae927287856e76d57ff3b0953d3d4f853183e397794a31ee6dc5d3e07b6059",
+    "bytes": 208161,
+    "pages": 3
+  },
+  "samtec/TST-footprint.pdf": {
+    "source_url": "https://suddendocs.samtec.com/prints/tss-tstd.pdf",
+    "download_url": "https://suddendocs.samtec.com/prints/tss-tstd.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "ed9b9280c24aa99bb4714557997ca5452fe7e245961599a4c39537fefcd366dc",
+    "bytes": 13405,
+    "pages": 1
+  },
+  "samtec/ICO-catalog.pdf": {
+    "source_url": "https://suddendocs.samtec.com/catalog_english/ico.pdf",
+    "download_url": "https://suddendocs.samtec.com/catalog_english/ico.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "d7603b822ff7959265d15f1f21678a8071cf03487c9ca01f90d0880bd3469e58",
+    "bytes": 544201,
+    "pages": 1
+  },
+  "samtec/ICO-drawing-1.pdf": {
+    "source_url": "https://suddendocs.samtec.com/prints/icx-xxx-xxxx-x-x-mkt1.pdf",
+    "download_url": "https://suddendocs.samtec.com/prints/icx-xxx-xxxx-x-x-mkt1.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "90490b51f2e04c228e5016206a37548a2622d51f4724615dbeade0c398b2d203",
+    "bytes": 186925,
+    "pages": 1
+  },
+  "samtec/ICO-drawing-2.pdf": {
+    "source_url": "https://suddendocs.samtec.com/prints/icx-xxx-xxxx-x-x-mkt2.pdf",
+    "download_url": "https://suddendocs.samtec.com/prints/icx-xxx-xxxx-x-x-mkt2.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "d05a1297b494f6f3efa57610c2bd866860a746cf0af9f4ba0b860ee0fe4aea00",
+    "bytes": 247083,
+    "pages": 1
+  },
+  "harwin/M20-999.pdf": {
+    "source_url": "https://content.harwin.com/asset/640f59f4-1860-40fe-82ef-f2a104ffa7d8/DRG-00479-Technical-Drawing-Datasheet-M20-999-pdf.pdf",
+    "download_url": "https://content.harwin.com/asset/640f59f4-1860-40fe-82ef-f2a104ffa7d8/DRG-00479-Technical-Drawing-Datasheet-M20-999-pdf.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "03044d5d36a23a934970f60d11482d94366ca23c70fce8a524293ce1048f820f",
+    "bytes": 48222,
+    "pages": 1
+  },
+  "harwin/M20-998.pdf": {
+    "source_url": "https://content.harwin.com/asset/1590d228-db5c-4836-ab0c-0f146730b624/DRG-00478-Technical-Drawing-Datasheet-M20-998-pdf.pdf",
+    "download_url": "https://content.harwin.com/asset/1590d228-db5c-4836-ab0c-0f146730b624/DRG-00478-Technical-Drawing-Datasheet-M20-998-pdf.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "05d6377c688046aef738a839253496481ec748d5123445d4a8b0b38173232f86",
+    "bytes": 49082,
+    "pages": 1
+  },
+  "harwin/M7565-M7571.pdf": {
+    "source_url": "https://content.harwin.com/asset/d9daf8e1-20bf-4188-93ed-5f35af5e78e6/DRG-00743-Technical-Drawing-Datasheet-M7565-M7571-pdf.pdf",
+    "download_url": "https://content.harwin.com/asset/d9daf8e1-20bf-4188-93ed-5f35af5e78e6/DRG-00743-Technical-Drawing-Datasheet-M7565-M7571-pdf.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "bea5ec2893a2cc1c2a0d027bbfb8ba5270b903849664bbe6d3da245a4ce9b96b",
+    "bytes": 66826,
+    "pages": 1
+  },
+  "kemet/C0805C101J1GACAUTO.pdf": {
+    "source_url": "https://www.farnell.com/datasheets/2314193.pdf",
+    "download_url": "https://www.farnell.com/datasheets/2314193.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "2bb2f8992806df5f89b11edd181023186bea57a0c0769944a23c351416d65247",
+    "bytes": 67553,
+    "pages": 1
+  },
+  "kemet/PCN083022-X7R-automotive.pdf": {
+    "source_url": "https://www.farnell.com/datasheets/3794424.pdf",
+    "download_url": "https://www.farnell.com/datasheets/3794424.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "e13323e5674984ef8bd0266e5c20d947bf5b97c861b3fb7ccdc99d4b0a3ed99b",
+    "bytes": 250098,
+    "pages": 2
   }
 }

@@ -4,7 +4,7 @@
 	(generator_version "9.0")
 	(uuid "8e00379e-5bec-4d12-9e65-8ffaa520747b")
 	(paper "A1")
-	(title_block (title "543xVL VLB graphics card") (date "2026-12-13") (rev "003"))
+	(title_block (title "543xVL VLB graphics card") (date "2026-12-13") (rev "004"))
 	(lib_symbols
 		(symbol "Original:74xx_74LS245"
 			(pin_names

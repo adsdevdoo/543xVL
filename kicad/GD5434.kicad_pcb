@@ -10,7 +10,7 @@
 	(title_block
 		(title "543xVL VLB graphics card")
 		(date "2026-12-13")
-		(rev "003")
+		(rev "004")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -7371,7 +7371,7 @@
 		(pad "1" thru_hole rect
 			(at 0 0)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 192 "/IRQ")
@@ -7380,7 +7380,7 @@
 		(pad "2" thru_hole oval
 			(at 0 2.54)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 100 "Net-(J0A1-INQ2)")
@@ -22507,7 +22507,7 @@
 		(pad "1" thru_hole rect
 			(at 0 0)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 193 "Net-(JP2-A)")
@@ -22516,7 +22516,7 @@
 		(pad "2" thru_hole oval
 			(at 0 2.54)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -24325,7 +24325,7 @@
 		(pad "1" thru_hole rect
 			(at 0 0 270)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 175 "/SA31")
@@ -24334,7 +24334,7 @@
 		(pad "2" thru_hole oval
 			(at 2.54 0 270)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 350 "/NOR_2")
@@ -24343,7 +24343,7 @@
 		(pad "3" thru_hole oval
 			(at 0 2.54 270)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 352 "/HIMEM")
@@ -24352,7 +24352,7 @@
 		(pad "4" thru_hole oval
 			(at 2.54 2.54 270)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 130 "/SA26")
@@ -24361,7 +24361,7 @@
 		(pad "5" thru_hole oval
 			(at 0 5.08 270)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 172 "/SA25")
@@ -24370,7 +24370,7 @@
 		(pad "6" thru_hole oval
 			(at 2.54 5.08 270)
 			(size 1.7 1.7)
-			(drill 1)
+			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 351 "/NOR_1")
@@ -25533,7 +25533,7 @@
 		(pad "1" thru_hole rect
 			(at 0 -1.0795 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 13 "Net-(C13-Pad1)")
@@ -25542,7 +25542,7 @@
 		(pad "2" thru_hole circle
 			(at -2.29 -1.0795 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 14 "Net-(C14-Pad1)")
@@ -25551,7 +25551,7 @@
 		(pad "3" thru_hole circle
 			(at -4.58 -1.0795 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 15 "Net-(C15-Pad1)")
@@ -25560,7 +25560,7 @@
 		(pad "4" thru_hole circle
 			(at -6.87 -1.0795 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 26 "unconnected-(J1-Pad4)")
@@ -25569,7 +25569,7 @@
 		(pad "5" thru_hole circle
 			(at -9.16 -1.0795 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -25578,7 +25578,7 @@
 		(pad "6" thru_hole circle
 			(at 1.145 1.4605 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -25587,7 +25587,7 @@
 		(pad "7" thru_hole circle
 			(at -1.145 1.4605 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -25596,7 +25596,7 @@
 		(pad "8" thru_hole circle
 			(at -3.435 1.4605 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -25605,7 +25605,7 @@
 		(pad "9" thru_hole circle
 			(at -5.725 1.4605 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 21 "Net-(C68-Pad1)")
@@ -25614,7 +25614,7 @@
 		(pad "10" thru_hole circle
 			(at -8.015 1.4605 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -25624,7 +25624,7 @@
 		(pad "11" thru_hole circle
 			(at 0 4.0005 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 28 "unconnected-(J1-Pad11)")
@@ -25633,7 +25633,7 @@
 		(pad "12" thru_hole circle
 			(at -2.29 4.0005 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 27 "Net-(J1-Pad12)")
@@ -25642,7 +25642,7 @@
 		(pad "13" thru_hole circle
 			(at -4.58 4.0005 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 9 "Net-(J2-Pin_22)")
@@ -25651,7 +25651,7 @@
 		(pad "14" thru_hole circle
 			(at -6.87 4.0005 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 8 "Net-(J2-Pin_24)")
@@ -25660,7 +25660,7 @@
 		(pad "15" thru_hole circle
 			(at -9.16 4.0005 90)
 			(size 1.6 1.6)
-			(drill 1)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 25 "Net-(J1-Pad15)")
@@ -38044,7 +38044,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "MK-543xVL-003"
+	(gr_text "MK-543xVL-004"
 		(at 167.9575 114.2365 0)
 		(layer "F.SilkS")
 		(uuid "00000000-0000-0000-0000-0000617ccc7e")

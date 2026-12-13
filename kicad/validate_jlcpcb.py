@@ -1,6 +1,6 @@
-"""Validate revision 003's JLCPCB-specific geometry with KiCad 9 Python.
+"""Validate revision 004's JLCPCB-specific geometry with KiCad 9 Python.
 
-Does not modify CAD files. Writes validation/jlcpcb-003.json.
+Does not modify CAD files. Writes validation/jlcpcb-004.json.
 This is a local design check, not factory CAM acceptance or a hardware test.
 """
 from collections import Counter
@@ -23,9 +23,9 @@ def main():
     settings = project['board']['design_settings']
     rules = settings['rules']
     assert not settings['drc_exclusions']
-    assert board.GetTitleBlock().GetRevision() == '003'
-    assert '(rev "003")' in (ROOT/'GD5434.kicad_sch').read_text(encoding='utf-8')
-    assert any(isinstance(d,pcbnew.PCB_TEXT) and d.GetText() == 'MK-543xVL-003'
+    assert board.GetTitleBlock().GetRevision() == '004'
+    assert '(rev "004")' in (ROOT/'GD5434.kicad_sch').read_text(encoding='utf-8')
+    assert any(isinstance(d,pcbnew.PCB_TEXT) and d.GetText() == 'MK-543xVL-004'
                for d in board.GetDrawings())
     assert rules['min_text_height'] >= 1 and rules['min_text_thickness'] >= .15
     assert rules['min_silk_clearance'] >= .15 and rules['min_clearance'] >= .1
@@ -89,7 +89,7 @@ def main():
     assert fps['U1'].GetLocalSolderMaskMargin()==MM(.04)
     assert board.GetDesignSettings().m_SolderMaskMinWidth==MM(.1)
     assert not any(p.IsOnLayer(pcbnew.F_Paste) for p in fps['U7'].Pads())
-    report={'revision':'003','date':'2026-12-13','kicad_version':pcbnew.Version(),
+    report={'revision':'004','date':'2026-12-13','kicad_version':pcbnew.Version(),
             'pcb_sha256':sha256(path.read_bytes()).hexdigest(),
             'copper_layers':2,'thickness_mm':1.6,'isa_pads':62,
             'isa_pad_size_mm':[1.78,6.497],'isa_copper_setback_mm':1.25,
@@ -100,7 +100,7 @@ def main():
             'drilled_holes':len(holes),'drill_diameters_mm':dict(sorted(Counter(holes).items())),
             'u1_mask_dam_nominal_mm':.12,'status':'PASS - local geometry checks',
             'factory_cam_approval':False,'hardware_bench_tested':False}
-    (ROOT/'validation/jlcpcb-003.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (ROOT/'validation/jlcpcb-004.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(f'PASS: JLCPCB geometry, 62 ISA pads, six mask windows, {text_count} silk texts, 420 holes')
 
 

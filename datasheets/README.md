@@ -1,69 +1,98 @@
 # Component datasheets
 
-Local manufacturer documents for the revision 002/003 BOM, collected 2026-12-13.
-Repeated components share one family document. This archive includes **31 PDFs**;
-the [complete position index](bom-index.json) accounts for **all 128 BOM rows**.
-Family coverage is not a claim that every package or suffix in a PDF fits this PCB.
+Manufacturer documents for the **revision 004 BOM**, checked 2026-12-13.
+The archive contains **44 original PDFs**. The [position index](bom-index.json)
+covers **all 129 BOM purchase rows**, including removable jumper shunts.
+The BOM specifies full manufacturer codes; Qty describes the GD5434 + DIP-ROM
+population, and Qty 0 identifies DNP/optional/alternative rows.
+Repeated parts share family documents. A family PDF does not approve every
+package or substitute it lists. Mechanical selection and remaining physical
+checks are detailed in [MECHANICAL.md](../gerber/MECHANICAL.md).
 
-The BOM leaves J2 and JP1-JP3 without manufacturer part numbers. Their PDFs are
-clearly identified **examples**, not newly approved purchase parts. U8/U8A1 and
-the DRAM selection are also generic; match the actual donor/manufacturer suffix.
-Printed edge fingers J0A1/J0B1, net tie NT1 and graphic logos are PCB features,
-not separately purchased components, and have no manufacturer datasheet.
+Printed J0A1/J0B1 edge contacts, NT1 and logos are PCB features, not purchase parts.
+Old Wurth header examples and old Amphenol socket documents remain as historical
+references; they are not the selected revision 004 headers/socket.
 
 ## Documents by component
 
-| References | Component / local PDF | Scope |
+| References | Selected manufacturer code(s) | Local documents |
 | --- | --- | --- |
-| U1 | Cirrus Alpine GPU: [CL-GD543X-4X-v6-1996](cirrus/CL-GD543X-4X-v6-1996.pdf) | Covers the specified GD5430/GD5434/GD5440 family. The separate GD5446 manual is reference material, not an approved substitute. |
-| U2, U3, U4, U5 | 256K x 16 FPM DRAM: [KM416C256B](samsung/KM416C256B.pdf) | Samsung B/BL/BLL family reference; choose the 40-pin SOJ package. The BOM does not fix a speed/temperature suffix. |
-| U7 | 74LS245 bus transceiver: [SN74LS245](ti/SN74LS245.pdf); [NS-SOP20-drawing](ti/NS-SOP20-drawing.pdf) | Both DW and NS packages are supported by PCB 002/003; use the matching paste export. |
-| U8_EPROM, U8A1_EPROM | 27C256 EPROM alternatives: [M27C256B](st/M27C256B.pdf) | ST M27C256B is a documented example for the generic 27C256 selection; DIP-28 or PLCC-32, fit one. Follow the exact installed device programming specification. |
-| U8_socket | DIP-28 socket: [DILB-sockets](amphenol/DILB-sockets.pdf) | Archived FCI drawing 10052485, revision C. Its 28-pin B-dimension table entry is inconsistent with 13 x 2.54 mm = 33.02 mm; use the pin grid and obtain the current drawing for procurement. |
-| U9 | Adjustable current source: [LM134-LM234-LM334](ti/LM134-LM234-LM334.pdf) | Specified device or manufacturer family. |
-| U10 | Open-collector NAND gates: [SN74LS38](ti/SN74LS38.pdf) | Specified device or manufacturer family. |
-| U11 | Optional Microwire EEPROM: [93AA46A-93LC46A-93C46A](microchip/93AA46A-93LC46A-93C46A.pdf) | Standard SOIC pinout: 93C46AT-I/SN. Do not use 93C46AXT-I/SN (rotated pinout), or substitute a B/C organization without checking the interface. |
-| U12, U13 | ESD protection arrays: [TPD4E1U06](ti/TPD4E1U06.pdf) | DBV = SOT-23-6; do not select a different package from the family data sheet. |
-| U14 | Dual 5-input NOR: [SN74F260](ti/SN74F260.pdf) | Specified device or manufacturer family. |
-| X1 | 5 V oscillator: [ASL](abracon/ASL.pdf) | ASL, 14.31818 MHz, 7.0 x 5.08 mm, 5 V. The ASV name in the legacy footprint is not the required voltage series. |
-| C1, C3, C7 | 10 uF / 16 V bipolar capacitors: [HB-bipolar](panasonic/HB-bipolar.pdf) | EEEHP1C100R appears in the HB bipolar table; these particular parts are non-polar, although the CAD symbol includes polarity. |
-| C4, C90, C91, C92 | 33 uF / 25 V and 47 uF / 16 V polarized capacitors: [FP-high-temp-reflow](panasonic/FP-high-temp-reflow.pdf) | EEEFPE330UAR and EEEFPC470UAR, 5 x 5.8 mm. Observe polarity. |
-| C2, C6 | 2.2 uF X7R MLCC: [X7R-automotive](kemet/X7R-automotive.pdf) | Family data sheet; legacy Mouser 80-C0805C225K4R3123 refers to C0805C225K4RAC3123. The 3123 customer/packaging specification is not separately qualified here. |
-| C5, C8, C9, C10, C11, C12, C13, C14, C15 | 100 / 220 / 22 / 33 pF C0G MLCC: [C0G-automotive](kemet/C0G-automotive.pdf) | 0805, 100 V, 5%; the BOM retains shortened Mouser ordering codes. |
-| C20, C21, C22, C23, C24, C25, C40, C41, C42, C43, C44, C45, C50, C51, C52, C53, C54, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68 | 100 nF X7R bypass MLCC: [X7R](avx/X7R.pdf) | 0805, 50 V, 10%; 581-08055C104K is the retained short supplier code, not a complete packaging suffix. |
-| D1 | Switching diode: [FDLL457A](onsemi/FDLL457A.pdf) | Specified device or manufacturer family. |
-| D2 | Schottky diode: [TMMBAT42-43](st/TMMBAT42-43.pdf) | Use TMMBAT42FILM / MiniMELF, not a through-hole BAT42. |
-| F1 | Resettable fuse: [0805L](littelfuse/0805L.pdf) | 0805L020/16YR: 0.20 A hold, 0.50 A trip at the specified reference temperature; 16 V maximum. |
-| FB1 | 10 uH supply inductor: [MLZ2012](tdk/MLZ2012.pdf) | MLZ2012N100LTD25 is an inductor. The generic Ferrite_Bead schematic label does not specify an alternative bead impedance. |
-| L1, L2, L3 | 100 nH inductors: [AIML-0805](abracon/AIML-0805.pdf) | Specified device or manufacturer family. |
-| R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R52, R100, R101, RAS0, RAS1 | 0805 resistors and zero-ohm link: [CRCW-C](vishay/CRCW-C.pdf) | Exact values and retained supplier codes are in the BOM and bom-index.json. |
-| R50, R51 | 1206 / 1 ohm high-power resistors: [CRCW-HP-e3](vishay/CRCW-HP-e3.pdf) | Mouser 71-CRCW12061R00FKEAH corresponds to manufacturer CRCW12061R00FKEAHP; use the HP data sheet, not the commodity C-series sheet. |
-| RN1, RN2, RN3, RN4 | Four-element resistor arrays: [CAT-CAY16](bourns/CAT-CAY16.pdf) | CAY16 has convex terminals; the inherited footprint name says Concave. Both use the documented 3.2 x 1.6 mm, 0.8 mm-pitch four-element layout; the retained BOM parts are CAY16, not CAT16. |
-| J1 | VGA connector: [L77HDE15SD1CH4R](amphenol/L77HDE15SD1CH4R.pdf) | Local drawing covers the R option. The separate FVGA alternative drawing could not be downloaded (HTTP 403); its official link is retained below. Verify connector/bracket mating dimensions before purchase. |
-| J2 | Optional 26-pin feature header: [61202621621-box-header-example](wurth/61202621621-box-header-example.pdf) | Illustrative 2 x 13 / 2.54 mm header only. No manufacturer part is selected in the BOM. The example recommends 1.1 mm holes; the existing PCB uses 1.016 mm holes, so this is not a qualified purchasing substitute. |
-| JP1, JP2 | Two-pin jumper headers: [61300211121-header-example](wurth/61300211121-header-example.pdf) | Illustrative 1 x 2 / 2.54 mm header only; no exact BOM part. Check lead/hole tolerances and height; example recommends 1.1 mm holes, PCB uses 1.0 mm. |
-| JP3 | Six-pin jumper header: [61300621121-header-example](wurth/61300621121-header-example.pdf) | Illustrative 2 x 3 / 2.54 mm header only; no exact BOM part. Check lead/hole tolerances and height; example recommends 1.1 mm holes, PCB uses 1.0 mm. |
-| Slot-bracket | ISA/EISA slot bracket: [computer-brackets](keystone/computer-brackets.pdf) | Keystone 9200-1 (9-contact D-sub-size cutout; the VGA connector uses the same shell size). Confirm the connector position and chassis fit mechanically. |
+| C1, C3, C7 | EEEHP1C100R | [HB-bipolar](panasonic/HB-bipolar.pdf) |
+| C2, C6 | C0805C225K4RACAUTO | [X7R-automotive](kemet/X7R-automotive.pdf); [PCN083022-X7R-automotive](kemet/PCN083022-X7R-automotive.pdf) |
+| C4, C90, C91, C92 | EEEFPE330UAR, EEEFPC470UAR | [FP-high-temp-reflow](panasonic/FP-high-temp-reflow.pdf) |
+| C5 | C0805C101J1GACAUTO | [C0805C101J1GACAUTO](kemet/C0805C101J1GACAUTO.pdf); [C0G-automotive](kemet/C0G-automotive.pdf) |
+| C8, C9, C10, C11, C12, C13, C14, C15 | C0805C221J1GACAUTO, C0805C220J1GACAUTO, C0805C330J1GACAUTO | [C0G-automotive](kemet/C0G-automotive.pdf) |
+| C20, C21, C22, C23, C24, C25, C40, C41, C42, C43, C44, C45, C50, C51, C52, C53, C54, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68 | 08055C104KAT2A | [X7R](avx/X7R.pdf) |
+| D1 | FDLL457A | [FDLL457A](onsemi/FDLL457A.pdf) |
+| D2 | TMMBAT42FILM | [TMMBAT42-43](st/TMMBAT42-43.pdf) |
+| F1 | 0805L020/16YR | [0805L](littelfuse/0805L.pdf) |
+| FB1 | MLZ2012N100LTD25 | [MLZ2012](tdk/MLZ2012.pdf) |
+| J1 | L77HDE15SD1CH4FVGA | [L77HDE15SD1CH4FVGA](amphenol/L77HDE15SD1CH4FVGA.pdf); [L77HDE15SD1CH4R](amphenol/L77HDE15SD1CH4R.pdf) |
+| J2 | TST-113-01-L-D | [TST-drawing](samtec/TST-drawing.pdf); [TST-footprint](samtec/TST-footprint.pdf) |
+| JP1, JP2 | M20-9990245 | [M20-999](harwin/M20-999.pdf); [M7565-M7571](harwin/M7565-M7571.pdf) |
+| JP3 | M20-9980345 | [M20-998](harwin/M20-998.pdf); [M7565-M7571](harwin/M7565-M7571.pdf) |
+| L1, L2, L3 | AIML-0805-R10KT | [AIML-0805](abracon/AIML-0805.pdf) |
+| R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R52, R100, R101, RAS0, RAS1 | CRCW08056K80JNEAC, CRCW080522R0FKEAC, CRCW080533R0FKEAC, CRCW080575R0FKEAC, CRCW08051K00FKEAC, CRCW080510K0FKEAC, CRCW0805100RFKEAC, CRCW0805150RFKEAC, CRCW080515R0FKEAC, CRCW080512K0FKEAC, CRCW08050000Z0EAC | [CRCW-C](vishay/CRCW-C.pdf) |
+| R50, R51 | CRCW12061R00FKEAHP | [CRCW-HP-e3](vishay/CRCW-HP-e3.pdf) |
+| RN1, RN2, RN3, RN4 | CAY16-22R0F4LF, CAY16-3300F4LF | [CAT-CAY16](bourns/CAT-CAY16.pdf) |
+| U1 | CL-GD5434-QC-F | [CL-GD543X-4X-v6-1996](cirrus/CL-GD543X-4X-v6-1996.pdf) |
+| U2, U3, U4, U5 | KM416C256BJ-6 | [KM416C256B](samsung/KM416C256B.pdf) |
+| U7 | SN74LS245DWR | [SN74LS245](ti/SN74LS245.pdf); [NS-SOP20-drawing](ti/NS-SOP20-drawing.pdf) |
+| U8_socket | ICO-628-SGT | [ICO-catalog](samtec/ICO-catalog.pdf); [ICO-drawing-1](samtec/ICO-drawing-1.pdf); [ICO-drawing-2](samtec/ICO-drawing-2.pdf) |
+| U8_EPROM, U8A1_EPROM | M27C256B-10F1, M27C256B-10C1 | [M27C256B](st/M27C256B.pdf) |
+| U9 | LM334MX/NOPB | [LM134-LM234-LM334](ti/LM134-LM234-LM334.pdf) |
+| U10 | SN74LS38DR | [SN74LS38](ti/SN74LS38.pdf) |
+| U11 | 93C46AT-I/SN | [93AA46A-93LC46A-93C46A](microchip/93AA46A-93LC46A-93C46A.pdf) |
+| U12, U13 | TPD4E1U06DBVR | [TPD4E1U06](ti/TPD4E1U06.pdf) |
+| U14 | SN74F260DR | [SN74F260](ti/SN74F260.pdf) |
+| X1 | ASL-14.31818MHZ | [ASL](abracon/ASL.pdf) |
+| Slot-bracket | 9200-1 | [computer-brackets](keystone/computer-brackets.pdf) |
+| Shunts | M7566-05 | [M7565-M7571](harwin/M7565-M7571.pdf) |
 
-## Supplementary and online documents
+## Selection details and historical documents
 
-- [Cirrus CL-GD5446 technical reference](cirrus/CL-GD5446-1996.pdf) is archived
-  for the chipset comparison. GD5446 is **not** a qualified replacement here.
-- [Amphenol L77HDE15SD1CH4FVGA official drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/l77hde15sd1ch4fvga.pdf):
-  online-only exception; the host returned HTTP 403 when downloading the PDF.
-  The R-option drawing for J1 is stored locally above.
-- [Current Amphenol DILB drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10052485.pdf):
-  current-host download was also unavailable. The local file is the older FCI
-  revision C distributed by Farnell; its 28-pin table inconsistency is noted above.
+- **J1:** both the [FVGA drawing](amphenol/L77HDE15SD1CH4FVGA.pdf) and
+  [R drawing](amphenol/L77HDE15SD1CH4R.pdf) are now local. FVGA has a shorter pin 9
+  and a blue insulator; the R body is deeper. Revision 004 uses 1.10 mm signal
+  holes, matching the recommended layout. Do not select a VGA connector only by
+  its contact count: row offsets, mounting posts and bracket depth must match.
+- **J2 / JP1-JP3:** Samtec TST-113-01-L-D and Harwin M20-9990245/M20-9980345 are
+  selected parts. The old Wurth PDFs are examples, not purchasing alternatives.
+  TST suffix `-26` means **pin 26 removed** and must not be added.
+- **U8 socket:** select Samtec ICO-628-SGT, standard solder tails, **without -L**.
+  The older DILB28P-223TLF is no longer the BOM selection. The current
+  [DILB revision F drawing](amphenol/DILB-drawing-rev-F.pdf) corrects the 28-pin
+  span to 33.02 mm; revision C's table was wrong. It recommends 1.0 mm PCB holes,
+  whereas U8 retains 0.8 mm holes. Its [PCN 25150](amphenol/DILB-PCN25150.pdf)
+  gives last-time buy 2026-06-26, EOL 2026-12-26 and last shipment 2027-06-26.
+- **U8/U8A1:** M27C256B-10F1 is 100 ns windowed FDIP-28; M27C256B-10C1 is
+  100 ns PLCC-32 **OTP**, not UV-erasable. Fit only one ROM. Device programming
+  voltages and algorithms come from the ST datasheet and the programmer profile.
+- **U1/U2-U5:** CL-GD5434-QC-F and KM416C256BJ-6 are donor/NOS targets, not a claim
+  of current stock. Cirrus section 9 explains QC and the silicon-revision suffix;
+  Samsung documents 5 V FPM timing and the SOJ package. These selections have not
+  been qualified by running an assembled revision 004 card.
+- **C2/C6:** selected **C0805C225K4RACAUTO**, standard automotive grade,
+  2.2 uF, 16 V, X7R, 10%, 0805. It replaces the legacy custom `3123` purchase
+  suffix while retaining the required electrical values and package.
+  The [X7R automotive PDF](kemet/X7R-automotive.pdf) documents the standard
+  ordering scheme; [PCN 083022](kemet/PCN083022-X7R-automotive.pdf) explicitly
+  covers 0805 / 2.2 uF / voltage code 4 and the AUTO/3123 C-specs. The old
+  3123-specific one-page PDF URL returned 404; it is not part of this archive.
+  The replacement is a datasheet-based selection, not an assembled-card test.
+- **C1/C3/C7:** EEEHP1C100R is bipolar despite the old polarized CAD symbol.
+  C4/C90-C92 are polarized. **U11:** 93C46AT-I/SN is the standard pinout;
+  93C46AXT-I/SN is not compatible. **X1:** ASL is 5 V; legacy ASV footprint naming
+  does not make a 3.3 V ASV oscillator suitable.
+- [CL-GD5446 manual](cirrus/CL-GD5446-1996.pdf) is supplementary comparison
+  material, not approval of GD5446 as a substitute.
 
 ## Provenance and integrity
 
-[manifest.json](manifest.json) records the URL used, final download URL, retrieval
-date, byte length, page count and SHA-256 for every PDF. Historical manufacturer
-documents are sometimes hosted by distributors or preservation archives. The files
-are kept byte-for-byte as downloaded; they have not been re-typeset or edited.
-[SHA256SUMS](SHA256SUMS) provides a compact checksum list. Each saved file was
-checked for a PDF header, successful parsing, page count and a rendered first page.
+[manifest.json](manifest.json) records source/download URLs, retrieval date,
+byte count, page count and SHA-256. [SHA256SUMS](SHA256SUMS) checks the original
+bytes. Manufacturer documents may be hosted by a distributor or preservation
+archive. New documents were parsed and rendered; no publisher content was edited.
 
-The original publishers retain their copyrights and notices. These third-party
-documents are not relicensed under the PCB project's CC BY-NC-SA license.
+Publisher copyrights and notices remain in force. These third-party documents
+are not relicensed under the PCB project's CC BY-NC-SA license.

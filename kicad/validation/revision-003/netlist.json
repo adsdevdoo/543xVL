@@ -1,0 +1,9 @@
+{
+  "reference": "Original KiCad 5 board pad-to-net assignments",
+  "original_components": 129,
+  "converted_schematic_components": 129,
+  "component_values_identical": true,
+  "original_nets": 362,
+  "converted_schematic_nets": 362,
+  "electrical_pin_groups_identical": true
+}

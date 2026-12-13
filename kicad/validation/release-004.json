@@ -1,0 +1,81 @@
+{
+  "revision": "004",
+  "date": "2026-12-13",
+  "baseline_commit": "563940b8942ea721f11ae22609eca9a82b3f75ef",
+  "cad_sha256": {
+    "GD5434.kicad_pcb": "d56de30a8284f27f8090483495d9497cce5d2f7efeb0ebb5531103b155a4db89",
+    "GD5434.kicad_sch": "43c6750b430820f381ff044f0286b4f18a1e7791d564bd9fbdc4f7ba75a10789",
+    "GD5434.kicad_pro": "ebe83a4925bdebed27f39cc24dc072f42dd13849f3eb1936bb3c06ad6d3f0308",
+    "GD5434.kicad_dru": "8a0435eb83be8140c8d50d684bdeae206476b4f879843d10441a6e09aa35582d"
+  },
+  "drc_findings": 0,
+  "erc_findings": 0,
+  "unconnected_items": 0,
+  "schematic_parity_findings": 0,
+  "cad_components": 129,
+  "electrical_pin_groups": 362,
+  "track_via_objects": 3857,
+  "historical_003_reports_preserved": true,
+  "manufacturing": {
+    "archive_sha256": {
+      "DW": "6e116ca3417699f9beb8350ce5277fa6f4714451464f8b576c8a501394a8c99a",
+      "NS": "d9d2ee2053a1ce12321551b5dd984e39a96a6ba88a8409931c00fdf509dd8fea"
+    },
+    "changed_holes": 25,
+    "pth_holes": 420,
+    "outline_copper_mask_back_silk_and_stencil_match_003": true,
+    "u7_paste_pads_per_variant": 20
+  },
+  "bom": {
+    "rows": 129,
+    "all_mpn_cells_populated": true,
+    "original_128_row_values_preserved": true,
+    "mpn_cells_clarified": 107,
+    "default_population": "GD5434, DIP ROM, optional J2/U11 omitted"
+  },
+  "datasheets": {
+    "pdf_hashes_verified": 44,
+    "new_pdfs": 13,
+    "all_purchase_rows_indexed": true,
+    "old_pdf_bytes_preserved": true
+  },
+  "rom_source_hashes_verified": 88,
+  "rom_and_previous_releases_unchanged": true,
+  "relative_document_links_verified": 169,
+  "renders": {
+    "perspective": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "46cade0545b7403c8f4bafa65204c7eba43ccfa1d687ebb443affb2000c91e3a"
+    },
+    "top": {
+      "size_px": [
+        2968,
+        1432
+      ],
+      "sha256": "0e6c4b867e43f4440b8ceec0def8b657619edca4b0df3e70a26cdaa6eb740642"
+    },
+    "bottom": {
+      "size_px": [
+        2968,
+        1432
+      ],
+      "sha256": "a6a7c31c7a5d8545f9378413b7d3791912e108a9a3a07f1c2f112686e07b4bec"
+    },
+    "bare": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "abc6f57d0f5cb222de99db01c7099c29149f4221bdabe0b352d20598e6109394"
+    }
+  },
+  "remaining_physical_checks": [
+    "Factory finished-hole tolerance/CAM confirmation",
+    "Actual bracket and chassis/socket engagement",
+    "Assembled-card functional testing"
+  ],
+  "status": "PASS - local CAD/CAM/BOM/document release checks; physical checks pending"
+}
