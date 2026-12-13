@@ -1,0 +1,420 @@
+{
+  "format": "diag543x-report-1",
+  "results": [
+    {
+      "test": "RANDOM",
+      "cycle": 1,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 11300,
+      "actual": 11301,
+      "errors": 32,
+      "status": "FAIL"
+    }
+  ],
+  "modes": [],
+  "summary": {
+    "completed_burn_cycles": 0,
+    "mismatching_words": 32,
+    "bios_ticks": 13,
+    "exit_code": 1,
+    "elapsed_seconds_approx": 0.714
+  },
+  "bank_errors": [
+    {
+      "test": "RANDOM",
+      "bank": 0,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 1,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 2,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 3,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 4,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 5,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 6,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 7,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 8,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 9,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 10,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 11,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 12,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 13,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 14,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 15,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 16,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 17,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 18,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 19,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 20,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 21,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 22,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 23,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 24,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 25,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 26,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 27,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 28,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 29,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 30,
+      "errors": 1
+    },
+    {
+      "test": "RANDOM",
+      "bank": 31,
+      "errors": 1
+    }
+  ],
+  "bit_errors": [
+    {
+      "test": "RANDOM",
+      "bit": 0,
+      "errors": 32
+    }
+  ],
+  "error_samples": [
+    {
+      "test": "RANDOM",
+      "bank": 0,
+      "offset": 0,
+      "expected": 11300,
+      "actual": 11301
+    },
+    {
+      "test": "RANDOM",
+      "bank": 1,
+      "offset": 0,
+      "expected": 15396,
+      "actual": 15397
+    },
+    {
+      "test": "RANDOM",
+      "bank": 2,
+      "offset": 0,
+      "expected": 3077,
+      "actual": 3076
+    },
+    {
+      "test": "RANDOM",
+      "bank": 3,
+      "offset": 0,
+      "expected": 7173,
+      "actual": 7172
+    },
+    {
+      "test": "RANDOM",
+      "bank": 4,
+      "offset": 0,
+      "expected": 27750,
+      "actual": 27751
+    },
+    {
+      "test": "RANDOM",
+      "bank": 5,
+      "offset": 0,
+      "expected": 31846,
+      "actual": 31847
+    },
+    {
+      "test": "RANDOM",
+      "bank": 6,
+      "offset": 0,
+      "expected": 19527,
+      "actual": 19526
+    },
+    {
+      "test": "RANDOM",
+      "bank": 7,
+      "offset": 0,
+      "expected": 23623,
+      "actual": 23622
+    },
+    {
+      "test": "RANDOM",
+      "bank": 8,
+      "offset": 0,
+      "expected": 11424,
+      "actual": 11425
+    },
+    {
+      "test": "RANDOM",
+      "bank": 9,
+      "offset": 0,
+      "expected": 15520,
+      "actual": 15521
+    },
+    {
+      "test": "RANDOM",
+      "bank": 10,
+      "offset": 0,
+      "expected": 3201,
+      "actual": 3200
+    },
+    {
+      "test": "RANDOM",
+      "bank": 11,
+      "offset": 0,
+      "expected": 7297,
+      "actual": 7296
+    },
+    {
+      "test": "RANDOM",
+      "bank": 12,
+      "offset": 0,
+      "expected": 27874,
+      "actual": 27875
+    },
+    {
+      "test": "RANDOM",
+      "bank": 13,
+      "offset": 0,
+      "expected": 31970,
+      "actual": 31971
+    },
+    {
+      "test": "RANDOM",
+      "bank": 14,
+      "offset": 0,
+      "expected": 19651,
+      "actual": 19650
+    },
+    {
+      "test": "RANDOM",
+      "bank": 15,
+      "offset": 0,
+      "expected": 23747,
+      "actual": 23746
+    },
+    {
+      "test": "RANDOM",
+      "bank": 16,
+      "offset": 0,
+      "expected": 11564,
+      "actual": 11565
+    },
+    {
+      "test": "RANDOM",
+      "bank": 17,
+      "offset": 0,
+      "expected": 15660,
+      "actual": 15661
+    },
+    {
+      "test": "RANDOM",
+      "bank": 18,
+      "offset": 0,
+      "expected": 3341,
+      "actual": 3340
+    },
+    {
+      "test": "RANDOM",
+      "bank": 19,
+      "offset": 0,
+      "expected": 7437,
+      "actual": 7436
+    },
+    {
+      "test": "RANDOM",
+      "bank": 20,
+      "offset": 0,
+      "expected": 28014,
+      "actual": 28015
+    },
+    {
+      "test": "RANDOM",
+      "bank": 21,
+      "offset": 0,
+      "expected": 32110,
+      "actual": 32111
+    },
+    {
+      "test": "RANDOM",
+      "bank": 22,
+      "offset": 0,
+      "expected": 19791,
+      "actual": 19790
+    },
+    {
+      "test": "RANDOM",
+      "bank": 23,
+      "offset": 0,
+      "expected": 23887,
+      "actual": 23886
+    },
+    {
+      "test": "RANDOM",
+      "bank": 24,
+      "offset": 0,
+      "expected": 11688,
+      "actual": 11689
+    },
+    {
+      "test": "RANDOM",
+      "bank": 25,
+      "offset": 0,
+      "expected": 15784,
+      "actual": 15785
+    },
+    {
+      "test": "RANDOM",
+      "bank": 26,
+      "offset": 0,
+      "expected": 3465,
+      "actual": 3464
+    },
+    {
+      "test": "RANDOM",
+      "bank": 27,
+      "offset": 0,
+      "expected": 7561,
+      "actual": 7560
+    },
+    {
+      "test": "RANDOM",
+      "bank": 28,
+      "offset": 0,
+      "expected": 28138,
+      "actual": 28139
+    },
+    {
+      "test": "RANDOM",
+      "bank": 29,
+      "offset": 0,
+      "expected": 32234,
+      "actual": 32235
+    },
+    {
+      "test": "RANDOM",
+      "bank": 30,
+      "offset": 0,
+      "expected": 19915,
+      "actual": 19914
+    },
+    {
+      "test": "RANDOM",
+      "bank": 31,
+      "offset": 0,
+      "expected": 24011,
+      "actual": 24010
+    }
+  ],
+  "hardware_identity": "Not recorded by the utility; attach the board test passport."
+}

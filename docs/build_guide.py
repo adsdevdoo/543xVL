@@ -88,7 +88,7 @@ def guide(path):
         para('D1 FDLL457A and D2 TMMBAT42: match the cathode band to the actual pad pinout. D3: pad 1 is cathode/GND. C4 and C90-C92 are polarized. The specified C1/C3/C7 EEEHP1C100R parts are bipolar even though legacy PCB markings retain a polarity sign. Do not infer polarity from a generic 3D model.'), PageBreak(),
         para('02 / Population and straps', 'Head005'),
         table([['Selection', 'Required configuration'],
-            ['U7', 'DW = SN74LS245DW/DWR; NS = SN74LS245NSR. Use the matching stencil archive. DB/PW do not fit.'],
+            ['U7', 'DW = SN74LS245DW/DWR; NS = SN74LS245NSR. Use the kit population-specific stencil. DB/PW do not fit.'],
             ['EPROM', '27C256 in U8 DIP or U8A1 PLCC, never both. R103 = 0 ohm. JP4/SW1/R104 omitted.'],
             ['Flash', 'SST27SF512-70-3C-PGE in the DIP socket; R103 = 10 kohm. Program all 65536 bytes off-board. No in-system flashing.'],
             ['Two banks', 'R104 = 1 kohm; fit JP4 or SW1. JP4 closed = bank 0, open = bank 1. SW1 contacts 1-2 = bank 0, 2-3 = bank 1. Switch only with power off.'],
@@ -107,11 +107,12 @@ def guide(path):
         Spacer(1, 4*mm), para('Use a high-impedance, low-capacitance probe and short ground spring for clocks. These pads are measurement access, not power inputs. Record waveforms rather than assigning PASS from frequency alone.'),
         table([['DOS command', 'Purpose'], ['DIAG543X AUTO > AUTO.TXT', 'ROM information and VGA/VBE memory screening.'],
             ['DIAG543X BURN 100 > BURN.TXT', '100 VGA + VBE cycles; stops on error/skip or Esc. Record actual duration.'],
+            ['DIAG543X DEEP > DEEP.TXT', 'Walking bits, pseudorandom data and word-oriented March C-.'],
             ['DIAG543X MODES > MODES.TXT', 'List BIOS-reported mode capabilities.'],
             ['DIAG543X MODETEST > MODTEST.TXT', 'Set/query supported graphics modes; previous mode restored. This does not inspect image quality.'],
             ['DIAG543X PATTERN', 'Manually inspect ramps, colours and grid.']], [70*mm, 104*mm]),
         Spacer(1, 3*mm), para('Memory/display tests clear screen contents. Exit codes: 0 completed, 1 ROM/data mismatch, 2 unsupported/skipped, 3 BIOS failure, 4 invalid command, 5 cancelled. Convert captured output using diagnostics/report.py and attach it to the passport with the actual bank and environment.'),
-        para('Cold-boot each BIOS bank after changing the selector with power off. A passing emulator log or CAD report is not a physical-board result. Use testing/passport.py to create the board record; unresolved tests remain NOT_RUN.'),
+        para('Cold-boot each BIOS bank after changing the selector with power off. A passing emulator log or CAD report is not a physical-board result. Use testing/passport.html or passport.py for the board record; unresolved tests remain NOT_RUN.'),
         para('Appendices: front assembly view, mirrored back assembly view, full schematic. Drawings are vector exports; zoom or print the large schematic on an appropriate sheet.', 'Small005')]
     document(path, story, 'MK-543xVL-005 assembly guide')
 

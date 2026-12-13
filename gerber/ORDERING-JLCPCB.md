@@ -69,3 +69,12 @@ Manufacturer references, checked 2026-12-13:
 - [Copper-setback drawing: approx. 1.13 mm at 1.6 mm / 30 degrees](https://rs.jlcpcb.com/static/image/blog/pcb/copper-setback-definition.png).
 - [Rigid PCB capabilities, mask and legend limits](https://jlcpcb.com/capabilities/pcb-capabilities).
 - [ENIG versus hard gold at JLCPCB](https://jlcpcb.com/blog/pcb-gold-plating-hard-gold-vs-enig).
+
+## Population-specific paste stencil
+
+For the chosen assembly, use `manufacturing/stencil/` from a newly generated
+[configuration kit](../release/README.md). It removes DNP and alternative parts
+while preserving the selected U7 DW/NS apertures. The generic PCB archives retain
+their full optional paste plots. Fabrication copper, mask, outline and drills
+are identical between these population choices. Agree stencil thickness and
+process with the assembler; this does not supply a turnkey PCBA placement order.

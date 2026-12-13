@@ -13,3 +13,6 @@ release/generated/
 testing/boards/
 .venv/
 node_modules/
+
+mechanical/*.FCBak
+mechanical/*.FCStd1

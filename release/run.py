@@ -65,6 +65,10 @@ def main():
         report['dos_execution']='separate Windows job / committed binary hash audit' if a.prebuilt_dos else 'original tools executed in this run'
         run('map',[kp,ROOT/'assembly/build_map.py'])
         run('browser',['node',ROOT/'assembly/test_browser.cjs'])
+        run('passport-web',[py,ROOT/'testing/build_web.py'])
+        run('mechanical-audit',[py,ROOT/'mechanical/check.py'])
+        os.environ['PYTHON']=py
+        run('workbench-browser',['node',ROOT/'testing/test_web.cjs'])
         run('documents',[py,ROOT/'docs/build_guide.py','--cli',cli,'--kicad-python',kp])
         run('unit-tests',[py,'-m','unittest','discover','-s',str(ROOT/'release/tests'),'-v'])
         run('release-audit',[py,ROOT/'kicad/validate_release.py'])
@@ -75,6 +79,8 @@ def main():
             run('verify-'+archive.stem,[py,ROOT/'release/verify_bundle.py',archive])
         os.environ['PYTHON']=py
         run('kit-browser',['node',ROOT/'release/test_bundle_browser.cjs',*sorted(output.glob('543xVL-005-*.zip'))])
+        run('website',[py,ROOT/'web/build_site.py','--output',output/'site'])
+        run('site-browser',['node',ROOT/'web/test_site.cjs',output/'site'])
         for name in ['release-005.json','drc.json','erc.json','manufacturing-005.json']:
             shutil.copyfile(ROOT/'kicad/validation'/name,output/name)
         report['kits']={p.name:sha256(p.read_bytes()).hexdigest() for p in sorted(output.glob('543xVL-005-*.zip'))}

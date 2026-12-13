@@ -52,8 +52,11 @@ to centre that component. Flip the board to inspect connections on the other
 side. **Сбросить** clears the selection; **Выбирать выводы** disables pad
 picking when you prefer component selection.
 
-The overlay shows electrically grouped pads, including unpopulated alternatives;
-it does not draw routed copper or establish continuity on a soldered board.
+The overlay includes the actual routed copper: 3,544 tracks, 343 vias and four
+filled-zone polygons with their holes. Choose front/back/both copper, enable
+all nets or highlight the selected net, and toggle filled zones. Pads and
+unpopulated alternatives remain visible according to the DNP control. This
+geometry describes the CAD design; it does not establish continuity on a soldered board.
 Pads without an electrical net are not selectable as a net. Power and clock
 probing guidance remains in [SERVICE.md](../kicad/SERVICE.md).
 
@@ -67,8 +70,8 @@ python release/bundle.py --config configuration.json --output release/generated/
 ```
 
 The kit contains purchasing and population CSVs, the matching U7 Gerber,
-programming image, printable guide, test passport, diagnostic, offline map
-and archived datasheets. Its map starts with the packaged configuration.
+programming image, population-specific stencil, printable guide, browser test
+passport, mechanical study, diagnostic, offline map and archived datasheets. Its map starts with the packaged configuration.
 Changing controls afterward does not rewrite the ZIP; generate a new kit.
 
 ## Command-line generator

@@ -21,5 +21,8 @@
     "exit_code": 2,
     "elapsed_seconds_approx": 0.0
   },
+  "bank_errors": [],
+  "bit_errors": [],
+  "error_samples": [],
   "hardware_identity": "Not recorded by the utility; attach the board test passport."
 }

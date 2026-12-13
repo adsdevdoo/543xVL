@@ -31,3 +31,10 @@ On headless Linux run under `xvfb-run -a` if the KiCad Python environment needs
 a display. The script uses native KiCad PDF export for drawings and ReportLab
 for the guide/worksheet. [manifest.json](print/manifest.json) records source
 hashes, PDF hashes and page counts. Rebuild after changing its recorded inputs.
+
+## Mechanical fit template
+
+The separate [two-page 1:1 template](../mechanical/fit-template-005.pdf) covers
+the PCB/connector and bracket datums. Print at Actual size / 100% and verify
+the 50 mm scale bar. See the [model assumptions](../mechanical/README.md) before
+using it for a physical fit check.

@@ -1,4 +1,4 @@
-"""Convert redirected DIAG543X 1.1 output into JSON and optional result CSV."""
+"""Convert redirected DIAG543X 1.1/1.2 output, including bounded error samples."""
 import argparse
 import csv
 import io
@@ -8,17 +8,35 @@ from pathlib import Path
 
 def parse(text):
     report = {'format': 'diag543x-report-1', 'results': [], 'modes': [], 'summary': None,
+              'bank_errors': [], 'bit_errors': [], 'error_samples': [],
               'hardware_identity': 'Not recorded by the utility; attach the board test passport.'}
     statuses = {'PASS', 'FAIL', 'SKIP', 'ERROR', 'ABORT'}
+    memory_tests = {'TEST', 'VBE', 'WALK', 'RANDOM', 'MARCH'}
     for row in csv.reader(io.StringIO(text)):
         if not row:
             continue
         if row[0] == 'RESULT':
-            if len(row) != 10 or row[1] not in {'TEST', 'VBE', 'MODETEST'} or row[9] not in statuses:
+            if len(row) != 10 or row[1] not in memory_tests | {'MODETEST'} or row[9] not in statuses:
                 raise ValueError('Malformed RESULT record')
             report['results'].append(dict(test=row[1], cycle=int(row[2]), mode=int(row[3], 16),
                 bank=int(row[4], 16), offset=int(row[5], 16), expected=int(row[6], 16),
                 actual=int(row[7], 16), errors=int(row[8]), status=row[9]))
+        elif row[0] in {'BANK','BIT','ERROR'}:
+            if len(row) != (6 if row[0]=='ERROR' else 4) or row[1] not in memory_tests:
+                raise ValueError('Malformed error distribution record')
+            entry={'test':row[1]}
+            if row[0]=='ERROR':
+                entry.update(zip(['bank','offset','expected','actual'],[int(v,16) for v in row[2:]]))
+                if not (0<=entry['bank']<64 and 0<=entry['offset']<65536 and entry['offset']%2==0 and
+                        0<=entry['expected']<65536 and 0<=entry['actual']<65536):
+                    raise ValueError('Error sample outside banked memory')
+                report['error_samples'].append(entry)
+            else:
+                index=int(row[2],16 if row[0]=='BANK' else 10);count=int(row[3])
+                if not 0<=index<(64 if row[0]=='BANK' else 16) or count<=0:
+                    raise ValueError('Invalid error histogram')
+                entry.update({('bank' if row[0]=='BANK' else 'bit'):index,'errors':count})
+                report['bank_errors' if row[0]=='BANK' else 'bit_errors'].append(entry)
         elif row[0] == 'MODE':
             if len(row) != 7 or row[6] not in {'AVAILABLE', 'UNSUPPORTED', 'QUERY_FAILED'}:
                 raise ValueError('Malformed MODE record')

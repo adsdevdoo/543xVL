@@ -70,6 +70,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: ERC, DRC, CAM, BOM, map, PDFs and configuration kits
         run: xvfb-run -a .venv/bin/python release/run.py --prebuilt-dos --kicad-python /usr/bin/python3 --cli /usr/bin/kicad-cli
+      - name: Prepare release assets
+        run: .venv/bin/python release/publish_assets.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -81,3 +83,42 @@ jobs:
             assembly/browser-check.json
           if-no-files-found: error
           retention-days: 30
+
+  publish:
+    needs: cad-and-kits
+    if: github.repository == 'adsdevdoo/543xVL' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: revision-005-kits-and-checks
+          path: checked-artifacts
+      - name: Publish a new version without replacing existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(python3 -c "import json; print(json.load(open('release/version.json'))['tag'])")
+          asset_dir=checked-artifacts/release/generated/release-assets
+          test -f "$asset_dir/SHA256SUMS"
+          (cd "$asset_dir" && sha256sum --check SHA256SUMS)
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version already published; existing release and assets are preserved."
+          else
+            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-005 tooling 1.2.0" --notes-file release/NOTES.md --prerelease
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: checked-artifacts/release/generated/site
+      - name: Deploy the checked project site
+        id: deployment
+        uses: actions/deploy-pages@v4

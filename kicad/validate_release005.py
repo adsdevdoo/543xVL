@@ -102,7 +102,7 @@ def main():
     links=0
     docs=['readme.md','kicad/README.md','kicad/SERVICE.md','datasheets/README.md','rom/BUILD.md','rom/VLB.md',
           'rom/FLASH.md','assembly/README.md','diagnostics/README.md','gerber/ORDERING-JLCPCB.md','gerber/MECHANICAL.md',
-          'docs/README.md','testing/README.md','release/README.md']
+          'docs/README.md','testing/README.md','release/README.md','mechanical/README.md','compatibility/README.md','web/README.md']
     for name in docs:
         md=ROOT/name
         for raw in re.findall(r'\]\(([^)]+)\)',md.read_text(encoding='utf8')):

@@ -7,8 +7,8 @@
 org 100h
 start: jmp main
 
-banner db 'DIAG543X 1.1 - MK-543xVL diagnostic utility',13,10,'$'
-helpmsg db 'Usage: DIAG543X [INFO | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST]',13,10
+banner db 'DIAG543X 1.2 - MK-543xVL diagnostic utility',13,10,'$'
+helpmsg db 'Usage: DIAG543X [INFO | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST | WALK | RANDOM | MARCH | DEEP]',13,10
  db 'INFO    ROM header/checksum, VBE memory and Cirrus ID (default)',13,10
  db 'TEST    destructive 64 KiB VGA mode 13h memory test',13,10
  db 'VBE     destructive full reported banked VRAM test (up to 4 MiB)',13,10
@@ -16,6 +16,7 @@ helpmsg db 'Usage: DIAG543X [INFO | TEST | VBE | PATTERN | AUTO | BURN n | MODES
  db 'AUTO    INFO + TEST + VBE, no keyboard interaction',13,10
  db 'BURN n  repeat TEST + VBE 1..9999 times (default 10); Esc aborts',13,10
  db 'MODES   list BIOS-reported VBE modes; MODETEST sets/checks graphics modes',13,10
+ db 'WALK/RANDOM/MARCH full banked VRAM; DEEP runs all three, stops on error',13,10
  db 'RESULT/MODE/SUMMARY CSV lines can be converted with report.py',13,10
  db 'Run in real DOS. Tests clear the display. No ROM programming.',13,10,'$'
 rommsg db 'C000 ROM: $'
@@ -32,12 +33,30 @@ gd34 db ' (GD5434)',13,10,'$'
 chip_unknown db ' (unmapped ID)',13,10,'$'
 notcirrus db 'Cirrus ROM signature not found; extended registers not accessed.',13,10,'$'
 basicmsg db 'TEST: 64 KiB VGA window, five write/read passes...',13,10,'$'
-fullmsg db 'VBE: five write-all/read-all passes; banked memory KiB = $'
+fullmsg db 'Banked VRAM test; reported memory KiB = $'
 passmsg db 'PASS: no mismatching words.',13,10,'$'
 failmsg db 'FAIL: mismatching words = $'
 skipmsg db 'SKIP: unsupported VBE mode/window/granularity/memory size.',13,10,'$'
 bankfail db 'FAIL: VBE bank/mode operation failed.',13,10,'$'
 nl db 13,10,'$'
+algorithm db 0 ; 0=legacy, 1=walking bits, 2=xorshift32, 3=word March C-
+passlimit db 5
+rngstate dd 0
+marchstep db 0
+bankerrors dd 64 dup(0)
+biterrors dd 16 dup(0)
+samplecount dw 0
+samples dw 256 dup(0) ; first 64 events: bank, byte offset, expected, actual
+kindwalk db 'WALK','$'
+kindrandom db 'RANDOM','$'
+kindmarch db 'MARCH','$'
+cmdwalk db 'WALK',0
+cmdrandom db 'RANDOM',0
+cmdmarch db 'MARCH',0
+cmddeep db 'DEEP',0
+bankprefix db 'BANK,','$'
+bitprefix db 'BIT,','$'
+errorprefix db 'ERROR,','$'
 patterns dw 0000h,0ffffh,05555h,0aaaah
 errors dd 0
 bank dw 0
@@ -406,7 +425,18 @@ bankready:
  mov es,ax
  ret
 setbank endp
+seedrandom proc near
+ movzx eax,bank
+ shl eax,16
+ xor eax,0543a005h
+ mov rngstate,eax
+ ret
+seedrandom endp
 wordpattern proc near
+ cmp algorithm,1
+ je walkingpattern
+ cmp algorithm,2
+ je randompattern
  mov ax,di
  xor ax,bank
  cmp passnum,0
@@ -418,6 +448,144 @@ wordpattern proc near
  mov ax,patterns[bx]
 patret: ret
 wordpattern endp
+walkingpattern:
+ push cx
+ mov cl,passnum
+ and cl,15
+ mov ax,1
+ shl ax,cl
+ cmp passnum,16
+ jb walkready
+ not ax
+walkready:
+ pop cx
+ ret
+randompattern:
+ push edx
+ mov eax,rngstate
+ mov edx,eax
+ shl edx,13
+ xor eax,edx
+ mov edx,eax
+ shr edx,17
+ xor eax,edx
+ mov edx,eax
+ shl edx,5
+ xor eax,edx
+ mov rngstate,eax
+ pop edx
+ ret
+
+; AX expected, ES:[DI] actual. Count every mismatching word and XOR bit.
+recorderror proc near
+ pushad
+ inc errors
+ mov bx,bank
+ shl bx,2
+ inc dword ptr bankerrors[bx]
+ mov bx,ax
+ xor bx,es:[di]
+ xor si,si
+ mov cx,16
+bitcount:
+ shr bx,1
+ jnc bitnext
+ inc dword ptr biterrors[si]
+bitnext:
+ add si,4
+ loop bitcount
+ cmp firstvalid,0
+ jne firstsaved
+ mov firstvalid,1
+ mov firstexpected,ax
+ mov bx,es:[di]
+ mov firstactual,bx
+ mov firstoffset,di
+ mov bx,bank
+ mov firstbank,bx
+firstsaved:
+ cmp samplecount,64
+ jae sampleready
+ mov si,samplecount
+ shl si,3
+ mov bx,bank
+ mov samples[si],bx
+ mov samples[si+2],di
+ mov samples[si+4],ax
+ mov bx,es:[di]
+ mov samples[si+6],bx
+ inc samplecount
+sampleready:
+ popad
+ ret
+recorderror endp
+
+histogram proc near
+ pushad
+ xor si,si
+histbank:
+ cmp dword ptr bankerrors[si],0
+ je histbanknext
+ mov dx,offset bankprefix
+ call puts
+ mov dx,testname
+ call puts
+ call comma
+ mov ax,si
+ shr ax,2
+ call hexword
+ call comma
+ mov eax,bankerrors[si]
+ call decimal
+ call newline
+histbanknext:
+ add si,4
+ cmp si,256
+ jb histbank
+ xor si,si
+histbit:
+ cmp dword ptr biterrors[si],0
+ je histbitnext
+ mov dx,offset bitprefix
+ call puts
+ mov dx,testname
+ call puts
+ call comma
+ movzx eax,si
+ shr eax,2
+ call decimal
+ call comma
+ mov eax,biterrors[si]
+ call decimal
+ call newline
+histbitnext:
+ add si,4
+ cmp si,64
+ jb histbit
+ xor si,si
+ xor bp,bp
+histsample:
+ cmp bp,samplecount
+ jae histdone
+ mov dx,offset errorprefix
+ call puts
+ mov dx,testname
+ call puts
+ mov cx,4
+histfield:
+ call comma
+ mov ax,samples[si]
+ call hexword
+ add si,2
+ loop histfield
+ call newline
+ inc bp
+ jmp histsample
+histdone:
+ popad
+ ret
+histogram endp
+
 memorytest proc near
  mov errors,0
  mov firstvalid,0
@@ -427,12 +595,24 @@ memorytest proc near
  mov firstactual,0
  mov fatal,0
  mov passnum,0
+ mov samplecount,0
+ push es
+ push ds
+ pop es
+ mov di,offset bankerrors
+ mov cx,80
+ xor eax,eax
+ rep stosd
+ pop es
+ cmp algorithm,3
+ je marchstart
 passloop:
  mov bank,0
 writebank:
  call setbank
  cmp fatal,0
  jne memret
+ call seedrandom
  xor di,di
 writeword:
  call wordpattern
@@ -452,21 +632,13 @@ readbank:
  IFDEF INJECT_ERROR
  xor word ptr es:[0],1 ; Test-only build: verify that failures are reported.
  ENDIF
+ call seedrandom
  xor di,di
 readword:
  call wordpattern
  cmp ax,es:[di]
  je wordok
- inc errors
- cmp firstvalid,0
- jne wordok
- mov firstvalid,1
- mov firstexpected,ax
- mov ax,es:[di]
- mov firstactual,ax
- mov firstoffset,di
- mov ax,bank
- mov firstbank,ax
+ call recorderror
 wordok:
  add di,2
  jnz readword
@@ -478,14 +650,97 @@ wordok:
  cmp ax,banks
  jb readbank
  inc passnum
- cmp passnum,5
+ mov al,passlimit
+ cmp passnum,al
  jb passloop
 memret:
  push ds
  pop es
  ret
 memorytest endp
+
+; Word-oriented March C- over the entire banked address space:
+; up(w0), up(r0,w1), up(r1,w0), down(r0,w1), down(r1,w0), up(r0).
+marchstart:
+ mov marchstep,0
+marchpass:
+ mov bank,0
+ cmp marchstep,3
+ jb marchbank
+ cmp marchstep,4
+ ja marchbank
+ mov ax,banks
+ dec ax
+ mov bank,ax
+marchbank:
+ call setbank
+ cmp fatal,0
+ jne memret
+ IFDEF INJECT_ERROR
+ cmp marchstep,0
+ je marchnoinject
+ xor word ptr es:[0],1
+marchnoinject:
+ ENDIF
+ xor di,di
+ cmp marchstep,3
+ jb marchword
+ cmp marchstep,4
+ ja marchword
+ mov di,0fffeh
+marchword:
+ xor ax,ax
+ cmp marchstep,2
+ je marchexpectone
+ cmp marchstep,4
+ jne marchcheck
+marchexpectone:
+ not ax
+marchcheck:
+ cmp marchstep,0
+ je marchwritezero
+ cmp ax,es:[di]
+ je marchmatched
+ call recorderror
+marchmatched:
+ cmp marchstep,5
+ je marchadvance
+ not ax
+marchwritezero:
+ mov es:[di],ax
+marchadvance:
+ cmp marchstep,3
+ jb marchup
+ cmp marchstep,4
+ ja marchup
+ sub di,2
+ cmp di,0fffeh
+ jne marchword
+ call pollabort
+ cmp aborted,0
+ jne memret
+ dec bank
+ cmp bank,0ffffh
+ jne marchbank
+ jmp marchnextpass
+marchup:
+ add di,2
+ jnz marchword
+ call pollabort
+ cmp aborted,0
+ jne memret
+ inc bank
+ mov ax,bank
+ cmp ax,banks
+ jb marchbank
+marchnextpass:
+ inc marchstep
+ cmp marchstep,6
+ jb marchpass
+ jmp memret
+
 reporttest proc near
+ call histogram
  mov eax,errors
  add totalerrors,eax
  jnc totalsok
@@ -555,6 +810,19 @@ testvga proc near
 testvga endp
 testvbe proc near
  mov testname,offset kindvbe
+ mov passlimit,5
+ cmp algorithm,0
+ je vbeselected
+ mov testname,offset kindwalk
+ mov passlimit,32
+ cmp algorithm,1
+ je vbeselected
+ mov testname,offset kindrandom
+ mov passlimit,1
+ cmp algorithm,2
+ je vbeselected
+ mov testname,offset kindmarch
+vbeselected:
  mov reportedmode,101h
  mov errors,0
  mov firstvalid,0
@@ -1105,6 +1373,18 @@ argsdone:
  je doburn
  cmp argsleft,0
  jne badcommand
+ mov dx,offset cmdwalk
+ call iscommand
+ je dowalk
+ mov dx,offset cmdrandom
+ call iscommand
+ je dorandom
+ mov dx,offset cmdmarch
+ call iscommand
+ je domarch
+ mov dx,offset cmddeep
+ call iscommand
+ je dodeep
  mov dx,offset cmdinfo
  call iscommand
  je doinfo
@@ -1130,6 +1410,28 @@ badcommand:
  mov resultcode,4
  mov dx,offset helpmsg
  call puts
+ jmp quit
+dowalk:
+ mov algorithm,1
+ call testvbe
+ jmp quit
+dorandom:
+ mov algorithm,2
+ call testvbe
+ jmp quit
+domarch:
+ mov algorithm,3
+ call testvbe
+ jmp quit
+dodeep:
+ mov algorithm,1
+deepnext:
+ call testvbe
+ cmp resultcode,0
+ jne quit
+ inc algorithm
+ cmp algorithm,4
+ jb deepnext
  jmp quit
 doinfo: call info
  jmp quit

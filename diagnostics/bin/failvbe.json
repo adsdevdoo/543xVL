@@ -17,9 +17,628 @@
   "summary": {
     "completed_burn_cycles": 0,
     "mismatching_words": 160,
-    "bios_ticks": 38,
+    "bios_ticks": 51,
     "exit_code": 1,
-    "elapsed_seconds_approx": 2.087
+    "elapsed_seconds_approx": 2.801
   },
+  "bank_errors": [
+    {
+      "test": "VBE",
+      "bank": 0,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 1,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 2,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 3,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 4,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 5,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 6,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 7,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 8,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 9,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 10,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 11,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 12,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 13,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 14,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 15,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 16,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 17,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 18,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 19,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 20,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 21,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 22,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 23,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 24,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 25,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 26,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 27,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 28,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 29,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 30,
+      "errors": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 31,
+      "errors": 5
+    }
+  ],
+  "bit_errors": [
+    {
+      "test": "VBE",
+      "bit": 0,
+      "errors": 160
+    }
+  ],
+  "error_samples": [
+    {
+      "test": "VBE",
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 1,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "VBE",
+      "bank": 2,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "VBE",
+      "bank": 3,
+      "offset": 0,
+      "expected": 3,
+      "actual": 2
+    },
+    {
+      "test": "VBE",
+      "bank": 4,
+      "offset": 0,
+      "expected": 4,
+      "actual": 5
+    },
+    {
+      "test": "VBE",
+      "bank": 5,
+      "offset": 0,
+      "expected": 5,
+      "actual": 4
+    },
+    {
+      "test": "VBE",
+      "bank": 6,
+      "offset": 0,
+      "expected": 6,
+      "actual": 7
+    },
+    {
+      "test": "VBE",
+      "bank": 7,
+      "offset": 0,
+      "expected": 7,
+      "actual": 6
+    },
+    {
+      "test": "VBE",
+      "bank": 8,
+      "offset": 0,
+      "expected": 8,
+      "actual": 9
+    },
+    {
+      "test": "VBE",
+      "bank": 9,
+      "offset": 0,
+      "expected": 9,
+      "actual": 8
+    },
+    {
+      "test": "VBE",
+      "bank": 10,
+      "offset": 0,
+      "expected": 10,
+      "actual": 11
+    },
+    {
+      "test": "VBE",
+      "bank": 11,
+      "offset": 0,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "test": "VBE",
+      "bank": 12,
+      "offset": 0,
+      "expected": 12,
+      "actual": 13
+    },
+    {
+      "test": "VBE",
+      "bank": 13,
+      "offset": 0,
+      "expected": 13,
+      "actual": 12
+    },
+    {
+      "test": "VBE",
+      "bank": 14,
+      "offset": 0,
+      "expected": 14,
+      "actual": 15
+    },
+    {
+      "test": "VBE",
+      "bank": 15,
+      "offset": 0,
+      "expected": 15,
+      "actual": 14
+    },
+    {
+      "test": "VBE",
+      "bank": 16,
+      "offset": 0,
+      "expected": 16,
+      "actual": 17
+    },
+    {
+      "test": "VBE",
+      "bank": 17,
+      "offset": 0,
+      "expected": 17,
+      "actual": 16
+    },
+    {
+      "test": "VBE",
+      "bank": 18,
+      "offset": 0,
+      "expected": 18,
+      "actual": 19
+    },
+    {
+      "test": "VBE",
+      "bank": 19,
+      "offset": 0,
+      "expected": 19,
+      "actual": 18
+    },
+    {
+      "test": "VBE",
+      "bank": 20,
+      "offset": 0,
+      "expected": 20,
+      "actual": 21
+    },
+    {
+      "test": "VBE",
+      "bank": 21,
+      "offset": 0,
+      "expected": 21,
+      "actual": 20
+    },
+    {
+      "test": "VBE",
+      "bank": 22,
+      "offset": 0,
+      "expected": 22,
+      "actual": 23
+    },
+    {
+      "test": "VBE",
+      "bank": 23,
+      "offset": 0,
+      "expected": 23,
+      "actual": 22
+    },
+    {
+      "test": "VBE",
+      "bank": 24,
+      "offset": 0,
+      "expected": 24,
+      "actual": 25
+    },
+    {
+      "test": "VBE",
+      "bank": 25,
+      "offset": 0,
+      "expected": 25,
+      "actual": 24
+    },
+    {
+      "test": "VBE",
+      "bank": 26,
+      "offset": 0,
+      "expected": 26,
+      "actual": 27
+    },
+    {
+      "test": "VBE",
+      "bank": 27,
+      "offset": 0,
+      "expected": 27,
+      "actual": 26
+    },
+    {
+      "test": "VBE",
+      "bank": 28,
+      "offset": 0,
+      "expected": 28,
+      "actual": 29
+    },
+    {
+      "test": "VBE",
+      "bank": 29,
+      "offset": 0,
+      "expected": 29,
+      "actual": 28
+    },
+    {
+      "test": "VBE",
+      "bank": 30,
+      "offset": 0,
+      "expected": 30,
+      "actual": 31
+    },
+    {
+      "test": "VBE",
+      "bank": 31,
+      "offset": 0,
+      "expected": 31,
+      "actual": 30
+    },
+    {
+      "test": "VBE",
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 1,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 2,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 3,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 4,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 5,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 6,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 7,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 8,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 9,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 10,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 11,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 12,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 13,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 14,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 15,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 16,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 17,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 18,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 19,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 20,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 21,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 22,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 23,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 24,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 25,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 26,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 27,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 28,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 29,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 30,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "VBE",
+      "bank": 31,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    }
+  ],
   "hardware_identity": "Not recorded by the utility; attach the board test passport."
 }

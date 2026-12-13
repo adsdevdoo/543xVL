@@ -1,0 +1,644 @@
+{
+  "format": "diag543x-report-1",
+  "results": [
+    {
+      "test": "WALK",
+      "cycle": 1,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0,
+      "errors": 1024,
+      "status": "FAIL"
+    }
+  ],
+  "modes": [],
+  "summary": {
+    "completed_burn_cycles": 0,
+    "mismatching_words": 1024,
+    "bios_ticks": 285,
+    "exit_code": 1,
+    "elapsed_seconds_approx": 15.654
+  },
+  "bank_errors": [
+    {
+      "test": "WALK",
+      "bank": 0,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 1,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 2,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 3,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 4,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 5,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 6,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 7,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 8,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 9,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 10,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 11,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 12,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 13,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 14,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 15,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 16,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 17,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 18,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 19,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 20,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 21,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 22,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 23,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 24,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 25,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 26,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 27,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 28,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 29,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 30,
+      "errors": 32
+    },
+    {
+      "test": "WALK",
+      "bank": 31,
+      "errors": 32
+    }
+  ],
+  "bit_errors": [
+    {
+      "test": "WALK",
+      "bit": 0,
+      "errors": 1024
+    }
+  ],
+  "error_samples": [
+    {
+      "test": "WALK",
+      "bank": 0,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 1,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 2,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 3,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 4,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 5,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 6,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 7,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 8,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 9,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 10,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 11,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 12,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 13,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 14,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 15,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 16,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 17,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 18,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 19,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 20,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 21,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 22,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 23,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 24,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 25,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 26,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 27,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 28,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 29,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 30,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 31,
+      "offset": 0,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "test": "WALK",
+      "bank": 0,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 1,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 2,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 3,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 4,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 5,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 6,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 7,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 8,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 9,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 10,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 11,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 12,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 13,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 14,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 15,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 16,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 17,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 18,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 19,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 20,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 21,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 22,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 23,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 24,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 25,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 26,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 27,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 28,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 29,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 30,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    },
+    {
+      "test": "WALK",
+      "bank": 31,
+      "offset": 0,
+      "expected": 2,
+      "actual": 3
+    }
+  ],
+  "hardware_identity": "Not recorded by the utility; attach the board test passport."
+}

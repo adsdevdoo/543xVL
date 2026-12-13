@@ -54,6 +54,14 @@ const engine=require('./engine.js');
  await page.fill('#net-search','GND');await page.click('#net-find');
  const groundPads=data.nets.GND.filter(p=>p.side==='B'||p.through);assert.equal(await page.locator('.net-pad').count(),groundPads.length);
  assert(await page.locator('[data-endpoint="TP2.1"]').count());
+ await page.selectOption('#copper-layer','both');
+ assert.equal(await page.locator('.copper-track').count(),data.copper.tracks.filter(t=>t.net==='GND').length);
+ assert.equal(await page.locator('.copper-zone').count(),data.copper.zones.filter(t=>t.net==='GND').length);
+ await page.uncheck('#copper-zones');assert.equal(await page.locator('.copper-zone').count(),0);
+ await page.check('#all-copper');assert.equal(await page.locator('.copper-track').count(),data.copper.tracks.length);
+ assert.equal(await page.locator('.copper-via').count(),data.copper.vias.length);
+ await page.selectOption('#copper-layer','F');assert.equal(await page.locator('.copper-track').count(),data.copper.tracks.filter(t=>t.side==='F').length);
+ await page.uncheck('#all-copper');await page.check('#copper-zones');await page.selectOption('#copper-layer','view');
  await page.click('#net-clear');assert.equal(await page.locator('.net-pad').count(),0);
  await page.click('#front');await page.click('#fit');
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(output,'map-mobile.png'),fullPage:true});
@@ -66,7 +74,7 @@ const engine=require('./engine.js');
  fs.writeFileSync(path.join(__dirname,'browser-check.json'),JSON.stringify({revision:'005',status:'PASS',
    html_sha256:sha(path.join(__dirname,'assembly.html')),test_sha256:sha(__filename),browser:await browser.version(),
    checks:['offline file loading','localStorage persistence','progress backup/restore','foreign backup rejected','purchase CSV matches engine',
-     'switch/jumper alternatives','pin/net picking','ROM_BANK endpoints include DNP','backside GND pad count','clear net selection','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');
+     'switch/jumper alternatives','pin/net picking','ROM_BANK endpoints include DNP','backside GND pad count','all track/via counts','copper layer filter','zone toggle','clear net selection','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');
  console.log('PASS: offline UI, persistence/backup/restore, incompatible backup, matching CSV, variant dependencies, backside/overlap selection, blocked storage and mobile layout.');
  console.log(output);
  }finally{await browser.close()}

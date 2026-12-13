@@ -76,3 +76,10 @@ outline, finger pitch and the revision 003 bevel setbacks/mask windows. It adds
 the service/Flash/LED circuits and SW1 holes described in the main revision history.
 Physical bracket fit, factory CAM acceptance and the assembled card's operation
 remain to be tested; this release is a documented prototype build.
+
+## Nominal assembly model and actual-size template
+
+The [mechanical fit study](../mechanical/README.md) includes STEP/FreeCAD models,
+a rotatable offline viewer and a two-page 1:1 fit template with dimensions and
+source drawings. Simplified connector/bracket solids are inspection aids;
+they do not replace a real bracket, chassis, cable or tolerance-stack check.

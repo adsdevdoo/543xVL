@@ -1,0 +1,28 @@
+{
+  "source_pcb_sha256": "e410e612c4d8fde265618a7f4cb88aed20e805b5fb7ccb0819b7b5828f40188f",
+  "j1_posts_x_mm": 258.318,
+  "j1_centre_y_mm": 81.226,
+  "pcb_post_pitch_mm": 25.0,
+  "connector_post_pitch_mm": 24.99,
+  "j1_flange_x_mm": 269.748,
+  "pcb_right_edge_x_mm": 265.43,
+  "flange_overhang_mm": 4.318,
+  "j1_front_x_mm": 275.548,
+  "bracket_thickness_mm": 0.8128,
+  "bracket_bend_y_mm": 31.391200000000005,
+  "bracket_cutout_pitch_mm": 24.993599999999997,
+  "connector_bracket_hole_centre_mismatch_each_mm": 0.0017999999999993577,
+  "nominal_intersection_mm3": 0.0,
+  "status": "DIMENSIONAL STUDY - NOT PHYSICAL FIT APPROVAL",
+  "pending": [
+    "Exact shell outer envelope and corner radii",
+    "Bend radius, toe and manufacturing tolerances",
+    "Cable hood and screwdriver access",
+    "Motherboard slot engagement and chassis screw datum"
+  ],
+  "sources": {
+    "J1": "../datasheets/amphenol/L77HDE15SD1CH4FVGA.pdf page 1, revision 2",
+    "bracket": "reference/keystone-brackets-cutouts.pdf pages 1-3; legacy inch drawing; compare actual supplied part",
+    "current_catalog": "../datasheets/keystone/computer-brackets.pdf pages 6-7"
+  }
+}

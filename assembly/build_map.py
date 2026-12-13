@@ -14,6 +14,27 @@ import generate
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parent
 QUIET=wx.LogNull()
 def xy(v):return [round(v.x/1e6,6),round(v.y/1e6,6)]
+def copper_geometry(board):
+    tracks=[]; vias=[]; zones=[]
+    for t in board.GetTracks():
+        if isinstance(t,p.PCB_VIA):
+            vias.append({'at':xy(t.GetPosition()),'size':t.GetWidth(p.F_Cu)/1e6,'drill':t.GetDrillValue()/1e6,'net':t.GetNetname()})
+        else:
+            item={'start':xy(t.GetStart()),'end':xy(t.GetEnd()),'width':t.GetWidth()/1e6,
+                  'side':'F' if t.GetLayer()==p.F_Cu else 'B','net':t.GetNetname()}
+            if isinstance(t,p.PCB_ARC):item['mid']=xy(t.GetMid())
+            tracks.append(item)
+    def contour(line):return [xy(line.CPoint(i)) for i in range(line.PointCount())]
+    for z in board.Zones():
+        if z.GetIsRuleArea():continue
+        for layer in z.GetLayerSet().Seq():
+            if layer not in [p.F_Cu,p.B_Cu]:continue
+            poly=p.SHAPE_POLY_SET(z.GetFilledPolysList(layer))
+            poly.Unfracture()
+            for i in range(poly.OutlineCount()):
+                zones.append({'side':'F' if layer==p.F_Cu else 'B','net':z.GetNetname(),
+                              'rings':[contour(poly.COutline(i))]+[contour(poly.CHole(i,h)) for h in range(poly.HoleCount(i))]})
+    return {'tracks':tracks,'vias':vias,'zones':zones}
 def main():
     source=ROOT/'kicad/GD5434.kicad_pcb';board=p.LoadBoard(str(source))
     assert board.GetTitleBlock().GetRevision()==generate.SPEC['revision']
@@ -54,7 +75,7 @@ def main():
             svg=re.sub(r'width="[\d.]+mm" height="[\d.]+mm"','width="'+str(bounds[2])+'mm" height="'+str(bounds[3])+'mm"',svg,count=1)
             # KiCad uses drawing coordinates in mm; keep them for clickable overlays.
             drawings[side]='data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode()
-    data={'spec':generate.SPEC,'parts':parts,'footprints':fps,'nets':dict(sorted(nets.items())),'bounds':bounds,'drawings':drawings,
+    data={'spec':generate.SPEC,'parts':parts,'footprints':fps,'nets':dict(sorted(nets.items())),'copper':copper_geometry(board),'bounds':bounds,'drawings':drawings,
           'source_hashes':{str(path.relative_to(ROOT)).replace('\\','/'):sha256(path.read_bytes()).hexdigest() for path in [source,ROOT/'gerber/543xVL-005.csv',HERE/'variants.json']}}
     compact=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     html=(HERE/'template.html').read_text(encoding='utf8').replace('/*__ENGINE__*/',(HERE/'engine.js').read_text(encoding='utf8')).replace('/*__APP__*/',(HERE/'app.js').read_text(encoding='utf8')).replace('__DATA__',compact)

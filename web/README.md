@@ -1,0 +1,31 @@
+# Public project tools
+
+The [GitHub Pages site](https://adsdevdoo.github.io/543xVL/) brings together the
+assembly map, browser passport, nominal mechanical viewer, compatibility matrix,
+printable guide and versioned kit downloads. The tools also work from saved files.
+The passport does not upload records; publication of test results is explicit.
+
+Build from the checked assets in the repository root:
+
+```sh
+python web/build_site.py
+node web/test_site.cjs release/generated/site
+```
+
+Open `release/generated/site/index.html` locally. The builder copies only an
+explicit public-file list and never copies `testing/boards/`. Tests check local
+links, offline tool loading and desktop/mobile layout. The complete
+[release runner](../release/README.md) rebuilds and checks its prerequisites first.
+
+On GitHub, Settings → Pages → Build and deployment → Source must be **GitHub
+Actions**. The workflow deploys the checked site only after both original-DOS
+and CAD/kit jobs pass on `adsdevdoo/543xVL` main. It uses the `github-pages`
+environment, `pages: write` and `id-token: write`. No custom domain is configured.
+See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+Download links are generated from `release/version.json`. Update the tooling
+version and release notes for changed published assets; the publish job preserves
+an existing release. Hardware remains revision 005 for this tools-only update.
+The [initial compatibility matrix](../compatibility/README.md) intentionally has
+no physical test records. CAD, emulator tests and nominal dimensions do not
+substitute for measurements on the assembled card.

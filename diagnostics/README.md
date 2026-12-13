@@ -1,4 +1,4 @@
-# DIAG543X 1.1 — real-mode DOS diagnostic
+# DIAG543X 1.2 — real-mode DOS diagnostic
 
 [DIAG543X.COM](bin/DIAG543X.COM) is a small **386-or-newer, real-mode DOS** utility
 with [assembly source](DIAG543X.ASM). Run from real DOS on the test machine;
@@ -10,13 +10,18 @@ physical card. It does not program a ROM or change card clock/voltage settings.
 | `DIAG543X` or `DIAG543X INFO` | C000 ROM header, declared size and checksum; VBE-reported memory/OEM; guarded Cirrus CR27 identification |
 | `DIAG543X TEST` | Destructive **64 KiB** mode-13h video-memory test, five passes |
 | `DIAG543X VBE` | Destructive test of all VBE-reported banked memory, up to **4 MiB**, via mode 101h |
+| `DIAG543X WALK` | 32 walking-one/walking-zero 16-bit patterns across the VBE-reported banked memory |
+| `DIAG543X RANDOM` | Deterministic bank-seeded xorshift32 data; write and regenerate to verify |
+| `DIAG543X MARCH` | Word-oriented March C- with ascending and descending logical addresses |
+| `DIAG543X DEEP` | WALK, RANDOM and MARCH in sequence; stops on failure, skip or cancellation |
 | `DIAG543X PATTERN` | RGB/gray ramps; keys **1–5** select red/green/blue/white/black, **G** restores ramps, **H** selects a grid, **Esc** exits |
 | `DIAG543X BURN 100` | Repeat VGA + VBE tests for 100 cycles; default 10, accepted range 1–9999; stop on error/skip or Esc |
 | `DIAG543X MODES` | List up to 256 BIOS-listed VBE modes, resolution, depth, attributes and availability |
 | `DIAG543X MODETEST` | Set each supported graphics mode with an ordinary VBE ID, query the current mode and restore the previous mode |
 | `DIAG543X AUTO` | INFO, TEST and VBE without keyboard interaction; does not run the interactive pattern screen |
 
-TEST/VBE/PATTERN change the display mode and clear its contents. They restore
+All memory tests, MODETEST and PATTERN change the display mode; memory tests
+and PATTERN overwrite video memory. They restore
 the previous video mode on normal completion, not its old framebuffer/palette
 contents. Run after saving work, from a plain DOS prompt. Redirect textual
 results if needed: `DIAG543X AUTO > RESULT.TXT`.
@@ -63,6 +68,7 @@ Capture each command into a separate file in DOS:
 
 ```dos
 DIAG543X BURN 100 > BURN.TXT
+DIAG543X DEEP > DEEP.TXT
 DIAG543X MODES > MODES.TXT
 DIAG543X MODETEST > MODTEST.TXT
 ```
@@ -73,7 +79,8 @@ Convert on the modern workstation (Python 3.10+):
 python diagnostics/report.py BURN.TXT --output burn.json --csv burn.csv
 ```
 
-[report.py](report.py) reads the `RESULT`, `MODE` and `SUMMARY` CSV records
+[report.py](report.py) accepts 1.1 and 1.2 logs and reads `RESULT`, `MODE`,
+`BANK`, `BIT`, `ERROR` and `SUMMARY` CSV records
 among the human-readable lines. It rejects missing/duplicate summaries so a
 truncated or concatenated capture cannot silently become a valid report.
 Hexadecimal mode/bank/offset/word fields become integers in JSON/CSV. Empty
@@ -84,6 +91,36 @@ bank automatically: attach them to the [board passport](../testing/README.md).
 Examples from the emulator: [two cycles](bin/burn.json),
 [mode checks](bin/modetest.json), [first memory error](bin/failtest.json),
 [BIOS failure](bin/biosfail.json), [cancelled run](bin/abort.json).
+
+## Deep memory tests and error distribution
+
+The new tests use the same guarded mode-101h/window-A requirements and **4 MiB
+maximum** as VBE. An unsupported window is SKIP. Esc is checked at bank
+boundaries; the old video mode is restored on ordinary completion or failure.
+DEEP does not replace BURN: BURN continues to repeat the original TEST/VBE pair.
+
+- WALK writes and verifies each of 16 walking-one and 16 walking-zero word patterns.
+- RANDOM uses xorshift32 shifts 13/17/5, seeded per bank with
+  `(bank << 16) ^ 0x0543A005`. Verification regenerates the identical sequence.
+- MARCH runs `up(w0); up(r0,w1); up(r1,w0); down(r0,w1); down(r1,w0); up(r0)`
+  over the banked logical address space. It is word-oriented; it does not
+  claim exhaustive bit-coupling, timing or retention-fault coverage.
+
+Each mismatching word contributes once to `BANK,test,hex-bank,count` and once
+to every differing bit in `BIT,test,decimal-bit,count`. Bit totals can therefore
+exceed the mismatching-word total. `ERROR,test,hex-bank,hex-offset,hex-expected,hex-actual`
+retains the first **64 mismatch events per stage**; repeated addresses in later
+passes are separate events. These records precede that stage's RESULT. The
+bank here is a **64 KiB video-memory bank**, not the physical BIOS bank.
+
+Logical address/bit statistics help reproduce failures but do not automatically
+map them to U2-U5: memory organization and the tested chip determine that mapping.
+Elapsed BIOS ticks describe the run and are not a calibrated benchmark.
+
+Emulator evidence: [DEEP](bin/deep.json), [WALK fault](bin/failwalk.json),
+[RANDOM fault](bin/failrand.json), [MARCH fault](bin/failmarc.json). Each new
+command is also tested separately without fault injection. Only the normal
+binary is published; physical card testing remains pending.
 
 ## Rebuilding
 

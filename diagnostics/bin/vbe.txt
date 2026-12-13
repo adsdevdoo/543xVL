@@ -1,5 +1,5 @@
-DIAG543X 1.1 - MK-543xVL diagnostic utility
-VBE: five write-all/read-all passes; banked memory KiB = 2048
+DIAG543X 1.2 - MK-543xVL diagnostic utility
+Banked VRAM test; reported memory KiB = 2048
 PASS: no mismatching words.
 RESULT,VBE,1,0101,0000,0000,0000,0000,0,PASS
-SUMMARY,0,0,40,0
+SUMMARY,0,0,51,0

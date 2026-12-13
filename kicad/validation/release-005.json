@@ -20,8 +20,8 @@
   },
   "manufacturing": {
     "archive_sha256": {
-      "DW": "c0ddf091ff451d4cc1d8bdd7bb14f51f979b3552ad3dd9ca065d5c0e10f890f5",
-      "NS": "e72ddded8b5b351a466204927c7839ba29757e7c1a3c2ef661791fd3c1816245"
+      "DW": "1d452597a0d0aac5107f0f31c7b9bd51612e7de5307f2d95a40a56e60704bc20",
+      "NS": "79d29863417562b85a6f5d8b2a5b3c367eb6b2232914859bfb502ced67eccdf9"
     },
     "pth_holes": 426,
     "npth_holes": 2,
@@ -42,8 +42,8 @@
     "identical_32k_banks": true
   },
   "dos_diagnostic": {
-    "sha256": "2033f6b7f587e7e105435b46b83a78def57b24ffb7ec81d95a9e52c16f01980c",
-    "size": 5718,
+    "sha256": "b8c13c10fd5f17d194495e079467aa6d34e9950fe336049b9cd7f6b883de56c2",
+    "size": 7470,
     "emulator_tests": {
       "machine": "DOSBox-X svga_s3 / vgaonly",
       "mode13_test": "PASS",
@@ -57,6 +57,8 @@
       "injected_bios_failure_and_escape": "ERROR / ABORT as expected",
       "invalid_arguments": "code 4 as expected",
       "no_testable_graphics_modes": "SKIP as expected",
+      "walking_random_word_march": "PASS; injected errors detected in every algorithm",
+      "histogram_and_samples": "bank totals match mismatch count; injected XOR bit 0 identified",
       "dos_return_codes_verified": [
         0,
         1,
@@ -82,6 +84,9 @@
       "pin/net picking",
       "ROM_BANK endpoints include DNP",
       "backside GND pad count",
+      "all track/via counts",
+      "copper layer filter",
+      "zone toggle",
       "clear net selection",
       "backside selection",
       "overlapping DIP/PLCC selection",
@@ -98,19 +103,19 @@
   },
   "printable_documents": {
     "assembly-back-005.pdf": {
-      "sha256": "0c6c7155700fd2aaa3a855f76118b2eb6be8988ec09322ac50ca0a5b11ca89d0",
+      "sha256": "3bd09820987daa1571f0c933300c5a2a6f3d11212d1137ebc8588b7f7de935be",
       "pages": 1
     },
     "assembly-front-005.pdf": {
-      "sha256": "9cb07fe997f1c8629123763b0cb5dcc42870783bcc289393525e74feeac07fef",
+      "sha256": "4821c877528420649954bc38aa0b1baba17345ee58f1a390175ef4e28d5b8d10",
       "pages": 1
     },
     "assembly-guide-005.pdf": {
-      "sha256": "d6fbb312f673b32e726242117eb65825ca023158c3a9121b51b23fb66bd52763",
+      "sha256": "cc3a52db2ac4f0c026ce2cb96db91dc5f1ecd2e6cf7573e49e25e29cf7e9def9",
       "pages": 7
     },
     "schematic-005.pdf": {
-      "sha256": "8ba4b020f7ba89a9b1011368cad583d403f1731e1b2456fcc8b3dfd3269eaea5",
+      "sha256": "d5a4bbde66049dca194805bac8740ab180928500175b2a4da16e4c1e79e2b8a0",
       "pages": 1
     },
     "test-passport-005.pdf": {
@@ -118,7 +123,7 @@
       "pages": 3
     }
   },
-  "relative_document_links_verified": 254,
+  "relative_document_links_verified": 284,
   "renders": {
     "perspective": {
       "size_px": [

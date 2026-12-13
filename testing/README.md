@@ -14,7 +14,7 @@ python testing/passport.py validate testing/boards/005-001/passport.json
 
 `--config` is optional; it accepts the assembly generator's exported JSON or
 a plain option object. `new` refuses to overwrite an existing passport.
-`attach` parses one DIAG543X 1.1 capture, copies it into an adjacent `evidence/`
+`attach` parses one DIAG543X 1.1 or 1.2 capture, copies it into an adjacent `evidence/`
 directory, records SHA-256 and embeds its structured report. Identical
 attachments are not duplicated. `validate` verifies attachment bytes and
 parsed content when the files are present beside the passport.
@@ -49,3 +49,34 @@ remain separate checks.
 Working records under `testing/boards/` are ignored by Git. Add only reviewed
 records deliberately if you want them published; remove personal information
 from photographs or operator fields as appropriate.
+
+## Browser editor
+
+Open [the online editor](https://adsdevdoo.github.io/543xVL/passport.html), or
+download [passport.html](https://github.com/adsdevdoo/543xVL/raw/refs/heads/main/testing/passport.html)
+and open it locally. The kit includes an editor preset to its configuration.
+
+1. Enter the board/system identity and import the generator's configuration JSON.
+2. Enter measurements and explain PASS/FAIL/SKIP decisions. Add one complete
+   TXT capture per DOS command, explicitly selecting the physical BIOS bank
+   and **hardware** or **emulator** environment (default: emulator).
+3. Attach PNG/JPEG/WebP photographs or PDF scope reports to the relevant check.
+   Each file may be at most 10 MiB; each DOS log at most 2 MiB. The complete
+   exported JSON is limited to 60 MiB. Resize large images before attaching them.
+4. Save the JSON before closing. It contains original attachment bytes, hashes,
+   parsed reports and measurements. There is no automatic save or server upload.
+   Reload it to continue; browser Print can create a human-readable PDF.
+
+The editor validates hashes and DOS report contents before saving. Python
+`passport.py validate` also accepts these embedded records. Older CLI passports
+with external TXT files are validated together with their evidence directory;
+to use the browser editor, add the raw TXT logs there as embedded evidence.
+Printed PDF is a readable view, not a replacement for the JSON and raw captures.
+
+WALK/RANDOM/MARCH logs display error distributions by logical VRAM bank and bit.
+They do not infer which DRAM package is faulty. REVIEWED means that a person
+has completed the review, including any documented failures or skipped checks.
+
+For deliberate publication, use the [compatibility matrix builder](../compatibility/README.md).
+It refuses emulator-only results. Rebuild the editor after source changes with
+`python testing/build_web.py`; browser regression tests are part of the release runner.

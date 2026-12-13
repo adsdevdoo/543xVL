@@ -53,6 +53,7 @@
     $('front').setAttribute('aria-pressed',side==='F');$('back').setAttribute('aria-pressed',side==='B');
     const group=svgNode('g',side==='B'?{transform:`translate(${2*full[0]+full[2]} 0) scale(-1 1)`}:{});
     group.append(svgNode('image',{href:data.drawings[side],x:full[0],y:full[1],width:full[2],height:full[3]}));
+    renderCopper(group);
     const activeRef=ref=>ref.startsWith('TP')||matchingRows(ref).some(r=>r.qty);
     const refs=Object.entries(data.footprints).sort(([a,fa],[b,fb])=>Number(activeRef(a))-Number(activeRef(b))||fb.box[2]*fb.box[3]-fa.box[2]*fa.box[3]);
     for(const[ref,fp]of refs){
@@ -79,6 +80,37 @@
     }
     svg.append(group);
   }
+  function renderCopper(group){
+    const mode=$('copper-layer').value, layers=mode==='view'?[side]:mode==='both'?['F','B']:[mode];
+    const all=$('all-copper').checked;
+    const visible=n=>all||(selectedNet&&n===selectedNet);
+    const color=(n,s)=>n===selectedNet?'#007d99':s==='F'?'#bd6b43':'#5969bb';
+    const target=svgNode('g',{'pointer-events':'none',class:'copper'});
+    function arc(t){
+      const [a,b,c]=[t.start,t.mid,t.end],d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));
+      if(Math.abs(d)<1e-10)return `M ${a} L ${c}`;
+      const q=v=>v[0]*v[0]+v[1]*v[1],x=(q(a)*(b[1]-c[1])+q(b)*(c[1]-a[1])+q(c)*(a[1]-b[1]))/d,
+        y=(q(a)*(c[0]-b[0])+q(b)*(a[0]-c[0])+q(c)*(b[0]-a[0]))/d,r=Math.hypot(a[0]-x,a[1]-y),
+        angle=v=>Math.atan2(v[1]-y,v[0]-x),norm=v=>(v+Math.PI*4)%(Math.PI*2),end=norm(angle(c)-angle(a)),mid=norm(angle(b)-angle(a)),sweep=mid<end;
+      return `M ${a} A ${r} ${r} 0 ${Number((sweep?end:Math.PI*2-end)>Math.PI)} ${Number(sweep)} ${c}`;
+    }
+    if($('copper-zones').checked)for(const z of data.copper.zones){
+      if(!layers.includes(z.side)||!visible(z.net))continue;
+      target.append(svgNode('path',{d:z.rings.map(r=>'M '+r.map(p=>p.join(',')).join(' L ')+' Z').join(' '),
+        fill:color(z.net,z.side),'fill-rule':'evenodd',opacity:z.net===selectedNet?.32:.12,class:'copper-zone','data-net':z.net,'data-side':z.side}));
+    }
+    for(const t of data.copper.tracks){
+      if(!layers.includes(t.side)||!visible(t.net))continue;
+      target.append(svgNode('path',{d:t.mid?arc(t):`M ${t.start} L ${t.end}`,fill:'none',stroke:color(t.net,t.side),
+        'stroke-width':t.width,'stroke-linecap':'round',opacity:t.net===selectedNet?1:.45,class:'copper-track','data-net':t.net,'data-side':t.side}));
+    }
+    for(const v of data.copper.vias){
+      if(!visible(v.net))continue;
+      target.append(svgNode('circle',{cx:v.at[0],cy:v.at[1],r:(v.size+v.drill)/4,fill:'none',stroke:color(v.net,side),
+        'stroke-width':(v.size-v.drill)/2,class:'copper-via','data-net':v.net}));
+    }
+    group.append(target);
+  }
   function showDetails(){
     const panel=$('details');panel.replaceChildren();
     if(!result||!selected){panel.append(node('h2','Выберите деталь'),node('p','Нажмите на плату или обозначение в таблице. Жёлтая точка на микросхеме отмечает вывод 1.'));return;}
@@ -101,9 +133,9 @@
   }
   function showNet(){
     const panel=$('net-details');panel.replaceChildren();
-    if(!selectedNet){panel.append(node('p','Нажмите на вывод или найдите цепь по имени. Подсветка показывает соединённые площадки на обеих сторонах; это не результат прозвонки.'));return;}
+    if(!selectedNet){panel.append(node('p','Нажмите на вывод или найдите цепь по имени. Подсветка показывает выводы, дорожки, переходные отверстия и заполненные зоны выбранной цепи. Это проектные данные, а не результат прозвонки.'));return;}
     const endpoints=data.nets[selectedNet]||[];
-    panel.append(node('h3',selectedNet+' · '+endpoints.length+' площадок'),node('p','Все физически соединённые площадки, включая DNP. Переключайте верх/низ для просмотра другой стороны.'));
+    panel.append(node('h3',selectedNet+' · '+endpoints.length+' площадок'),node('p','Все площадки цепи, включая DNP. Выберите слой меди; нижний вид зеркальный. Зоны показаны с сохранением вырезов.'));
     for(const ep of endpoints){const active=ep.ref.startsWith('TP')||matchingRows(ep.ref).some(r=>r.qty);const b=node('button',ep.ref+'.'+ep.pad+' · '+ep.side+(active?'':' · DNP'));b.dataset.endpoint=ep.ref+'.'+ep.pad;b.onclick=()=>{select(ep.ref);$('focus').click();};panel.append(b);}
   }
   for(const name of Object.keys(data.nets)){const option=node('option');option.value=name;$('net-names').append(option);}
@@ -111,6 +143,7 @@
   $('net-search').onkeydown=e=>{if(e.key==='Enter')$('net-find').click();};
   $('net-clear').onclick=()=>{selectedNet='';$('net-search').value='';renderBoard();showNet();};
   $('pin-pick').onchange=renderBoard;
+  for(const id of ['copper-layer','all-copper','copper-zones'])$(id).onchange=renderBoard;
   function setView(next){view=next;svg.setAttribute('viewBox',view.join(' '));}
   function zoom(factor,point){const [x,y,w,h]=view, p=point||[x+w/2,y+h/2];if(w*factor<full[2]/25||w*factor>full[2]*2)return;setView([p[0]-(p[0]-x)*factor,p[1]-(p[1]-y)*factor,w*factor,h*factor]);}
   function screenPoint(e){const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[pt.x,pt.y];}

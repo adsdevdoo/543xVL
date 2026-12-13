@@ -1,0 +1,13 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const fs=require('fs'),path=require('path'),os=require('os'),assert=require('assert'),{pathToFileURL}=require('url');
+(async()=>{
+ const root=path.resolve(process.argv[2]||'release/generated/site'),out=process.env.TEST_OUTPUT||os.tmpdir();
+ const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
+ try{const page=await browser.newPage({viewport:{width:1400,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.route(/^https?:/,r=>r.abort());
+ await page.goto(pathToFileURL(path.join(root,'index.html')).href);assert.equal(await page.locator('.card').count(),6);
+ for(const href of await page.locator('a[href]').evaluateAll(xs=>xs.map(x=>x.getAttribute('href')))){if(!/^(https?:|#)/.test(href))assert(fs.existsSync(path.join(root,href)),href);}
+ await page.screenshot({path:path.join(out,'site-desktop.png'),fullPage:true});await page.setViewportSize({width:390,height:844});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));await page.screenshot({path:path.join(out,'site-mobile.png'),fullPage:true});
+ for(const name of ['assembly.html','passport.html','compatibility.html','mechanical/viewer.html']){await page.goto(pathToFileURL(path.join(root,name)).href);assert((await page.title()).includes('543xVL'));}
+ assert.deepEqual(errors,[]);console.log('PASS: staged site local links, offline tools, desktop/mobile layout');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1)});

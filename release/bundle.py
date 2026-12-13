@@ -16,6 +16,8 @@ sys.path.insert(0, str(ROOT/'testing'))
 from generate import SPEC, generate, csv_text
 from pack_flash import read_bank
 from passport import blank
+from stencil import stencil_files
+from build_web import compile_editor
 
 
 def json_bytes(data):
@@ -23,6 +25,11 @@ def json_bytes(data):
 
 
 def verify_inputs():
+    if (ROOT/'testing/passport.html').read_text(encoding='utf8')!=compile_editor():
+        raise ValueError('Rebuild passport.html after editing its sources')
+    sys.path.insert(0,str(ROOT/'mechanical'))
+    from check import verify as verify_mechanical
+    verify_mechanical()
     board = json.loads((ROOT/'assembly/board-data.json').read_text(encoding='utf8'))
     for path, digest in board['source_hashes'].items():
         if sha256((ROOT/path).read_bytes()).hexdigest() != digest:
@@ -74,6 +81,8 @@ def build(options, output, bank0=None, bank1=None):
         'bank1_source': 'custom unqualified image' if bank1 else 'duplicate bank 0',
         'physical_hardware_tested': False, 'programming': 'External programmer, correct exact device profile, whole-device readback comparison.'})
     add('manufacturing/'+result['gerber'], ROOT/'gerber'/result['gerber'])
+    for name,content in stencil_files(result).items():
+        files['manufacturing/stencil/'+name]=content
     for path in ['ORDERING-JLCPCB.md', 'MECHANICAL.md', '543xVL-005-FABRICATION.txt']:
         add('manufacturing/'+path, ROOT/'gerber'/path)
     for file in (ROOT/'docs/print').glob('*.pdf'):
@@ -87,6 +96,12 @@ def build(options, output, bank0=None, bank1=None):
     for name in ['testing/passport.py','assembly/generate.py','assembly/variants.json']:
         add(name,ROOT/name)
     files['passport.json'] = json_bytes(blank('', c))
+    files['passport.html'] = compile_editor(c).encode('utf8')
+    for name in ['index.html','records.json','README.md']:
+        add('compatibility/'+name,ROOT/'compatibility'/name)
+    mechanical_files=list(json.loads((ROOT/'mechanical/manifest.json').read_text())['files'])+['manifest.json','README.md','reference/keystone-brackets-cutouts.pdf']
+    for name in mechanical_files:
+        add('mechanical/'+name,ROOT/'mechanical'/name)
     selected_docs = sorted({name for row in result['rows'] if row['qty'] for name in row['documents']})
     for name in selected_docs:
         add('datasheets/'+name, ROOT/'datasheets'/name)
@@ -109,12 +124,13 @@ Configuration: {c['gpu_mpn']}; ROM {c['rom']}; U7 {c['u7'].upper()}; {c['boards'
 
 1. Extract this ZIP completely. Open assembly.html locally; it starts with this kit's configuration.
 2. Buy from purchase.csv, fit according to population.csv. Configuration changes in the map do not update this ZIP: generate a new kit.
-3. Order manufacturing/{result['gerber']}; confirm the documented JLCPCB hole tolerances. Mask DNP stencil apertures.
+3. Order manufacturing/{result['gerber']}; confirm the documented JLCPCB hole tolerances. For the stencil use manufacturing/stencil/; its paste files exclude DNP apertures.
 4. Read documents/assembly-guide-005.pdf. Set R103 to {'10 kohm' if c['rom']=='flash' else '0 ohm'}.
 5. Bank selection: {selector}. R104 {'1 kohm fitted' if c['dual_bios'] else 'omitted'}. Change the selector only with power off.
 6. Program rom/program.bin ({len(image)} bytes) off-board using the exact device profile. Read back and compare every byte.
 7. Set JP1/JP2/JP3 for the actual motherboard/software using the PCB diagram and guide; their settings are not inferred by the generator.
-8. Fill passport.json and the printed worksheet. Capture DOS output and use diagnostics/report.py for structured records.
+8. Open passport.html, fill identity/measurements, import DOS logs and save the resulting self-contained passport JSON. The printed worksheet and CLI helper remain available.
+9. Use mechanical/viewer.html and its actual-size template for connector/bracket inspection; actual chassis fit remains pending.
 
 ROM SHA-256: {sha256(image).hexdigest()}
 This is a prototype kit, not a hardware qualification or turnkey PCBA order. Custom ROMs receive structural checks only.

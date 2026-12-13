@@ -1,0 +1,644 @@
+{
+  "format": "diag543x-report-1",
+  "results": [
+    {
+      "test": "MARCH",
+      "cycle": 1,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1,
+      "errors": 160,
+      "status": "FAIL"
+    }
+  ],
+  "modes": [],
+  "summary": {
+    "completed_burn_cycles": 0,
+    "mismatching_words": 160,
+    "bios_ticks": 32,
+    "exit_code": 1,
+    "elapsed_seconds_approx": 1.758
+  },
+  "bank_errors": [
+    {
+      "test": "MARCH",
+      "bank": 0,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 1,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 2,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 3,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 4,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 5,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 6,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 7,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 8,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 9,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 10,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 11,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 12,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 13,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 14,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 15,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 16,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 17,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 18,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 19,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 20,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 21,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 22,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 23,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 24,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 25,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 26,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 27,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 28,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 29,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 30,
+      "errors": 5
+    },
+    {
+      "test": "MARCH",
+      "bank": 31,
+      "errors": 5
+    }
+  ],
+  "bit_errors": [
+    {
+      "test": "MARCH",
+      "bit": 0,
+      "errors": 160
+    }
+  ],
+  "error_samples": [
+    {
+      "test": "MARCH",
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 1,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 2,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 3,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 4,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 5,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 6,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 7,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 8,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 9,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 10,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 11,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 12,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 13,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 14,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 15,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 16,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 17,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 18,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 19,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 20,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 21,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 22,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 23,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 24,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 25,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 26,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 27,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 28,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 29,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 30,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 31,
+      "offset": 0,
+      "expected": 0,
+      "actual": 1
+    },
+    {
+      "test": "MARCH",
+      "bank": 0,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 1,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 2,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 3,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 4,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 5,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 6,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 7,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 8,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 9,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 10,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 11,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 12,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 13,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 14,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 15,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 16,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 17,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 18,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 19,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 20,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 21,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 22,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 23,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 24,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 25,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 26,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 27,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 28,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 29,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 30,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    },
+    {
+      "test": "MARCH",
+      "bank": 31,
+      "offset": 0,
+      "expected": 65535,
+      "actual": 65534
+    }
+  ],
+  "hardware_identity": "Not recorded by the utility; attach the board test passport."
+}

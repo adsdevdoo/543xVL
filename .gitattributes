@@ -22,3 +22,6 @@ gerber/543xVL-005.csv text eol=lf
 
 *.yml text eol=lf
 *.yaml text eol=lf
+# Keep FreeCAD/OpenCASCADE exports byte-for-byte, including generated trailing spaces.
+*.step -text whitespace=-blank-at-eol
+*.FCStd binary

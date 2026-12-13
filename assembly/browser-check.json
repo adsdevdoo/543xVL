@@ -1,8 +1,8 @@
 {
   "revision": "005",
   "status": "PASS",
-  "html_sha256": "39d1307756cc3ba7021336974266aa2449bb9b8ff1635c1a3e019cec4fdd2c4a",
-  "test_sha256": "b2fa2f32ddfcb0faca22afebbd9c2e0fea331a9ab080a823069b5f6e6c7f53ea",
+  "html_sha256": "3089325d46b90f36b4b54b95f114f914e73798e7d0834e1c4d92acf36aa339c3",
+  "test_sha256": "29e7b7c8b08f7f2520dd021af13b84c789dfcf845beea0a1cc0c7f4e7b665599",
   "browser": "158.0.8127.89",
   "checks": [
     "offline file loading",
@@ -14,6 +14,9 @@
     "pin/net picking",
     "ROM_BANK endpoints include DNP",
     "backside GND pad count",
+    "all track/via counts",
+    "copper layer filter",
+    "zone toggle",
     "clear net selection",
     "backside selection",
     "overlapping DIP/PLCC selection",

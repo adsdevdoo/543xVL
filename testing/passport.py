@@ -1,5 +1,6 @@
 """Create, validate and attach diagnostic evidence to an unqualified board test passport."""
 import argparse
+import base64
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -40,10 +41,12 @@ def blank(board_id='', configuration=None):
         'checks': [{'id': i, 'phase': phase, 'procedure': procedure, 'acceptance': acceptance,
                     'status': 'NOT_RUN', 'measured': '', 'notes': '', 'evidence': []}
                    for i, phase, procedure, acceptance in CHECKS],
-        'diagnostics': [], 'review_notes': ''}
+        'diagnostics': [], 'attachments': [], 'review_notes': ''}
 
 
 def validate(data, directory=None):
+    if len(json.dumps(data,indent=2,ensure_ascii=False).encode('utf8'))>60*1024*1024:
+        raise ValueError('Passport exceeds 60 MiB; reduce embedded attachments')
     if data.get('format') != '543xvl-passport-1' or data.get('revision') != '005':
         raise ValueError('Wrong passport format/revision')
     normalize(data['configuration'])
@@ -57,16 +60,32 @@ def validate(data, directory=None):
         if check['status'] != 'NOT_RUN' and not any(check[k] for k in ['measured', 'notes', 'evidence']):
             raise ValueError(check['id'] + ': a result needs measurements, notes or evidence')
     for entry in data['diagnostics']:
+        recorded={'bank_errors':[], 'bit_errors':[], 'error_samples':[], **entry['report']}
         if entry['environment'] not in ['hardware', 'emulator'] or entry['bank'] not in [0, 1]:
             raise ValueError('Invalid diagnostic environment/bank')
-        if directory is not None:
+        if 'data_base64' in entry:
+            content=base64.b64decode(entry['data_base64'],validate=True)
+            if sha256(content).hexdigest()!=entry['sha256'] or parse(content.decode('cp437'))!=recorded:
+                raise ValueError('Embedded diagnostic evidence/report mismatch')
+        elif directory is not None:
             path = (directory / entry['file']).resolve()
             if not path.is_relative_to(directory.resolve()) or not path.is_file():
                 raise ValueError('Diagnostic attachment missing or outside passport directory')
             if sha256(path.read_bytes()).hexdigest() != entry['sha256']:
                 raise ValueError('Diagnostic evidence hash mismatch')
-            if parse(path.read_text(encoding='cp437')) != entry['report']:
+            if parse(path.read_text(encoding='cp437')) != recorded:
                 raise ValueError('Diagnostic evidence/report mismatch')
+    ids=set()
+    for entry in data.get('attachments',[]):
+        if entry['id'] in ids:raise ValueError('Duplicate attachment id')
+        ids.add(entry['id'])
+        if entry['mime'] not in ['image/png','image/jpeg','image/webp','application/pdf']:
+            raise ValueError('Unsupported attachment type')
+        content=base64.b64decode(entry['data_base64'],validate=True)
+        if len(content)>10*1024*1024 or sha256(content).hexdigest()!=entry['sha256']:
+            raise ValueError('Attachment size/hash mismatch')
+        if entry['check_id'] not in {c[0] for c in CHECKS}:
+            raise ValueError('Unknown attachment check')
     if data['qualification'] == 'REVIEWED':
         if not all(data[k] for k in ['board_id', 'date', 'operator', 'review_notes']):
             raise ValueError('Reviewed passport needs identity, date, reviewer and conclusion')

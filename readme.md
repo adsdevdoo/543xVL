@@ -25,7 +25,12 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current release: **MK-543xVL-005**. [Assembly map and population generator](assembly/README.md) ·
+Current PCB revision: **MK-543xVL-005**; tools **1.2.0**.
+[Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v005-tools-1.2.0) ·
+[Mechanical model and 1:1 template](mechanical/README.md) ·
+[Physical compatibility records](compatibility/README.md).
+ [Assembly map and population generator](assembly/README.md) ·
 [Flash BIOS / two banks](rom/FLASH.md) · [Test points and power LED](kicad/SERVICE.md) ·
 [DOS diagnostic](diagnostics/README.md).
 [Printable assembly guide](docs/print/assembly-guide-005.pdf) ·
@@ -62,13 +67,32 @@ archives** below. Previous release archives and original ROM source bytes are pr
 | Offline assembly map | Self-contained HTML using actual KiCad geometry and pad/net names; pin picking, exact net search, connected-pad highlighting across both sides and DNP endpoint lists; front/back view, pan/zoom, search, component selection, IC pad-1 markers, DNP display and datasheet links. Bought/fitted marks are saved per population and board instance, with JSON backup/restore. |
 | Population generator | Shared rules for Python and browser: GPU donor marking/RAS strap, ROM/socket, U7 DW/NS, optional J2/U11, LED, two-bank Flash and switch/jumper selector. Exports grouped purchase CSV, full fit/DNP CSV and configuration JSON. All **1152** option combinations checked across both engines; **576 valid / 576 rejected**. |
 | ROM bank packer | Validates 32 KiB header/length/checksum and builds a 64 KiB image with bank 0 then bank 1. Included image duplicates the rebuilt VLB BIOS in both banks so the default upper bank is usable. Existing PCI/VLB single-bank images are unchanged. |
-| DOS diagnostic | **DIAG543X 1.1**, built with original TASM/LINK: VGA/banked VRAM tests, configurable BURN cycles, first-mismatch bank/offset/expected/actual, cumulative errors, elapsed BIOS ticks and Esc cancellation. MODES enumerates VBE modes; MODETEST sets/queries supported graphics modes. JSON/CSV conversion of structured output. Emulator tests cover exit codes **0–5**, injected corruption/BIOS failure/cancellation and argument overflow. Real Cirrus operation remains untested. |
+| DOS diagnostic | **DIAG543X 1.2**, built with original TASM/LINK: VGA/banked VRAM tests, configurable BURN cycles, first-mismatch bank/offset/expected/actual, cumulative errors, elapsed BIOS ticks and Esc cancellation. MODES enumerates VBE modes; MODETEST sets/queries supported graphics modes. JSON/CSV conversion of structured output. Emulator tests cover exit codes **0–5**, injected corruption/BIOS failure/cancellation and argument overflow. Real Cirrus operation remains untested. |
 | Configuration kits | Generates a ZIP for the actual population: purchase/fit CSVs, matching DW/NS Gerber, 32 KiB EPROM or 64 KiB Flash programming image, preset offline map, PDFs, diagnostic and blank passport. Complete SHA-256 manifest, deterministic archive metadata and a verifier. |
 | Printable documentation | Added a seven-page assembly guide with polarity/strap notes and native vector CAD appendices, separate front/back mounting views and schematic, plus a three-page test worksheet. Source/PDF hashes and page counts are recorded. |
 | Physical test passport | Per-board JSON template and evidence attachment tool. Records donor/system/jumper identity, measurements, ROM hashes and diagnostics by bank/environment. Every check starts NOT_RUN; emulator logs never silently qualify hardware. |
 | Automated release | Fresh ERC/DRC, geometry/parity, CAM, BOM/datasheet, original ROM/DOS builds, browser, PDF and kit checks in one runner. GitHub Actions uses Windows for original tools and Ubuntu/KiCad 9 for checks and three configuration artifacts. Hardware revision remains 005. |
 | Manufacturing and renders | Regenerated both DW/NS archives: **426 PTH + 2 NPTH**; original 420 holes retained; two new 1.02 mm JP4 holes added. Included **B.Paste** as well as U7-specific F.Paste; mask DNP apertures for the selected assembly. Regenerated all six native KiCad renders. The main perspective/top/bottom views now show JP4/R104 fitted with SW1 omitted; the switch remains a separate alternative image. The bare-board view shows both footprints. |
 | Verification | **DRC 0, ERC 0, unconnected 0, schematic parity 0**. All **366** current schematic/PCB pin groups match. Independent CAM parsing checks outline, finger setbacks/windows, added holes and all eight TP mask openings. Browser tests cover offline use, backup/restore, exports, selection and mobile layout. |
+
+### Tools 1.2.0 — 2026-12-13
+
+These seven additions extend assembly and verification tools. PCB copper,
+schematic, component BOM, BIOS images and hardware revision **005** are unchanged.
+
+| Addition | Implementation and limits |
+| --- | --- |
+| Population-specific stencils | The kit generator filters native DW/NS paste plots by the actual fitted references. Its `manufacturing/stencil/` directory contains front/back paste, the unchanged outline and per-reference aperture counts. DNP parts and the unused ROM/selector are excluded; the selected U7 aperture geometry is preserved. Generic PCB Gerber ZIPs still contain all optional paste apertures. |
+| Routed copper in the map | Added all **3,544 tracks, 343 vias and four filled-zone polygons**, including zone holes. Display front/back copper, zones and a selected net. Geometry comes from KiCad; highlighting does not measure continuity on the assembled board. |
+| Mechanical fit study | Added editable FreeCAD and STEP assemblies, an offline rotatable viewer and a two-page **1:1** PCB/bracket template with a scale bar. Dimensions reference the selected Amphenol connector and Keystone bracket drawings. Connector shell, bends and screws are simplified; actual case/cable fit and tolerances remain physical checks. |
+| Browser board passport | An offline editor records identity, configuration, measurements, DOS logs, photographs and scope captures. A single exported JSON embeds evidence bytes and SHA-256 hashes. Import and Python validation check hashes and parsed logs. No result becomes PASS automatically; records are not uploaded by the editor. |
+| Deeper DOS memory tests | Added **WALK**, deterministic **RANDOM**, word-oriented **MARCH C-**, and combined **DEEP**. Reports include mismatches by logical bank and bit, plus the first 64 error events per stage. Original TASM/LINK builds and injected-error emulator tests cover the new paths. They do not identify a faulty physical DRAM chip or qualify real Cirrus hardware. |
+| Compatibility matrix | Added a searchable offline matrix and a publisher accepting reviewed passports with actual hardware logs, system identity and ROM hashes. Public projections omit operator names, photos and raw logs. The initial matrix is **empty** because no physical results have been submitted. |
+| Website and persistent releases | GitHub Pages brings together the tools and documents. After successful CI, the main-branch workflow publishes three configuration ZIPs, standalone tools/documents and SHA-256 checksums under a versioned prerelease. Existing release assets are preserved; a changed kit requires a new tooling version. |
+
+Build and validation instructions: [release pipeline](release/README.md),
+[DOS tests](diagnostics/README.md), [passport](testing/README.md),
+[mechanical study](mechanical/README.md), [website](web/README.md).
 
 Evidence: [hardware change audit](kicad/validation/revision-005-changes.json),
 [JLCPCB geometry](kicad/validation/jlcpcb-005.json),
