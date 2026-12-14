@@ -35,16 +35,25 @@ Current PCB revision: **MK-543xVL-007**; tools **1.6.0**.
 [Printable assembly guide](docs/print/assembly-guide-007.pdf) ·
 [Configuration kits and release checks](release/README.md) · [Board test passport](testing/README.md).
 
+**Use four matching Samsung KM416C256BJ-6 chips for the standard build.**
+This is the original memory choice and remains suitable for the board's FPM
+interface and SOJ-40 footprint. The original author's assembled card provides
+practical evidence of operation; **replacing Samsung is not required**.
+See [memory selection and the meaning of the voltage-margin calculation](#optional-memory-population).
+
 The hardware remains a prototype. CAD and software checks pass, including
 booting the rebuilt VLB ROM on two emulated Cirrus models. The new
 [electrical audit](engineering/README.md#electrical-audit) is **REVIEW_REQUIRED**:
 Revision 006 corrected LS38 pull-ups/series resistors and reduces the VDD feed
-drop. Samsung GPU-to-DRAM HIGH margin remains unproven; the optional Mosel
-V53C16256SHK50 has a conditional calculated margin of about 0.399 V, based on a
-preliminary document. A search for a final SHK50 specification found only the same
-Rev. 0.1 (December 1998); use 4.75–5.25 V and 55 ns tRAC. Actual memory timing/levels, external MID loading and local
-supply/ripple remain open. See [DRAM options and document conflicts](engineering/DRAM-OPTIONS.md). See the [006 electrical review](engineering/ELECTRICAL-006.md). Factory hole-tolerance confirmation and physical card
-tests are also pending. Passing DRC or emulation does not close these items.
+drop. The worst-case datasheet comparison does not establish a positive
+GPU-to-Samsung HIGH margin; it does not establish incompatibility or a measured
+failure. Actual memory timing/levels on revision 007, external MID loading and
+local supply/ripple remain physical checks. Mosel V53C16256SHK50 remains an
+optional experimental candidate with unresolved preliminary-document conflicts,
+not a required upgrade. See [DRAM options and document conflicts](engineering/DRAM-OPTIONS.md)
+and the [006 electrical review](engineering/ELECTRICAL-006.md). Factory
+hole-tolerance confirmation and physical card tests are also pending. Passing
+DRC or emulation does not close these items.
 
 [Schematic ↔ PCB](https://adsdevdoo.github.io/543xVL/schematic.html) ·
 [Full kit generator](https://adsdevdoo.github.io/543xVL/kit.html) ·
@@ -89,6 +98,11 @@ The photographs below show the original author's hardware, not revision 007.
   advertising page. Retained 4.75–5.25 V, tRAC=55 ns and candidate status;
   documented the 3.3 V, 50 ns and self-refresh contradictions, and added
   conditional four-chip current/power and page-cycle calculations.
+- Clarified the standard memory recommendation: retain four Samsung
+  KM416C256BJ-6 chips; replacement is not required. Distinguished the original
+  author's working hardware from the worst-case datasheet margin calculation
+  and the pending physical tests of revision 007. This README clarification
+  changes no BOM, CAD, ROM or board revision.
 - DRC/ERC, connectivity/parity, exact CAD delta, CAM, model, BOM/document,
   generator and browser checks are reproduced by the release pipeline.
   Hardware qualification remains **UNTESTED / REVIEW_REQUIRED**; no physical
@@ -119,7 +133,7 @@ Revision 005 release files remain available as history.
 | --- | --- |
 | Internal LS38 pull-up | **R33 10k → 4.7k**, CRCW08054K70FKEAC. With 250 microamp off-state leakage, two input loads and resistor tolerance/TCR, the conservative HIGH bound improves from 1.808 V to **3.367 V**; the bounded DC check passes. |
 | MID/DDC interface | **R31/R35 12k → 4.7k**, and **R30/R34 1k → 100 ohm** together. Checked HIGH, LOW in both directions, series voltage drop, GPU input and external sink loads. Conditional external profile and J2 restrictions are explicit; monitor/cable waveforms still need testing. |
-| GPU memory drivers | Identified actual **8 mA MD / 12 mA address-control** drivers from Cirrus pin tables. Added population-specific tracing of **85 signals** through fitted 22-ohm terminations and RAS straps. More drive does not increase the guaranteed 2.4 V HIGH; Samsung also requires 2.4 V, so positive HIGH noise margin remains unproven. Memory routing, chips and BIOS are unchanged. |
+| GPU memory drivers | Identified actual **8 mA MD / 12 mA address-control** drivers from Cirrus pin tables. Added population-specific tracing of **85 signals** through fitted 22-ohm terminations and RAS straps. More drive does not increase the guaranteed 2.4 V HIGH; Samsung also requires 2.4 V, so a positive worst-case HIGH noise margin is not established by these limits. This is not evidence of incompatibility or a requirement to replace Samsung. Memory routing, chips and BIOS are unchanged. |
 | VDD feed | **R50/R51 1 ohm → CRCW12060000Z0EAHP** jumpers, maximum 5 milliohm each. The pair changes from nominal 0.5 ohm to <=2.5 milliohm: component drop <=1.25 mV at a 0.5 A calculation scenario, versus nominal 250 mV. Analogue filters and decoupling retained. Actual VDD, ripple, startup and current remain physical checks. |
 | CAD scope | Exactly **seven resistor values** plus board/schematic revision markings. All **143 components**, their positions, copper, vias, pads, drills and **366 nets** retain 005 geometry/connectivity. An exact structural comparison rejects any additional CAD change. |
 | Assembly and documents | Updated 136-row BOM, full MPNs, datasheet position index, map, Python/browser kits, printable drawings/guide and passport. The existing **47 manufacturer PDFs** cover the new selections; original document bytes are retained. Added separate local VDD, MID and memory waveform checks. |
@@ -426,10 +440,11 @@ change list is available in the supplied history.
   part number, package, memory and supply requirements against the BOM.
 - Optional internal VGA Feature Connector J2; external VGA output is J1.
 
-The original author reports 50 MHz VLB operation with zero wait states on an
+The [original author reports](https://github.com/matt1187/543xVL/blob/main/readme.md#feartures)
+50 MHz VLB operation with zero wait states on an
 ASUS 486 VLB motherboard (report dated 2025-12-05), and successful operation on
 an Alaris Leopard 486SLC2 system. These are historical reports for the original
-hardware, not a tested frequency or motherboard compatibility guarantee for 005.
+hardware, not a tested frequency or motherboard compatibility guarantee for 007.
 
 The upstream notes also report lower performance with GD5430 than with S3 Trio
 cards and occasional stripes/noise on TFT displays with some donor chips.
@@ -540,25 +555,44 @@ optional/alternative devices, the bracket and five removable shunts. This is not
 135 simultaneously fitted PCB components. The item and quantity columns describe
 the GD5434 + DIP/socket + LED population; Qty 0 marks DNP/optional/alternative rows. The MPN
 column contains manufacturer codes, and the final column explains population
-choices. The base CSV uses Samsung; select the optional Mosel quad in the generator
-for an updated purchasing/population CSV. Retain the same exact DRAM type/speed
+choices. The base CSV uses the recommended Samsung population. The generator
+also retains Mosel as an experimental option; selecting it is not required for
+the standard build. Retain the same exact DRAM type/speed
 across U2-U5. GPU and DRAM entries are
 donor/NOS targets; actual stock and assembled-board operation are not guaranteed.
 
 ## Optional memory population
 
+**Recommended population: four Samsung KM416C256BJ-6 chips (U2–U5). No memory
+replacement is required.** They provide the intended 5 V, 256K x16 FPM interface,
+60 ns access grade and SOJ-40 package, with 2 MiB total capacity. The original
+author's [assembled card](photo/543xVL_1.jpg) and operating reports above support
+this choice. Our revised PCB 007 has not yet been tested on physical hardware.
+
+The electrical audit compares the Cirrus guaranteed output HIGH of at least
+2.4 V with Samsung's required input HIGH of at least 2.4 V. The resulting
+**2.4 - 2.4 = 0 V** before the small series-resistor leakage drop means that
+these worst-case limits do not prove a positive static HIGH noise margin.
+It does **not** mean that the GPU actually outputs only 2.4 V, that the actual
+margin is zero, or that Samsung is unsuitable. The actual margin and signal
+quality require measurements on the assembled card. Keep this calculation as
+an engineering qualification item, not as an instruction to replace working
+memory.
+
 | Choice for all U2–U5 | Selection | Limits / status |
 | --- | --- | --- |
-| KM416C256BJ-6 | Default / `--dram samsung` | 5 V FPM, 60 ns, SOJ-40; no positive guaranteed GPU-to-DRAM HIGH margin. |
-| V53C16256SHK50 | Optional / `--dram mosel` | 5 V FPM, SOJ-40; VIH 2.0 V gives about 0.399 V calculated HIGH margin. Use **55 ns** tRAC from the AC table. Preliminary candidate; document conflicts and hardware validation remain open. |
+| KM416C256BJ-6 | **Recommended default** / `--dram samsung` | Original 5 V FPM, 60 ns, SOJ-40 choice; suitable for the existing interface and footprint. No replacement required. Worst-case margin limitation is explained above. |
+| V53C16256SHK50 | Experimental option / `--dram mosel` | 5 V FPM, SOJ-40 candidate; VIH 2.0 V gives about 0.399 V calculated HIGH margin under the cited conditions. Use **55 ns** tRAC from the AC table. Preliminary document conflicts and hardware validation remain open; not an established improvement over Samsung. |
 
 Both selections fit the existing footprint; choose four matching parts. Do not
 substitute generic HK50, EDO or 3.3 V devices. The schematic/silkscreen retain the
 Samsung default label. See [pinout, calculations, datasheet caveats and commands](engineering/DRAM-OPTIONS.md).
 
+Standard Samsung configuration (also selected when `--dram` is omitted):
+
 ```sh
-python assembly/generate.py --dram mosel --output build/mosel
-python release/bundle.py --dram mosel --rom flash --dual-bios --output build/mosel-kit.zip
+python assembly/generate.py --dram samsung --output build/samsung
+python release/bundle.py --dram samsung --rom flash --dual-bios --output build/samsung-kit.zip
 ```
 
 Component selection is based on the CAD files and manufacturer data; the changed
