@@ -24,9 +24,9 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current PCB revision: **MK-543xVL-007**; tools **1.6.0**.
+Current PCB revision: **MK-543xVL-007**; tools **1.6.1**.
 [Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
-[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.6.0) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.6.1) ·
 [Mechanical model and 1:1 template](mechanical/README.md) ·
 [Physical compatibility records](compatibility/README.md).
  [Assembly map and population generator](assembly/README.md) ·
@@ -71,6 +71,22 @@ The photographs below show the original author's hardware, not revision 007.
 
 
 # PCB Revision History
+
+## Tools 1.6.1 — standard Samsung clarified, PCB 007 unchanged (2026-12-14)
+
+- Made four Samsung KM416C256BJ-6 chips the explicit recommended standard in
+  the documents, website, assembly map, kit generator, BOM notes and printable
+  guide. They are suitable for the intended interface/footprint; replacement
+  is not required. Mosel remains an experimental option, not a proven upgrade.
+- Explained that the zero difference between worst-case HIGH limits does not
+  establish incompatibility or zero measured margin. Preserved the numerical
+  calculations and pending physical qualification of revision 007, separately
+  from the original author's working-card reports.
+- Corrected stale SW1 references in the troubleshooting wizard; revision 007
+  uses only the JP4 jumper for bank selection.
+- Regenerated the offline map/passport, electrical pages, printable documents
+  and kit payloads. Published matching site and versioned downloads under
+  **v007-tools-1.6.1**. Hardware, BOM selections, ROM and renders are unchanged.
 
 ## 007 — JP4-only BIOS bank selection and DRAM document audit (2026-12-14)
 

@@ -1,20 +1,26 @@
-# MK-543xVL-007 · tools 1.6.0
+# MK-543xVL-007 · tools 1.6.1
 
-Revision 007 removes SW1 completely from the circuit and PCB. JP4 is the only
-optional Flash-bank selector. Its position/routing and the 006 electrical fixes
-are preserved. Four switch-only segments, one via and two NPTH holes are gone.
+**Four Samsung KM416C256BJ-6 chips are the recommended standard population.**
+They are suitable for the intended 5 V FPM interface and SOJ-40 footprint;
+replacement is not required. The original author's working card provides
+practical operating evidence. Revision 007 physical tests remain pending.
 
-Updated DW/NS Gerbers, BOM, assembly map, kit generators, printable documents,
-mechanical exports and five native KiCad renders. Old switch configurations are
-rejected. There are 135 purchase rows, 425 PTH/no NPTH, 365 matched pin groups,
-1,152 population cases and 96 stencil recipes. All 48 archived PDFs are retained.
+The zero difference between worst-case GPU/DRAM HIGH limits does not mean that
+the GPU outputs only 2.4 V, that actual margin is zero, or that Samsung is
+incompatible. The numerical electrical audit and its open qualification items
+are preserved. Mosel V53C16256SHK50 remains an experimental preliminary candidate,
+not a required replacement or established improvement over Samsung.
 
-V53C16256SHK50 remains a preliminary candidate: the final exact specification
-was not found. Independent mirrors contain the same Rev. 0.1 (December 1998).
-Use the conservative 4.75–5.25 V DC range and 55 ns tRAC; the documentation records
-all conflicts and adds conditional four-chip power and page-cycle calculations.
+This documentation/tooling update carries that guidance into the README and
+engineering documents, BOM notes, assembly map, full-kit generator, passport,
+printable guide, website and every configuration ZIP. The troubleshooting
+wizard also removes stale SW1 instructions and uses only JP4 for revision 007. Standard EPROM and Flash
+kits use Samsung; the separately named Mosel kit is experimental.
 
-The release remains a prototype prerelease. CAD/CAM/software checks do not
-establish real-board electrical margins, timing, supplier provenance, factory
-finished-hole acceptance or chassis fit. Original BIOS and DOS sources/binaries
-are unchanged; physical qualification remains UNTESTED / REVIEW_REQUIRED.
+PCB revision 007, component selections, routing, manufacturing geometry, ROM,
+DOS binaries and five renders are unchanged. The release retains four kits,
+48 original manufacturer PDFs, 1,152 population cases and 96 stencil recipes.
+Previous releases are preserved.
+
+This is a prototype prerelease. CAD/CAM/software checks do not qualify the
+physical card's timing, noise margin, supply, factory tolerances or chassis fit.

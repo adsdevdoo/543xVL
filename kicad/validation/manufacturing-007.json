@@ -3,8 +3,8 @@
   "date": "2026-12-14",
   "members_per_zip": 13,
   "archive_sha256": {
-    "DW": "d4ccae21b398327f4ff2b5744b8d7c7c0e1920b1ba375b8814d1fb246575abf0",
-    "NS": "363b637f4ef401412912b591692ca6a3c9ebe85d7b171d12852a367e01ccfd51"
+    "DW": "91e422db316ef985476fcba5fa5ea7e7c70e43d1ce091c76be23f58a45dfb745",
+    "NS": "69083f3b4ee596fd7c07baab4c4c828824b953f98c71587d8a17ade3194bd21c"
   },
   "variant_differences": [
     "ASSEMBLY.txt",

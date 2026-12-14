@@ -72,6 +72,7 @@ def guide(path):
         para('Generate the configuration for the actual GPU donor, ROM and U7 package. Use its purchase.csv and population.csv throughout assembly. The pictures show an illustrative JP4 Flash population; optional J2/U11 may be omitted.'),
         para('This guide contains both mounting sides and the complete native schematic as vector PDF appendices. The back mounting view is mirrored as seen from the solder side. All footprints are shown, including alternatives; the population manifest decides what to fit.'),
         para('<b>Hardware status:</b> Prototype; electrical audit REVIEW_REQUIRED. R33 DC margin and VDD feed are corrected; MID external loading, GPU/DRAM levels and measured local VDD remain open (engineering/electrical.html). CAD and emulated BIOS tests do not close these items. Keep factory hole-tolerance confirmation and physical measurements with the passport.'),
+        para('<b>Standard memory:</b> Samsung KM416C256BJ-6 is suitable and recommended; replacement is not required. The original author reports a working card; revision 007 still needs physical tests.'),
         para('Project: github.com/adsdevdoo/543xVL', 'Small007'), PageBreak(),
         para('01 / Assembly sequence', 'Head007')]
     rows = [['Stage', 'Work and inspection']]
@@ -89,7 +90,7 @@ def guide(path):
         para('D1 FDLL457A and D2 TMMBAT42: match the cathode band to the actual pad pinout. D3: pad 1 is cathode/GND. C4 and C90-C92 are polarized. The specified C1/C3/C7 EEEHP1C100R parts are bipolar even though legacy PCB markings retain a polarity sign. Do not infer polarity from a generic 3D model.'), PageBreak(),
         para('02 / Population and straps', 'Head007'),
         table([['Selection', 'Required configuration'],
-            ['U2-U5', 'Four matched KM416C256BJ-6 (default) or V53C16256SHK50 (preliminary candidate). Mosel: 5 V FPM, SOJ-40, use 55 ns tRAC; see engineering/DRAM-OPTIONS.md. CAD/silk retain the Samsung label.'],
+            ['U2-U5', 'Recommended: four matched Samsung KM416C256BJ-6, 5 V FPM, 60 ns, SOJ-40. Suitable for this interface/footprint; replacement is not required. Mosel V53C16256SHK50 is experimental; see engineering/DRAM-OPTIONS.md.'],
             ['U7', 'DW = SN74LS245DW/DWR; NS = SN74LS245NSR. Use the kit population-specific stencil. DB/PW do not fit.'],
             ['EPROM', '27C256 in U8 DIP or U8A1 PLCC, never both. R103 = 0 ohm. JP4/R104 omitted.'],
             ['Flash', 'SST27SF512-70-3C-PGE in the DIP socket; R103 = 10 kohm. Program all 65536 bytes off-board. No in-system flashing.'],
@@ -114,7 +115,7 @@ def guide(path):
             ['DIAG543X MODETEST > MODTEST.TXT', 'Set/query supported graphics modes; previous mode restored. This does not inspect image quality.'],
             ['DIAG543X PATTERN', 'Manually inspect ramps, colours and grid.']], [70*mm, 104*mm]),
         Spacer(1, 3*mm), para('DIAG543X 1.3 verifies VBE banks and may use 107h (1280x1024x8) if 101h wraps. Use a compatible display. Tests clear VRAM. Exit: 0 complete, 1 mismatch, 2 skip, 3 BIOS error, 4 bad argument, 5 Esc. Convert logs with diagnostics/report.py; attach with the actual bank/environment.'),
-        para('007 electrical checks: MID loading/edges and GPU-to-DRAM HIGH margin remain conditional/open. Capture DRAM-level/timing and local VDD under load; DOS/86Box PASS does not close them. See engineering/ELECTRICAL-006.md.'),
+        para('007 electrical checks: measure MID, DRAM timing/levels and local VDD. The worst-case HIGH calculation (2.4 - 2.4 = 0 V) does not mean that Samsung is incompatible or that actual margin is zero. Replacement is not required. DOS/86Box PASS does not measure these signals. See engineering/ELECTRICAL-006.md.'),
           para('Cold-boot each BIOS bank after changing the selector with power off. A passing emulator log or CAD report is not a physical-board result. Use testing/passport.html or passport.py for the board record; unresolved tests remain NOT_RUN.'),
         para('Appendices: front assembly view, mirrored back assembly view, full schematic. Drawings are vector exports; zoom or print the large schematic on an appropriate sheet.', 'Small007')]
     document(path, story, 'MK-543xVL-007 assembly guide')

@@ -11,14 +11,14 @@
 <label>Полная маркировка донора<input id="gpu_mpn" type="text" value="CL-GD5434-QC-F" spellcheck="false"></label>
 <label>BIOS ROM<select id="rom"><option value="dip">27C256 · DIP-28 · UV EPROM</option><option value="plcc">27C256 · PLCC-32 · OTP</option><option value="flash">SST27SF512 · DIP-28 · Flash</option></select></label>
 <label>Корпус U7<select id="u7"><option value="dw">DW · широкий</option><option value="ns">NS · узкий</option></select></label>
-<label>Память U2–U5<select id="dram"><option value="samsung">KM416C256BJ-6 · исходная</option><option value="mosel">V53C16256SHK50 · кандидат</option></select></label>
+<label>Память U2–U5<select id="dram"><option value="samsung">KM416C256BJ-6 · рекомендуется</option><option value="mosel">V53C16256SHK50 · кандидат</option></select></label>
 <label>Заказать плат<input id="boards" type="number" value="1" min="1" max="1000"></label>
 <label>Экземпляр<input id="build" type="text" value="Плата 1" maxlength="80"></label>
 </div><div class="checks">
 <label><input id="socket" type="checkbox" checked>Панелька DIP</label><label><input id="dual_bios" type="checkbox">Два банка BIOS</label>
 <label>Выбор банка <select id="bank_select"><option value="jumper">JP4 · джампер</option></select></label>
 <label><input id="led" type="checkbox" checked>LED питания</label><label><input id="feature" type="checkbox">J2 · Feature Connector</label><label><input id="eeprom" type="checkbox">U11 · 93C46A</label>
-</div></section><div id="status" class="status" role="status" aria-live="polite"></div>
+</div><p>Штатная Samsung KM416C256BJ-6 подходит; замена не обязательна. Рекомендуются четыре одинаковых чипа. Mosel — экспериментальный вариант.</p></section><div id="status" class="status" role="status" aria-live="polite"></div>
 <main class="workspace" id="workspace"><section class="panel" aria-label="Плата">
 <div class="bar"><button id="front" aria-pressed="true">Верх</button><button id="back" aria-pressed="false">Низ · зеркально</button><button id="fit">Вся плата</button><button id="focus">К детали</button><button id="zoom-in" aria-label="Приблизить">＋</button><button id="zoom-out" aria-label="Отдалить">−</button><label class="push"><input id="testpoints" type="checkbox" checked> Точки измерения</label></div>
 <div class="net-controls"><input id="net-search" type="search" list="net-names" placeholder="Цепь: GND, VCC, /ROM_BANK…" aria-label="Поиск цепи"><datalist id="net-names"></datalist><button id="net-find">Показать цепь</button><button id="net-clear">Сбросить</button><label><input id="pin-pick" type="checkbox" checked> Выбирать выводы</label></div><div class="bar"><label>Медь <select id="copper-layer"><option value="view">На видимой стороне</option><option value="F">F.Cu · верх</option><option value="B">B.Cu · низ</option><option value="both">Оба слоя</option></select></label><label><input id="all-copper" type="checkbox"> Все цепи</label><label><input id="copper-zones" type="checkbox" checked> Зоны</label></div><div class="canvas"><svg id="board" xmlns="http://www.w3.org/2000/svg" aria-label="Интерактивный чертёж платы"></svg><div class="hint">Колесо — масштаб · перетаскивание — сдвиг · нажмите на деталь</div></div>

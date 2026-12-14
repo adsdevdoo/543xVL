@@ -46,7 +46,7 @@
         "documents": [
           "samsung/KM416C256B.pdf"
         ],
-        "note": "Default: four identical KM416C256BJ-6, 5 V FPM 256K x16, 60 ns, SOJ-40. VIH=2.4 V leaves no guaranteed GPU-to-DRAM HIGH margin. See engineering/DRAM-OPTIONS.md."
+        "note": "Recommended standard: four identical Samsung KM416C256BJ-6, 5 V FPM 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original author reports a working card; revision 007 physical tests remain pending. The worst-case HIGH-limit comparison does not establish incompatibility or zero actual margin. See engineering/DRAM-OPTIONS.md."
       },
       "mosel": {
         "mpn": "V53C16256SHK50",
@@ -55,7 +55,7 @@
         "documents": [
           "mosel/V53C16256SH-1998.pdf"
         ],
-        "note": "Candidate only: fit four identical V53C16256SHK50, 5 V FPM 256K x16, SOJ-40 K. Preliminary Dec 1998 PDF: VIH=2.0 V at 4.75..5.25 V; use 55 ns tRAC from AC table, not 50 ns headline. Conflicting PDF supply/timing entries, exact parts and real waveforms need confirmation. Not generic HK50, EDO or 3.3 V. See engineering/DRAM-OPTIONS.md."
+        "note": "Experimental option, not a required Samsung replacement or proven upgrade. Candidate only: fit four identical V53C16256SHK50, 5 V FPM 256K x16, SOJ-40 K. Preliminary Dec 1998 PDF: VIH=2.0 V at 4.75..5.25 V; use 55 ns tRAC from AC table, not 50 ns headline. Conflicting PDF supply/timing entries, exact parts and real waveforms need confirmation. Not generic HK50, EDO or 3.3 V. See engineering/DRAM-OPTIONS.md."
       }
     },
     "mapping": {
@@ -1573,7 +1573,7 @@
       "value": "KM416C256",
       "package": "SOJ-40",
       "mpn": "KM416C256BJ-6",
-      "note": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V.",
+      "note": "Recommended standard Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original card operated; revision 007 physical tests pending. Mosel V53C16256SHK50 is experimental, not a proven upgrade. See engineering/DRAM-OPTIONS.md.",
       "documents": [
         "samsung/KM416C256B.pdf",
         "mosel/V53C16256SH-1998.pdf"
@@ -1586,7 +1586,7 @@
       "value": "KM416C256",
       "package": "SOJ-40",
       "mpn": "KM416C256BJ-6",
-      "note": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V.",
+      "note": "Recommended standard Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original card operated; revision 007 physical tests pending. Mosel V53C16256SHK50 is experimental, not a proven upgrade. See engineering/DRAM-OPTIONS.md.",
       "documents": [
         "samsung/KM416C256B.pdf",
         "mosel/V53C16256SH-1998.pdf"
@@ -1599,7 +1599,7 @@
       "value": "KM416C256",
       "package": "SOJ-40",
       "mpn": "KM416C256BJ-6",
-      "note": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V.",
+      "note": "Recommended standard Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original card operated; revision 007 physical tests pending. Mosel V53C16256SHK50 is experimental, not a proven upgrade. See engineering/DRAM-OPTIONS.md.",
       "documents": [
         "samsung/KM416C256B.pdf",
         "mosel/V53C16256SH-1998.pdf"
@@ -1612,7 +1612,7 @@
       "value": "KM416C256",
       "package": "SOJ-40",
       "mpn": "KM416C256BJ-6",
-      "note": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V.",
+      "note": "Recommended standard Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original card operated; revision 007 physical tests pending. Mosel V53C16256SHK50 is experimental, not a proven upgrade. See engineering/DRAM-OPTIONS.md.",
       "documents": [
         "samsung/KM416C256B.pdf",
         "mosel/V53C16256SH-1998.pdf"
@@ -144272,7 +144272,7 @@
   ],
   "source_hashes": {
     "kicad/GD5434.kicad_pcb": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
-    "gerber/543xVL-007.csv": "a301149f9c504d4b13bd0ed72537ccc0f4c68322373df4e46dc6c4930e9537e5",
-    "assembly/variants.json": "4da5df23f6d5d9beca9e18c7c5fc35e0295dcb55e67f01e143ad77f6f64646ea"
+    "gerber/543xVL-007.csv": "44675f24ebcb6a3c3d49aa14a394310d69ed61bedbe01c7a02199636e98e7baf",
+    "assembly/variants.json": "f6cac49421f0df625e2b6fbe6213a0a5d50cc5707a181c7800113d28875efcbc"
   }
 }

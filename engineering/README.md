@@ -1,4 +1,4 @@
-# Engineering workbench 1.6.0
+# Engineering workbench 1.6.1
 
 Revision **007** removes SW1 and its exclusive copper branches; JP4 is retained.
 The seven resistor corrections introduced in 006 and BIOS bytes are preserved.
@@ -40,7 +40,11 @@ Other checks are conditional or open:
 * **GPU → DRAM:** pin-specific drive is now checked: 8 mA MD and 12 mA
   address/control, with actual termination/strap topology. Those current limits
   do not increase the 2.4 V guaranteed HIGH. Positive HIGH noise margin remains
-  unproven for default Samsung. Optional V53C16256SHK50 uses VIH=2.0 V and
+  unproven from these worst-case limits for Samsung. **KM416C256BJ-6 remains
+  suitable and recommended for the standard build; replacement is not required.**
+  This calculation does not establish incompatibility or zero actual margin.
+  The original author's card worked; revision 007 still needs physical tests.
+  Experimental V53C16256SHK50 uses VIH=2.0 V and
   gives a conditional 0.399 V HIGH / 0.299 V LOW margin after series drop.
   All 40 pin functions match; the preliminary PDF conflicts and hardware
   checks remain open. See [DRAM options](DRAM-OPTIONS.md). No buffer/BIOS change is made.

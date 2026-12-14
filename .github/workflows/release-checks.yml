@@ -122,7 +122,7 @@ jobs:
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Version already published; existing release and assets are preserved."
           else
-            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-007 tooling 1.6.0" --notes-file release/NOTES.md --prerelease
+            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-007 tooling 1.6.1" --notes-file release/NOTES.md --prerelease
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

@@ -9,6 +9,11 @@ Use the [007 ordering guide](../gerber/ORDERING-JLCPCB.md) and
 The complete [PCB Revision History](../readme.md#pcb-revision-history) remains
 in the main README.
 
+U2–U5 retain **KM416C256BJ-6**, the suitable and recommended standard Samsung
+population. Replacement is not required. The [DRAM notes](../engineering/DRAM-OPTIONS.md)
+explain the original author's operating evidence, the worst-case HIGH-margin
+calculation and the pending physical tests of revision 007.
+
 ![Revision 007 perspective](renders/543xVL-perspective.png)
 ![Revision 007 bare board](renders/543xVL-bare.png)
 ![Revision 007 top](renders/543xVL-top.png)

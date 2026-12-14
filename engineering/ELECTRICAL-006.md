@@ -84,11 +84,19 @@ does not count a pull-down as a short between signal nets or as another DRAM.
 
 [Samsung KM416C256B, pp.3–4](../datasheets/samsung/KM416C256B.pdf) requires
 VIH>=2.4 V. Cirrus p.51 guarantees VOH>=2.4 V; the pin table increases the
-applicable drive current, not that voltage. Thus the source HIGH margin is
-still **zero**, before noise and interconnect. At worst input leakage, the
+applicable drive current, not that voltage. Thus the difference between these
+worst-case HIGH limits is **zero**, before noise and interconnect. This is not
+a measured output level or actual noise margin. At worst input leakage, the
 22-ohm termination (conservative +/-1.9% including the 200 ppm/K arrays) can consume another **0.897 mV** on a four-load line.
 LOW and DC current budgets have room, but the published HIGH limits cannot
 establish a positive worst-case margin. A typical CMOS waveform is not a guarantee.
+
+**Samsung KM416C256BJ-6 remains suitable for the intended interface and footprint
+and is the recommended standard population; replacement is not required.** The
+original author's working card is practical evidence for that design. The
+calculation does not establish incompatibility or a board failure, and does not
+mean that Cirrus actually outputs only 2.4 V. Physical tests of revision 007
+remain pending.
 
 No speculative 64-bit buffer bank, extra memory pull-ups, DRAM substitution or
 BIOS timing change is made. These can alter bidirectional turnaround, loading,
@@ -97,7 +105,8 @@ refresh or timing without resolving the documented guarantee. Existing 5 V,
 offer the preliminary V53C16256SHK50 population without a CAD change; see
 [DRAM options](DRAM-OPTIONS.md) for conditional 0.399/0.299 V forward margins,
 55 ns AC timing, exact pinout and conflicting statements in the new Mosel PDF.
-The zero-margin result above applies specifically to Samsung.
+The zero difference between published limits above applies specifically to
+Samsung; Mosel is an experimental option, not an established upgrade.
 
 For sign-off: measure at DRAM pins across supply/temperature, donors, refresh,
 video modes and memory stress. Check VIH/VIL, setup/hold and overshoot with a

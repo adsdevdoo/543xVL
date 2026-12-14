@@ -1,5 +1,11 @@
 # Printable assembly documents
 
+The guide recommends **four Samsung KM416C256BJ-6 chips** for the standard
+build: they are suitable for the intended interface and footprint, and
+replacement is not required. Mosel is experimental. The passport's pending
+measurements concern the actual revision 007 card; they do not establish
+incompatibility of the original Samsung memory.
+
 - [Assembly guide with drawings](print/assembly-guide-007.pdf): seven pages,
   including the assembly sequence, component polarity, ROM/strap choices,
   first boot, front/back mounting views and the complete schematic.

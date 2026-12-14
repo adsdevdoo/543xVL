@@ -3,6 +3,7 @@
 Configuration: {{gpu_mpn}}; DRAM {{dram_mpn}} (U2-U5); ROM {{rom}}; U7 {{u7}}; {{boards}} board(s).
 
 Memory: {{dram_note}}
+The recommended standard population is four Samsung KM416C256BJ-6 chips. They are suitable for this interface and footprint; replacement is not required. The original author's card provides practical operating evidence. A zero difference between worst-case HIGH limits does not mean zero actual margin or incompatibility. Revision 007 physical tests remain pending; Mosel is experimental.
 The PCB/schematic/silkscreen retain the default Samsung marking. For the Mosel option, population.csv identifies the four replacements on the same pads. Read engineering/DRAM-OPTIONS.md before buying or fitting them.
 
 1. Extract this ZIP completely. Open assembly.html locally; it starts with this kit's configuration.

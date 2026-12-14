@@ -19,7 +19,7 @@
   function update(){
     try{result=Assembly.generate(data.spec,data.parts,options());loadMarks();$('workspace').classList.remove('invalid');
       document.querySelectorAll('.exports button').forEach(b=>b.disabled=false);
-      message('Комплектация: '+result.configuration.gpu+' · '+data.spec.dram_options[result.configuration.dram].mpn+(result.configuration.dram==='mosel'?' (предварительный кандидат)':'')+' · '+result.configuration.rom.toUpperCase()+' · U7 '+result.configuration.u7.toUpperCase()+' · '+result.gerber+(storageOK?'':' · Автосохранение недоступно — сохраняйте JSON.'));
+      message('Комплектация: '+result.configuration.gpu+' · '+data.spec.dram_options[result.configuration.dram].mpn+(result.configuration.dram==='mosel'?' (предварительный кандидат)':' (штатная Samsung, замена не обязательна)')+' · '+result.configuration.rom.toUpperCase()+' · U7 '+result.configuration.u7.toUpperCase()+' · '+result.gerber+(storageOK?'':' · Автосохранение недоступно — сохраняйте JSON.'));
       persist();renderTable();renderBoard();showDetails();showNet();
     }catch(e){result=null;$('workspace').classList.add('invalid');message(e.message,true);document.querySelectorAll('.exports button').forEach(b=>b.disabled=b.id!=='load-progress');$('parts').replaceChildren();$('progress-text').textContent='Исправьте параметры комплектации';$('progress').value=0;}
   }

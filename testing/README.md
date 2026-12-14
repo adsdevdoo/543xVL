@@ -2,9 +2,16 @@
 
 Use one passport per physical MK-543xVL-007 card. Start from the
 [blank JSON](passport-template.json) or the
-[three-page printable worksheet](../docs/print/test-passport-007.pdf).
+[printable worksheet](../docs/print/test-passport-007.pdf).
 Neither contains test results. The [assembly guide](../docs/print/assembly-guide-007.pdf)
 describes the sequence and probe locations.
+
+**Samsung KM416C256BJ-6 is the recommended standard memory; replacement is not
+required.** It is suitable for the intended interface and footprint and was
+used on the original author's working card. Pending memory measurements here
+qualify an actual revision 007 assembly. A zero difference between worst-case
+datasheet HIGH limits does not mean that Samsung is incompatible or that the
+measured margin is zero. See [DRAM options](../engineering/DRAM-OPTIONS.md).
 
 ```sh
 python testing/passport.py new --id 007-001 --config configuration.json --output testing/boards/007-001/passport.json

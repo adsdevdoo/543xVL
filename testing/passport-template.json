@@ -139,7 +139,7 @@
       "id": "memory_levels",
       "phase": "Powered",
       "procedure": "Probe MD, MA, RAS/CAS and WE at DRAM during stress across selected modes and supply conditions.",
-      "acceptance": "Compare levels, setup/hold, overshoot and MCLK with Cirrus and selected Samsung/Mosel limits in DRAM-OPTIONS.md. Samsung HIGH margin is unproven; Mosel DC margin is conditional. DOS PASS closes neither.",
+      "acceptance": "Compare levels, setup/hold, overshoot and MCLK with Cirrus and selected Samsung/Mosel limits in DRAM-OPTIONS.md. Samsung is recommended; replacement is not required. Worst-case limits do not establish positive HIGH margin or incompatibility. Measure the actual card; Mosel is experimental.",
       "status": "NOT_RUN",
       "measured": "",
       "notes": "",

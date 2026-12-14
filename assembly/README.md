@@ -13,10 +13,18 @@ this one file, or obtain it with the repository ZIP.
 
 ## DRAM selection
 
-The `dram` option is `samsung` (default KM416C256BJ-6) or `mosel`
-(V53C16256SHK50, preliminary candidate). It changes all four U2–U5 together.
-Select Mosel in the UI or pass `--dram mosel` to `generate.py` or
-`release/bundle.py`. Old configurations without this field keep Samsung.
+**Use four matching Samsung KM416C256BJ-6 chips for the standard build. They
+fit the intended interface and footprint; replacement is not required.** The
+original author's working card supports this choice; physical tests of our
+revision 007 remain pending. The worst-case voltage-margin calculation is not
+evidence that Samsung is incompatible.
+
+The `dram` option is `samsung` (recommended default) or `mosel`
+(V53C16256SHK50, experimental preliminary candidate). It changes all four U2–U5
+together. Use `--dram samsung` or omit the option in `generate.py` or
+`release/bundle.py`. Select `--dram mosel` only for an intentional experimental
+build after reviewing its document conflicts. Old configurations without this
+field keep Samsung.
 Quantities, pads and stencil geometry are unchanged.
 
 Read the [DRAM comparison and PDF conflicts](../engineering/DRAM-OPTIONS.md)

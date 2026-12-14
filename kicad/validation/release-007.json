@@ -20,8 +20,8 @@
   },
   "manufacturing": {
     "archive_sha256": {
-      "DW": "d4ccae21b398327f4ff2b5744b8d7c7c0e1920b1ba375b8814d1fb246575abf0",
-      "NS": "363b637f4ef401412912b591692ca6a3c9ebe85d7b171d12852a367e01ccfd51"
+      "DW": "91e422db316ef985476fcba5fa5ea7e7c70e43d1ce091c76be23f58a45dfb745",
+      "NS": "69083f3b4ee596fd7c07baab4c4c828824b953f98c71587d8a17ade3194bd21c"
     },
     "pth_holes": 425,
     "npth_holes": 0,
@@ -103,34 +103,34 @@
     ],
     "source_hashes": {
       "kicad/GD5434.kicad_pcb": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
-      "gerber/543xVL-007.csv": "a301149f9c504d4b13bd0ed72537ccc0f4c68322373df4e46dc6c4930e9537e5",
-      "assembly/variants.json": "4da5df23f6d5d9beca9e18c7c5fc35e0295dcb55e67f01e143ad77f6f64646ea"
+      "gerber/543xVL-007.csv": "44675f24ebcb6a3c3d49aa14a394310d69ed61bedbe01c7a02199636e98e7baf",
+      "assembly/variants.json": "f6cac49421f0df625e2b6fbe6213a0a5d50cc5707a181c7800113d28875efcbc"
     },
     "nets": 365
   },
   "printable_documents": {
     "assembly-back-007.pdf": {
-      "sha256": "470dc6bb5b9263bada9dd761540cc36bf64a8786cf374cbb023f0b0d06ba2696",
+      "sha256": "cf3f97bac04234c2d0742abab8bcb73d5c169e502a4277a902b4ae1c511ffd75",
       "pages": 1
     },
     "assembly-front-007.pdf": {
-      "sha256": "4b1fae7969a952da8d5f80970dd94e752670296cce9adbaf42563ee97082d7b5",
+      "sha256": "4343d5c4ddaeadbe465fa0eb5058362f41303832efe980287031d82d764df03f",
       "pages": 1
     },
     "assembly-guide-007.pdf": {
-      "sha256": "90ed0706412fbc4a43135f810cc8396524e51c013334edbda5b93a5020ecc4e1",
+      "sha256": "abef893f5d9688197255c12345410f983e6e8f7e93c86d7a6dcd815b2a95e3e0",
       "pages": 7
     },
     "schematic-007.pdf": {
-      "sha256": "ebcee5fef818efeefe1a68c3fd02edaf65f89b05549ceedfe45b781dacaecca1",
+      "sha256": "49896d001d98b1346f3aac46ffeac32836c28d094fe9e85e9a35c3137ba60c16",
       "pages": 1
     },
     "test-passport-007.pdf": {
-      "sha256": "5612f1b118d5b7f5d66a68cf9e826bee75e0f6c8a711086fbc26a81cf5bb8bd3",
+      "sha256": "9364c7cfbcff826a68295b9171f1ee7ea904d53d22c6669aba9e31d46ca7c9c4",
       "pages": 4
     }
   },
-  "relative_document_links_verified": 340,
+  "relative_document_links_verified": 346,
   "renders": {
     "perspective": {
       "size_px": [

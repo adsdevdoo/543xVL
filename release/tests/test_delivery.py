@@ -103,7 +103,7 @@ class DeliveryTests(unittest.TestCase):
                 rows={r['id']:r for r in json.loads(z.read('configuration.json'))['rows']}
                 for ref in ['U2','U3','U4','U5']:self.assertEqual(rows[ref]['mpn'],'KM416C256BJ-6')
                 for pdf in ['mosel/V53C16256SH-1998.pdf','samsung/KM416C256B.pdf']:self.assertIn('datasheets/'+pdf,z.namelist())
-                self.assertIn('Default: four identical KM416C256BJ-6',z.read('START-HERE.md').decode())
+                self.assertIn('replacement is not required',z.read('START-HERE.md').decode())
                 self.assertNotIn('SW1',rows)
                 self.assertEqual(rows['JP4']['qty'],1)
 

@@ -126,7 +126,7 @@ unknown/unattributed objects rather than guessing. Tests compare retained apertu
 primitives and positions against the original DW/NS plots, including PLCC, LED
 and selector alternatives. Copper, mask and drilling are unaffected.
 
-[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.6.0)
+[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.6.1)
 assets outlive the 30-day Actions artifact retention. `release/version.json`
 defines the tooling tag; `release/NOTES.md` defines its notes. To change published
 kit contents, increment the tooling version/tag and update the notes and download
@@ -144,7 +144,7 @@ hashes. To change them, rebuild explicitly with KiCad and FreeCAD as described
 in [mechanical/README.md](../mechanical/README.md); CI does not silently regenerate
 a new mechanical model from changed dimensions.
 
-## Browser kits and engineering tools (1.6.0)
+## Browser kits and engineering tools (1.6.1)
 
 Open the [complete browser generator](https://adsdevdoo.github.io/543xVL/kit.html),
 load its SHA-256-pinned library, choose a population and download a full ZIP.
@@ -175,10 +175,17 @@ It explicitly retains **electrical_qualification: REVIEW_REQUIRED** and
 Portable `emulator/run.py --verify` checks recorded evidence; repeat the actual
 emulation on Windows with `python emulator/run.py` (see [bench](../emulator/README.md)).
 
-## Optional Mosel memory (tools 1.6.0)
+## Standard Samsung and experimental Mosel memory
 
-Pass `--dram mosel` or choose V53C16256SHK50 in the browser generator to select
-four matching U2–U5. Samsung remains the default. The additional ready-made
+**Samsung KM416C256BJ-6 is suitable and recommended for the standard build;
+replacement is not required.** Omit `--dram` or use `--dram samsung`. The EPROM
+and both standard Flash kits use four matching Samsung chips. The original
+author's working card supports this choice; the worst-case margin calculation
+does not establish incompatibility, and physical tests of revision 007 remain
+pending.
+
+For an intentional experimental build only, pass `--dram mosel` or choose
+V53C16256SHK50 in the browser generator. The additional ready-made
 `543xVL-007-mosel-flash-jp4-dw.zip` uses Mosel, Flash, JP4 and U7 DW.
 The preliminary document and conditional margins are described in
 [DRAM options](../engineering/DRAM-OPTIONS.md), included in every kit.

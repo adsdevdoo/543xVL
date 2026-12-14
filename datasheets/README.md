@@ -115,7 +115,14 @@ archive. New documents were parsed and rendered; no publisher content was edited
 Publisher copyrights and notices remain in force. These third-party documents
 are not relicensed under the PCB project's CC BY-NC-SA license.
 
-## Mosel memory candidate
+## Standard Samsung and experimental Mosel memory
+
+**Four Samsung KM416C256BJ-6 chips remain the recommended standard population.
+They are suitable for the intended interface and footprint; replacement is not
+required.** The original author's working card supports this choice. Physical
+tests of revision 007 remain pending. The zero difference between worst-case
+HIGH limits does not establish incompatibility or zero measured margin; see
+the [interpretation of the DC calculation](../engineering/DRAM-OPTIONS.md#bounded-dc-calculation).
 
 The V53C16256SHK50 selection uses the archived **PRELIMINARY** December 1998
 V53C16256SH PDF. Its 5 V DC table gives VIH=2.0 V, but supply entries conflict;

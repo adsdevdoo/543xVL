@@ -3,6 +3,7 @@
 <header><strong>MK-543xVL / REV 007</strong><a href="https://github.com/adsdevdoo/543xVL">Исходники на GitHub ↗</a></header><main>
 <section class="hero"><div class="copy"><div class="eyebrow">Cirrus Logic Alpine · VESA Local Bus</div><h1>Собрать.<br>Проверить.<br>Записать результат.</h1><p>Карта монтажа, комплектация, диагностика и документы для видеокарты 543xVL.</p><a class="button" href="assembly.html">Открыть монтажную карту</a></div><img src="board.png" alt="Плата 543xVL с джампером JP4"></section>
 <p class="status">Плата 007 · инструменты __VERSION__. CAD и программные тесты проверяются в CI. <a href="electrical.html">Электрический аудит: REVIEW_REQUIRED</a> — подтяжки и питание исправлены расчётом; нужны измерения GPU/DRAM, MID и локального VDD. Физические испытания, посадка в корпус и подтверждение заводских допусков ещё необходимы.</p>
+<p class="status"><strong>Штатная Samsung KM416C256BJ-6 подходит и рекомендуется для сборки; замена не обязательна.</strong> Используйте четыре одинаковых чипа. Автор проверял исходную карту; физические испытания ревизии 007 ещё впереди. Нулевой результат сравнения паспортных HIGH-пределов не означает несовместимость или нулевой фактический запас. Mosel остаётся экспериментальным вариантом.</p>
 <section class="grid" aria-label="Инструменты">
 <a class="card" href="assembly.html"><small>01 / МОНТАЖ</small><h2>Карта и комплектация</h2><p>Компоненты, реальные дорожки и зоны, выбор вариантов, список покупок и отметки монтажа.</p></a>
 <a class="card" href="passport.html"><small>02 / ИСПЫТАНИЯ</small><h2>Паспорт экземпляра</h2><p>Измерения, DOS-логи и фотографии. Сохранение в один JSON; материалы не отправляются на сервер.</p></a>
@@ -15,7 +16,7 @@
 <a class="card" href="rom.html"><small>09 / BIOS</small><h2>Инспектор ROM</h2><p>Хеши, checksum, побайтное сравнение, полный readback и два банка Flash.</p></a>
 <a class="card" href="troubleshooting.html"><small>10 / ДИАГНОСТИКА</small><h2>Найти причину</h2><p>Четыре маршрута проверки. Наблюдения переходят в паспорт; результаты не придумываются.</p></a>
 <a class="card" href="emulator.html"><small>11 / ЭМУЛЯЦИЯ</small><h2>Cirrus в 86Box</h2><p>Оригинальный VLB ROM и пять DOS-команд на двух моделях с 2 MiB VRAM. Логи и инструкция повторения.</p></a>
-<a class="card" href="electrical.html"><small>12 / РАСЧЁТЫ</small><h2>Электрический аудит</h2><p>22 расчёта по даташитам, включая Samsung и вариант Mosel V53C16256SHK50, условия и открытые вопросы. Работоспособность платы пока не установлена.</p></a>
+<a class="card" href="electrical.html"><small>12 / РАСЧЁТЫ</small><h2>Электрический аудит</h2><p>24 расчёта по даташитам и их условия. Штатная Samsung подходит; замена не обязательна. Паспортный расчёт не измеряет реальный запас уровней. Испытания ревизии 007 ещё не проведены.</p></a>
 <a class="card" href="revision-diff.html"><small>13 / ИЗМЕНЕНИЯ</small><h2>Сравнить ревизии</h2><p>Наложение слоёв 005 → 007, детали, цепи и отверстия. Сверка исходника с Gerber.</p></a>
 </section><section class="downloads"><h2>Проверенные комплекты</h2><p>Готовые ZIP включают BOM, ROM, Gerber, трафареты под комплектацию, документы и офлайн-инструменты.</p>
 <a href="https://github.com/adsdevdoo/543xVL/releases/download/__TAG__/543xVL-007-eprom-dw.zip">EPROM · DIP · широкий U7</a>

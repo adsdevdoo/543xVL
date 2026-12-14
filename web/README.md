@@ -7,6 +7,12 @@ the Cirrus bench, electrical audit, linked schematic, full kit generator, ROM
 inspector, troubleshooting wizard and revision comparison. The tools also work from saved files.
 The passport does not upload records; publication of test results is explicit.
 
+The home page, map, kit generator and electrical audit recommend the standard
+**Samsung KM416C256BJ-6** population: suitable for the intended interface and
+footprint, with **no mandatory replacement**. Mosel remains experimental. The
+original author's operating reports and the pending physical tests of revision
+007 are distinguished from the worst-case datasheet margin calculation.
+
 Build from the checked assets in the repository root:
 
 ```sh

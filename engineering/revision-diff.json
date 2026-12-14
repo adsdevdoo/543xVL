@@ -13,7 +13,7 @@
     "source_kind": "working-tree snapshot",
     "pcb_sha256": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
     "bom_path": "gerber/543xVL-007.csv",
-    "bom_sha256": "a301149f9c504d4b13bd0ed72537ccc0f4c68322373df4e46dc6c4930e9537e5",
+    "bom_sha256": "44675f24ebcb6a3c3d49aa14a394310d69ed61bedbe01c7a02199636e98e7baf",
     "revision": "007"
   },
   "differences": {
@@ -299,6 +299,86 @@
             "0805",
             "CRCW08051K00FKEAC",
             "Optional 1k bank pull-down in series with JP4; fit only for dual-bank Flash with R103=10k. Omit for EPROM."
+          ]
+        },
+        "U2": {
+          "before": [
+            "1",
+            "U2",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
+          ],
+          "after": [
+            "1",
+            "U2",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Recommended standard Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original card operated; revision 007 physical tests pending. Mosel V53C16256SHK50 is experimental, not a proven upgrade. See engineering/DRAM-OPTIONS.md."
+          ]
+        },
+        "U3": {
+          "before": [
+            "1",
+            "U3",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
+          ],
+          "after": [
+            "1",
+            "U3",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Recommended standard Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original card operated; revision 007 physical tests pending. Mosel V53C16256SHK50 is experimental, not a proven upgrade. See engineering/DRAM-OPTIONS.md."
+          ]
+        },
+        "U4": {
+          "before": [
+            "1",
+            "U4",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
+          ],
+          "after": [
+            "1",
+            "U4",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Recommended standard Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original card operated; revision 007 physical tests pending. Mosel V53C16256SHK50 is experimental, not a proven upgrade. See engineering/DRAM-OPTIONS.md."
+          ]
+        },
+        "U5": {
+          "before": [
+            "1",
+            "U5",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
+          ],
+          "after": [
+            "1",
+            "U5",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Recommended standard Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Suitable for this interface and footprint; replacement is not required. Original card operated; revision 007 physical tests pending. Mosel V53C16256SHK50 is experimental, not a proven upgrade. See engineering/DRAM-OPTIONS.md."
           ]
         },
         "U7": {
@@ -169198,7 +169278,7 @@
   },
   "gerber": {
     "status": "MATCH",
-    "archive_sha256": "d4ccae21b398327f4ff2b5744b8d7c7c0e1920b1ba375b8814d1fb246575abf0",
+    "archive_sha256": "91e422db316ef985476fcba5fa5ea7e7c70e43d1ce091c76be23f58a45dfb745",
     "rounding_mm": 1e-05,
     "scope": "All plotted Gerber/Excellon primitives including polarity/order; metadata and assembly text excluded. No factory acceptance implied.",
     "layers": {

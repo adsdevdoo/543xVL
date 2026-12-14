@@ -2,12 +2,18 @@
 
 Select one matched set of **four** parts for U2–U5. Both populations use the
 existing SOJ-40 pads, 256K x16 FPM organisation and 2 MiB total capacity.
-The default remains Samsung. Mosel is an explicit **preliminary candidate**,
-not a physically qualified replacement. The DRAM option itself changes no routing or ROM. Revision 007 separately
+**Samsung KM416C256BJ-6 is the recommended standard population and is suitable
+for this interface and footprint. Replacement is not required.** The original
+author's [assembled card](../photo/543xVL_1.jpg) and
+[operating reports](https://github.com/matt1187/543xVL/blob/main/readme.md#feartures)
+provide practical evidence for the original design; our revision 007 has not
+yet been tested on physical hardware. Mosel is an optional **experimental,
+preliminary candidate**, not a proven upgrade or a physically qualified
+replacement. The DRAM option itself changes no routing or ROM. Revision 007 separately
 removes SW1; this does not alter the memory interface. The schematic and silkscreen retain the default KM416C256 label;
 the selected `population.csv` specifies the actual fitted MPN.
 
-| Parameter | Default Samsung | Optional Mosel |
+| Parameter | Recommended Samsung | Experimental Mosel |
 | --- | --- | --- |
 | Exact MPN | KM416C256BJ-6 | **V53C16256SHK50** |
 | Organisation / package | 256K x16 FPM / SOJ-40 | 256K x16 FPM / SOJ-40 K, 400 mil |
@@ -18,7 +24,7 @@ the selected `population.csv` specifies the actual fitted MPN.
 | tRC / tRP / tRAS minimum | 110 / 40 / 60 ns | 90 / 30 / 50 ns |
 | Refresh | 512 cycles / 8 ms | 512 cycles / 8 ms |
 | Address / control / I/O capacitance | 5 / 7 / 7 pF | 4 / 5 / 7 pF |
-| Qualification | Untested physical board; no positive guaranteed HIGH margin | Conditional DC improvement; preliminary document and physical verification open |
+| Qualification | Original memory choice; no replacement required. Revision 007 physical tests pending; worst-case HIGH margin is not established by the cited limits. | Conditional calculated DC margin; preliminary document and physical verification open. Not an established improvement over Samsung. |
 
 Sources: [Samsung KM416C256B](../datasheets/samsung/KM416C256B.pdf),
 [Mosel V53C16256SH, Rev. 0.1, December 1998](../datasheets/mosel/V53C16256SH-1998.pdf).
@@ -41,12 +47,20 @@ No pad or track changes are introduced. Confirm the received package against
 the drawing before soldering.
 The model remains illustrative and does not certify a particular NOS lot.
 
-Use four identical exact parts, including the **SHK50** suffix. Do not mix the
+For the experimental Mosel population, use four identical exact parts, including
+the **SHK50** suffix. Do not mix the
 Samsung and Mosel selections or substitute generic HK50, EDO, SDRAM or 3.3 V parts.
 The lower AC limits do not justify raising MCLK or changing BIOS timings.
 Normal RAS-only and CAS-before-RAS refresh still require 512 cycles within 8 ms.
 
 ## Bounded DC calculation
+
+The calculation below compares worst-case datasheet limits, not measured output
+levels. **2.4 - 2.4 = 0 V does not mean that the GPU actually outputs only 2.4 V,
+that the actual margin is zero, or that Samsung is incompatible.** Samsung remains
+the recommended standard choice. Measurements establish actual noise/timing
+margin on a particular assembled card; this open qualification item is not a
+requirement to replace the memory.
 
 The [reproducible audit](electrical.json) traces 85 GPU memory signals for each
 of GD5430/GD5434/GD5440 and each DRAM choice. It uses Cirrus VOH ≥2.4 V,
@@ -134,15 +148,19 @@ under load before qualifying the population. The passport remains UNTESTED.
 
 ## Selecting and building
 
-Choose **V53C16256SHK50** in the assembly map or full-kit generator. The choice
-updates U2–U5 together and is saved in configuration/passport JSON. CLI examples:
+Keep **KM416C256BJ-6 / samsung** selected for the standard build. Omitting
+`--dram` also selects Samsung. CLI examples:
 
 ```sh
-python assembly/generate.py --dram mosel --boards 1 --output build/mosel
-python release/bundle.py --dram mosel --rom flash --dual-bios --output build/mosel-kit.zip
-python release/verify_bundle.py build/mosel-kit.zip
+python assembly/generate.py --dram samsung --boards 1 --output build/samsung
+python release/bundle.py --dram samsung --rom flash --dual-bios --output build/samsung-kit.zip
+python release/verify_bundle.py build/samsung-kit.zip
 python engineering/electrical.py
 ```
+
+Only for an intentional experimental Mosel build, select **V53C16256SHK50** in
+the map/generator or pass `--dram mosel`. This changes U2–U5 together and is
+saved in configuration/passport JSON; it is not necessary for a Samsung build.
 
 The full kit includes the selected BOM, matching documents and both memory PDFs
 so offline switching does not break datasheet links. Existing configurations

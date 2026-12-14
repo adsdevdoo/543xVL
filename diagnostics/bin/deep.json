@@ -39,9 +39,9 @@
   "summary": {
     "completed_burn_cycles": 0,
     "mismatching_words": 0,
-    "bios_ticks": 337,
+    "bios_ticks": 334,
     "exit_code": 0,
-    "elapsed_seconds_approx": 18.51
+    "elapsed_seconds_approx": 18.345
   },
   "bank_errors": [],
   "bit_errors": [],
