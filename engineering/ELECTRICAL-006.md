@@ -93,7 +93,11 @@ establish a positive worst-case margin. A typical CMOS waveform is not a guarant
 No speculative 64-bit buffer bank, extra memory pull-ups, DRAM substitution or
 BIOS timing change is made. These can alter bidirectional turnaround, loading,
 refresh or timing without resolving the documented guarantee. Existing 5 V,
-60 ns FPM DRAM selection and memory routing remain unchanged.
+60 ns FPM DRAM default and memory routing remain unchanged. Tools 1.5.0 additionally
+offer the preliminary V53C16256SHK50 population without a CAD change; see
+[DRAM options](DRAM-OPTIONS.md) for conditional 0.399/0.299 V forward margins,
+55 ns AC timing, exact pinout and conflicting statements in the new Mosel PDF.
+The zero-margin result above applies specifically to Samsung.
 
 For sign-off: measure at DRAM pins across supply/temperature, donors, refresh,
 video modes and memory stress. Check VIH/VIL, setup/hold and overshoot with a
@@ -142,7 +146,8 @@ python engineering/electrical.py
 python -m unittest discover -s release/tests -v
 ```
 
-The report includes 18 calculations, source hashes, full net endpoints and
-population-specific memory pin loads. Manufacturer PDFs were already archived;
-all **47** are retained with their hashes. The updated passport adds explicit
+The current tools 1.5.0 report includes 22 calculations, source hashes, full net endpoints and
+population-specific memory pin loads for both Samsung and Mosel. Original 006 resistor PDFs were already archived;
+all original **47** are retained with their hashes, plus the Mosel PDF (**48** total).
+The updated passport adds explicit
 VDD, MID and memory-waveform checks; none is prefilled as a physical PASS.

@@ -1,8 +1,8 @@
 {
   "revision": "006",
   "status": "PASS",
-  "html_sha256": "90ced061f4de36f914a209363b8f11032ee5d30a30eb3ec25cd1f8bc705717ef",
-  "test_sha256": "4d26ae4e8e63d341895cadb4d5026b2b25e1f0c717e2d4342088e0338002c33e",
+  "html_sha256": "a213d332376b66b33c7c572e3e3d69386c9d7cb701d4f1e768f1eebeffad11c4",
+  "test_sha256": "a171776dfd75a53a077ac6238e00b3cbbce3b2584b370f007bff2a8bf510db51",
   "browser": "158.0.8127.89",
   "checks": [
     "offline file loading",
@@ -10,6 +10,7 @@
     "progress backup/restore",
     "foreign backup rejected",
     "purchase CSV matches engine",
+    "matched Mosel quad and datasheet",
     "switch/jumper alternatives",
     "pin/net picking",
     "ROM_BANK endpoints include DNP",

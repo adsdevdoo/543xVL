@@ -1,7 +1,7 @@
 # Component datasheets
 
 Manufacturer documents for the **revision 006 BOM**, checked 2026-12-14.
-The archive contains **47 original PDFs**. The [position index](bom-index.json)
+The archive contains **48 original PDFs**. The [position index](bom-index.json)
 covers **all 136 BOM purchase rows**, including removable jumper shunts.
 The BOM specifies full manufacturer codes; Qty describes the GD5434 + DIP-ROM
 population, and Qty 0 identifies DNP/optional/alternative rows.
@@ -40,7 +40,7 @@ references; they are not the selected revision 004 headers/socket.
 | R50, R51 | CRCW12060000Z0EAHP | [CRCW-HP-e3](vishay/CRCW-HP-e3.pdf) |
 | RN1, RN2, RN3, RN4 | CAY16-22R0F4LF, CAY16-3300F4LF | [CAT-CAY16](bourns/CAT-CAY16.pdf) |
 | U1 | CL-GD5434-QC-F | [CL-GD543X-4X-v6-1996](cirrus/CL-GD543X-4X-v6-1996.pdf) |
-| U2, U3, U4, U5 | KM416C256BJ-6 | [KM416C256B](samsung/KM416C256B.pdf) |
+| U2, U3, U4, U5 | KM416C256BJ-6 default; optional V53C16256SHK50 | [Samsung](samsung/KM416C256B.pdf); [Mosel Rev. 0.1, Dec 1998](mosel/V53C16256SH-1998.pdf) |
 | U7 | SN74LS245DWR | [SN74LS245](ti/SN74LS245.pdf); [NS-SOP20-drawing](ti/NS-SOP20-drawing.pdf) |
 | U8_socket | ICO-628-SGT | [ICO-catalog](samtec/ICO-catalog.pdf); [ICO-drawing-1](samtec/ICO-drawing-1.pdf); [ICO-drawing-2](samtec/ICO-drawing-2.pdf) |
 | U8_EPROM, U8A1_EPROM | M27C256B-10F1, M27C256B-10C1 | [M27C256B](st/M27C256B.pdf) |
@@ -115,3 +115,15 @@ archive. New documents were parsed and rendered; no publisher content was edited
 
 Publisher copyrights and notices remain in force. These third-party documents
 are not relicensed under the PCB project's CC BY-NC-SA license.
+
+## Mosel memory candidate
+
+The V53C16256SHK50 selection uses the archived **PRELIMINARY** December 1998
+V53C16256SH PDF. Its 5 V DC table gives VIH=2.0 V, but supply entries conflict;
+the AC table gives **55 ns tRAC** despite the 50 ns headline. The audit uses
+4.75–5.25 V and the detailed 55 ns limit, subject to exact-part confirmation.
+Do not generalise this selection to older HK50 documents or 3.3 V/EDO devices.
+See [DRAM options and all exceptions](../engineering/DRAM-OPTIONS.md).
+The BOM position index lists both PDFs; the population generator selects the
+active one. Source URL, retrieval date, length, page count and hash are recorded
+in the manifest. Existing 47 PDF entries and bytes remain unchanged.

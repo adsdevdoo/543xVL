@@ -59,12 +59,14 @@ def main():
         ref=b[2]
         if ref in changed:
             assert (b[3],b[6])==changed[ref] and a[4:6]==b[4:6] and b[7].startswith('006:')
+        elif ref in ['U2','U3','U4','U5']:
+            assert a[:7]==b[:7] and 'V53C16256SHK50' in b[7] and 'preliminary candidate' in b[7]
         elif ref=='U7':
             a=a.copy();a[5]=a[5].replace('PCB 005','PCB 006');assert a==b
         else:assert a==b,ref
     assert all(r[0]==str(i) and r[1].isdigit() and r[6].strip() for i,r in enumerate(rows,1))
     manifest=data('datasheets/manifest.json');index={r['reference']:r for r in data('datasheets/bom-index.json')}
-    assert len(manifest)==47 and set(index)=={r[2] for r in rows}
+    assert len(manifest)==48 and set(index)=={r[2] for r in rows}
     for r in rows:
         entry=index[r[2]];assert entry['quantity']==int(r[1]) and entry['value']==r[3] and entry['bom_order_code']==r[6]
         assert entry['documents'] and all(p in manifest for p in entry['documents'])
@@ -75,7 +77,7 @@ def main():
     assert (ROOT/'datasheets/SHA256SUMS').read_text().splitlines()==[f"{v['sha256']}  {p}" for p,v in sorted(manifest.items())]
     previous=json.loads(git('show',f'{BASE}:datasheets/manifest.json'))
     assert all(manifest[p]==v for p,v in previous.items())
-    report['bom']={'purchase_rows':136,'exact_seven_resistor_value_mpn_changes':True,'all_positions_indexed':True,'pdfs_verified':47,'new_pdfs':0}
+    report['bom']={'purchase_rows':136,'exact_seven_resistor_value_mpn_changes':True,'all_positions_indexed':True,'pdfs_verified':48,'new_pdfs':1,'dram_alternative':'V53C16256SHK50 (preliminary candidate)'}
     sources=data('rom/src/manifest.json')['files']
     for name,expected in sources.items():assert digest(ROOT/'rom/src/alpine-1.10b'/name)==expected
     # Preserve baseline code, images, build evidence and archives. VLB.md is
@@ -108,12 +110,12 @@ def main():
     for test in ['assembly/test_variants.py','rom/test_pack_flash.py']:
         run=subprocess.run([sys.executable,str(ROOT/test)],cwd=ROOT,text=True,encoding='utf8',capture_output=True)
         assert run.returncode==0,run.stdout+run.stderr
-    report['assembly']={'python_js_combinations':1152,'valid':576,'rejected':576,'browser_checks':browser['checks'],'source_hashes':board['source_hashes']}
+    report['assembly']={'python_js_combinations':2304,'valid':1152,'rejected':1152,'browser_checks':browser['checks'],'source_hashes':board['source_hashes']}
     links=0
     docs=['readme.md','kicad/README.md','kicad/SERVICE.md','datasheets/README.md','rom/BUILD.md','rom/VLB.md',
           'rom/FLASH.md','assembly/README.md','diagnostics/README.md','gerber/ORDERING-JLCPCB.md','gerber/MECHANICAL.md',
           'docs/README.md','testing/README.md','release/README.md','mechanical/README.md','compatibility/README.md','web/README.md',
-          'engineering/README.md','engineering/ELECTRICAL-006.md','emulator/README.md']
+          'engineering/README.md','engineering/DRAM-OPTIONS.md','engineering/ELECTRICAL-006.md','emulator/README.md']
     for name in docs:
         md=ROOT/name
         for raw in re.findall(r'\]\(([^)]+)\)',md.read_text(encoding='utf8')):
@@ -147,6 +149,6 @@ def main():
         'Assembled-card operation, both BIOS banks, rebuilt VLB BIOS and DOS utility on Cirrus hardware']
     report['status']='PASS - local CAD/CAM/BOM/software/document checks; electrical REVIEW_REQUIRED; physical qualification pending'
     OUT.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8',newline='\n')
-    print(f'PASS: DRC/ERC 0; 136 BOM rows; 47 PDFs; 1152 population cases; ROM packer/DOS evidence; {links} local links; six renders.')
+    print(f'PASS: DRC/ERC 0; 136 BOM rows; 48 PDFs; 2304 population cases; ROM packer/DOS evidence; {links} local links; six renders.')
 
 if __name__=='__main__':main()

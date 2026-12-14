@@ -20,8 +20,8 @@
   },
   "manufacturing": {
     "archive_sha256": {
-      "DW": "55210b0ebc06a3b618efdb6a0d65a97ca7cf992e2d86d5e92cd932949d3be94f",
-      "NS": "a8a64cad558d029ed472b779d156219a9ceb9e1cebbc577a291493ad2caa8339"
+      "DW": "22ecd80880635e17f0bf92d3dba9a4d046eaedea6843ec514a9f171311092614",
+      "NS": "c831ada9408a591f45dedce106bdc50fa4091394e6227d2ed8d7a712a56d5680"
     },
     "pth_holes": 426,
     "npth_holes": 2,
@@ -32,8 +32,9 @@
     "purchase_rows": 136,
     "exact_seven_resistor_value_mpn_changes": true,
     "all_positions_indexed": true,
-    "pdfs_verified": 47,
-    "new_pdfs": 0
+    "pdfs_verified": 48,
+    "new_pdfs": 1,
+    "dram_alternative": "V53C16256SHK50 (preliminary candidate)"
   },
   "original_rom_source_files_verified": 88,
   "old_rom_files_and_release_archives_unchanged_except_documentation": true,
@@ -75,15 +76,16 @@
     "physical_hardware_tested": false
   },
   "assembly": {
-    "python_js_combinations": 1152,
-    "valid": 576,
-    "rejected": 576,
+    "python_js_combinations": 2304,
+    "valid": 1152,
+    "rejected": 1152,
     "browser_checks": [
       "offline file loading",
       "localStorage persistence",
       "progress backup/restore",
       "foreign backup rejected",
       "purchase CSV matches engine",
+      "matched Mosel quad and datasheet",
       "switch/jumper alternatives",
       "pin/net picking",
       "ROM_BANK endpoints include DNP",
@@ -100,34 +102,34 @@
     ],
     "source_hashes": {
       "kicad/GD5434.kicad_pcb": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
-      "gerber/543xVL-006.csv": "2bf8a5a4af27d08d36b4534dcd07dec23c4b8103d33cb847bacab4d05970fa27",
-      "assembly/variants.json": "0e54cf0246a68c059217496925619161561757c75dc6803a60492c46c65137eb"
+      "gerber/543xVL-006.csv": "5c6027bad8b5c420d4739ece05b0908659bff31d48cb8a3f58f4113cda1c0423",
+      "assembly/variants.json": "e8ba5f941642b0f99691900f80f0c4983ce19c89b71ed9bfdda1513bb9e6d3c8"
     },
     "nets": 366
   },
   "printable_documents": {
     "assembly-back-006.pdf": {
-      "sha256": "dc3165deaa11e211275e33047a0400b75219ea6fb8a016a455c660fb80587997",
+      "sha256": "f556cfdc6e6da1b272bc8430776a541f4f397b86105eba6c1929abdc294a5f52",
       "pages": 1
     },
     "assembly-front-006.pdf": {
-      "sha256": "3c9854adb62196e028c53fcdb72c3d68c9b1579ae9b2e2de454a8e8d83030665",
+      "sha256": "32469864badbf3fdd73f89ffa11e154c6717e32663e88c146c307b02fa3c26fc",
       "pages": 1
     },
     "assembly-guide-006.pdf": {
-      "sha256": "68ea99fdd70ff48333489ff04f08b955ff81b4f1f469b8f781e2e5b4f3d6f59d",
+      "sha256": "c12cc6fbdf52cee07ddcf5e94ec91d1814a84b60e1cbc6e270dea3eebe1833b4",
       "pages": 7
     },
     "schematic-006.pdf": {
-      "sha256": "fdd8ec7aa29abff3c02744e4ff7bdb04023264bd48afe19b970699831a2fbe7b",
+      "sha256": "2673ee7ae31e4f20d65c6920150b100270a2bbc78a236e600fa9ccf9c458191e",
       "pages": 1
     },
     "test-passport-006.pdf": {
-      "sha256": "3e15ed9ce14e1abf0bd3b2a0fb14ba8b59b362b0a9b4e5552e262e99cc03d5f4",
+      "sha256": "b824786cebcae9c4694057e935552aacb53ef3eb37400228271acbc1ac35a2e9",
       "pages": 4
     }
   },
-  "relative_document_links_verified": 331,
+  "relative_document_links_verified": 343,
   "renders": {
     "perspective": {
       "size_px": [

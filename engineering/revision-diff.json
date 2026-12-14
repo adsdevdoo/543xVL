@@ -13,7 +13,7 @@
     "source_kind": "working-tree snapshot",
     "pcb_sha256": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
     "bom_path": "gerber/543xVL-006.csv",
-    "bom_sha256": "2bf8a5a4af27d08d36b4534dcd07dec23c4b8103d33cb847bacab4d05970fa27",
+    "bom_sha256": "5c6027bad8b5c420d4739ece05b0908659bff31d48cb8a3f58f4113cda1c0423",
     "revision": "006"
   },
   "differences": {
@@ -1192,6 +1192,86 @@
             "006: VCC-to-VDD 1206 HP jumper; <=5 milliohm each, 10 A component rating (not board rating); fit both. Not a generic 0R substitute."
           ]
         },
+        "U2": {
+          "before": [
+            "1",
+            "U2",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "5 V FPM, 256K x16, 60 ns, SOJ-40; donor/NOS; not EDO or 3.3 V."
+          ],
+          "after": [
+            "1",
+            "U2",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
+          ]
+        },
+        "U3": {
+          "before": [
+            "1",
+            "U3",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Same type and speed as U2."
+          ],
+          "after": [
+            "1",
+            "U3",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
+          ]
+        },
+        "U4": {
+          "before": [
+            "1",
+            "U4",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Same type and speed as U2."
+          ],
+          "after": [
+            "1",
+            "U4",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
+          ]
+        },
+        "U5": {
+          "before": [
+            "1",
+            "U5",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Same type and speed as U2."
+          ],
+          "after": [
+            "1",
+            "U5",
+            "KM416C256",
+            "FPM-RAM 256kx 16:",
+            "SOJ-40",
+            "KM416C256BJ-6",
+            "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
+          ]
+        },
         "U7": {
           "before": [
             "1",
@@ -1299,7 +1379,7 @@
   },
   "gerber": {
     "status": "MATCH",
-    "archive_sha256": "55210b0ebc06a3b618efdb6a0d65a97ca7cf992e2d86d5e92cd932949d3be94f",
+    "archive_sha256": "22ecd80880635e17f0bf92d3dba9a4d046eaedea6843ec514a9f171311092614",
     "rounding_mm": 1e-05,
     "scope": "All plotted Gerber/Excellon primitives including polarity/order; metadata and assembly text excluded. No factory acceptance implied.",
     "layers": {

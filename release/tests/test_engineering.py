@@ -63,6 +63,26 @@ class EngineeringTests(unittest.TestCase):
             self.assertEqual(ras,{'RAS0':0,'RAS1':4} if gpu=='5434' else {'RAS0':2,'RAS1':2})
         for path,digest in report['source_sha256'].items():self.assertEqual(sha256((ROOT/path).read_bytes()).hexdigest(),digest)
 
+    def test_mosel_margins_and_preliminary_status(self):
+        r=calculate();rows={x['id']:x for x in r['calculations']}
+        self.assertEqual(len(rows),22)
+        v=rows['mosel-dram-level']['values']
+        self.assertAlmostEqual(v['worst_series_high_margin_v'],.39910328)
+        self.assertAlmostEqual(v['worst_series_low_margin_v'],.29910328)
+        self.assertEqual(rows['mosel-dram-level']['status'],'CONDITIONAL')
+        self.assertEqual(rows['mosel-dram-timing']['values']['ras_access_max_ns'],55)
+        self.assertEqual(rows['mosel-dram-timing']['status'],'OPEN')
+        self.assertAlmostEqual(rows['mosel-dram-read']['values']['high_load_ma_upper'],.830466337,places=8)
+        self.assertLess(rows['mosel-dram-read']['values']['high_load_ma_upper'],2)
+        self.assertEqual(rows['dram-level']['values']['static_high_margin_v'],0)
+        for choice,cap in [('samsung',28),('mosel',20)]:
+            variant=r['memory_variants'][choice]
+            self.assertEqual(variant['pin_functions_verified_per_device'],40)
+            for gpu,loads in variant['pin_loads'].items():
+                self.assertEqual(len(loads),85);self.assertEqual(max(p['dram_pin_cap_pf'] for p in loads),cap)
+        self.assertEqual(r['memory_variants']['mosel']['qualification'],'CANDIDATE_PRELIMINARY')
+        self.assertIn('datasheets/mosel/V53C16256SH-1998.pdf',r['source_sha256'])
+
     def test_schematic_endpoints_match_pcb(self):
         sch=json.loads((ROOT/'engineering/schematic-data.json').read_text(encoding='utf8'))
         board=json.loads((ROOT/'assembly/board-data.json').read_text(encoding='utf8'))
@@ -93,7 +113,7 @@ class EngineeringTests(unittest.TestCase):
             self.assertNotEqual(base['GD5434-F_Paste.gtp'],files['GD5434-F_Paste.gtp'])
             refs=json.loads(files['stencil.json'])['sides']['F']['references']
             self.assertIn('RAS0',refs);self.assertNotIn('RAS1',refs)
-        for options in [{'feature':False},{'socket':False},{'boards':5}]:
+        for options in [{'feature':False},{'socket':False},{'boards':5},{'dram':'mosel'}]:
             files=stencil_files(generate(options))
             for name in base:
                 if name!='stencil.json':self.assertEqual(base[name],files[name],(options,name))

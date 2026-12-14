@@ -82,8 +82,8 @@ kit manifests or broken local documentation links. It regenerates the 006
 Gerbers, map, PDFs and validation evidence; inspect these working-tree changes
 before committing. It does not rewrite PCB routing or older release archives.
 
-Successful runs create three representative ZIPs (EPROM/DW, Flash+JP4/DW,
-Flash+SW1/NS), logs and `pipeline.json` in ignored `release/generated/`.
+Successful runs create four representative ZIPs (Samsung EPROM/DW, Flash+JP4/DW,
+Flash+SW1/NS, and Mosel Flash+JP4/DW), logs and `pipeline.json` in ignored `release/generated/`.
 An error leaves a FAIL report and the stage log; do not distribute its partial
 outputs as a completed release.
 
@@ -126,7 +126,7 @@ unknown/unattributed objects rather than guessing. Tests compare retained apertu
 primitives and positions against the original DW/NS plots, including PLCC, LED
 and selector alternatives. Copper, mask and drilling are unaffected.
 
-[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v006-tools-1.4.0)
+[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v006-tools-1.5.0)
 assets outlive the 30-day Actions artifact retention. `release/version.json`
 defines the tooling tag; `release/NOTES.md` defines its notes. To change published
 kit contents, increment the tooling version/tag and update the notes and download
@@ -134,7 +134,7 @@ links. The workflow preserves an existing release and does not replace its asset
 Hardware revision changes only when the PCB/schematic change.
 
 `publish_assets.py` accepts only a successful pipeline and rechecks kit hashes.
-`SHA256SUMS` covers the three ZIPs and standalone tools/documents. Each kit also
+`SHA256SUMS` covers the four ZIPs and standalone tools/documents. Each kit also
 has its own payload manifest. Releases remain prereleases until physical
 qualification supports changing that status. GitHub Pages setup and local site
 preview are documented in [web/README.md](../web/README.md).
@@ -144,7 +144,7 @@ hashes. To change them, rebuild explicitly with KiCad and FreeCAD as described
 in [mechanical/README.md](../mechanical/README.md); CI does not silently regenerate
 a new mechanical model from changed dimensions.
 
-## Browser kits and engineering tools (1.4.0)
+## Browser kits and engineering tools (1.5.0)
 
 Open the [complete browser generator](https://adsdevdoo.github.io/543xVL/kit.html),
 load its SHA-256-pinned library, choose a population and download a full ZIP.
@@ -174,3 +174,14 @@ It explicitly retains **electrical_qualification: REVIEW_REQUIRED** and
 [audit findings](../engineering/README.md#electrical-audit) before ordering.
 Portable `emulator/run.py --verify` checks recorded evidence; repeat the actual
 emulation on Windows with `python emulator/run.py` (see [bench](../emulator/README.md)).
+
+## Optional Mosel memory (tools 1.5.0)
+
+Pass `--dram mosel` or choose V53C16256SHK50 in the browser generator to select
+four matching U2–U5. Samsung remains the default. The additional ready-made
+`543xVL-006-mosel-flash-jp4-dw.zip` uses Mosel, Flash, JP4 and U7 DW.
+The preliminary document and conditional margins are described in
+[DRAM options](../engineering/DRAM-OPTIONS.md), included in every kit.
+All 48 component PDFs are retained, including both memory PDFs, so an offline
+option change keeps its datasheet available. The 192 paste geometries are shared
+by both DRAM choices; no hardware revision or layout change is introduced.

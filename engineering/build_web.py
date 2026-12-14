@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 HERE=Path(__file__).resolve().parent
 def json_text(value):return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 def page(title,body,scripts=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · 543xVL</title><style>'+ (HERE/'style.css').read_text(encoding='utf8')+'</style><header><a href="https://adsdevdoo.github.io/543xVL/">543xVL · инструменты проекта</a><h1>'+title+'</h1><span class="badge">PCB 006 · tools 1.4.0</span></header><main>'+body+'</main>'+scripts+'</html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · 543xVL</title><style>'+ (HERE/'style.css').read_text(encoding='utf8')+'</style><header><a href="https://adsdevdoo.github.io/543xVL/">543xVL · инструменты проекта</a><h1>'+title+'</h1><span class="badge">PCB 006 · tools 1.5.0</span></header><main>'+body+'</main>'+scripts+'</html>'
 def build_schematic():
     raw=(HERE/'schematic.svg').read_text(encoding='utf8');raw=raw[raw.index('<svg'):]
     raw=re.sub(r'<svg\s','<svg id="schematic" class="schematic" aria-label="Электрическая схема" ',raw,count=1)

@@ -1246,9 +1246,10 @@
     "footprint_or_package": "SOJ-40",
     "bom_order_code": "KM416C256BJ-6",
     "documents": [
-      "samsung/KM416C256B.pdf"
+      "samsung/KM416C256B.pdf",
+      "mosel/V53C16256SH-1998.pdf"
     ],
-    "scope": "5 V FPM, 256K x16, 60 ns, SOJ-40; donor/NOS; not EDO or 3.3 V. Samsung B-family timing/pinout/40-pin SOJ reference; 60 ns target does not qualify 50 MHz VLB operation."
+    "scope": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
   },
   {
     "reference": "U3",
@@ -1257,9 +1258,10 @@
     "footprint_or_package": "SOJ-40",
     "bom_order_code": "KM416C256BJ-6",
     "documents": [
-      "samsung/KM416C256B.pdf"
+      "samsung/KM416C256B.pdf",
+      "mosel/V53C16256SH-1998.pdf"
     ],
-    "scope": "Same type and speed as U2. Samsung B-family timing/pinout/40-pin SOJ reference; 60 ns target does not qualify 50 MHz VLB operation."
+    "scope": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
   },
   {
     "reference": "U4",
@@ -1268,9 +1270,10 @@
     "footprint_or_package": "SOJ-40",
     "bom_order_code": "KM416C256BJ-6",
     "documents": [
-      "samsung/KM416C256B.pdf"
+      "samsung/KM416C256B.pdf",
+      "mosel/V53C16256SH-1998.pdf"
     ],
-    "scope": "Same type and speed as U2. Samsung B-family timing/pinout/40-pin SOJ reference; 60 ns target does not qualify 50 MHz VLB operation."
+    "scope": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
   },
   {
     "reference": "U5",
@@ -1279,9 +1282,10 @@
     "footprint_or_package": "SOJ-40",
     "bom_order_code": "KM416C256BJ-6",
     "documents": [
-      "samsung/KM416C256B.pdf"
+      "samsung/KM416C256B.pdf",
+      "mosel/V53C16256SH-1998.pdf"
     ],
-    "scope": "Same type and speed as U2. Samsung B-family timing/pinout/40-pin SOJ reference; 60 ns target does not qualify 50 MHz VLB operation."
+    "scope": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V."
   },
   {
     "reference": "U7",

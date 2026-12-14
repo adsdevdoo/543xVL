@@ -4,7 +4,7 @@
   async function library(raw,expected){
     if(raw.length!==expected.bytes||await ROMTools.sha(raw)!==expected.sha256)throw Error('Библиотека относится к другой версии страницы или повреждена (SHA-256).');
     const files=await KitZip.unzip(raw),recipe=parse(files['LIBRARY.json']);
-    if(recipe.format!=='543xvl-kit-library-1'||recipe.tooling_version!=='1.4.0'||Object.keys(files).length!==Object.keys(recipe.files).length+1)throw Error('Неполная библиотека');
+    if(recipe.format!=='543xvl-kit-library-1'||recipe.tooling_version!=='1.5.0'||Object.keys(files).length!==Object.keys(recipe.files).length+1)throw Error('Неполная библиотека');
     for(const[n,entry]of Object.entries(recipe.files))if(!files[n]||files[n].length!==entry.bytes||await ROMTools.sha(files[n])!==entry.sha256)throw Error('Повреждён файл библиотеки: '+n);
     return {files,recipe};
   }
@@ -26,7 +26,7 @@
     files['passport.html']=bytes(replaceData(dec.decode(files['passport.html']),'passport-data',d=>{d.template.configuration=c;return d;}));
     files['assembly.html']=bytes(replaceData(dec.decode(files['assembly.html']),'assembly-data',d=>{d.bundle_configuration=c;return d;}));
     const selector=c.dual_bios?(c.bank_select==='jumper'?'JP4: closed=bank 0, open=bank 1':'SW1: contacts 1-2=bank 0, 2-3=bank 1'):'No bank selector; Flash defaults to upper bank 1';
-    const values={gpu_mpn:c.gpu_mpn,rom:c.rom,u7:c.u7.toUpperCase(),boards:c.boards,gerber:result.gerber,r103:c.rom==='flash'?'10 kohm':'0 ohm',selector,r104:c.dual_bios?'1 kohm fitted':'omitted',image_bytes:image.length,rom_sha256:imageHash};
+    const values={dram_mpn:spec.dram_options[c.dram].mpn,dram_note:spec.dram_options[c.dram].note,gpu_mpn:c.gpu_mpn,rom:c.rom,u7:c.u7.toUpperCase(),boards:c.boards,gerber:result.gerber,r103:c.rom==='flash'?'10 kohm':'0 ohm',selector,r104:c.dual_bios?'1 kohm fitted':'omitted',image_bytes:image.length,rom_sha256:imageHash};
     files['START-HERE.md']=bytes(lib.recipe.start_template.replace(/\{\{([a-z0-9_]+)\}\}/g,(_,k)=>{if(!(k in values))throw Error('Unknown template field');return String(values[k]);}));
     const manifest={...lib.recipe.base_manifest,configuration:c,files:{}};
     for(const n of Object.keys(files).sort())manifest.files[n]={sha256:await ROMTools.sha(files[n]),bytes:files[n].length};

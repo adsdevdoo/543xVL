@@ -89,6 +89,7 @@ def guide(path):
         para('D1 FDLL457A and D2 TMMBAT42: match the cathode band to the actual pad pinout. D3: pad 1 is cathode/GND. C4 and C90-C92 are polarized. The specified C1/C3/C7 EEEHP1C100R parts are bipolar even though legacy PCB markings retain a polarity sign. Do not infer polarity from a generic 3D model.'), PageBreak(),
         para('02 / Population and straps', 'Head006'),
         table([['Selection', 'Required configuration'],
+            ['U2-U5', 'Four matched KM416C256BJ-6 (default) or V53C16256SHK50 (preliminary candidate). Mosel: 5 V FPM, SOJ-40, use 55 ns tRAC; see engineering/DRAM-OPTIONS.md. CAD/silk retain the Samsung label.'],
             ['U7', 'DW = SN74LS245DW/DWR; NS = SN74LS245NSR. Use the kit population-specific stencil. DB/PW do not fit.'],
             ['EPROM', '27C256 in U8 DIP or U8A1 PLCC, never both. R103 = 0 ohm. JP4/SW1/R104 omitted.'],
             ['Flash', 'SST27SF512-70-3C-PGE in the DIP socket; R103 = 10 kohm. Program all 65536 bytes off-board. No in-system flashing.'],

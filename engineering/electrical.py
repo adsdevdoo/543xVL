@@ -7,7 +7,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'assembly'))
-from generate import generate
+from generate import generate, SPEC
 sys.path.insert(0,str(ROOT))
 from engineering.build_web import page
 from engineering.memory_loads import memory_loads
@@ -69,11 +69,37 @@ def calculate():
              'rejected_4k7_plus_1k_local_low_v':.4+1000*(1+tol)*(vmax/3300+gpu_leak+20e-6)+sense_hi*gpu_leak},
             'При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к 4.75..5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.',['ls38','gpu','resistors','strap_resistors'])
     # QC-A is a synthetic marking solely to select population rules; no donor is qualified.
-    memory={gpu:memory_loads(nets,generate({'gpu':gpu,'gpu_mpn':'CL-GD'+gpu+'-QC-A'})['rows'],s['strap_resistors']['tolerance_with_tcr'],s['arrays']['tolerance_with_tcr']) for gpu in ['5430','5434','5440']}
+    memory_variants={}
+    pin_names=['VCC','DQ0','DQ1','DQ2','DQ3','VCC','DQ4','DQ5','DQ6','DQ7','NC','NC','/WE','/RAS','NC','A0','A1','A2','A3','VCC','VSS','A4','A5','A6','A7','A8','/OE','/UCAS','/LCAS','NC','DQ8','DQ9','DQ10','DQ11','VSS','DQ12','DQ13','DQ14','DQ15','VSS']
+    for ref in ['U2','U3','U4','U5']:
+        assert {p['pin']:p['function'] for ps in nets.values() for p in ps if p['ref']==ref}=={str(i+1):v for i,v in enumerate(pin_names)},ref
+    for choice,source in [('samsung','dram'),('mosel','dram_mosel')]:
+        d=s[source]
+        loads={gpu:memory_loads(nets,generate({'dram':choice,'gpu':gpu,'gpu_mpn':'CL-GD'+gpu+'-QC-A'})['rows'],s['strap_resistors']['tolerance_with_tcr'],s['arrays']['tolerance_with_tcr'],d) for gpu in ['5430','5434','5440']}
+        memory_variants[choice]={'mpn':SPEC['dram_options'][choice]['mpn'],'source':source,
+            'qualification':'CANDIDATE_PRELIMINARY' if choice=='mosel' else 'UNTESTED',
+            'pin_functions_verified_per_device':40,'devices':['U2','U3','U4','U5'],'pin_loads':loads}
+        if choice=='mosel':
+            drop=max(r['series_high_drop_max_v'] for rows in loads.values() for r in rows)
+            row('mosel-dram-level','V53C16256SHK50: GPU → DRAM, только вариант mosel','CONDITIONAL',
+                {'gpu_voh_min_v':s['gpu']['voh_min_v'],'dram_vih_min_v':d['vih_min_v'],
+                 'static_high_margin_v':s['gpu']['voh_min_v']-d['vih_min_v'],
+                 'worst_series_high_margin_v':s['gpu']['voh_min_v']-d['vih_min_v']-drop,
+                 'worst_series_low_margin_v':d['vil_max_v']-s['gpu']['vol_max_v']-drop,
+                 'max_control_pin_cap_pf':max(r['dram_pin_cap_pf'] for rows in loads.values() for r in rows)},
+                'Все четыре SOJ-40 заменяются вместе; 40/40 функций выводов совпадают. По предварительной DC-таблице при 4.75..5.25 V и 0..70 °C получается около 0.399 V HIGH и 0.299 V LOW после 22 Ω. Это статический расчёт при принятии спецификации PDF, не подтверждение конкретной партии, фронтов или таймингов. Несогласованности документа перечислены в DRAM-OPTIONS.md.',['gpu',source,'arrays'])
+        md=[r for rows in loads.values() for r in rows if r['signal'].startswith('MD')]
+        load=s['gpu']['input_leak_max_a']+max(r['strap_high_load_ma_upper'] for r in md)/1000
+        assert load<=d['voh_test_a'] and s['gpu']['input_leak_max_a']<=d['vol_test_a']
+        row(choice+'-dram-read',SPEC['dram_options'][choice]['mpn']+' → GPU: чтение MD0..63','CONDITIONAL' if choice=='mosel' else 'PASS',
+            {'high_margin_v':d['voh_min_v']-s['gpu']['vih_min_v'],'low_margin_v':s['gpu']['vil_max_v']-d['vol_max_v'],
+             'high_load_ma_upper':load*1000,'voh_test_ma':d['voh_test_a']*1000},
+            'Один вход GPU на MD; учтены установленные конфигурационные pull-down 6.8k ±5.9%. На MD нет последовательных 22 Ω. Запас относится к DC при условиях выбранного PDF; turnaround, ёмкость трасс и шум требуют проверки.'+(' Mosel остаётся кандидатом по предварительному документу.' if choice=='mosel' else ''),[source,'gpu','strap_resistors'])
+    memory=memory_variants['samsung']['pin_loads']
     row('dram-level','U1 → DRAM: pin-specific drive и запас HIGH','REVIEW_REQUIRED',
         {'gpu_voh_min_v':2.4,'dram_vih_min_v':2.4,'static_high_margin_v':0,'static_low_margin_v':.3,
          'worst_series_high_margin_v':-max(r['series_high_drop_max_v'] for rows in memory.values() for r in rows),'md_drive_ma':8,'ma_ras_cas_we_drive_ma':12},
-        'Проверены Cirrus таблицы 1-4 и реальная топология через R6-R13/RN1-RN3/RAS. MD: 8 mA / 50 pF; MA и WE: 12 mA / 150 pF; RAS/CAS: 12 mA / 50 pF. Нагрузки выводов DRAM укладываются; трассы/щупы не извлечены. Более сильный драйвер не повышает паспортный VOH=2.4 V. На адресах/управлении падение на 22 Ω дополнительно съедает до нескольких mV. Буферы, подтяжки на 64 бит и неизвестные DRAM не добавлены: без таймингов/измерений это не обоснованное исправление.',['gpu','dram','arrays','strap_resistors'])
+        'Вариант samsung по умолчанию. Проверены Cirrus таблицы 1-4 и топология через R6-R13/RN1-RN3/RAS. Более сильные драйверы не повышают паспортный VOH=2.4 V; положительный HIGH-запас для Samsung не доказан. Альтернатива Mosel имеет отдельные строки расчёта и не меняет этот результат.',['gpu','dram','arrays','strap_resistors'])
     row('osc','X1 → U1 OSC','CONDITIONAL',{'high_margin_v':.9*vmin-2,'low_margin_v':.8-.4,'pin_capacitance_pf':10,'remaining_load_pf':50-10,'startup_max_ms':10},'Один вход GPU; в оставшийся бюджет 40 pF должны войти трасса, переходные отверстия и щуп. Ёмкость трасс здесь не извлечена. Запуск системы должен учитывать максимальное время старта генератора.',['oscillator','gpu'])
     for name in ['flash','eprom']:
         r=s[name];row(name+'-timing',name.upper()+' → U7: локальный бюджет чтения','CONDITIONAL',{'address_to_bus_ns':r['address_ns']+12,'ce_to_bus_ns':max(r['ce_ns']+12,40),'oe_to_rom_data_ns':r['oe_ns']},'Условия: адрес/CE/OE и направление U7 установлены согласно выбранному пути; добавлена задержка данных U7 12 ns, CE разрешает ROM и U7 параллельно. LS245 AC-пределы приведены только при 5 V/25 °C; полного worst-case по температуре нет. Интервал MEMR, turnaround, DIR setup, нагрузка ISA и задержка EROM не заданы. Период LCLK не равен бюджету чтения ROM через ISA.',[name,'ls245'])
@@ -86,6 +112,9 @@ def calculate():
          'old_drop_at_0_5a_v':.25,'min_feed_at_1a_excluding_pcb_v':4.75+max_series},
         '006: обе перемычки CRCW12060000Z0EAHP, ≤5 mΩ каждая, пара ≤2.5 mΩ. При 0.5 A падение компонента ≤1.25 mV вместо номинальных 250 mV. 0.5/1 A — расчётные сценарии, не измеренный максимум. Не учитываются дорожки, контакты, старение и неуказанный TCR перемычки. AVDD-цепи и C40-C45 сохранены. Измерять VDD на выводе 1 C40 относительно местной земли: требуется 4.75..5.25 V с учётом пульсаций, а не только напряжение TP1.',['gpu','hp_jumper'])
     row('dram-timing','DRAM -6: контрольные ограничения для проверки регистров','OPEN',{'ras_access_max_ns':60,'cas_access_max_ns':15,'row_cycle_min_ns':110,'ras_precharge_min_ns':40,'ras_pulse_min_ns':60,'ras_to_cas_min_ns':20,'ras_to_cas_max_ns':40,'refresh_period_ms':8},'Нет измеренного MCLK, полной раскладки программируемых интервалов BIOS по режимам и извлечённых задержек трасс. Одной маркировки «60 ns» недостаточно для закрытия таймингов. Проверить каждый режим/донор/частоту по таблицам Cirrus 7-25..7-28 и Samsung.',['dram','gpu'])
+    row('mosel-dram-timing','V53C16256SHK50: ограничения AC, вариант mosel','OPEN',
+        {k:s['dram_mosel'][k] for k in ['ras_access_max_ns','cas_access_max_ns','row_cycle_min_ns','ras_precharge_min_ns','ras_pulse_min_ns','ras_to_cas_min_ns','ras_to_cas_max_ns','refresh_ms']},
+        'Использовано tRAC=55 ns из подробной таблицы p.5, несмотря на 50 ns на титуле. Refresh 512/8 ms. Меньшее tRAC не доказывает весь цикл: нужны интервалы BIOS, setup/hold, CAS-precharge, turnaround и проверка выхода из self-refresh. Предварительный PDF содержит противоречивые строки; подтверждение партии и физических сигналов обязательно.',['dram_mosel','gpu'])
     fanout={}
     for name,result in configs.items():
         active={r['ref'] for r in result['rows'] if r['qty'] and r['ref']}|{'J0A1','J0B1','NT1'}|{s['ref'] for s in sch['symbols'] if s['ref'].startswith('TP')}
@@ -96,6 +125,7 @@ def calculate():
             fanout[name].append({'net':net,'endpoints':selected,'input_count':sum(p['type']=='input' for p in selected),'bidirectional_count':sum(p['type'] in ['bidirectional','tri_state'] for p in selected),'electrical_status':'TOPOLOGY_ONLY'})
     paths=['engineering/electrical-limits.json','engineering/electrical.py','engineering/memory_loads.py','gerber/543xVL-006.csv','engineering/schematic-data.json','kicad/GD5434.kicad_sch','assembly/variants.json']+list({x['path'] for x in s.values()})
     report={'format':'543xvl-electrical-audit-1','revision':'006','status':'REVIEW_REQUIRED','physical_hardware_tested':False,'resistor_tolerance_with_tcr':tol,'conditions':c,'source_sha256':{p:sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},'sources':s,'calculations':rows,'fanout':fanout,'memory_pin_loads':memory,'open_items':['MID external device/cable profile, rise times and shared J2 operation','GPU-to-DRAM noise margin and timing at actual pins','Measured VDD range/ripple, PCB/contact IR drop and maximum branch current','Full ISA ROM / DRAM timing across temperature, BIOS modes and motherboard settings','Transmission-line effects, ground bounce, analogue VGA filter/load behaviour and complete power/thermal budget']}
+    report['memory_variants']=memory_variants
     assert lowmax<.8 and highmin>2
     return report
 def build():

@@ -4,6 +4,7 @@
     "defaults": {
       "gpu": "5434",
       "gpu_mpn": "",
+      "dram": "samsung",
       "rom": "dip",
       "u7": "dw",
       "socket": true,
@@ -15,6 +16,10 @@
       "bank_select": "jumper"
     },
     "choices": {
+      "dram": [
+        "samsung",
+        "mosel"
+      ],
       "gpu": [
         "5434",
         "5430",
@@ -33,6 +38,26 @@
         "jumper",
         "switch"
       ]
+    },
+    "dram_options": {
+      "samsung": {
+        "mpn": "KM416C256BJ-6",
+        "value": "KM416C256",
+        "package": "SOJ-40",
+        "documents": [
+          "samsung/KM416C256B.pdf"
+        ],
+        "note": "Default: four identical KM416C256BJ-6, 5 V FPM 256K x16, 60 ns, SOJ-40. VIH=2.4 V leaves no guaranteed GPU-to-DRAM HIGH margin. See engineering/DRAM-OPTIONS.md."
+      },
+      "mosel": {
+        "mpn": "V53C16256SHK50",
+        "value": "V53C16256SH",
+        "package": "SOJ-40",
+        "documents": [
+          "mosel/V53C16256SH-1998.pdf"
+        ],
+        "note": "Candidate only: fit four identical V53C16256SHK50, 5 V FPM 256K x16, SOJ-40 K. Preliminary Dec 1998 PDF: VIH=2.0 V at 4.75..5.25 V; use 55 ns tRAC from AC table, not 50 ns headline. Conflicting PDF supply/timing entries, exact parts and real waveforms need confirmation. Not generic HK50, EDO or 3.3 V. See engineering/DRAM-OPTIONS.md."
+      }
     },
     "mapping": {
       "U8_socket": "U8",
@@ -1560,9 +1585,10 @@
       "value": "KM416C256",
       "package": "SOJ-40",
       "mpn": "KM416C256BJ-6",
-      "note": "5 V FPM, 256K x16, 60 ns, SOJ-40; donor/NOS; not EDO or 3.3 V.",
+      "note": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V.",
       "documents": [
-        "samsung/KM416C256B.pdf"
+        "samsung/KM416C256B.pdf",
+        "mosel/V53C16256SH-1998.pdf"
       ]
     },
     {
@@ -1572,9 +1598,10 @@
       "value": "KM416C256",
       "package": "SOJ-40",
       "mpn": "KM416C256BJ-6",
-      "note": "Same type and speed as U2.",
+      "note": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V.",
       "documents": [
-        "samsung/KM416C256B.pdf"
+        "samsung/KM416C256B.pdf",
+        "mosel/V53C16256SH-1998.pdf"
       ]
     },
     {
@@ -1584,9 +1611,10 @@
       "value": "KM416C256",
       "package": "SOJ-40",
       "mpn": "KM416C256BJ-6",
-      "note": "Same type and speed as U2.",
+      "note": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V.",
       "documents": [
-        "samsung/KM416C256B.pdf"
+        "samsung/KM416C256B.pdf",
+        "mosel/V53C16256SH-1998.pdf"
       ]
     },
     {
@@ -1596,9 +1624,10 @@
       "value": "KM416C256",
       "package": "SOJ-40",
       "mpn": "KM416C256BJ-6",
-      "note": "Same type and speed as U2.",
+      "note": "Default Samsung 5 V FPM, 256K x16, 60 ns, SOJ-40. Optional four matched V53C16256SHK50 via --dram mosel; preliminary candidate, 55 ns AC table. See engineering/DRAM-OPTIONS.md; not generic HK50, EDO or 3.3 V.",
       "documents": [
-        "samsung/KM416C256B.pdf"
+        "samsung/KM416C256B.pdf",
+        "mosel/V53C16256SH-1998.pdf"
       ]
     },
     {
@@ -144885,7 +144914,7 @@
   ],
   "source_hashes": {
     "kicad/GD5434.kicad_pcb": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
-    "gerber/543xVL-006.csv": "2bf8a5a4af27d08d36b4534dcd07dec23c4b8103d33cb847bacab4d05970fa27",
-    "assembly/variants.json": "0e54cf0246a68c059217496925619161561757c75dc6803a60492c46c65137eb"
+    "gerber/543xVL-006.csv": "5c6027bad8b5c420d4739ece05b0908659bff31d48cb8a3f58f4113cda1c0423",
+    "assembly/variants.json": "e8ba5f941642b0f99691900f80f0c4983ce19c89b71ed9bfdda1513bb9e6d3c8"
   }
 }

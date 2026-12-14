@@ -28,6 +28,7 @@ def render_start(result, image):
     c=result['configuration']
     selector=('JP4: closed=bank 0, open=bank 1' if c['bank_select']=='jumper' else 'SW1: contacts 1-2=bank 0, 2-3=bank 1') if c['dual_bios'] else 'No bank selector; Flash defaults to upper bank 1'
     values=dict(gpu_mpn=c['gpu_mpn'],rom=c['rom'],u7=c['u7'].upper(),boards=c['boards'],gerber=result['gerber'],
+                dram_mpn=SPEC['dram_options'][c['dram']]['mpn'],dram_note=SPEC['dram_options'][c['dram']]['note'],
                 r103='10 kohm' if c['rom']=='flash' else '0 ohm',selector=selector,r104='1 kohm fitted' if c['dual_bios'] else 'omitted',
                 image_bytes=len(image),rom_sha256=sha256(image).hexdigest())
     text=(ROOT/'release/start-here.md').read_text(encoding='utf8')
@@ -102,7 +103,7 @@ def build(options, output, bank0=None, bank1=None):
     add('diagnostics/report.py', ROOT/'diagnostics/report.py')
     add('diagnostics/README.md', ROOT/'diagnostics/README.md')
     add('rom/FLASH.md', ROOT/'rom/FLASH.md')
-    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md','ELECTRICAL-006.md']:
+    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md','ELECTRICAL-006.md','DRAM-OPTIONS.md']:
         add('engineering/'+name,ROOT/'engineering'/name)
     add('LICENSE',ROOT/'LICENSE')
     for name in ['testing/passport.py','assembly/generate.py','assembly/variants.json']:
@@ -119,6 +120,7 @@ def build(options, output, bank0=None, bank1=None):
         add('datasheets/'+name, ROOT/'datasheets'/name)
     # Keep all datasheet links valid when DNP rows are revealed in the offline map.
     all_docs = {name for row in result['rows'] for name in row['documents']}
+    all_docs.update(name for option in SPEC['dram_options'].values() for name in option['documents'])
     for name in sorted(all_docs):
         add('datasheets/'+name, ROOT/'datasheets'/name)
     html = (ROOT/'assembly/assembly.html').read_text(encoding='utf8')

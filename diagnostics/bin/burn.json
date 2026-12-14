@@ -50,9 +50,9 @@
   "summary": {
     "completed_burn_cycles": 2,
     "mismatching_words": 0,
-    "bios_ticks": 109,
+    "bios_ticks": 108,
     "exit_code": 0,
-    "elapsed_seconds_approx": 5.987
+    "elapsed_seconds_approx": 5.932
   },
   "bank_errors": [],
   "bit_errors": [],

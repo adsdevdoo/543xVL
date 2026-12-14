@@ -30,7 +30,7 @@ def library(output):
                 if name.endswith('.md') and name!='START-HERE.md' and z.read(name)!=pool['base/'+name]:
                     documents['ns'][name]=put(z.read(name))
     # GPU selects the RAS0/RAS1 SMD strap. Through-hole J2/socket and board
-    # quantity do not affect paste; all seven population fields below do.
+    # quantity and DRAM choice do not affect paste; all seven population fields below do.
     fields=['gpu','rom','u7','dual_bios','bank_select','eeprom','led']
     for gpu,rom,u7,dual,selector,eeprom,led in itertools.product(['5430','5434','5440'],['dip','plcc','flash'],['dw','ns'],[False,True],['jumper','switch'],[False,True],[False,True]):
         try:r=generate(dict(gpu=gpu,gpu_mpn='CL-GD'+gpu+'-QC-B',rom=rom,u7=u7,dual_bios=dual,bank_select=selector,eeprom=eeprom,led=led))
@@ -39,7 +39,7 @@ def library(output):
         files=stencil_files(r);stencils[key]={name:put(content) for name,content in files.items()}
     for u7 in ['DW','NS']:pool['gerber/543xVL-006-U7-'+u7+'.zip']=(ROOT/('gerber/543xVL-006-U7-'+u7+'.zip')).read_bytes()
     for h,b in objects.items():pool['objects/'+h]=b
-    recipe={'format':'543xvl-kit-library-1','tooling_version':'1.4.0','stencil_fields':fields,'stencils':stencils,'document_variants':documents,'base_manifest':base_manifest,'start_template':(ROOT/'release/start-here.md').read_text(encoding='utf8')}
+    recipe={'format':'543xvl-kit-library-1','tooling_version':'1.5.0','stencil_fields':fields,'stencils':stencils,'document_variants':documents,'base_manifest':base_manifest,'start_template':(ROOT/'release/start-here.md').read_text(encoding='utf8')}
     recipe['files']={n:{'sha256':sha256(b).hexdigest(),'bytes':len(b)} for n,b in sorted(pool.items())}
     pool['LIBRARY.json']=json_bytes(recipe)
     archive=output/'kit-library.zip'

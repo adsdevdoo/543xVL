@@ -6,16 +6,22 @@ import generate as g
 class Variants(unittest.TestCase):
     def test_all_combinations(self):
         parts=g.source_parts(); cases=[]; expected=[]; rejected=0
-        for gpu,rom,u7,selector,socket,dual,feature,eeprom,led in itertools.product(
-                ['5434','5430','5440'],['dip','plcc','flash'],['dw','ns'],['jumper','switch'],*[ [False,True] for _ in range(5)]):
+        for gpu,rom,u7,dram,selector,socket,dual,feature,eeprom,led in itertools.product(
+                ['5434','5430','5440'],['dip','plcc','flash'],['dw','ns'],['samsung','mosel'],['jumper','switch'],*[ [False,True] for _ in range(5)]):
             # TEST suffix is input-validation data, not a suggested part number.
-            c=dict(gpu=gpu,gpu_mpn=f'CL-GD{gpu}-QC-TEST',rom=rom,u7=u7,socket=socket,
+            c=dict(gpu=gpu,gpu_mpn=f'CL-GD{gpu}-QC-TEST',rom=rom,u7=u7,dram=dram,socket=socket,
                    bank_select=selector,dual_bios=dual,feature=feature,eeprom=eeprom,led=led,boards=3)
             cases.append(c)
             try:r=g.generate(c,parts)
             except ValueError:expected.append(None);rejected+=1;continue
             rows={v['id']:v for v in r['rows']}
             self.assertEqual(sum(rows[k]['qty'] for k in ['U8_EPROM','U8A1_EPROM','U8_FLASH']),1)
+            for ref in ['U2','U3','U4','U5']:
+                self.assertEqual(rows[ref]['mpn'],g.SPEC['dram_options'][dram]['mpn'])
+                self.assertEqual(rows[ref]['documents'],g.SPEC['dram_options'][dram]['documents'])
+                self.assertEqual(rows[ref]['total'],3)
+            memory=[r for r in g.purchase_rows(r) if r['mpn']==g.SPEC['dram_options'][dram]['mpn']]
+            self.assertEqual(len(memory),1);self.assertEqual(memory[0]['total'],12)
             self.assertEqual(rows['RAS1']['qty'],int(gpu=='5434'))
             self.assertEqual(rows['RAS0']['qty'],int(gpu!='5434'))
             self.assertEqual(rows['SW1']['qty'],int(dual and selector=='switch'));self.assertEqual(rows['R104']['qty'],int(dual))
@@ -38,7 +44,7 @@ class Variants(unittest.TestCase):
         print(f'{len(cases)} Python/JS combinations agree; {rejected} incompatible configurations rejected.')
 
     def test_invalid_inputs(self):
-        for c in [{'gpu':'5430'},{'gpu':'5440','gpu_mpn':'CL-GD5434-QC-F'},{'boards':True},{'boards':0},
+        for c in [{'dram':'V53C16256HK50'},{'dram':None},{'gpu':'5430'},{'gpu':'5440','gpu_mpn':'CL-GD5434-QC-F'},{'boards':True},{'boards':0},
                   {'boards':1001},{'boards':1.5},{'led':'false'},{'unknown':True},{'u7':'db'},
                   {'gpu_mpn':'CL-GD5434-JQC-F'},{'rom':'dip','dual_bios':True},{'rom':'flash','socket':False}]:
             with self.subTest(c=c),self.assertRaises(ValueError):g.generate(c)
@@ -46,5 +52,6 @@ class Variants(unittest.TestCase):
     def test_default_quantities_match_source(self):
         self.assertEqual([(r['id'],r['qty']) for r in g.source_parts()],[(r['id'],r['qty']) for r in g.generate({})['rows']])
         self.assertTrue(all(r['documents'] for r in g.source_parts()))
+        self.assertEqual(g.generate({}),g.generate({'dram':'samsung'}))
 
 if __name__=='__main__':unittest.main()

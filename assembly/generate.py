@@ -50,6 +50,8 @@ def generate(options,parts=None):
         if all(c[key] in value if isinstance(value,list) else c[key]==value for key,value in rule['when'].items()):
             for ref,patch in rule['set'].items():byid[ref].update(patch)
     byid['U1'].update(value='Cirrus Logic GD'+c['gpu'],mpn=c['gpu_mpn'],note='208-pin QC donor/NOS; verify the full marking and condition. Selection does not establish bench compatibility.')
+    for ref in ['U2','U3','U4','U5']:
+        byid[ref].update(SPEC['dram_options'][c['dram']])
     for r in rows:r['total']=r['qty']*c['boards']
     assert sum(byid[r]['qty'] for r in ['U8_EPROM','U8A1_EPROM','U8_FLASH'])==1
     assert byid['RAS0']['qty']+byid['RAS1']['qty']==1

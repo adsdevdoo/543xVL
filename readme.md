@@ -25,9 +25,9 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current PCB revision: **MK-543xVL-006**; tools **1.4.0**.
+Current PCB revision: **MK-543xVL-006**; tools **1.5.0**.
 [Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
-[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v006-tools-1.4.0) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v006-tools-1.5.0) ·
 [Mechanical model and 1:1 template](mechanical/README.md) ·
 [Physical compatibility records](compatibility/README.md).
  [Assembly map and population generator](assembly/README.md) ·
@@ -40,8 +40,10 @@ The hardware remains a prototype. CAD and software checks pass, including
 booting the rebuilt VLB ROM on two emulated Cirrus models. The new
 [electrical audit](engineering/README.md#electrical-audit) is **REVIEW_REQUIRED**:
 Revision 006 corrects LS38 pull-ups/series resistors and reduces the VDD feed
-drop. GPU-to-DRAM HIGH noise margin, external MID loading/timing and measured
-local supply/ripple remain open. See the [006 electrical review](engineering/ELECTRICAL-006.md). Factory hole-tolerance confirmation and physical card
+drop. Samsung GPU-to-DRAM HIGH margin remains unproven; the optional Mosel
+V53C16256SHK50 has a conditional calculated margin of about 0.399 V, based on a
+preliminary document. Actual memory timing/levels, external MID loading and local
+supply/ripple remain open. See [DRAM options and document conflicts](engineering/DRAM-OPTIONS.md). See the [006 electrical review](engineering/ELECTRICAL-006.md). Factory hole-tolerance confirmation and physical card
 tests are also pending. Passing DRC or emulation does not close these items.
 
 [Schematic ↔ PCB](https://adsdevdoo.github.io/543xVL/schematic.html) ·
@@ -60,6 +62,20 @@ The photographs below show the original author's hardware, not revision 006.
 
 
 # PCB Revision History
+
+## Tools 1.5.0 — optional DRAM, PCB 006 unchanged — 2026-12-14
+
+| Area | Change and evidence |
+| --- | --- |
+| Memory population | Added **four matched V53C16256SHK50** for U2–U5 as an optional, preliminary candidate. Samsung KM416C256BJ-6 remains the default. Both use the existing SOJ-40 pads and 2 MiB FPM organisation. No PCB, schematic, silk, ROM, Gerber geometry or render change. |
+| Datasheet | Archived the 19-page Mosel Rev. 0.1 December 1998 PDF, with source URL, SHA-256 and position index: **48 PDFs** total. Recorded conflicting supply and speed statements; use the detailed DC range 4.75–5.25 V and AC tRAC **55 ns**, pending confirmation. |
+| Electrical review | **22 calculations**; all 40 pin functions checked for each memory device. 85 memory signals traced for each GPU and both DRAM choices. Mosel forward HIGH/LOW margins are approximately **0.399/0.299 V** after worst series-resistor leakage drop. Readback load is at most **0.831 mA**, below the 2 mA VOH test load. Timing and physical qualification stay open. |
+| BOM and assembly tools | Added the memory selector to Python, map and full-kit generator; U2–U5 change together. Updated CSV notes, selected datasheet links, saved configuration, passport and printable guide. Existing configurations without a DRAM choice still select Samsung; the CAD labels remain the default type. |
+| Validation | Expanded Python/JavaScript parity to **2304 combinations: 1152 valid, 1152 rejected**. Added memory grouping, wrong-option rejection, browser selection/export, both-direction DC and unchanged stencil checks. The **192 stencil geometries** are shared across memory choices. |
+| Delivery | Added a fourth ready-made kit: Mosel + Flash + JP4 + U7 DW. All kits retain both memory PDFs for offline option changes. Site, library, release notes and versioned downloads move to **v006-tools-1.5.0**; prior releases are preserved. |
+
+Selection, calculations and unresolved specification conflicts: [DRAM options](engineering/DRAM-OPTIONS.md).
+This is a population/tooling update; hardware revision remains **006**.
 
 ## MK-543xVL-006 — 2026-12-14
 
@@ -492,8 +508,26 @@ optional/alternative devices, the bracket and five removable shunts. This is not
 136 simultaneously fitted PCB components. The item and quantity columns describe
 the GD5434 + DIP/socket + LED population; Qty 0 marks DNP/optional/alternative rows. The MPN
 column contains manufacturer codes, and the final column explains population
-choices. Retain the same DRAM type/speed across U2-U5. GPU and DRAM entries are
+choices. The base CSV uses Samsung; select the optional Mosel quad in the generator
+for an updated purchasing/population CSV. Retain the same exact DRAM type/speed
+across U2-U5. GPU and DRAM entries are
 donor/NOS targets; actual stock and assembled-board operation are not guaranteed.
+
+## Optional memory population
+
+| Choice for all U2–U5 | Selection | Limits / status |
+| --- | --- | --- |
+| KM416C256BJ-6 | Default / `--dram samsung` | 5 V FPM, 60 ns, SOJ-40; no positive guaranteed GPU-to-DRAM HIGH margin. |
+| V53C16256SHK50 | Optional / `--dram mosel` | 5 V FPM, SOJ-40; VIH 2.0 V gives about 0.399 V calculated HIGH margin. Use **55 ns** tRAC from the AC table. Preliminary candidate; document conflicts and hardware validation remain open. |
+
+Both selections fit the existing footprint; choose four matching parts. Do not
+substitute generic HK50, EDO or 3.3 V devices. The schematic/silkscreen retain the
+Samsung default label. See [pinout, calculations, datasheet caveats and commands](engineering/DRAM-OPTIONS.md).
+
+```sh
+python assembly/generate.py --dram mosel --output build/mosel
+python release/bundle.py --dram mosel --rom flash --dual-bios --output build/mosel-kit.zip
+```
 
 Component selection is based on the CAD files and manufacturer data; the changed
 selections have not been bench-tested on an assembled card. References used:

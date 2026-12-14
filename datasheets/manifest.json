@@ -378,5 +378,13 @@
     "bytes": 2080768,
     "pages": 15,
     "provenance": "C&K manufacturer JS series datasheet, 8 Apr 2022, archived by distributor Official Electronic. JS102011SAQN is on PDF page 5; filename names another series member."
+  },
+  "mosel/V53C16256SH-1998.pdf": {
+    "source_url": "https://datasheet4u.com/pdf/295896/V53C16256SH.pdf",
+    "download_url": "https://datasheet4u.com/pdf/295896/V53C16256SH.pdf",
+    "retrieved": "2026-12-14",
+    "sha256": "5d4d492a035026bda10d13133fd9facc777c99f2ca7992ede0e1248ab70125a2",
+    "bytes": 149345,
+    "pages": 19
   }
 }

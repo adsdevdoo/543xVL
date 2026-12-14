@@ -60,7 +60,7 @@ class DeliveryTests(unittest.TestCase):
     def test_flash_kit_and_determinism(self):
         with tempfile.TemporaryDirectory() as temp:
             a,b=Path(temp)/'a.zip',Path(temp)/'b.zip'
-            options={'rom':'flash','dual_bios':True,'bank_select':'jumper','u7':'ns'}
+            options={'dram':'mosel','rom':'flash','dual_bios':True,'bank_select':'jumper','u7':'ns'}
             build(options,a);build(options,b)
             self.assertEqual(a.read_bytes(),b.read_bytes())
             manifest=verify(a)
@@ -69,6 +69,9 @@ class DeliveryTests(unittest.TestCase):
                 self.assertIn('manufacturing/543xVL-006-U7-NS.zip',z.namelist())
                 image=z.read('rom/program.bin');self.assertEqual(len(image),65536);self.assertEqual(image[:32768],image[32768:])
                 config=json.loads(z.read('configuration.json'));rows={r['id']:r for r in config['rows']}
+                for ref in ['U2','U3','U4','U5']:self.assertEqual(rows[ref]['mpn'],'V53C16256SHK50')
+                for pdf in ['mosel/V53C16256SH-1998.pdf','samsung/KM416C256B.pdf']:self.assertIn('datasheets/'+pdf,z.namelist())
+                self.assertIn('Candidate only',z.read('START-HERE.md').decode())
                 self.assertEqual((rows['JP4']['qty'],rows['SW1']['qty'],rows['R103']['value']),(1,0,'10k'))
                 html=z.read('assembly.html').decode();embedded=json.loads(re.search(r'<script id="assembly-data" type="application/json">(.*?)</script>',html,re.S).group(1))
                 self.assertEqual(embedded['bundle_configuration']['rom'],'flash')
@@ -93,6 +96,9 @@ class DeliveryTests(unittest.TestCase):
             build({'rom':'flash','dual_bios':True,'bank_select':'switch'},switched)
             with ZipFile(switched) as z:
                 rows={r['id']:r for r in json.loads(z.read('configuration.json'))['rows']}
+                for ref in ['U2','U3','U4','U5']:self.assertEqual(rows[ref]['mpn'],'KM416C256BJ-6')
+                for pdf in ['mosel/V53C16256SH-1998.pdf','samsung/KM416C256B.pdf']:self.assertIn('datasheets/'+pdf,z.namelist())
+                self.assertIn('Default: four identical KM416C256BJ-6',z.read('START-HERE.md').decode())
                 self.assertEqual((rows['JP4']['qty'],rows['SW1']['qty']),(0,1))
 
 

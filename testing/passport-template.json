@@ -8,6 +8,7 @@
   "configuration": {
     "gpu": "5434",
     "gpu_mpn": "CL-GD5434-QC-F",
+    "dram": "samsung",
     "rom": "dip",
     "u7": "dw",
     "socket": true,
@@ -57,8 +58,8 @@
     {
       "id": "population",
       "phase": "Unpowered",
-      "procedure": "Check U7 package, ROM choice, RAS strap, R103, R104 and selector.",
-      "acceptance": "Exactly one ROM and at most one selector; values match configuration.json.",
+      "procedure": "Check U7 package, ROM choice, RAS strap, R103, R104, selector and all four exact DRAM markings.",
+      "acceptance": "Exactly one ROM and at most one selector; values and matched DRAM quad match configuration.json. Mosel preliminary specification/lot must be confirmed.",
       "status": "NOT_RUN",
       "measured": "",
       "notes": "",
@@ -138,7 +139,7 @@
       "id": "memory_levels",
       "phase": "Powered",
       "procedure": "Probe MD, MA, RAS/CAS and WE at DRAM during stress across selected modes and supply conditions.",
-      "acceptance": "Compare levels, setup/hold, overshoot and MCLK with Cirrus/Samsung limits. Zero guaranteed HIGH noise margin is not closed by a passing DOS test.",
+      "acceptance": "Compare levels, setup/hold, overshoot and MCLK with Cirrus and selected Samsung/Mosel limits in DRAM-OPTIONS.md. Samsung HIGH margin is unproven; Mosel DC margin is conditional. DOS PASS closes neither.",
       "status": "NOT_RUN",
       "measured": "",
       "notes": "",

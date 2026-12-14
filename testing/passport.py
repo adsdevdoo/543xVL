@@ -14,7 +14,7 @@ from report import parse
 
 CHECKS = [
     ('inspection', 'Unpowered', 'Inspect IC pin 1, solder bridges, missing joints and connector seating.', 'No visible assembly defects; match the selected population.'),
-    ('population', 'Unpowered', 'Check U7 package, ROM choice, RAS strap, R103, R104 and selector.', 'Exactly one ROM and at most one selector; values match configuration.json.'),
+    ('population', 'Unpowered', 'Check U7 package, ROM choice, RAS strap, R103, R104, selector and all four exact DRAM markings.', 'Exactly one ROM and at most one selector; values and matched DRAM quad match configuration.json. Mosel preliminary specification/lot must be confirmed.'),
     ('polarity', 'Unpowered', 'Inspect D1/D2/D3 and polarized C4/C90/C91/C92.', 'Orientation matches pad numbering and manufacturer drawing. C1/C3/C7 selected parts are bipolar.'),
     ('power_short', 'Unpowered', 'Measure VCC to GND with the card disconnected.', 'No persistent short; record resistance and meter conditions. No universal resistance threshold is implied.'),
     ('rom_readback', 'Unpowered', 'Read programmed ROM back and compare the whole device image.', 'Byte-for-byte match to the selected image; record SHA-256 for every bank.'),
@@ -22,7 +22,7 @@ CHECKS = [
     ('power', 'Powered', 'Measure TP1 relative to TP2 at idle and during diagnostics.', 'Nominal +5 V; record measured limits and compare with the fitted parts datasheets and system specification.'),
     ('vdd', 'Powered', 'Measure C40 pad 1 to pad 2 at startup, idle and memory/video load; compare with TP1/TP2. Check AVDD branches too.', 'VDD 4.75..5.25 V including ripple. Record min/max, drop, current scenario, probe and captures; jumper rating is not PCB ampacity.'),
     ('mid', 'Powered', 'Measure J1 pins 12/15 and GPU-side P1/P3 with the actual display/cable; keep J2 undriven.', 'Check HIGH/LOW and edges against both receivers and ELECTRICAL-006.md external-load profile. Record pull-ups, display/cable and captures.'),
-    ('memory_levels', 'Powered', 'Probe MD, MA, RAS/CAS and WE at DRAM during stress across selected modes and supply conditions.', 'Compare levels, setup/hold, overshoot and MCLK with Cirrus/Samsung limits. Zero guaranteed HIGH noise margin is not closed by a passing DOS test.'),
+    ('memory_levels', 'Powered', 'Probe MD, MA, RAS/CAS and WE at DRAM during stress across selected modes and supply conditions.', 'Compare levels, setup/hold, overshoot and MCLK with Cirrus and selected Samsung/Mosel limits in DRAM-OPTIONS.md. Samsung HIGH margin is unproven; Mosel DC margin is conditional. DOS PASS closes neither.'),
     ('reset', 'Powered', 'Capture TP3 during cold boot and reset, using a nearby return.', 'Compare reset timing and levels to the motherboard/chip requirements; attach scope capture.'),
     ('clocks', 'Powered', 'Measure TP5 OSC and TP6 LCLK with a low-capacitance probe.', 'OSC nominal 14.31818 MHz; LCLK matches motherboard setting. Record probe, levels, frequency and waveform.'),
     ('rom_enable', 'Powered', 'Capture TP4 EROM during cold boot.', 'ROM-enable activity agrees with the boot/decode sequence; attach capture.'),

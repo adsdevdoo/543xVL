@@ -1,4 +1,4 @@
-# Engineering workbench 1.4.0
+# Engineering workbench 1.5.0
 
 Revision **006** corrects seven resistor selections; copper and BIOS are unchanged.
 See the [complete electrical review](ELECTRICAL-006.md).
@@ -22,7 +22,7 @@ local to the browser. External datasheet/source links need a network connection.
 ## Electrical audit
 
 **The audit is REVIEW_REQUIRED, not a complete electrical sign-off.**
-[electrical.json](electrical.json) contains 18 bounded calculations, source PDF
+[electrical.json](electrical.json) contains 22 bounded calculations, source PDF
 pages/hashes, conditions and endpoint lists for DIP, PLCC and Flash populations.
 [electrical-limits.json](electrical-limits.json) records the transcribed limits;
 recalculate with `python engineering/electrical.py`.
@@ -39,7 +39,10 @@ Other checks are conditional or open:
 * **GPU → DRAM:** pin-specific drive is now checked: 8 mA MD and 12 mA
   address/control, with actual termination/strap topology. Those current limits
   do not increase the 2.4 V guaranteed HIGH. Positive HIGH noise margin remains
-  unproven; no speculative memory/buffer/BIOS change is made.
+  unproven for default Samsung. Optional V53C16256SHK50 uses VIH=2.0 V and
+  gives a conditional 0.399 V HIGH / 0.299 V LOW margin after series drop.
+  All 40 pin functions match; the preliminary PDF conflicts and hardware
+  checks remain open. See [DRAM options](DRAM-OPTIONS.md). No buffer/BIOS change is made.
 * **VDD:** both R50/R51 become specified <=5 milliohm HP jumpers. Component-only
   drop is <=1.25 mV at the 0.5 A scenario. Local VDD must still measure
   4.75..5.25 V including ripple; PCB/contact drop and maximum current are unknown.
@@ -71,7 +74,7 @@ Python ZIP; binary payloads/CSVs and parsed JSON configurations are equivalent.
 
 Custom banks must be valid 32 KiB images. A separate bank 1 requires two-bank Flash.
 Without custom files the original rebuilt VLB image is used, duplicated for Flash.
-All 47 component PDFs remain included, as do matching DW/NS Gerbers, DNP-filtered
+All 48 component PDFs remain included, as do matching DW/NS Gerbers, DNP-filtered
 paste, instructions, printable guides, diagnostic and preset map/passport.
 After changing options, generate a new ZIP. Verify a downloaded browser kit with:
 

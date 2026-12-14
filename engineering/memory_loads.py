@@ -1,10 +1,10 @@
 """Trace each memory signal through fitted termination/strap resistors.
 
-Pin budgets are Cirrus v6.0 pp.14-16; capacitances are Samsung p.4.
+Pin budgets are Cirrus v6.0 pp.14-16; memory limits come from the selected PDF.
 This is a pin-load check, not a transmission-line/timing simulation.
 """
 import re
-def memory_loads(nets, rows, strap_tolerance, series_tolerance):
+def memory_loads(nets, rows, strap_tolerance, series_tolerance, dram):
     parts={r['ref']:r for r in rows if r['qty'] and r['ref']}
     lookup={(p['ref'],p['pin']):n for n,ps in nets.items() for p in ps}
     graph={n:set() for n in nets}
@@ -28,11 +28,13 @@ def memory_loads(nets, rows, strap_tolerance, series_tolerance):
             receivers=[p for n in sorted(seen) for p in nets[n] if p['ref'] in ['U2','U3','U4','U5']]
             drive=8 if signal.startswith('MD') else 12
             budget=150 if signal.startswith('MA') or signal=='WE' else 50
-            cap=sum(5 if re.fullmatch(r'A\d+',p['function']) else 7 for p in receivers)
+            cap=sum(dram['address_input_cap_max_pf'] if re.fullmatch(r'A\d+',p['function'])
+                    else dram['data_input_cap_max_pf'] if p['function'].startswith('DQ')
+                    else dram['control_input_cap_max_pf'] for p in receivers)
             report.append({'signal':signal,'gpu_pin':pin['pin'],'nets':sorted(seen),'dram_pins':receivers,
                 'high_low_drive_ma':drive,'specified_load_pf':budget,'dram_pin_cap_pf':cap,
-                'remaining_for_tracks_probe_other_pins_pf':budget-cap,'dram_dc_leak_max_ua':10*len(receivers),
-                'series_high_drop_max_v':(22*(1+series_tolerance)*10e-6*len(receivers) if len(seen)>1 else 0),
+                'remaining_for_tracks_probe_other_pins_pf':budget-cap,'dram_dc_leak_max_ua':dram['input_leak_max_a']*1e6*len(receivers),
+                'series_high_drop_max_v':(22*(1+series_tolerance)*dram['input_leak_max_a']*len(receivers) if len(seen)>1 else 0),
                 'strap_high_load_ma_upper':sum(5.25/(6800*(1-strap_tolerance))*1000 for ref in ['R1','R2','R3','R4','R5'] if ref in parts and lookup.get((ref,'2'))==net),
                 'status':'PIN_LOAD_ONLY' if receivers else 'NO_DRAM_RECEIVER'})
     assert sum(r['signal'].startswith('MD') for r in report)==64

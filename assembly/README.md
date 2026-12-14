@@ -11,9 +11,22 @@ this one file, or obtain it with the repository ZIP.
 
 ![Interactive assembly map](preview.png)
 
+## DRAM selection
+
+The `dram` option is `samsung` (default KM416C256BJ-6) or `mosel`
+(V53C16256SHK50, preliminary candidate). It changes all four U2–U5 together.
+Select Mosel in the UI or pass `--dram mosel` to `generate.py` or
+`release/bundle.py`. Old configurations without this field keep Samsung.
+Quantities, pads and stencil geometry are unchanged.
+
+Read the [DRAM comparison and PDF conflicts](../engineering/DRAM-OPTIONS.md)
+before purchasing. Mosel uses 55 ns tRAC from its detailed AC table, not the
+50 ns headline. Native CAD and silk show the default Samsung type; the selected
+CSV and component details specify the fitted MPN. Mixed memory is not offered.
+
 ## Using the map
 
-1. Choose the GPU, ROM, U7 package and optional parts. For GD5430/GD5440, enter
+1. Choose the GPU, DRAM quad, ROM, U7 package and optional parts. For GD5430/GD5440, enter
    the **actual full QC-package donor marking**; the generator does not invent
    a silicon-revision suffix or certify donor compatibility.
 2. Select front/back, zoom with the mouse wheel, drag to pan, or choose a part
@@ -123,8 +136,8 @@ template or datasheet mappings change:
 python assembly/test_variants.py
 ```
 
-The rule tests require Node.js and compare Python and JavaScript for all **1152**
-combinations of GPU/ROM/U7, selector type and five Boolean options: **576 valid, 576 rejected**.
+The rule tests require Node.js and compare Python and JavaScript for all **2304**
+combinations of GPU/DRAM/ROM/U7, selector type and five Boolean options: **1152 valid, 1152 rejected**.
 Browser checks cover offline loading, selection, CSV export, saved progress,
 configuration constraints and mobile layout; see `test_browser.cjs` for setup.
 `board-data.json` records source hashes, component coordinates and BOM mappings.

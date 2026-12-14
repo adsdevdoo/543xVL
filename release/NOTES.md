@@ -1,26 +1,28 @@
-MK-543xVL-006 / tools 1.4.0 corrects the LS38/MID interface and VDD feed.
+MK-543xVL-006 / tools 1.5.0 adds an optional Mosel DRAM population.
 
-- R33/R31/R35 become 4.7k; R30/R34 become 100 ohm together with the MID pull-ups.
-  Internal R33 DC margin passes. External MID loading/edges remain conditional.
-- R50/R51 become CRCW12060000Z0EAHP, <=5 milliohm each. At the 0.5 A scenario,
-  component-only drop is <=1.25 mV instead of nominal 250 mV.
-- Pin-specific GPU/DRAM drive/load tracing covers 85 signals in each GPU population.
-  Higher drive does not raise the guaranteed 2.4 V HIGH; positive noise margin
-  remains unproven. No speculative memory buffer or BIOS changes are included.
-- Updated schematic/PCB/BOM, 18 calculations, passport/printable guide, six native
-  renders, both Gerber variants, configuration kits, site and revision comparison.
-- Exact structural audit: only seven resistor values and revision markings;
-  all 143 components, copper/pads/drills/positions and 366 nets retain 005 geometry.
-  The 47 archived manufacturer PDFs and previous release archives are preserved.
+- Select four matched **V53C16256SHK50** for U2–U5 in the map, CLI or full-kit
+  generator. Samsung KM416C256BJ-6 remains the default, including old configurations.
+- Archived the 19-page preliminary Mosel Rev. 0.1 December 1998 PDF with provenance
+  and SHA-256: **48 PDFs** total. Conflicting supply/speed entries remain explicit.
+  Use the detailed 4.75–5.25 V DC range and **55 ns tRAC**, pending confirmation.
+- Updated BOM notes, position index, matched-quad purchase grouping, passport,
+  printable guide and README. Native CAD/silk remain labelled for default Samsung.
+- **22 calculations** cover both memory choices. All 40 pin functions match;
+  85 signals per GPU are traced. Mosel forward margins are conditionally
+  **0.399 V HIGH / 0.299 V LOW**; reverse worst DC load **0.831 mA** is below
+  the 2 mA VOH test load. No physical timing or lot qualification is claimed.
+- Python/JavaScript parity covers **2304 combinations: 1152 valid / 1152 rejected**.
+  Browser tests check Mosel selection, datasheet links, CSV and full ZIP parity.
+  Both memory options share the existing **192 stencil geometries**.
+- A fourth ready-made ZIP contains Mosel + Flash + JP4 + U7 DW.
+  All kits keep both memory PDFs available offline.
 
-Electrical qualification remains REVIEW_REQUIRED: actual GPU/DRAM levels/timing,
-MID display/cable behaviour, VDD startup/ripple/IR drop, analogue performance and
-physical mechanics/factory tolerances still require validation. This is a prerelease
-prototype, not a production-qualified board. No physical PASS has been invented.
+PCB revision remains **006**: layout, ROM and six native renders are unchanged.
+DRC/ERC/CAM, original-tool ROM rebuilds, DOS/emulator and release checks are
+repeated by CI. Previous versioned releases remain available.
 
-Original PCI/VLB BIOS sources/images and DIAG543X 1.3 are unchanged. The existing
-original-tool and GD5430/GD5434 86Box tests are retained in the release pipeline.
-See engineering/ELECTRICAL-006.md and the README PCB Revision History for details.
-
-SHA256SUMS covers every attached asset. Choose a configuration-specific kit, or
-use kit.html with its matching kit-library.zip; do not mix revisions or libraries.
+Electrical qualification remains **REVIEW_REQUIRED**. The Mosel assessment is
+conditional on a preliminary, internally inconsistent manufacturer PDF; exact
+parts, supply, signal levels, timing, MID and mechanical checks still require
+confirmation on real hardware. Read engineering/DRAM-OPTIONS.md before buying.
+This is a prerelease prototype, not a production-qualified board.

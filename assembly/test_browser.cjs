@@ -23,13 +23,19 @@ const engine=require('./engine.js');
  const bad=JSON.parse(fs.readFileSync(backupPath));bad.source_hashes={};const badPath=path.join(output,'bad-progress.json');fs.writeFileSync(badPath,JSON.stringify(bad));
  await page.locator('#import-file').setInputFiles(badPath);await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('другой версии'));
  await page.selectOption('#rom','flash');await page.check('#dual_bios');await page.selectOption('#u7','ns');await page.fill('#boards','2');await page.locator('#boards').dispatchEvent('change');
+ await page.selectOption('#dram','mosel');
+ assert((await page.locator('#status').innerText()).includes('предварительный кандидат'));
+ await page.fill('#search','V53C16256SHK50');assert.equal(await page.locator('#parts tr').count(),4);
+ await page.locator('#parts').getByRole('button',{name:'U2',exact:true}).click();
+ assert(await page.locator('#details a[href*="mosel/V53C16256SH-1998.pdf"]').count());
+ await page.screenshot({path:path.join(output,'map-mosel.png'),fullPage:true});
  await page.fill('#search','JP4');assert(await page.getByRole('button',{name:'JP4',exact:true}).count());
  await page.selectOption('#bank_select','switch');await page.fill('#search','SW1');assert(await page.getByRole('button',{name:'SW1',exact:true}).count());
  await page.selectOption('#bank_select','jumper');
  await page.fill('#search','R103');assert((await page.locator('#parts').innerText()).includes('CRCW080510K0FKEAC'));
  const [purchase]=await Promise.all([page.waitForEvent('download'),page.click('#purchase')]);const csv=path.join(output,'purchase.csv');await purchase.saveAs(csv);
  const data=await page.evaluate(()=>JSON.parse(document.getElementById('assembly-data').textContent));
- const expected=engine.generate(data.spec,data.parts,{rom:'flash',dual_bios:true,u7:'ns',boards:2});
+ const expected=engine.generate(data.spec,data.parts,{dram:'mosel',rom:'flash',dual_bios:true,u7:'ns',boards:2});
  assert.equal(fs.readFileSync(csv,'utf8'),'\ufeff'+engine.csv(expected,true),'Downloaded purchase CSV');
  await page.getByRole('button',{name:'R103',exact:true}).click();await page.click('#focus');
  assert.equal(await page.locator('#back').getAttribute('aria-pressed'),'true','Backside part selection');
@@ -74,7 +80,7 @@ const engine=require('./engine.js');
  fs.writeFileSync(path.join(__dirname,'browser-check.json'),JSON.stringify({revision:'006',status:'PASS',
    html_sha256:sha(path.join(__dirname,'assembly.html')),test_sha256:sha(__filename),browser:await browser.version(),
    checks:['offline file loading','localStorage persistence','progress backup/restore','foreign backup rejected','purchase CSV matches engine',
-     'switch/jumper alternatives','pin/net picking','ROM_BANK endpoints include DNP','backside GND pad count','all track/via counts','copper layer filter','zone toggle','clear net selection','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');
+     'matched Mosel quad and datasheet','switch/jumper alternatives','pin/net picking','ROM_BANK endpoints include DNP','backside GND pad count','all track/via counts','copper layer filter','zone toggle','clear net selection','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');
  console.log('PASS: offline UI, persistence/backup/restore, incompatible backup, matching CSV, variant dependencies, backside/overlap selection, blocked storage and mobile layout.');
  console.log(output);
  }finally{await browser.close()}

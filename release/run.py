@@ -80,6 +80,7 @@ def main():
         run('kit-eprom',[py,ROOT/'release/bundle.py','--output',output/'543xVL-006-eprom-dw.zip'])
         run('kit-jp4',[py,ROOT/'release/bundle.py','--rom','flash','--dual-bios','--output',output/'543xVL-006-flash-jp4-dw.zip'])
         run('kit-sw1',[py,ROOT/'release/bundle.py','--rom','flash','--dual-bios','--bank-select','switch','--u7','ns','--output',output/'543xVL-006-flash-sw1-ns.zip'])
+        run('kit-mosel',[py,ROOT/'release/bundle.py','--dram','mosel','--rom','flash','--dual-bios','--output',output/'543xVL-006-mosel-flash-jp4-dw.zip'])
         for archive in sorted(output.glob('543xVL-006-*.zip')):
             run('verify-'+archive.stem,[py,ROOT/'release/verify_bundle.py',archive])
         os.environ['PYTHON']=py
@@ -98,7 +99,7 @@ def main():
         raise
     finally:
         (output/'pipeline.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
-    print('PASS: release checks and three configuration kits complete',flush=True)
+    print('PASS: release checks and four configuration kits complete',flush=True)
 
 
 if __name__=='__main__':main()

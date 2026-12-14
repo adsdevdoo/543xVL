@@ -3,6 +3,7 @@
   "defaults": {
     "gpu": "5434",
     "gpu_mpn": "",
+    "dram": "samsung",
     "rom": "dip",
     "u7": "dw",
     "socket": true,
@@ -14,6 +15,10 @@
     "bank_select": "jumper"
   },
   "choices": {
+    "dram": [
+      "samsung",
+      "mosel"
+    ],
     "gpu": [
       "5434",
       "5430",
@@ -32,6 +37,22 @@
       "jumper",
       "switch"
     ]
+  },
+  "dram_options": {
+    "samsung": {
+      "mpn": "KM416C256BJ-6",
+      "value": "KM416C256",
+      "package": "SOJ-40",
+      "documents": ["samsung/KM416C256B.pdf"],
+      "note": "Default: four identical KM416C256BJ-6, 5 V FPM 256K x16, 60 ns, SOJ-40. VIH=2.4 V leaves no guaranteed GPU-to-DRAM HIGH margin. See engineering/DRAM-OPTIONS.md."
+    },
+    "mosel": {
+      "mpn": "V53C16256SHK50",
+      "value": "V53C16256SH",
+      "package": "SOJ-40",
+      "documents": ["mosel/V53C16256SH-1998.pdf"],
+      "note": "Candidate only: fit four identical V53C16256SHK50, 5 V FPM 256K x16, SOJ-40 K. Preliminary Dec 1998 PDF: VIH=2.0 V at 4.75..5.25 V; use 55 ns tRAC from AC table, not 50 ns headline. Conflicting PDF supply/timing entries, exact parts and real waveforms need confirmation. Not generic HK50, EDO or 3.3 V. See engineering/DRAM-OPTIONS.md."
+    }
   },
   "mapping": {
     "U8_socket": "U8",

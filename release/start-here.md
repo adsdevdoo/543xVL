@@ -1,6 +1,9 @@
 # MK-543xVL-006 assembly kit
 
-Configuration: {{gpu_mpn}}; ROM {{rom}}; U7 {{u7}}; {{boards}} board(s).
+Configuration: {{gpu_mpn}}; DRAM {{dram_mpn}} (U2-U5); ROM {{rom}}; U7 {{u7}}; {{boards}} board(s).
+
+Memory: {{dram_note}}
+The PCB/schematic/silkscreen retain the default Samsung marking. For the Mosel option, population.csv identifies the four replacements on the same pads. Read engineering/DRAM-OPTIONS.md before buying or fitting them.
 
 1. Extract this ZIP completely. Open assembly.html locally; it starts with this kit's configuration.
 2. Buy from purchase.csv, fit according to population.csv. Configuration changes in the map do not update this ZIP: generate a new kit.
