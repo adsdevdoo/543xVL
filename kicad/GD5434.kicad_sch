@@ -4,7 +4,7 @@
 	(generator_version "9.0")
 	(uuid "8e00379e-5bec-4d12-9e65-8ffaa520747b")
 	(paper "A1")
-	(title_block (title "543xVL VLB graphics card") (date "2026-12-13") (rev "005"))
+	(title_block (title "543xVL VLB graphics card") (date "2026-12-14") (rev "006"))
 	(lib_symbols
 		(symbol "Original:74xx_74LS245"
 			(pin_names
@@ -52879,7 +52879,7 @@
 				)
 			)
 		)
-		(property "Value" "10K"
+		(property "Value" "4.7K"
 			(at 591.82 335.28 90)
 			(effects
 				(font
@@ -56165,7 +56165,7 @@
 				)
 			)
 		)
-		(property "Value" "12K"
+		(property "Value" "4.7K"
 			(at 713.74 283.21 90)
 			(effects
 				(font
@@ -56231,7 +56231,7 @@
 				)
 			)
 		)
-		(property "Value" "12K"
+		(property "Value" "4.7K"
 			(at 713.74 289.56 90)
 			(effects
 				(font
@@ -56362,7 +56362,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "100"
 			(at 725.17 279.4 90)
 			(effects
 				(font
@@ -56428,7 +56428,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "100"
 			(at 725.17 293.37 90)
 			(effects
 				(font
@@ -58991,7 +58991,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1"
+		(property "Value" "0"
 			(at 179.578 256.413 0)
 			(effects
 				(font
@@ -59059,7 +59059,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1"
+		(property "Value" "0"
 			(at 173.228 256.413 0)
 			(effects
 				(font
@@ -61851,7 +61851,7 @@
 (pin "1" (uuid "58f247f3-078a-5b55-a494-d1aed45e5488"))
 (instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP8") (unit 1)))) )
 (global_label "GND" (at 632.46 518.16 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "719aa09c-45dd-56be-af13-bbe3be26b945"))
-(text "REV 005 SERVICE POINTS (solder side) / POWER INDICATOR / OPTIONAL FLASH BANK" (at 548.64 472.44 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "c9087f45-b422-55a2-9750-16026bd5b50f"))
+(text "REV 006 SERVICE POINTS (solder side) / POWER INDICATOR / OPTIONAL FLASH BANK" (at 548.64 472.44 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "c9087f45-b422-55a2-9750-16026bd5b50f"))
 (text "U8: 27C256 DIP or SST27SF512-70-3C-PGE (NOS), not both. U8A1 remains an alternative.\nR103 = 0R for EPROM (VPP=VCC), 10k for Flash (default bank 1).\nOptional SW1 + R104=1k select bank 0: 1k/(10k+1k) keeps A15 below 0.8V.\nR104 also limits current if SW1 is mistakenly fitted with EPROM. Change bank with power OFF.\nFlash is erased/programmed OFF BOARD using the exact programmer profile. No in-system write path." (at 548.64 543.56 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "dc31d082-78a3-5c91-9be8-d2aa76076cb0"))
 
 (symbol (lib_id "Original:Jumper_Jumper_2_Bridged") (at 777.24 520.7 0) (unit 1)

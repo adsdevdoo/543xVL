@@ -1,5 +1,5 @@
 {
-  "revision": "005",
+  "revision": "006",
   "defaults": {
     "gpu": "5434",
     "gpu_mpn": "",

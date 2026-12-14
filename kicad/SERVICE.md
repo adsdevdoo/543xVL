@@ -1,7 +1,7 @@
-# Revision 005 service features
+# Revision 006 service features
 
 The new circuitry is included in both U7 Gerber variants. These are prototype
-features verified by CAD/CAM and datasheet checks; no assembled 005 card has
+features verified by CAD/CAM and datasheet checks; no assembled 006 card has
 yet been measured.
 
 ## Test points

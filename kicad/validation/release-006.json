@@ -1,0 +1,192 @@
+{
+  "revision": "006",
+  "date": "2026-12-14",
+  "baseline_commit": "02a1678fb458ff370440ca9836be2122ec7001b9",
+  "cad_sha256": {
+    "GD5434.kicad_pcb": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
+    "GD5434.kicad_sch": "d6898e83e356e1e35e5591cc852033c8d5eaee4578bc0d92a2d0dd6d6c7d23f5",
+    "GD5434.kicad_pro": "02eddd999d1b2dcc6beadbf96720364d677c56ecf8faa4e4f1ec2b68ca83a611",
+    "GD5434.kicad_dru": "8a0435eb83be8140c8d50d684bdeae206476b4f879843d10441a6e09aa35582d"
+  },
+  "cad_checks": {
+    "drc": 0,
+    "erc": 0,
+    "unconnected": 0,
+    "parity": 0,
+    "old_components_preserved": 143,
+    "added_footprints": 0,
+    "pin_groups": 366,
+    "tracks_vias": 3887
+  },
+  "manufacturing": {
+    "archive_sha256": {
+      "DW": "55210b0ebc06a3b618efdb6a0d65a97ca7cf992e2d86d5e92cd932949d3be94f",
+      "NS": "a8a64cad558d029ed472b779d156219a9ceb9e1cebbc577a291493ad2caa8339"
+    },
+    "pth_holes": 426,
+    "npth_holes": 2,
+    "all_420_old_drills_preserved": true,
+    "backside_testpoint_mask_openings_verified": 8
+  },
+  "bom": {
+    "purchase_rows": 136,
+    "exact_seven_resistor_value_mpn_changes": true,
+    "all_positions_indexed": true,
+    "pdfs_verified": 47,
+    "new_pdfs": 0
+  },
+  "original_rom_source_files_verified": 88,
+  "old_rom_files_and_release_archives_unchanged_except_documentation": true,
+  "allowed_rom_documentation_updates": [
+    "rom/VLB.md"
+  ],
+  "rom_flash": {
+    "sha256": "1bc3e138b0d546ded36b52f694cde098ab1d9a2af160e819e8a20fac7c23ddbf",
+    "identical_32k_banks": true
+  },
+  "dos_diagnostic": {
+    "sha256": "99be35b085e65bc77fcd52f299eff1940e1527b6adcb7dc2dc57c624827a82a3",
+    "size": 7548,
+    "emulator_tests": {
+      "machine": "DOSBox-X svga_s3 / vgaonly",
+      "mode13_test": "PASS",
+      "banked_vram_test": "PASS",
+      "auto": "PASS",
+      "unsupported_vbe": "SKIP as expected",
+      "injected_vga_and_banked_corruption": "FAIL as expected",
+      "burn_two_cycles": "PASS",
+      "mode_enumeration_and_set_query": "PASS",
+      "structured_reports": "PASS",
+      "injected_bios_failure_and_escape": "ERROR / ABORT as expected",
+      "invalid_arguments": "code 4 as expected",
+      "no_testable_graphics_modes": "SKIP as expected",
+      "walking_random_word_march": "PASS; injected errors detected in every algorithm",
+      "histogram_and_samples": "bank totals match mismatch count; injected XOR bit 0 identified",
+      "bank_selection_readback": "truncated bank rejected; mode 107 fallback tested",
+      "dos_return_codes_verified": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "physical_hardware_tested": false
+  },
+  "assembly": {
+    "python_js_combinations": 1152,
+    "valid": 576,
+    "rejected": 576,
+    "browser_checks": [
+      "offline file loading",
+      "localStorage persistence",
+      "progress backup/restore",
+      "foreign backup rejected",
+      "purchase CSV matches engine",
+      "switch/jumper alternatives",
+      "pin/net picking",
+      "ROM_BANK endpoints include DNP",
+      "backside GND pad count",
+      "all track/via counts",
+      "copper layer filter",
+      "zone toggle",
+      "clear net selection",
+      "backside selection",
+      "overlapping DIP/PLCC selection",
+      "blocked storage",
+      "390px mobile layout",
+      "no page errors"
+    ],
+    "source_hashes": {
+      "kicad/GD5434.kicad_pcb": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
+      "gerber/543xVL-006.csv": "2bf8a5a4af27d08d36b4534dcd07dec23c4b8103d33cb847bacab4d05970fa27",
+      "assembly/variants.json": "0e54cf0246a68c059217496925619161561757c75dc6803a60492c46c65137eb"
+    },
+    "nets": 366
+  },
+  "printable_documents": {
+    "assembly-back-006.pdf": {
+      "sha256": "b991f66808f10b1689f0cc30dec77b5e6b032432bbf655289d0a9694585d16e3",
+      "pages": 1
+    },
+    "assembly-front-006.pdf": {
+      "sha256": "48ef37454bc44526744b852c8d414bd44092347e6a09abd860184c4728f4e267",
+      "pages": 1
+    },
+    "assembly-guide-006.pdf": {
+      "sha256": "68ea99fdd70ff48333489ff04f08b955ff81b4f1f469b8f781e2e5b4f3d6f59d",
+      "pages": 7
+    },
+    "schematic-006.pdf": {
+      "sha256": "4c2696f2cfbb235bdb0bbf02efb0d0107649ebe103fbbb6e8ad214a97d5a33a4",
+      "pages": 1
+    },
+    "test-passport-006.pdf": {
+      "sha256": "3e15ed9ce14e1abf0bd3b2a0fb14ba8b59b362b0a9b4e5552e262e99cc03d5f4",
+      "pages": 4
+    }
+  },
+  "relative_document_links_verified": 331,
+  "renders": {
+    "perspective": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "27567fdf74e892165495454536cf07372c9b76c97f027c5550e89ba83c4e7709"
+    },
+    "top": {
+      "size_px": [
+        2968,
+        1432
+      ],
+      "sha256": "a15a486d63fc93b9b1cba4b493c9ac0701a29d20383ade101c5f44b006a01a09"
+    },
+    "bottom": {
+      "size_px": [
+        2968,
+        1432
+      ],
+      "sha256": "9385aae69befa592d9f61fc25e1e445b960145e7b3a321c69efb419b48bb8db1"
+    },
+    "bare": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "5fc7b82f5ef8119bd3c7f3aefccd2e70925ec19e91d7f6a14487ec77fa0d8686"
+    },
+    "dual-bios": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "968f760d8f914cfb4ebe37923ddb3a7a70d41ccf7e964848bd08c717eed8bcf8"
+    },
+    "jumper-bios": {
+      "size_px": [
+        2968,
+        1568
+      ],
+      "sha256": "a20fe3cc24c262286b1ea2fd389ade70977ef1d0fd990866f31418d6509b280e"
+    }
+  },
+  "electrical_qualification": {
+    "status": "REVIEW_REQUIRED",
+    "open_items": [
+      "MID external device/cable profile, rise times and shared J2 operation",
+      "GPU-to-DRAM noise margin and timing at actual pins",
+      "Measured VDD range/ripple, PCB/contact IR drop and maximum branch current",
+      "Full ISA ROM / DRAM timing across temperature, BIOS modes and motherboard settings",
+      "Transmission-line effects, ground bounce, analogue VGA filter/load behaviour and complete power/thermal budget"
+    ]
+  },
+  "remaining_physical_checks": [
+    "Verify MID external loading/rise times, GPU/DRAM noise/timing margins, and local VDD range/ripple",
+    "Factory finished-hole tolerance/CAM confirmation",
+    "Actual bracket/chassis and selector access",
+    "Assembled-card operation, both BIOS banks, rebuilt VLB BIOS and DOS utility on Cirrus hardware"
+  ],
+  "status": "PASS - local CAD/CAM/BOM/software/document checks; electrical REVIEW_REQUIRED; physical qualification pending"
+}

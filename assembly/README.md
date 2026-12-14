@@ -1,7 +1,7 @@
 # Interactive assembly map and population generator
 
-For **MK-543xVL-005**. The map uses the actual KiCad footprint/pad geometry and
-the [005 purchase BOM](../gerber/543xVL-005.csv). It runs locally without a server,
+For **MK-543xVL-006**. The map uses the actual KiCad footprint/pad geometry and
+the [006 purchase BOM](../gerber/543xVL-006.csv). It runs locally without a server,
 account or network connection. Datasheet links open the archived PDFs on GitHub.
 
 **[Download assembly.html](https://github.com/adsdevdoo/543xVL/raw/refs/heads/main/assembly/assembly.html)**

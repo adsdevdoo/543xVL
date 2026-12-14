@@ -566,7 +566,7 @@
   {
     "reference": "FB1",
     "quantity": 1,
-    "value": "10\u00b5H",
+    "value": "10µH",
     "footprint_or_package": "0805",
     "bom_order_code": "MLZ2012N100LTD25",
     "documents": [
@@ -978,24 +978,24 @@
   {
     "reference": "R30",
     "quantity": 1,
-    "value": "1k",
+    "value": "100",
     "footprint_or_package": "0805",
-    "bom_order_code": "CRCW08051K00FKEAC",
+    "bom_order_code": "CRCW0805100RFKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
+    "scope": "006: MID/DDC series resistor 100 ohm / 1% / 100 ppm/K, paired with 4.7k pull-up; do not change only the pull-up."
   },
   {
     "reference": "R31",
     "quantity": 1,
-    "value": "12k",
+    "value": "4.7k",
     "footprint_or_package": "0805",
-    "bom_order_code": "CRCW080512K0FKEAC",
+    "bom_order_code": "CRCW08054K70FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
+    "scope": "006: LS38 open-collector pull-up, 4.7 kohm / 1% / 100 ppm/K; see engineering/ELECTRICAL-006.md."
   },
   {
     "reference": "R32",
@@ -1011,35 +1011,35 @@
   {
     "reference": "R33",
     "quantity": 1,
-    "value": "10k",
+    "value": "4.7k",
     "footprint_or_package": "0805",
-    "bom_order_code": "CRCW080510K0FKEAC",
+    "bom_order_code": "CRCW08054K70FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
+    "scope": "006: LS38 open-collector pull-up, 4.7 kohm / 1% / 100 ppm/K; see engineering/ELECTRICAL-006.md."
   },
   {
     "reference": "R34",
     "quantity": 1,
-    "value": "1k",
+    "value": "100",
     "footprint_or_package": "0805",
-    "bom_order_code": "CRCW08051K00FKEAC",
+    "bom_order_code": "CRCW0805100RFKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
+    "scope": "006: MID/DDC series resistor 100 ohm / 1% / 100 ppm/K, paired with 4.7k pull-up; do not change only the pull-up."
   },
   {
     "reference": "R35",
     "quantity": 1,
-    "value": "12k",
+    "value": "4.7k",
     "footprint_or_package": "0805",
-    "bom_order_code": "CRCW080512K0FKEAC",
+    "bom_order_code": "CRCW08054K70FKEAC",
     "documents": [
       "vishay/CRCW-C.pdf"
     ],
-    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
+    "scope": "006: LS38 open-collector pull-up, 4.7 kohm / 1% / 100 ppm/K; see engineering/ELECTRICAL-006.md."
   },
   {
     "reference": "R36",
@@ -1110,24 +1110,24 @@
   {
     "reference": "R50",
     "quantity": 1,
-    "value": "1",
+    "value": "0",
     "footprint_or_package": "1206",
-    "bom_order_code": "CRCW12061R00FKEAHP",
+    "bom_order_code": "CRCW12060000Z0EAHP",
     "documents": [
       "vishay/CRCW-HP-e3.pdf"
     ],
-    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
+    "scope": "006: VCC-to-VDD 1206 HP jumper; <=5 milliohm each, 10 A component rating (not board rating); fit both. Not a generic 0R substitute."
   },
   {
     "reference": "R51",
     "quantity": 1,
-    "value": "1",
+    "value": "0",
     "footprint_or_package": "1206",
-    "bom_order_code": "CRCW12061R00FKEAHP",
+    "bom_order_code": "CRCW12060000Z0EAHP",
     "documents": [
       "vishay/CRCW-HP-e3.pdf"
     ],
-    "scope": "Manufacturer family specification; use the exact MPN/package in this BOM."
+    "scope": "006: VCC-to-VDD 1206 HP jumper; <=5 milliohm each, 10 A component rating (not board rating); fit both. Not a generic 0R substitute."
   },
   {
     "reference": "R52",
@@ -1287,7 +1287,7 @@
     "reference": "U7",
     "quantity": 1,
     "value": "74LS245",
-    "footprint_or_package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 005)",
+    "footprint_or_package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 006)",
     "bom_order_code": "SN74LS245DWR",
     "documents": [
       "ti/SN74LS245.pdf",

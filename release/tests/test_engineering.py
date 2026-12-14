@@ -46,9 +46,21 @@ class EngineeringTests(unittest.TestCase):
         for voltage,top,bottom,leak in itertools.product([4.75,5.25],[10000*(1-tol),10000*(1+tol)],[1000*(1-tol),1000*(1+tol)],[-1e-6,1e-6]):
             corners.append((voltage+top*leak)*bottom/(top+bottom))
         self.assertAlmostEqual(max(corners),calculated['low_max_v']);self.assertAlmostEqual(min(corners),calculated['low_min_v'])
-        for ref in ['R33','R31','R35']:self.assertLess(rows[ref+'-pullup']['values']['high_margin_vs_2v_v'],0)
+        for ref in ['R33','R31','R35']:self.assertGreater(rows[ref+'-pullup']['values']['high_margin_vs_2v_v'],1)
         self.assertEqual(rows['dram-level']['values']['static_high_margin_v'],0)
-        self.assertEqual(rows['vdd-drop']['status'],'REVIEW_REQUIRED')
+        self.assertEqual(rows['vdd-drop']['status'],'CONDITIONAL')
+        self.assertLessEqual(rows['vdd-drop']['values']['drop_at_0_5a_v'],.00125)
+        for ref in ['R31','R35']:
+            v=rows[ref+'-return-low']['values']
+            self.assertLess(v['local_low_at_gpu_max_v'],.8)
+            self.assertGreater(v['rejected_4k7_plus_1k_local_low_v'],.8)
+        for gpu,loads in report['memory_pin_loads'].items():
+            self.assertEqual(len(loads),85)
+            md=[r for r in loads if r['signal'].startswith('MD')]
+            self.assertEqual(len(md),64)
+            self.assertTrue(all(len(r['dram_pins'])==1 for r in md))
+            ras={r['signal']:len(r['dram_pins']) for r in loads if r['signal'].startswith('RAS')}
+            self.assertEqual(ras,{'RAS0':0,'RAS1':4} if gpu=='5434' else {'RAS0':2,'RAS1':2})
         for path,digest in report['source_sha256'].items():self.assertEqual(sha256((ROOT/path).read_bytes()).hexdigest(),digest)
 
     def test_schematic_endpoints_match_pcb(self):
@@ -62,13 +74,13 @@ class EngineeringTests(unittest.TestCase):
                 if pin['net']:self.assertIn((symbol['ref'],pin['number']),{(n['ref'],n['pin']) for n in sch['nets'][pin['net']]})
 
     def test_revision_diff_detects_each_class_and_ignores_identity(self):
-        original=snapshot((ROOT/'kicad/GD5434.kicad_pcb').read_bytes(),(ROOT/'gerber/543xVL-005.csv').read_bytes())
+        original=snapshot((ROOT/'kicad/GD5434.kicad_pcb').read_bytes(),(ROOT/'gerber/543xVL-006.csv').read_bytes())
         self.assertTrue(all(not entries for row in compare(original,original).values() for entries in row.values()))
         changed=copy.deepcopy(original);changed['footprints']['U7']['value']='wrong';changed['nets']['/ROM_BANK'].pop();changed['holes'][0]['drill'][0]+=.1
         changed['tracks'].pop();changed['silkscreen'].pop();changed['bom'].pop(next(iter(changed['bom'])))
         delta=compare(original,changed)
         for key in ['footprints','nets','holes','tracks','silkscreen','bom']:self.assertTrue(any(delta[key].values()),key)
-        with ZipFile(ROOT/'gerber/543xVL-005-U7-DW.zip') as z:
+        with ZipFile(ROOT/'gerber/543xVL-006-U7-DW.zip') as z:
             raw=z.read('GD5434-Edge_Cuts.gm1')
         self.assertEqual(cam_signature('outline.gm1',raw),cam_signature('outline.gm1',raw.replace(b'9.0.2',b'9.0.9')))
         moved=raw.replace(b'X101854000Y-131572000',b'X101954000Y-131572000',1);self.assertNotEqual(raw,moved)

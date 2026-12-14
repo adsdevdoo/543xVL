@@ -1,17 +1,17 @@
-# MK-543xVL-005 — KiCad 9
+# MK-543xVL-006 — KiCad 9
 
-Open **[`GD5434.kicad_pro`](GD5434.kicad_pro)** in KiCad 9. Revision 005 adds
-[test points, power LED](SERVICE.md), [Flash BIOS and selectable banks](../rom/FLASH.md)
-to the previously reviewed JLCPCB geometry and shared wide/narrow U7 footprint.
-Use the [005 ordering guide](../gerber/ORDERING-JLCPCB.md) and
+Open **[`GD5434.kicad_pro`](GD5434.kicad_pro)** in KiCad 9. Revision 006 corrects seven resistor selections in the
+[LS38/MID interface and VDD feed](../engineering/ELECTRICAL-006.md).
+The 005 service points, power LED, Flash/bank options and JLCPCB geometry remain.
+Use the [006 ordering guide](../gerber/ORDERING-JLCPCB.md) and
 [assembly map / population generator](../assembly/README.md).
 The complete [PCB Revision History](../readme.md#pcb-revision-history) remains
 in the main README.
 
-![Revision 005 perspective](renders/543xVL-perspective.png)
-![Revision 005 bare board](renders/543xVL-bare.png)
-![Revision 005 top](renders/543xVL-top.png)
-![Revision 005 bottom](renders/543xVL-bottom.png)
+![Revision 006 perspective](renders/543xVL-perspective.png)
+![Revision 006 bare board](renders/543xVL-bare.png)
+![Revision 006 top](renders/543xVL-top.png)
+![Revision 006 bottom](renders/543xVL-bottom.png)
 
 Optional bank-selector populations:
 [SW1 slide switch](renders/543xVL-dual-bios.png) ·
@@ -31,8 +31,9 @@ separate. Preserve the locally modified footprints when editing the project.
 The [untouched 001 KiCad 5 archive](../gerber/543xVL-001.zip) remains available.
 Revision 002 corrected U7 lands, mask, redundant routing and markings; 003
 prepared contact ends, mask windows and silk; 004 corrected J1/header drills.
-Revision 005 retains all 129 old component values/positions and old pad geometry,
-splits U8 pin 1 from VCC through R103, and adds the service circuitry.
+Revision 005 added the service circuitry and U8 pin-1 selection through R103.
+Revision 006 retains all 005 positions, pad geometry and connections; only seven
+resistor values and revision markings change.
 
 ## U7 packages and fabrication
 
@@ -41,12 +42,12 @@ the BIOS ROM and ISA D0-D7. `/MEMR` controls direction; `/EROM` enables outputs.
 
 | U7 device | Body / pitch | Archive |
 | --- | --- | --- |
-| SN74LS245DW / SN74LS245DWR | Wide SOIC-20, 7.5 x 12.8 mm / 1.27 mm | [005 DW](../gerber/543xVL-005-U7-DW.zip) |
-| SN74LS245NSR | Narrow SOP-20, 5.3 x 12.6 mm / 1.27 mm | [005 NS](../gerber/543xVL-005-U7-NS.zip) |
+| SN74LS245DW / SN74LS245DWR | Wide SOIC-20, 7.5 x 12.8 mm / 1.27 mm | [006 DW](../gerber/543xVL-006-U7-DW.zip) |
+| SN74LS245NSR | Narrow SOP-20, 5.3 x 12.6 mm / 1.27 mm | [006 NS](../gerber/543xVL-006-U7-NS.zip) |
 
 **DB/DBR SSOP-20 and PW TSSOP-20 do not fit.** Revision 001 only supports DW.
 This does not approve other logic families such as HC/HCT.
-The shared 002–005 copper lands are 2.975 x 0.60 mm at ±4.1875 mm, spanning
+The shared 002–006 copper lands are 2.975 x 0.60 mm at ±4.1875 mm, spanning
 ±2.70 to ±5.675 mm. Both outlines are on F.Fab; centre, numbering and nets match.
 
 The source PCB omits **U7 only** from F.Paste. Hand solder it or use the matching
@@ -76,29 +77,29 @@ exposed; other vias remain tented as plotted. See the fabrication notes in the Z
 
 Checked with **KiCad 9.0.2**. Current results:
 
-| Check | Revision 005 |
+| Check | Revision 006 |
 | --- | --- |
 | DRC / ERC / unconnected / schematic parity | **0 / 0 / 0 / 0** |
-| Original component values, positions, pad geometry and drills | All **129** preserved |
-| Added footprints | **14**: D3, R102-R104, SW1, JP4, TP1-TP8 |
+| Component positions, pad geometry, drills and copper | All **143** preserved from 005 |
+| Component value changes | Exactly **7**: R30, R31, R33, R34, R35, R50, R51; no added footprints |
 | Schematic/PCB electrical pin groups | **366**, all matching |
-| Old electrical network | Preserved except the intentional U8 pin-1 split |
-| Track/via objects | **3,887**; three original VCC segments replaced, 33 service segments/vias added |
-| Board outline / zone boundaries | Preserved; fills recalculated |
-| UUID integrity | 211 duplicate legacy definitions replaced; current IDs unique |
+| Electrical network | All 005 connections preserved |
+| Track/via objects | **3,887**, unchanged from 005 |
+| Board outline / zone boundaries | Preserved, including existing filled polygons |
+| UUID integrity | IDs remain unique; 005 had corrected the legacy duplicates |
 | Silk | 195 visible texts; height >=1 mm, stroke >=0.15 mm, clearance >=0.15 mm |
 | Gold-finger setbacks / mask windows | ISA 1.25 mm, VLB >=1.652 mm; six continuous windows |
-| Manufacturing | Independent Gerber/Excellon checks, including TP openings and new holes |
+| Manufacturing | Independent Gerber/Excellon checks, including TP openings and all unchanged holes |
 
 The only custom courtyard exception in [`GD5434.kicad_dru`](GD5434.kicad_dru)
 is for mutually exclusive U8/U8A1. No global DRC/ERC severity is disabled.
 Only J0A1/J0B1 permit shared mask apertures for their exposed edge contacts.
 
-Run from the repository root with a Git checkout containing baseline 004 commit
-`03733dbb5a83b9ace5f4edd46fac8e6c2945c310`:
+Run from the repository root with a Git checkout containing baseline 005 commit
+`02a1678fb458ff370440ca9836be2122ec7001b9`:
 
 ```powershell
-& 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/validate_conversion.py
+& 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/validate_revision006.py
 & 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/validate_jlcpcb.py
 & 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/validate_mechanical.py
 & 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/validate_models.py
@@ -109,18 +110,18 @@ python kicad/validate_release.py
 ```
 
 The independent CAM validator requires `gerbonara==1.6.3`; release checks require
-Pillow and PyMuPDF in ordinary Python 3.10+. `validate_conversion.py` dispatches
-to the 005 change audit, preserving the older migration audit for old boards.
+Pillow and PyMuPDF in ordinary Python 3.10+. `validate_revision006.py` verifies the exact current change; older audit scripts
+remain for their historical boards.
 Checks compare geometry with multiplicity, not only legacy UUIDs; verify all
-current schematic pin groups; and permit only the documented U8 pin-1 change
-in the old network. See [hardware audit](validation/revision-005-changes.json),
+current schematic pin groups; and reject every CAD change except the seven documented resistor values and
+revision markings. See [hardware audit](validation/revision-006-changes.json),
 [current geometry](validation/geometry.json), [netlist](validation/netlist.json),
 [DRC](validation/drc.json), [ERC](validation/erc.json),
-[JLCPCB](validation/jlcpcb-005.json), [mechanics](validation/mechanical-005.json),
-[models](validation/models-005.json), [CAM](validation/manufacturing-005.json)
-and [release checks](validation/release-005.json).
+[JLCPCB](validation/jlcpcb-006.json), [mechanics](validation/mechanical-006.json),
+[models](validation/models-006.json), [CAM](validation/manufacturing-006.json)
+and [release checks](validation/release-006.json).
 
-Previous reports remain in [revision-004](validation/revision-004/),
+Previous reports remain in [revision-005](validation/revision-005/), [revision-004](validation/revision-004/),
 [revision-003](validation/revision-003/), [revision-002](validation/revision-002/)
 and [migration-001](validation/migration-001/). Their old clean results do not
 substitute for validating the current board.

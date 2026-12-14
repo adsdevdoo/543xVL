@@ -46,7 +46,7 @@ def stencil_files(result):
                 'references': dict(sorted(counts.items())), 'sha256': sha256(content).hexdigest()}
     files['stencil.json'] = (json.dumps(report, indent=2)+'\n').encode()
     files['README.txt'] = (
-        'MK-543xVL-005 configuration-specific stencil\n'
+        'MK-543xVL-006 configuration-specific stencil\n'
         'Use these F.Paste/B.Paste files INSTEAD OF the generic paste files in the PCB ZIP.\n'
         'Copper, mask, drill and the PCB order archive are unchanged.\n'
         'DNP and the unselected U7/ROM/selector alternatives are excluded.\n'

@@ -1,0 +1,102 @@
+{
+  "revision": "006",
+  "date": "2026-12-14",
+  "kicad_version": "9.0.2",
+  "pcb_sha256": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
+  "copper_layers": 2,
+  "thickness_mm": 1.6,
+  "isa_pads": 62,
+  "isa_pad_size_mm": [
+    1.78,
+    6.497
+  ],
+  "isa_copper_setback_mm": 1.25,
+  "vlb_copper_setback_mm": 1.652,
+  "mask_windows": [
+    {
+      "ref": "J0A1",
+      "layer": "F.Mask",
+      "bounds_mm": [
+        164.59,
+        124.05,
+        245.83,
+        132.0
+      ]
+    },
+    {
+      "ref": "J0A1",
+      "layer": "B.Mask",
+      "bounds_mm": [
+        164.59,
+        124.05,
+        245.83,
+        132.0
+      ]
+    },
+    {
+      "ref": "J0B1",
+      "layer": "F.Mask",
+      "bounds_mm": [
+        27.68,
+        124.5,
+        42.23,
+        131.6
+      ]
+    },
+    {
+      "ref": "J0B1",
+      "layer": "F.Mask",
+      "bounds_mm": [
+        44.13,
+        124.5,
+        101.86,
+        131.6
+      ]
+    },
+    {
+      "ref": "J0B1",
+      "layer": "B.Mask",
+      "bounds_mm": [
+        27.68,
+        124.5,
+        42.23,
+        131.6
+      ]
+    },
+    {
+      "ref": "J0B1",
+      "layer": "B.Mask",
+      "bounds_mm": [
+        44.13,
+        124.5,
+        101.86,
+        131.6
+      ]
+    }
+  ],
+  "mask_bridge_permission_only": [
+    "J0A1",
+    "J0B1"
+  ],
+  "visible_silk_texts_checked": 195,
+  "unfilled_silk_shapes_checked": 475,
+  "silk_min_height_mm": 1,
+  "silk_min_stroke_mm": 0.15,
+  "silk_clearance_mm": 0.15,
+  "drilled_holes": 428,
+  "drill_diameters_mm": {
+    "0.3": 339,
+    "0.35": 3,
+    "0.6": 1,
+    "0.8": 28,
+    "0.9": 2,
+    "1.016": 26,
+    "1.02": 12,
+    "1.1": 15,
+    "3.2": 2
+  },
+  "u1_mask_dam_nominal_mm": 0.12,
+  "status": "PASS - local geometry checks",
+  "factory_cam_approval": false,
+  "hardware_bench_tested": false
+}

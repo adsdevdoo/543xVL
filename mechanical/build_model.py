@@ -49,7 +49,7 @@ plate=plate.cut(Part.makeCylinder(.187*25.4/2,t+2,V(flange-1,bend+4.213*25.4,axi
 tab=box(flange-10,bend-t,axis_z-width/2,10+t,t,width)
 bracket=plate.fuse(tab)
 parts=[('PCB',board,'#36765a'),('J1_nominal_envelope',connector,'#415c7b'),('Keystone_9200_1_nominal',bracket,'#a9aeb2')]
-doc=A.newDocument('MK543xVL_Mechanics005')
+doc=A.newDocument('MK543xVL_Mechanics006')
 meshes=[];objects=[]
 for name,shape,color in parts:
     assert shape.isValid() and shape.Volume>0,name
@@ -57,8 +57,8 @@ for name,shape,color in parts:
     shape.exportStep(str(OUT/(name+'.step')))
     vertices,faces=shape.tessellate(.1)
     meshes.append({'name':name,'color':color,'vertices':[[p.x,p.y,p.z] for p in vertices],'faces':[list(f) for f in faces]})
-doc.recompute();doc.saveAs(str(OUT/'543xVL-005-mechanical.FCStd'))
-Part.export(objects,str(OUT/'543xVL-005-mechanical.step'))
+doc.recompute();doc.saveAs(str(OUT/'543xVL-006-mechanical.FCStd'))
+Part.export(objects,str(OUT/'543xVL-006-mechanical.step'))
 scene={'parts':meshes,'centre':[150,90,0],'j1_flange_x':flange,'j1_axis':[flange,cy,axis_z],'bracket_bend_y':bend}
 (OUT/'scene.json').write_text(json.dumps(scene,separators=(',',':'))+'\n',encoding='utf8',newline='\n')
 measurements={'source_pcb_sha256':data['pcb_sha256'],'j1_posts_x_mm':px,'j1_centre_y_mm':cy,

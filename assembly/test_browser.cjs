@@ -71,7 +71,7 @@ const engine=require('./engine.js');
  assert(!await other.locator('#purchase').isDisabled(),'Blocked storage must not block export');
  assert.deepEqual(errors,[]);
  const crypto=require('crypto'),sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
- fs.writeFileSync(path.join(__dirname,'browser-check.json'),JSON.stringify({revision:'005',status:'PASS',
+ fs.writeFileSync(path.join(__dirname,'browser-check.json'),JSON.stringify({revision:'006',status:'PASS',
    html_sha256:sha(path.join(__dirname,'assembly.html')),test_sha256:sha(__filename),browser:await browser.version(),
    checks:['offline file loading','localStorage persistence','progress backup/restore','foreign backup rejected','purchase CSV matches engine',
      'switch/jumper alternatives','pin/net picking','ROM_BANK endpoints include DNP','backside GND pad count','all track/via counts','copper layer filter','zone toggle','clear net selection','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');

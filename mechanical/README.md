@@ -1,7 +1,7 @@
-# Mechanical fit study / revision 005
+# Mechanical fit study / revision 006
 
-Open the [offline rotatable assembly](viewer.html), download the [STEP assembly](543xVL-005-mechanical.step)
-or edit [the FreeCAD model](543xVL-005-mechanical.FCStd). Use the [two-page actual-size template](fit-template-005.pdf)
+Open the [offline rotatable assembly](viewer.html), download the [STEP assembly](543xVL-006-mechanical.step)
+or edit [the FreeCAD model](543xVL-006-mechanical.FCStd). Use the [two-page actual-size template](fit-template-006.pdf)
 with printing set to **100% / Actual size**, never Fit. Check its 50 mm bar with a ruler.
 
 The PCB outline and J1 holes come directly from KiCad. J1 is a nominal envelope

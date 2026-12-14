@@ -78,7 +78,7 @@ existing Node package. No 3D library is needed unless you regenerate renders.
 The runner fails on fresh ERC/DRC violations, schematic/PCB parity or geometry
 differences, manufacturing checks, BOM/datasheet inconsistencies, ROM build
 mismatches, diagnostic tests, browser tests, stale map/PDF sources, invalid
-kit manifests or broken local documentation links. It regenerates the 005
+kit manifests or broken local documentation links. It regenerates the 006
 Gerbers, map, PDFs and validation evidence; inspect these working-tree changes
 before committing. It does not rewrite PCB routing or older release archives.
 
@@ -89,7 +89,7 @@ outputs as a completed release.
 
 ## GitHub Actions
 
-[Verify and package revision 005](../.github/workflows/release-checks.yml) runs
+[Verify and package revision 006](../.github/workflows/release-checks.yml) runs
 on pushes to main, pull requests and manual dispatch. Its Windows job rebuilds
 PCI/VLB ROMs and DIAG543X with original hash-pinned TASM/LINK tools, checks the
 published diagnostic binary, runs DOSBox-X regressions, then boots both Cirrus
@@ -99,7 +99,7 @@ installs KiCad 9, runs fresh CAD/CAM/software/document checks and packages kits.
 The Linux runner's `--prebuilt-dos` flag means the Windows job already passed;
 it is not a substitute for an original-tool rebuild when used independently.
 
-Download `revision-005-kits-and-checks` from a **successful** Actions run.
+Download `revision-006-kits-and-checks` from a **successful** Actions run.
 `original-tool-evidence` contains the DOS build/test output. Artifacts from a
 failed run are diagnostic evidence, not a qualified release. The workflow has
 read-only permissions for verification jobs and never commits generated files or
@@ -126,7 +126,7 @@ unknown/unattributed objects rather than guessing. Tests compare retained apertu
 primitives and positions against the original DW/NS plots, including PLCC, LED
 and selector alternatives. Copper, mask and drilling are unaffected.
 
-[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v005-tools-1.3.0)
+[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v006-tools-1.4.0)
 assets outlive the 30-day Actions artifact retention. `release/version.json`
 defines the tooling tag; `release/NOTES.md` defines its notes. To change published
 kit contents, increment the tooling version/tag and update the notes and download
@@ -144,7 +144,7 @@ hashes. To change them, rebuild explicitly with KiCad and FreeCAD as described
 in [mechanical/README.md](../mechanical/README.md); CI does not silently regenerate
 a new mechanical model from changed dimensions.
 
-## Browser kits and engineering tools (1.3.0)
+## Browser kits and engineering tools (1.4.0)
 
 Open the [complete browser generator](https://adsdevdoo.github.io/543xVL/kit.html),
 load its SHA-256-pinned library, choose a population and download a full ZIP.
@@ -163,7 +163,7 @@ uses deflate, so whole-archive hashes differ.
 
 The release runner also rebuilds the linked schematic, electrical calculations,
 ROM inspector, troubleshooting wizard, emulator results page and default
-004-to-005 visual diff. It tests their offline UI, malformed inputs, exported
+005-to-006 visual diff. It tests their offline UI, malformed inputs, exported
 passports, full readback differences and configuration-specific ZIPs. Kits
 include all six engineering pages; the full generator/library are separate
 assets to avoid recursively packaging a generator inside its own library.

@@ -8,13 +8,13 @@ def build(output):
     output.mkdir(parents=True,exist_ok=True)
     copies={'assembly.html':'assembly/assembly.html','passport.html':'testing/passport.html',
             'compatibility.html':'compatibility/index.html','board.png':'kicad/renders/543xVL-perspective.png',
-            'guide.pdf':'docs/print/assembly-guide-005.pdf','worksheet.pdf':'docs/print/test-passport-005.pdf'}
+            'guide.pdf':'docs/print/assembly-guide-006.pdf','worksheet.pdf':'docs/print/test-passport-006.pdf'}
     for name,src in copies.items():shutil.copyfile(ROOT/src,output/name)
     for name in ['schematic','rom','troubleshooting','electrical','emulator','revision-diff']:
         shutil.copyfile(ROOT/'engineering'/(name+'.html'),output/(name+'.html'))
     for name in ['kit.html','kit-library.zip','kit-library.json']:
         shutil.copyfile(ROOT/'release/generated/browser-kit'/name,output/name)
-    for name in ['viewer.html','543xVL-005-mechanical.step','543xVL-005-mechanical.FCStd','fit-template-005.pdf']:
+    for name in ['viewer.html','543xVL-006-mechanical.step','543xVL-006-mechanical.FCStd','fit-template-006.pdf']:
         (output/'mechanical').mkdir(exist_ok=True);shutil.copyfile(ROOT/'mechanical'/name,output/'mechanical'/name)
     version=json.loads((ROOT/'release/version.json').read_text())
     html=(ROOT/'web/template.html').read_text(encoding='utf8').replace('__TAG__',version['tag']).replace('__VERSION__',version['tooling_version'])

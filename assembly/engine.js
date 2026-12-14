@@ -21,7 +21,7 @@
       for (const [id,patch] of Object.entries(rule.set)) Object.assign(byid[id],patch);
     Object.assign(byid.U1,{value:'Cirrus Logic GD'+c.gpu,mpn:c.gpu_mpn,note:'208-pin QC donor/NOS; verify the full marking and condition. Selection does not establish bench compatibility.'});
     for (const r of rows) r.total=r.qty*c.boards;
-    return {revision:spec.revision,configuration:c,rows,gerber:'543xVL-005-U7-'+c.u7.toUpperCase()+'.zip',
+    return {revision:spec.revision,configuration:c,rows,gerber:'543xVL-006-U7-'+c.u7.toUpperCase()+'.zip',
       notice:'Prototype, not hardware-qualified. Shunts: five general strap spares, plus one for a JP4 bank-selector population; fit according to the assembly instructions. Flash programming is off-board; no DOS flashing or automatic PCI/VLB BIOS selection.'};
   }
   function purchaseRows(result) {

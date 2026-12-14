@@ -27,7 +27,7 @@ See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-s
 
 Download links are generated from `release/version.json`. Update the tooling
 version and release notes for changed published assets; the publish job preserves
-an existing release. Hardware remains revision 005 for this tools-only update.
+an existing release. Hardware remains revision 006 for this tools-only update.
 The [initial compatibility matrix](../compatibility/README.md) intentionally has
 no physical test records. CAD, emulator tests and nominal dimensions do not
 substitute for measurements on the assembled card.

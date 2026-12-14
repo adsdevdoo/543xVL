@@ -13,9 +13,9 @@ def main():
         if sha256(src.read_bytes()).hexdigest()!=digest:raise ValueError('Kit changed since pipeline: '+name)
         shutil.copyfile(src,output/name)
     files={'DIAG543X.COM':'diagnostics/bin/DIAG543X.COM','assembly.html':'assembly/assembly.html',
-        'passport.html':'testing/passport.html','fit-template-005.pdf':'mechanical/fit-template-005.pdf',
-        '543xVL-005-mechanical.step':'mechanical/543xVL-005-mechanical.step',
-        'assembly-guide-005.pdf':'docs/print/assembly-guide-005.pdf','test-passport-005.pdf':'docs/print/test-passport-005.pdf'}
+        'passport.html':'testing/passport.html','fit-template-006.pdf':'mechanical/fit-template-006.pdf',
+        '543xVL-006-mechanical.step':'mechanical/543xVL-006-mechanical.step',
+        'assembly-guide-006.pdf':'docs/print/assembly-guide-006.pdf','test-passport-006.pdf':'docs/print/test-passport-006.pdf'}
     for name,src in files.items():shutil.copyfile(ROOT/src,output/name)
     for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json']:
         shutil.copyfile(ROOT/'engineering'/name,output/name)

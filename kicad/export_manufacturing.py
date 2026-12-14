@@ -1,4 +1,4 @@
-"""Export revision 005 Gerbers/drills with a package-specific U7 stencil.
+"""Export revision 006 Gerbers/drills with a package-specific U7 stencil.
 
 Run with KiCad 9 Python. The routed source PCB is never changed.
 Both packages use identical copper, solder mask, silk and drill files.
@@ -27,7 +27,7 @@ def main():
     cli = Path(sys.executable).with_name('kicad-cli.exe')
     if not cli.exists():
         cli = Path(shutil.which('kicad-cli') or 'kicad-cli')
-    output = args.output or ROOT.parent/'gerber'/f'543xVL-005-U7-{args.u7_package.upper()}.zip'
+    output = args.output or ROOT.parent/'gerber'/f'543xVL-006-U7-{args.u7_package.upper()}.zip'
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     source = args.source.resolve() if args.source else ROOT/'GD5434.kicad_pcb'
@@ -71,7 +71,7 @@ def main():
         # omit it to avoid publishing an incomplete machine-readable manifest.
         files = sorted(p for p in plots.iterdir() if p.is_file() and p.suffix != '.gbrjob')
         assert len(files) == 11, [p.name for p in files]
-        note = (f'MK-543xVL-005 / U7 {args.u7_package.upper()} stencil\n'
+        note = (f'MK-543xVL-006 / U7 {args.u7_package.upper()} stencil\n'
                 'U7 DW: SN74LS245DW/DWR, wide SOIC-20, 7.5 x 12.8 mm.\n'
                 'U7 NS: SN74LS245NSR, narrow SOP-20, 5.3 x 12.6 mm.\n'
                 'Fit one U7. Both use pitch 1.27 mm and identical PCB copper.\n'
@@ -85,12 +85,12 @@ def main():
                 'U1 mask expansion 0.04 mm; nominal mask dams 0.12 mm.\n'
                 'Manufacturer must support 0.10 mm minimum mask web.\n'
                 'See FABRICATION.txt for the required JLCPCB order settings and bevels.\n'
-                'Revision 005 has passed CAD checks; hardware is not bench-tested.\n')
+                'Revision 006 has passed CAD checks; hardware is not bench-tested.\n')
         with ZipFile(output,'w',ZIP_DEFLATED) as archive:
             for path in files:
                 archive.write(path,path.name)
             archive.writestr('ASSEMBLY.txt',note)
-            archive.write(ROOT.parent/'gerber/543xVL-005-FABRICATION.txt','FABRICATION.txt')
+            archive.write(ROOT.parent/'gerber/543xVL-006-FABRICATION.txt','FABRICATION.txt')
     print(output)
 
 

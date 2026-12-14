@@ -1,6 +1,6 @@
 # Component datasheets
 
-Manufacturer documents for the **revision 005 BOM**, checked 2026-12-13.
+Manufacturer documents for the **revision 006 BOM**, checked 2026-12-14.
 The archive contains **47 original PDFs**. The [position index](bom-index.json)
 covers **all 136 BOM purchase rows**, including removable jumper shunts.
 The BOM specifies full manufacturer codes; Qty describes the GD5434 + DIP-ROM
@@ -36,8 +36,8 @@ references; they are not the selected revision 004 headers/socket.
 | JP1, JP2, JP4 | M20-9990245 | [M20-999](harwin/M20-999.pdf); [M7565-M7571](harwin/M7565-M7571.pdf) |
 | JP3 | M20-9980345 | [M20-998](harwin/M20-998.pdf); [M7565-M7571](harwin/M7565-M7571.pdf) |
 | L1, L2, L3 | AIML-0805-R10KT | [AIML-0805](abracon/AIML-0805.pdf) |
-| R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R52, R100, R101, RAS0, RAS1 | CRCW08056K80JNEAC, CRCW080522R0FKEAC, CRCW080533R0FKEAC, CRCW080575R0FKEAC, CRCW08051K00FKEAC, CRCW080510K0FKEAC, CRCW0805100RFKEAC, CRCW0805150RFKEAC, CRCW080515R0FKEAC, CRCW080512K0FKEAC, CRCW08050000Z0EAC | [CRCW-C](vishay/CRCW-C.pdf) |
-| R50, R51 | CRCW12061R00FKEAHP | [CRCW-HP-e3](vishay/CRCW-HP-e3.pdf) |
+| R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R52, R100, R101, RAS0, RAS1 | CRCW08056K80JNEAC, CRCW080522R0FKEAC, CRCW080533R0FKEAC, CRCW080575R0FKEAC, CRCW08051K00FKEAC, CRCW080510K0FKEAC, CRCW0805100RFKEAC, CRCW0805150RFKEAC, CRCW080515R0FKEAC, CRCW08054K70FKEAC, CRCW08050000Z0EAC | [CRCW-C](vishay/CRCW-C.pdf) |
+| R50, R51 | CRCW12060000Z0EAHP | [CRCW-HP-e3](vishay/CRCW-HP-e3.pdf) |
 | RN1, RN2, RN3, RN4 | CAY16-22R0F4LF, CAY16-3300F4LF | [CAT-CAY16](bourns/CAT-CAY16.pdf) |
 | U1 | CL-GD5434-QC-F | [CL-GD543X-4X-v6-1996](cirrus/CL-GD543X-4X-v6-1996.pdf) |
 | U2, U3, U4, U5 | KM416C256BJ-6 | [KM416C256B](samsung/KM416C256B.pdf) |
@@ -53,7 +53,7 @@ references; they are not the selected revision 004 headers/socket.
 | Slot-bracket | 9200-1 | [computer-brackets](keystone/computer-brackets.pdf) |
 | Shunts | M7566-05 | [M7565-M7571](harwin/M7565-M7571.pdf) |
 
-## Revision 005 additions
+## Revision 006 additions
 
 - **SST27SF512:** the manufacturer September 2005 PDF includes 28-pin PGE;
   this obsolete/NOS option is not a current-stock claim. It is programmed outside
@@ -90,7 +90,7 @@ references; they are not the selected revision 004 headers/socket.
 - **U1/U2-U5:** CL-GD5434-QC-F and KM416C256BJ-6 are donor/NOS targets, not a claim
   of current stock. Check the full QC-package donor marking rather than guessing a silicon-revision
   suffix; the archived Cirrus volume is not a complete ordering catalog. Samsung documents 5 V FPM timing and the SOJ package. These selections have not
-  been qualified by running an assembled revision 005 card.
+  been qualified by running an assembled revision 006 card.
 - **C2/C6:** selected **C0805C225K4RACAUTO**, standard automotive grade,
   2.2 uF, 16 V, X7R, 10%, 0805. It replaces the legacy custom `3123` purchase
   suffix while retaining the required electrical values and package.

@@ -1,6 +1,6 @@
 {
   "format": "543xvl-passport-1",
-  "revision": "005",
+  "revision": "006",
   "board_id": "",
   "qualification": "UNTESTED",
   "date": "",
@@ -109,6 +109,36 @@
       "phase": "Powered",
       "procedure": "Measure TP1 relative to TP2 at idle and during diagnostics.",
       "acceptance": "Nominal +5 V; record measured limits and compare with the fitted parts datasheets and system specification.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "vdd",
+      "phase": "Powered",
+      "procedure": "Measure C40 pad 1 to pad 2 at startup, idle and memory/video load; compare with TP1/TP2. Check AVDD branches too.",
+      "acceptance": "VDD 4.75..5.25 V including ripple. Record min/max, drop, current scenario, probe and captures; jumper rating is not PCB ampacity.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "mid",
+      "phase": "Powered",
+      "procedure": "Measure J1 pins 12/15 and GPU-side P1/P3 with the actual display/cable; keep J2 undriven.",
+      "acceptance": "Check HIGH/LOW and edges against both receivers and ELECTRICAL-006.md external-load profile. Record pull-ups, display/cable and captures.",
+      "status": "NOT_RUN",
+      "measured": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "memory_levels",
+      "phase": "Powered",
+      "procedure": "Probe MD, MA, RAS/CAS and WE at DRAM during stress across selected modes and supply conditions.",
+      "acceptance": "Compare levels, setup/hold, overshoot and MCLK with Cirrus/Samsung limits. Zero guaranteed HIGH noise margin is not closed by a passing DOS test.",
       "status": "NOT_RUN",
       "measured": "",
       "notes": "",

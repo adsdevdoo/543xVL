@@ -10,15 +10,20 @@ sys.path.insert(0,str(ROOT/'assembly'))
 from generate import generate
 sys.path.insert(0,str(ROOT))
 from engineering.build_web import page
+from engineering.memory_loads import memory_loads
 def calculate():
     limits=json.loads((HERE/'electrical-limits.json').read_text(encoding='utf8'));s=limits['sources'];c=limits['conditions'];vmin=c['supply_min_v'];vmax=c['supply_max_v']
     tol=c['resistor_initial_tolerance']+c['resistor_tcr_per_k']*max(abs(c['temperature_min_c']-c['resistor_reference_c']),abs(c['temperature_max_c']-c['resistor_reference_c']))
     sch=json.loads((HERE/'schematic-data.json').read_text(encoding='utf8'));nets=sch['nets']
     configs={name:generate(opts) for name,opts in [('dip',{}),('plcc',{'rom':'plcc'}),('flash',{'rom':'flash','dual_bios':True})]}
     parts={r['ref']:r for r in configs['flash']['rows'] if r['qty'] and r['ref']}
-    expected={'R103':'10k','R104':'1k','R102':'1k','R33':'10k','R31':'12k','R35':'12k'}
+    expected={'R103':'10k','R104':'1k','R102':'1k','R33':'4.7k','R31':'4.7k','R35':'4.7k','R30':'100','R34':'100','R50':'0','R51':'0'}
     for ref,value in expected.items():
         if parts[ref]['value']!=value:raise ValueError('Re-audit changed component '+ref)
+    assert parts['U10']['mpn']=='SN74LS38DR'
+    assert all(parts[r]['mpn']=='KM416C256BJ-6' for r in ['U2','U3','U4','U5'])
+    assert all(parts[r]['mpn']=='CRCW08054K70FKEAC' for r in ['R31','R33','R35'])
+    assert all(parts[r]['mpn']=='CRCW0805100RFKEAC' for r in ['R30','R34'])
     def members(n):return {(p['ref'],p['pin']) for p in nets[n]}
     assert {('U8','1'),('R103','1'),('JP4','1'),('SW1','2')}<=members('/ROM_BANK')
     assert members('Net-(R33-Pad2)')=={('R33','2'),('U10','3'),('U10','4'),('U10','9')}
@@ -34,15 +39,51 @@ def calculate():
         r=s[name];buf=s['ls245'];row(name+'-data',('SST27SF512' if name=='flash' else 'M27C256B')+' → U7, один вход на XD0..7','PASS',{'high_margin_v':r['voh_min_v']-buf['vih_min_v'],'low_margin_v':buf['vil_max_v']-r['vol_max_v'],'high_load_ua':buf['iih_max_a']*1e6,'low_load_ma':buf['iil_max_a']*1e3,'dc_fanout_limit':int(min(r['voh_test_a']/buf['iih_max_a'],r['vol_test_a']/buf['iil_max_a']))},'DIP/PLCC взаимоисключающие; в каждом варианте на ROM-выходе один вход U7. Учтены паспортные уровни/токи, без запаса на шум и ёмкостную нагрузку.',[name,'ls245'])
     row('f260-gpu','U14.5 → U1.48 (/NOR)','PASS',{'high_margin_v':s['f260']['voh_min_v']-s['gpu']['vih_min_v'],'low_margin_v':s['gpu']['vil_max_v']-s['f260']['vol_max_v'],'input_high_ua':10,'input_low_ua_conservative':45,'gate_delay_max_ns':6.5},'Один вход GPU. Для LOW взят худший из опубликованных обычных и подтянутых входов. Задержка U14 гарантирована при указанной в PDF нагрузке; это не полный путь декодирования.',['f260','gpu'])
     row('erom','U1 EROM → U7 CE и выбранный ROM CE','PASS',{'max_high_load_ua':30,'max_low_load_ma':.21,'high_margin_v':.4,'low_margin_v':.3},'Худшая нагрузка из выбранных ROM: 10 µA + вход U7 20/200 µA. Использованы пределы стандартного выходного буфера Cirrus; динамическая нагрузка и временные интервалы проверяются отдельно.',['gpu','ls245','eprom','flash'])
-    oc=s['ls38']
-    for ref,resistance,loads in [('R33',10000,2),('R31',12000,0),('R35',12000,0)]:
-        current=oc['off_leak_max_a']+loads*oc['iih_max_a'];vhigh=vmin-resistance*(1+tol)*current
-        row(ref+'-pullup',ref+' / выход open-collector U10','REVIEW_REQUIRED',{'high_lower_bound_v':vhigh,'high_margin_vs_2v_v':vhigh-2,'low_current_ma_upper':1000*(vmax/(resistance*(1-tol))+loads*oc['iil_max_a'])},'Расчёт с максимальной утечкой выключенного LS38 250 µA (условие теста VOH=5.5 V). '+('Два входа LS38 добавляют 40 µA; гарантированный HIGH≥2 V из этих пределов не получается. Кандидат 4.7k даёт '+f'{vmin-4700*(1+tol)*current:.3f}'+' V при тех же допущениях.' if loads else 'Внешний монитор/кабель не учтён: это MID/DDC-ветвь, её итоговый уровень зависит и от внешних подтяжек. Даже без них консервативный запас не подтверждён.')+' Это ограничение доказательства по даташиту, а не измеренный отказ. Номиналы платы 005 здесь не изменены.',['ls38','resistors'])
-    row('dram-level','U1 → DRAM: запас HIGH по общим DC-пределам','REVIEW_REQUIRED',{'gpu_voh_min_v':2.4,'dram_vih_min_v':2.4,'static_high_margin_v':0,'static_low_margin_v':.3},'Общий предел стандартного буфера GPU совпадает с VIH DRAM; положительный запас на шум не следует из этих двух чисел. Нужны pin-specific drive class, реальные уровни/нагрузка и контроль формы. Обратный путь DRAM→GPU имеет 0.4 V HIGH и 0.4 V LOW.',['gpu','dram'])
+    assert all(parts[r]['mpn']=='CRCW08056K80JNEAC' for r in ['R25','R32'])
+    oc=s['ls38'];rp_hi=4700*(1+tol);rp_lo=4700*(1-tol)
+    current=oc['off_leak_max_a']+2*oc['iih_max_a']
+    row('R33-pullup','R33: внутренний выход LS38 → два входа LS38','PASS',
+        {'high_lower_bound_v':vmin-rp_hi*current,'high_margin_vs_2v_v':vmin-rp_hi*current-2,
+         'low_current_ma_upper':1000*(vmax/rp_lo+2*oc['iil_max_a']),
+         'old_10k_high_lower_bound_v':vmin-10000*(1+tol)*current},
+        '006: 4.7k вместо 10k. Учтены 250 µA off-leakage и два входа по 20 µA; ток LOW ниже 12 mA при VOL≤0.4 V. Это DC-проверка при оговорённых условиях, не измеренный фронт.',['ls38','resistors'])
+    for ref,series,sense,pin in [('R31','R30','R25','15'),('R35','R34','R32','12')]:
+        assert members('Net-(J1-Pad'+pin+')')=={('J1',pin),(series,'1'),(sense,'2'),('U13','6' if pin=='15' else '4')}
+        rs_hi=100*(1+tol);sense_hi=6800*(1+s['strap_resistors']['tolerance_with_tcr']);gpu_leak=s['gpu']['input_leak_max_a']
+        # Explicit external envelope: receiver leakage <=10 uA, VOL<=0.4 V,
+        # and any external pull-up >=3.3k to <=5.25 V. Feature connector undriven.
+        leakage=oc['off_leak_max_a']+gpu_leak+s['esd']['reserved_leak_a']+10e-6
+        high=vmin-rp_hi*leakage-rs_hi*(leakage-oc['off_leak_max_a'])-sense_hi*gpu_leak
+        current_max=vmax/rp_lo+gpu_leak+s['esd']['reserved_leak_a']+10e-6
+        external_low=.4+rs_hi*gpu_leak+sense_hi*gpu_leak
+        local_current=vmax/rp_lo+vmax/3300+gpu_leak+20e-6
+        local_low=.4+rs_hi*(vmax/3300+gpu_leak+20e-6)+sense_hi*gpu_leak
+        row(ref+'-pullup',ref+' + '+series+': MID/DDC HIGH','CONDITIONAL',
+            {'high_lower_bound_v':high,'high_margin_vs_2v_v':high-2,'card_external_sink_load_ma_upper':current_max*1000,'total_external_sink_ma_upper':(current_max+vmax/3300)*1000,
+             'old_12k_unloaded_high_lower_bound_v':vmin-12000*(1+tol)*oc['off_leak_max_a']},
+            '006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; J2 не должен одновременно активно управлять P1/P3. См. ELECTRICAL-006.md.',['ls38','gpu','esd','resistors','strap_resistors'])
+        row(ref+'-return-low',series+': LOW от монитора и от LS38','CONDITIONAL',
+            {'external_low_at_gpu_max_v':external_low,'local_low_at_gpu_max_v':local_low,
+             'local_low_margin_v':.8-local_low,'ls38_sink_ma_upper':local_current*1000,
+             'rejected_4k7_plus_1k_local_low_v':.4+1000*(1+tol)*(vmax/3300+gpu_leak+20e-6)+sense_hi*gpu_leak},
+            'При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к ≤5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.',['ls38','gpu','resistors','strap_resistors'])
+    # QC-A is a synthetic marking solely to select population rules; no donor is qualified.
+    memory={gpu:memory_loads(nets,generate({'gpu':gpu,'gpu_mpn':'CL-GD'+gpu+'-QC-A'})['rows'],s['strap_resistors']['tolerance_with_tcr'],s['arrays']['tolerance_with_tcr']) for gpu in ['5430','5434','5440']}
+    row('dram-level','U1 → DRAM: pin-specific drive и запас HIGH','REVIEW_REQUIRED',
+        {'gpu_voh_min_v':2.4,'dram_vih_min_v':2.4,'static_high_margin_v':0,'static_low_margin_v':.3,
+         'worst_series_high_margin_v':-max(r['series_high_drop_max_v'] for rows in memory.values() for r in rows),'md_drive_ma':8,'ma_ras_cas_we_drive_ma':12},
+        'Проверены Cirrus таблицы 1-4 и реальная топология через R6-R13/RN1-RN3/RAS. MD: 8 mA / 50 pF; MA и WE: 12 mA / 150 pF; RAS/CAS: 12 mA / 50 pF. Нагрузки выводов DRAM укладываются; трассы/щупы не извлечены. Более сильный драйвер не повышает паспортный VOH=2.4 V. На адресах/управлении падение на 22 Ω дополнительно съедает до нескольких mV. Буферы, подтяжки на 64 бит и неизвестные DRAM не добавлены: без таймингов/измерений это не обоснованное исправление.',['gpu','dram','arrays','strap_resistors'])
     row('osc','X1 → U1 OSC','CONDITIONAL',{'high_margin_v':.9*vmin-2,'low_margin_v':.8-.4,'pin_capacitance_pf':10,'remaining_load_pf':50-10,'startup_max_ms':10},'Один вход GPU; в оставшийся бюджет 40 pF должны войти трасса, переходные отверстия и щуп. Ёмкость трасс здесь не извлечена. Запуск системы должен учитывать максимальное время старта генератора.',['oscillator','gpu'])
     for name in ['flash','eprom']:
         r=s[name];row(name+'-timing',name.upper()+' → U7: локальный бюджет чтения','CONDITIONAL',{'address_to_bus_ns':r['address_ns']+12,'ce_to_bus_ns':max(r['ce_ns']+12,40),'oe_to_rom_data_ns':r['oe_ns']},'Условия: адрес/CE/OE и направление U7 установлены согласно выбранному пути; добавлена задержка данных U7 12 ns, CE разрешает ROM и U7 параллельно. LS245 AC-пределы приведены только при 5 V/25 °C; полного worst-case по температуре нет. Интервал MEMR, turnaround, DIR setup, нагрузка ISA и задержка EROM не заданы. Период LCLK не равен бюджету чтения ROM через ISA.',[name,'ls245'])
-    row('vdd-drop','Падение на R50 || R51 в питании VDD','REVIEW_REQUIRED',{'nominal_series_ohm':.5,'max_series_ohm':.5*(1+tol),'max_current_at_5v_for_4_75v_a':.25/(.5*(1+tol))},'При входных 4.75 V любая ненулевая нагрузка уменьшает напряжение VDD ниже 4.75 V. Ток именно этой ветви и его максимум не заданы; табличные ICC Cirrus при номинальных частотах не являются гарантированным максимальным током ветви. Измерять VDD у U1, а не только TP1.',['gpu','resistors'])
+    assert members('VDD') >= {('R50','2'),('R51','2'),*[('U1',str(n)) for n in [1,64,83,121,146,178]]}
+    for ref in ['R50','R51']:assert parts[ref]['mpn']=='CRCW12060000Z0EAHP'
+    max_series=s['hp_jumper']['max_resistance_ohm']/2
+    row('vdd-drop','VDD: R50 || R51 заменены на HP-перемычки','CONDITIONAL',
+        {'nominal_series_ohm':0,'max_series_ohm':max_series,'old_nominal_series_ohm':.5,
+         'drop_at_0_5a_v':.5*max_series,'drop_at_1a_v':max_series,
+         'old_drop_at_0_5a_v':.25,'min_feed_at_1a_excluding_pcb_v':4.75+max_series},
+        '006: обе перемычки CRCW12060000Z0EAHP, ≤5 mΩ каждая, пара ≤2.5 mΩ. При 0.5 A падение компонента ≤1.25 mV вместо номинальных 250 mV. 0.5/1 A — расчётные сценарии, не измеренный максимум. Не учитываются дорожки, контакты, старение и неуказанный TCR перемычки. AVDD-цепи и C40-C45 сохранены. Измерять VDD на выводе 1 C40 относительно местной земли: требуется 4.75..5.25 V с учётом пульсаций, а не только напряжение TP1.',['gpu','hp_jumper'])
     row('dram-timing','DRAM -6: контрольные ограничения для проверки регистров','OPEN',{'ras_access_max_ns':60,'cas_access_max_ns':15,'row_cycle_min_ns':110,'ras_precharge_min_ns':40,'ras_pulse_min_ns':60,'ras_to_cas_min_ns':20,'ras_to_cas_max_ns':40,'refresh_period_ms':8},'Нет измеренного MCLK, полной раскладки программируемых интервалов BIOS по режимам и извлечённых задержек трасс. Одной маркировки «60 ns» недостаточно для закрытия таймингов. Проверить каждый режим/донор/частоту по таблицам Cirrus 7-25..7-28 и Samsung.',['dram','gpu'])
     fanout={}
     for name,result in configs.items():
@@ -52,13 +93,13 @@ def calculate():
             if net in ['GND','VCC','VDD'] or net.startswith('unconnected-'):continue
             selected=[p for p in pins if p['ref'] in active]
             fanout[name].append({'net':net,'endpoints':selected,'input_count':sum(p['type']=='input' for p in selected),'bidirectional_count':sum(p['type'] in ['bidirectional','tri_state'] for p in selected),'electrical_status':'TOPOLOGY_ONLY'})
-    paths=['engineering/electrical-limits.json','engineering/electrical.py','engineering/schematic-data.json','kicad/GD5434.kicad_sch','assembly/variants.json']+list({x['path'] for x in s.values()})
-    report={'format':'543xvl-electrical-audit-1','revision':'005','status':'REVIEW_REQUIRED','physical_hardware_tested':False,'resistor_tolerance_with_tcr':tol,'conditions':c,'source_sha256':{p:sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},'sources':s,'calculations':rows,'fanout':fanout,'open_items':['R33 and MID pull-up HIGH margins under conservative LS38 leakage limits','GPU-to-DRAM noise margin and actual drive class','VDD rail drop and maximum branch current','Full ISA ROM / DRAM timing across temperature, BIOS modes and motherboard settings','Transmission-line effects, ground bounce, analogue VGA filter/load behaviour and complete power/thermal budget']}
+    paths=['engineering/electrical-limits.json','engineering/electrical.py','engineering/memory_loads.py','gerber/543xVL-006.csv','engineering/schematic-data.json','kicad/GD5434.kicad_sch','assembly/variants.json']+list({x['path'] for x in s.values()})
+    report={'format':'543xvl-electrical-audit-1','revision':'006','status':'REVIEW_REQUIRED','physical_hardware_tested':False,'resistor_tolerance_with_tcr':tol,'conditions':c,'source_sha256':{p:sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},'sources':s,'calculations':rows,'fanout':fanout,'memory_pin_loads':memory,'open_items':['MID external device/cable profile, rise times and shared J2 operation','GPU-to-DRAM noise margin and timing at actual pins','Measured VDD range/ripple, PCB/contact IR drop and maximum branch current','Full ISA ROM / DRAM timing across temperature, BIOS modes and motherboard settings','Transmission-line effects, ground bounce, analogue VGA filter/load behaviour and complete power/thermal budget']}
     assert lowmax<.8 and highmin>2
     return report
 def build():
     r=calculate();(HERE/'electrical.json').write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
-    body='<section><h2>Есть незакрытые электрические запасы</h2><p>Расчётный аудит прототипа 005: REVIEW_REQUIRED. Положительный результат отдельной строки относится только к её условиям. Полная работоспособность, тайминги и готовность к серийному заказу не установлены.</p><p>Использованы производительские PDF из репозитория, точная топология KiCad и выбранные комплектации. Для резисторов принят суммарный допуск ±1.45% (1% начальный и 100 ppm/K × 45 K). Старение, падение в разъёмах и разводке, шум и тепловой режим требуют отдельных данных.</p></section>'
+    body='<section><h2>Есть незакрытые электрические запасы</h2><p>Расчётный аудит прототипа 006: REVIEW_REQUIRED. Положительный результат отдельной строки относится только к её условиям. Полная работоспособность, тайминги и готовность к серийному заказу не установлены.</p><p>Использованы производительские PDF из репозитория, точная топология KiCad и выбранные комплектации. Новые 0805 F/K: допуск ±1.45%; 6.8k J/N: ±5.9%; массивы 22 Ω: ±1.9% с TCR. Для HP-перемычек используется предел сопротивления, без выдуманного TCR. Старение, падение в разъёмах и разводке, шум и тепловой режим требуют отдельных данных.</p></section>'
     for row in r['calculations']:
         body+='<section><span class="badge">'+row['status']+'</span><h2>'+html.escape(row['title'])+'</h2><table><tbody>'+''.join('<tr><td>'+html.escape(k)+'</td><td>'+f'{v:.6g}'+'</td></tr>' for k,v in row['values'].items())+'</tbody></table><p>'+html.escape(row['detail'])+'</p><p>'+ ' · '.join('<a href="https://github.com/adsdevdoo/543xVL/blob/main/'+r['sources'][s]['path']+'">'+html.escape(s)+' PDF, стр. '+','.join(map(str,r['sources'][s]['pages']))+'</a>' for s in row['sources'])+'</p></section>'
     body+='<section><h2>Полный отчёт и пересчёт</h2><p><a href="https://github.com/adsdevdoo/543xVL/blob/main/engineering/electrical.json">JSON с расчётами, цепями, условиями и SHA-256 источников</a>. Локальный пересчёт: <code>python engineering/electrical.py</code>. Список нагрузок содержит все активные конечные точки для DIP, PLCC и Flash; TOPOLOGY_ONLY не означает проверки электрических параметров каждой цепи.</p></section>'

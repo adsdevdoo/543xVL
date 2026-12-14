@@ -37,7 +37,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(parse((ROOT/'diagnostics/bin/abort.txt').read_text())['summary']['exit_code'],5)
 
     def test_passport_never_invents_results(self):
-        p=blank('005-001',{'rom':'flash','dual_bios':True})
+        p=blank('006-001',{'rom':'flash','dual_bios':True})
         validate(p)
         self.assertEqual(p['qualification'],'UNTESTED')
         self.assertTrue(all(c['status']=='NOT_RUN' for c in p['checks']))
@@ -66,7 +66,7 @@ class DeliveryTests(unittest.TestCase):
             manifest=verify(a)
             self.assertEqual(manifest['configuration']['u7'],'ns')
             with ZipFile(a) as z:
-                self.assertIn('manufacturing/543xVL-005-U7-NS.zip',z.namelist())
+                self.assertIn('manufacturing/543xVL-006-U7-NS.zip',z.namelist())
                 image=z.read('rom/program.bin');self.assertEqual(len(image),65536);self.assertEqual(image[:32768],image[32768:])
                 config=json.loads(z.read('configuration.json'));rows={r['id']:r for r in config['rows']}
                 self.assertEqual((rows['JP4']['qty'],rows['SW1']['qty'],rows['R103']['value']),(1,0,'10k'))

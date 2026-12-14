@@ -20,6 +20,9 @@ CHECKS = [
     ('rom_readback', 'Unpowered', 'Read programmed ROM back and compare the whole device image.', 'Byte-for-byte match to the selected image; record SHA-256 for every bank.'),
     ('mechanics', 'Unpowered', 'Check connector fit, bracket/chassis fit and access to JP4 or SW1.', 'No interference or forced insertion; factory finished-hole acceptance recorded.'),
     ('power', 'Powered', 'Measure TP1 relative to TP2 at idle and during diagnostics.', 'Nominal +5 V; record measured limits and compare with the fitted parts datasheets and system specification.'),
+    ('vdd', 'Powered', 'Measure C40 pad 1 to pad 2 at startup, idle and memory/video load; compare with TP1/TP2. Check AVDD branches too.', 'VDD 4.75..5.25 V including ripple. Record min/max, drop, current scenario, probe and captures; jumper rating is not PCB ampacity.'),
+    ('mid', 'Powered', 'Measure J1 pins 12/15 and GPU-side P1/P3 with the actual display/cable; keep J2 undriven.', 'Check HIGH/LOW and edges against both receivers and ELECTRICAL-006.md external-load profile. Record pull-ups, display/cable and captures.'),
+    ('memory_levels', 'Powered', 'Probe MD, MA, RAS/CAS and WE at DRAM during stress across selected modes and supply conditions.', 'Compare levels, setup/hold, overshoot and MCLK with Cirrus/Samsung limits. Zero guaranteed HIGH noise margin is not closed by a passing DOS test.'),
     ('reset', 'Powered', 'Capture TP3 during cold boot and reset, using a nearby return.', 'Compare reset timing and levels to the motherboard/chip requirements; attach scope capture.'),
     ('clocks', 'Powered', 'Measure TP5 OSC and TP6 LCLK with a low-capacitance probe.', 'OSC nominal 14.31818 MHz; LCLK matches motherboard setting. Record probe, levels, frequency and waveform.'),
     ('rom_enable', 'Powered', 'Capture TP4 EROM during cold boot.', 'ROM-enable activity agrees with the boot/decode sequence; attach capture.'),
@@ -31,7 +34,7 @@ CHECKS = [
 
 
 def blank(board_id='', configuration=None):
-    return {'format': '543xvl-passport-1', 'revision': '005', 'board_id': board_id,
+    return {'format': '543xvl-passport-1', 'revision': '006', 'board_id': board_id,
         'qualification': 'UNTESTED', 'date': '', 'operator': '',
         'configuration': normalize(configuration or {}),
         'hardware': {k: '' for k in ['gpu_marking', 'dram_markings', 'motherboard', 'motherboard_bios', 'cpu',
@@ -47,7 +50,7 @@ def blank(board_id='', configuration=None):
 def validate(data, directory=None):
     if len(json.dumps(data,indent=2,ensure_ascii=False).encode('utf8'))>60*1024*1024:
         raise ValueError('Passport exceeds 60 MiB; reduce embedded attachments')
-    if data.get('format') != '543xvl-passport-1' or data.get('revision') != '005':
+    if data.get('format') != '543xvl-passport-1' or data.get('revision') != '006':
         raise ValueError('Wrong passport format/revision')
     normalize(data['configuration'])
     if data['qualification'] not in ['UNTESTED', 'IN_PROGRESS', 'REVIEWED']:

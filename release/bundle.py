@@ -1,4 +1,4 @@
-"""Create a complete, hash-manifested revision 005 assembly kit from a selected configuration."""
+"""Create a complete, hash-manifested revision 006 assembly kit from a selected configuration."""
 import argparse
 from hashlib import sha256
 import json
@@ -57,9 +57,9 @@ def verify_inputs():
     for path, entry in docs['files'].items():
         if sha256((ROOT/'docs/print'/path).read_bytes()).hexdigest() != entry['sha256']:
             raise ValueError('Printable document hash mismatch: '+path)
-    cam = json.loads((ROOT/'kicad/validation/manufacturing-005.json').read_text())
+    cam = json.loads((ROOT/'kicad/validation/manufacturing-006.json').read_text())
     for variant, digest in cam['archive_sha256'].items():
-        if sha256((ROOT/f'gerber/543xVL-005-U7-{variant}.zip').read_bytes()).hexdigest() != digest:
+        if sha256((ROOT/f'gerber/543xVL-006-U7-{variant}.zip').read_bytes()).hexdigest() != digest:
             raise ValueError('Gerber archive does not match reviewed CAM evidence')
     diag = json.loads((ROOT/'diagnostics/bin/build.json').read_text())
     if sha256((ROOT/'diagnostics/bin/DIAG543X.COM').read_bytes()).hexdigest() != diag['sha256'] or sha256((ROOT/'diagnostics/DIAG543X.ASM').read_bytes()).hexdigest() != diag['source_sha256']:
@@ -93,16 +93,16 @@ def build(options, output, bank0=None, bank1=None):
     add('manufacturing/'+result['gerber'], ROOT/'gerber'/result['gerber'])
     for name,content in stencil_files(result).items():
         files['manufacturing/stencil/'+name]=content
-    for path in ['ORDERING-JLCPCB.md', 'MECHANICAL.md', '543xVL-005-FABRICATION.txt']:
+    for path in ['ORDERING-JLCPCB.md', 'MECHANICAL.md', '543xVL-006-FABRICATION.txt']:
         add('manufacturing/'+path, ROOT/'gerber'/path)
-    for file in (ROOT/'docs/print').glob('*.pdf'):
+    for file in (ROOT/'docs/print').glob('*-006.pdf'):
         add('documents/'+file.name, file)
     for path in ['DIAG543X.COM', 'build.json']:
         add('diagnostics/bin/'+path, ROOT/'diagnostics/bin'/path)
     add('diagnostics/report.py', ROOT/'diagnostics/report.py')
     add('diagnostics/README.md', ROOT/'diagnostics/README.md')
     add('rom/FLASH.md', ROOT/'rom/FLASH.md')
-    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md']:
+    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md','ELECTRICAL-006.md']:
         add('engineering/'+name,ROOT/'engineering'/name)
     add('LICENSE',ROOT/'LICENSE')
     for name in ['testing/passport.py','assembly/generate.py','assembly/variants.json']:
@@ -145,7 +145,7 @@ def build(options, output, bank0=None, bank1=None):
         dirty = bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain']))
     except (OSError, subprocess.CalledProcessError):
         commit, dirty = None, None
-    manifest = {'format': '543xvl-kit-1', 'revision': '005', 'configuration': c, 'source_commit': commit,
+    manifest = {'format': '543xvl-kit-1', 'revision': '006', 'configuration': c, 'source_commit': commit,
         'source_worktree_dirty': dirty, 'source_hashes': embedded['source_hashes'],
         'files': {name: {'sha256': sha256(content).hexdigest(), 'bytes': len(content)} for name, content in sorted(files.items())}}
     files['MANIFEST.json'] = json_bytes(manifest)

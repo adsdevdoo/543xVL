@@ -1,12 +1,12 @@
 # Printable assembly documents
 
-- [Assembly guide with drawings](print/assembly-guide-005.pdf): seven pages,
+- [Assembly guide with drawings](print/assembly-guide-006.pdf): seven pages,
   including the assembly sequence, component polarity, ROM/strap choices,
   first boot, front/back mounting views and the complete schematic.
-- [Front mounting view](print/assembly-front-005.pdf).
-- [Mirrored back mounting view](print/assembly-back-005.pdf).
-- [Native schematic PDF](print/schematic-005.pdf), retaining its large sheet.
-- [Blank test passport](print/test-passport-005.pdf): three printable pages;
+- [Front mounting view](print/assembly-front-006.pdf).
+- [Mirrored back mounting view](print/assembly-back-006.pdf).
+- [Native schematic PDF](print/schematic-006.pdf), retaining its large sheet.
+- [Blank test passport](print/test-passport-006.pdf): four printable pages;
   the editable JSON and evidence tool are in [testing](../testing/README.md).
 
 Print the mounting views on A4 landscape and the guide text/worksheet on A4
@@ -34,7 +34,7 @@ hashes, PDF hashes and page counts. Rebuild after changing its recorded inputs.
 
 ## Mechanical fit template
 
-The separate [two-page 1:1 template](../mechanical/fit-template-005.pdf) covers
+The separate [two-page 1:1 template](../mechanical/fit-template-006.pdf) covers
 the PCB/connector and bracket datums. Print at Actual size / 100% and verify
 the 50 mm scale bar. See the [model assumptions](../mechanical/README.md) before
 using it for a physical fit check.

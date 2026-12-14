@@ -15,7 +15,7 @@
   function message(s,error=false){$('status').textContent=s;$('status').classList.toggle('error',error);}
   function loadMarks(){marks={};try{const saved=JSON.parse(localStorage.getItem(storageKey())||'{}');marks=cleanMarks(saved);}catch(e){storageOK=false;}}
   function cleanMarks(m){if(!m||typeof m!=='object'||Array.isArray(m))throw Error('Неверный формат отметок.');const ids=new Set(data.parts.map(r=>r.id)), clean={};for(const[id,v]of Object.entries(m)){if(!ids.has(id)||!v||typeof v!=='object'||typeof v.bought!=='boolean'||typeof v.fitted!=='boolean')throw Error('Повреждённая запись: '+id);clean[id]={bought:v.bought,fitted:v.fitted};}return clean;}
-  function persist(){try{localStorage.setItem(storageKey(),JSON.stringify(marks));localStorage.setItem('543xVL:last:005',JSON.stringify({options:result.configuration,build:$('build').value}));}catch(e){storageOK=false;message('Браузер не сохраняет отметки автоматически. Используйте «Сохранить отметки».');}}
+  function persist(){try{localStorage.setItem(storageKey(),JSON.stringify(marks));localStorage.setItem('543xVL:last:006',JSON.stringify({options:result.configuration,build:$('build').value}));}catch(e){storageOK=false;message('Браузер не сохраняет отметки автоматически. Используйте «Сохранить отметки».');}}
   function update(){
     try{result=Assembly.generate(data.spec,data.parts,options());loadMarks();$('workspace').classList.remove('invalid');
       document.querySelectorAll('.exports button').forEach(b=>b.disabled=false);
@@ -160,10 +160,10 @@
   $('zoom-in').onclick=()=>zoom(.7);$('zoom-out').onclick=()=>zoom(1.4);
   $('focus').onclick=()=>{const f=data.footprints[selected];if(!f)return;const[x,y,w,h]=f.box;const width=Math.max(w+12,28),height=Math.max(h+12,22);const centre=side==='B'?2*full[0]+full[2]-(x+w/2):x+w/2;setView([centre-width/2,y+h/2-height/2,width,height]);};
   function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type})),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-  $('purchase').onclick=()=>result&&download('543xVL-005-purchase.csv','\ufeff'+Assembly.csv(result,true),'text/csv;charset=utf-8');
-  $('population').onclick=()=>result&&download('543xVL-005-population.csv','\ufeff'+Assembly.csv(result),'text/csv;charset=utf-8');
-  $('config-export').onclick=()=>result&&download('543xVL-005-configuration.json',JSON.stringify({...result,source_hashes:data.source_hashes},null,2),'application/json');
-  $('save-progress').onclick=()=>result&&download('543xVL-005-progress.json',JSON.stringify({format:'543xVL-progress-1',source_hashes:data.source_hashes,configuration:result.configuration,build:$('build').value,marks},null,2),'application/json');
+  $('purchase').onclick=()=>result&&download('543xVL-006-purchase.csv','\ufeff'+Assembly.csv(result,true),'text/csv;charset=utf-8');
+  $('population').onclick=()=>result&&download('543xVL-006-population.csv','\ufeff'+Assembly.csv(result),'text/csv;charset=utf-8');
+  $('config-export').onclick=()=>result&&download('543xVL-006-configuration.json',JSON.stringify({...result,source_hashes:data.source_hashes},null,2),'application/json');
+  $('save-progress').onclick=()=>result&&download('543xVL-006-progress.json',JSON.stringify({format:'543xVL-progress-1',source_hashes:data.source_hashes,configuration:result.configuration,build:$('build').value,marks},null,2),'application/json');
   $('load-progress').onclick=()=>$('import-file').click();
   $('import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('Слишком большой файл.');const saved=JSON.parse(await file.text());if(saved.format!=='543xVL-progress-1'||JSON.stringify(saved.source_hashes)!==JSON.stringify(data.source_hashes))throw Error('Файл относится к другой версии карты или платы.');const c=Assembly.normalize(data.spec,saved.configuration),next=cleanMarks(saved.marks);if(typeof saved.build!=='string'||saved.build.length>80)throw Error('Неверное имя экземпляра.');setControls(c);$('build').value=saved.build;update();marks=next;persist();renderTable();renderBoard();message('Отметки восстановлены для '+saved.build);}catch(err){message(err.message,true);}finally{e.target.value='';}};
   function setControls(c){for(const key of fields)if(bools.includes(key))$(key).checked=c[key];else $(key).value=c[key];syncControls();}
@@ -171,7 +171,7 @@
   for(const key of fields)$(key).addEventListener('change',()=>{if(key==='gpu')$('gpu_mpn').value=$('gpu').value==='5434'?'CL-GD5434-QC-F':'';syncControls();update();});
   $('gpu_mpn').addEventListener('input',update);$('build').addEventListener('change',update);
   $('search').oninput=renderTable;$('show-dnp').onchange=renderTable;$('testpoints').onchange=renderBoard;
-  try{const saved=JSON.parse(localStorage.getItem('543xVL:last:005')||'null');if(saved){setControls(Assembly.normalize(data.spec,saved.options));if(typeof saved.build==='string')$('build').value=saved.build.slice(0,80);}}catch(e){/* A changed or blocked storage profile starts with the explicit defaults. */}
+  try{const saved=JSON.parse(localStorage.getItem('543xVL:last:006')||'null');if(saved){setControls(Assembly.normalize(data.spec,saved.options));if(typeof saved.build==='string')$('build').value=saved.build.slice(0,80);}}catch(e){/* A changed or blocked storage profile starts with the explicit defaults. */}
   if(data.bundle_configuration)setControls(Assembly.normalize(data.spec,data.bundle_configuration));
   syncControls();update();
   window.addEventListener('message',event=>{

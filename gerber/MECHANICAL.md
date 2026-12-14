@@ -1,7 +1,7 @@
-# Revision 005 connector and purchasing review
+# Revision 006 connector and purchasing review
 
 Checked against the current KiCad board and the archived manufacturer drawings
-on **2026-12-13**. The [machine-readable result](../kicad/validation/mechanical-005.json)
+on **2026-12-14**. The [machine-readable result](../kicad/validation/mechanical-006.json)
 contains every connector pad centre, drill size, nominal body envelope and nearby
 F.Fab clearance. Run `kicad/validate_mechanical.py` with KiCad 9 Python to repeat it.
 
@@ -71,9 +71,9 @@ corrected to 33.02 mm. Do not silently substitute DILB28P-223TLF into the curren
 records its end-of-life schedule. The selected standard-tail ICO socket avoids
 the locking-lead option and leaves the U8 copper/drilling unchanged.
 
-Revision 005 preserves connector positions, existing hole diameters, card
-outline, finger pitch and the revision 003 bevel setbacks/mask windows. It adds
-the service/Flash/LED circuits and SW1 holes described in the main revision history.
+Revision 006 preserves connector positions, existing hole diameters, card
+outline, finger pitch and the revision 003 bevel setbacks/mask windows. Those 005 service/Flash/LED circuits and selector holes are retained. Revision
+006 changes seven resistor values, with no mechanical changes.
 Physical bracket fit, factory CAM acceptance and the assembled card's operation
 remain to be tested; this release is a documented prototype build.
 

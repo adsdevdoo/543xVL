@@ -13,7 +13,7 @@ def verify():
     assert g['pcb_sha256']==d['source_pcb_sha256']==sha256((ROOT/'kicad/GD5434.kicad_pcb').read_bytes()).hexdigest()
     assert d['flange_overhang_mm']==4.318 and d['nominal_intersection_mm3']==0
     assert len(d['pending'])==4 and m['physical_fit_verified'] is False
-    pdf=PdfReader(HERE/'fit-template-005.pdf');assert len(pdf.pages)==2
+    pdf=PdfReader(HERE/'fit-template-006.pdf');assert len(pdf.pages)==2
     for page in pdf.pages:
         assert abs(float(page.mediabox.width)*25.4/72-297)<.01
         assert abs(float(page.mediabox.height)*25.4/72-210)<.01

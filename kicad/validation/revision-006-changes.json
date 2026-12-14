@@ -1,0 +1,42 @@
+{
+  "revision": "006",
+  "baseline_commit": "02a1678fb458ff370440ca9836be2122ec7001b9",
+  "pcb_sha256": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
+  "cad_components": 143,
+  "electrical_pin_groups": 366,
+  "track_via_objects": 3887,
+  "value_changes": {
+    "R30": {
+      "before": "1K",
+      "after": "100"
+    },
+    "R34": {
+      "before": "1K",
+      "after": "100"
+    },
+    "R31": {
+      "before": "12K",
+      "after": "4.7K"
+    },
+    "R33": {
+      "before": "10K",
+      "after": "4.7K"
+    },
+    "R35": {
+      "before": "12K",
+      "after": "4.7K"
+    },
+    "R50": {
+      "before": "1",
+      "after": "0"
+    },
+    "R51": {
+      "before": "1",
+      "after": "0"
+    }
+  },
+  "copper_pad_drill_zone_and_net_geometry_unchanged": true,
+  "only_expected_cad_changes": true,
+  "reviewed_geometry_delta_matches": true,
+  "status": "PASS - exact seven resistor changes and revision labels; physical qualification pending"
+}

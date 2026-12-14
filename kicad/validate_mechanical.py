@@ -1,7 +1,7 @@
 """Check selected connector grids, drills and nominal bodies, using KiCad 9 Python.
 
 Drawing comparison only; does not establish chassis fit or factory acceptance.
-Writes validation/mechanical-005.json. Dimensions are from the linked originals
+Writes validation/mechanical-006.json. Dimensions are from the linked originals
 in ../datasheets; see ../gerber/MECHANICAL.md for the limits of this check.
 """
 from pathlib import Path
@@ -15,8 +15,8 @@ QUIET=wx.LogNull()
 def main():
     b=pcbnew.LoadBoard(str(ROOT/'GD5434.kicad_pcb'))
     fps={f.GetReference():f for f in b.GetFootprints()}
-    assert b.GetTitleBlock().GetRevision()=='005'
-    report={'revision':'005','date':'2026-12-13','pcb_sha256':sha256((ROOT/'GD5434.kicad_pcb').read_bytes()).hexdigest(),
+    assert b.GetTitleBlock().GetRevision()=='006'
+    report={'revision':'006','date':'2026-12-14','pcb_sha256':sha256((ROOT/'GD5434.kicad_pcb').read_bytes()).hexdigest(),
             'connectors':{},'physical_chassis_fit_verified':False}
     expected={'J1':(15,1.1),'J2':(26,1.016),'JP1':(2,1.02),'JP2':(2,1.02),'JP3':(6,1.02),'JP4':(2,1.02),'U8':(28,.8)}
     def xy(p):return [round(p.x/1e6,6),round(p.y/1e6,6)]
@@ -94,7 +94,7 @@ def main():
             fab_outline_overlaps=overlaps,nearest_fab_outlines=sorted(nearest)[:3])
         assert not overlaps,(ref,overlaps)
     report['status']='PASS - nominal drawing/grid and body-envelope checks; chassis sample and finished-hole tolerances still required'
-    (ROOT/'validation/mechanical-005.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+    (ROOT/'validation/mechanical-006.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print('PASS: connector pin grids and drills; no nominal selected-body / other F.Fab overlaps (exclusive PLCC excluded).')
 
 if __name__=='__main__':main()

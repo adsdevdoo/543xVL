@@ -1,9 +1,9 @@
 {
-  "revision": "005",
-  "pcb_sha256": "e410e612c4d8fde265618a7f4cb88aed20e805b5fb7ccb0819b7b5828f40188f",
+  "revision": "006",
+  "pcb_sha256": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
   "schematic_board_pin_groups_match": true,
   "electrical_pin_groups": 366,
   "schematic_board_component_values_match": true,
   "components": 143,
-  "old_network_preserved_except_u8_pin1": true
+  "electrical_pin_groups_unchanged_from_005": true
 }

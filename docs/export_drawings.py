@@ -22,7 +22,7 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         display=Path(temp)/'GD5434.kicad_pcb';p.SaveBoard(str(display),board)
         for side,name in [('F','front'),('B','back')]:
-            subprocess.run([a.cli,'pcb','export','pdf','--output',str(ROOT/f'docs/print/assembly-{name}-005.pdf'),
+            subprocess.run([a.cli,'pcb','export','pdf','--output',str(ROOT/f'docs/print/assembly-{name}-006.pdf'),
                 '--layers',f'{side}.Fab,{side}.Silkscreen,Edge.Cuts','--sketch-pads-on-fab-layers','--black-and-white',
                 '--mode-single',*(['--mirror'] if side=='B' else []),str(display)],check=True,capture_output=True)
 

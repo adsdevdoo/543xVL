@@ -1,6 +1,6 @@
 {
   "spec": {
-    "revision": "005",
+    "revision": "006",
     "defaults": {
       "gpu": "5434",
       "gpu_mpn": "",
@@ -1269,10 +1269,10 @@
       "id": "R30",
       "ref": "R30",
       "qty": 1,
-      "value": "1k",
+      "value": "100",
       "package": "0805",
-      "mpn": "CRCW08051K00FKEAC",
-      "note": "",
+      "mpn": "CRCW0805100RFKEAC",
+      "note": "006: MID/DDC series resistor 100 ohm / 1% / 100 ppm/K, paired with 4.7k pull-up; do not change only the pull-up.",
       "documents": [
         "vishay/CRCW-C.pdf"
       ]
@@ -1281,10 +1281,10 @@
       "id": "R31",
       "ref": "R31",
       "qty": 1,
-      "value": "12k",
+      "value": "4.7k",
       "package": "0805",
-      "mpn": "CRCW080512K0FKEAC",
-      "note": "",
+      "mpn": "CRCW08054K70FKEAC",
+      "note": "006: LS38 open-collector pull-up, 4.7 kohm / 1% / 100 ppm/K; see engineering/ELECTRICAL-006.md.",
       "documents": [
         "vishay/CRCW-C.pdf"
       ]
@@ -1305,10 +1305,10 @@
       "id": "R33",
       "ref": "R33",
       "qty": 1,
-      "value": "10k",
+      "value": "4.7k",
       "package": "0805",
-      "mpn": "CRCW080510K0FKEAC",
-      "note": "",
+      "mpn": "CRCW08054K70FKEAC",
+      "note": "006: LS38 open-collector pull-up, 4.7 kohm / 1% / 100 ppm/K; see engineering/ELECTRICAL-006.md.",
       "documents": [
         "vishay/CRCW-C.pdf"
       ]
@@ -1317,10 +1317,10 @@
       "id": "R34",
       "ref": "R34",
       "qty": 1,
-      "value": "1k",
+      "value": "100",
       "package": "0805",
-      "mpn": "CRCW08051K00FKEAC",
-      "note": "",
+      "mpn": "CRCW0805100RFKEAC",
+      "note": "006: MID/DDC series resistor 100 ohm / 1% / 100 ppm/K, paired with 4.7k pull-up; do not change only the pull-up.",
       "documents": [
         "vishay/CRCW-C.pdf"
       ]
@@ -1329,10 +1329,10 @@
       "id": "R35",
       "ref": "R35",
       "qty": 1,
-      "value": "12k",
+      "value": "4.7k",
       "package": "0805",
-      "mpn": "CRCW080512K0FKEAC",
-      "note": "",
+      "mpn": "CRCW08054K70FKEAC",
+      "note": "006: LS38 open-collector pull-up, 4.7 kohm / 1% / 100 ppm/K; see engineering/ELECTRICAL-006.md.",
       "documents": [
         "vishay/CRCW-C.pdf"
       ]
@@ -1413,10 +1413,10 @@
       "id": "R50",
       "ref": "R50",
       "qty": 1,
-      "value": "1",
+      "value": "0",
       "package": "1206",
-      "mpn": "CRCW12061R00FKEAHP",
-      "note": "",
+      "mpn": "CRCW12060000Z0EAHP",
+      "note": "006: VCC-to-VDD 1206 HP jumper; <=5 milliohm each, 10 A component rating (not board rating); fit both. Not a generic 0R substitute.",
       "documents": [
         "vishay/CRCW-HP-e3.pdf"
       ]
@@ -1425,10 +1425,10 @@
       "id": "R51",
       "ref": "R51",
       "qty": 1,
-      "value": "1",
+      "value": "0",
       "package": "1206",
-      "mpn": "CRCW12061R00FKEAHP",
-      "note": "",
+      "mpn": "CRCW12060000Z0EAHP",
+      "note": "006: VCC-to-VDD 1206 HP jumper; <=5 milliohm each, 10 A component rating (not board rating); fit both. Not a generic 0R substitute.",
       "documents": [
         "vishay/CRCW-HP-e3.pdf"
       ]
@@ -1606,7 +1606,7 @@
       "ref": "U7",
       "qty": 1,
       "value": "74LS245",
-      "package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 005)",
+      "package": "SOIC-20W DW or SOP-20 NS; shared 1.27 mm pitch footprint (PCB 006)",
       "mpn": "SN74LS245DWR",
       "note": "Alternative SN74LS245NSR; fit one; select matching DW or NS stencil.",
       "documents": [
@@ -4411,7 +4411,7 @@
         1.95
       ],
       "side": "F",
-      "value": "1K",
+      "value": "100",
       "pads": [
         {
           "number": "1",
@@ -4461,7 +4461,7 @@
         1.95
       ],
       "side": "F",
-      "value": "12K",
+      "value": "4.7K",
       "pads": [
         {
           "number": "1",
@@ -4561,7 +4561,7 @@
         1.95
       ],
       "side": "F",
-      "value": "1K",
+      "value": "100",
       "pads": [
         {
           "number": "1",
@@ -4611,7 +4611,7 @@
         1.95
       ],
       "side": "F",
-      "value": "12K",
+      "value": "4.7K",
       "pads": [
         {
           "number": "1",
@@ -4861,7 +4861,7 @@
         4.95
       ],
       "side": "F",
-      "value": "1",
+      "value": "0",
       "pads": [
         {
           "number": "1",
@@ -4911,7 +4911,7 @@
         4.95
       ],
       "side": "F",
-      "value": "1",
+      "value": "0",
       "pads": [
         {
           "number": "1",
@@ -18991,7 +18991,7 @@
         1.95
       ],
       "side": "F",
-      "value": "10K",
+      "value": "4.7K",
       "pads": [
         {
           "number": "1",
@@ -144884,8 +144884,8 @@
     97.077
   ],
   "source_hashes": {
-    "kicad/GD5434.kicad_pcb": "e410e612c4d8fde265618a7f4cb88aed20e805b5fb7ccb0819b7b5828f40188f",
-    "gerber/543xVL-005.csv": "e866cd055be63f24021491b90d8495caea323f489e6aa5000156de6f22181c11",
-    "assembly/variants.json": "b3ba328b92565be029234e9ec76b29843d593c6dcc281442cb6c6a6a5bb8124e"
+    "kicad/GD5434.kicad_pcb": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
+    "gerber/543xVL-006.csv": "2bf8a5a4af27d08d36b4534dcd07dec23c4b8103d33cb847bacab4d05970fa27",
+    "assembly/variants.json": "0e54cf0246a68c059217496925619161561757c75dc6803a60492c46c65137eb"
   }
 }

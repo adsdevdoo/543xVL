@@ -1,6 +1,6 @@
 {
   "format": "543xvl-electrical-audit-1",
-  "revision": "005",
+  "revision": "006",
   "status": "REVIEW_REQUIRED",
   "physical_hardware_tested": false,
   "resistor_tolerance_with_tcr": 0.0145,
@@ -15,21 +15,26 @@
     "scope": "New parts; initial tolerance plus worst stated TCR over 0..70 C. Ageing, board IR drop, noise and probe loading are not included in static margins."
   },
   "source_sha256": {
-    "engineering/electrical-limits.json": "bbc91e09be2cee2eea41eea73bdb8a31151c160d0a49e52d51cc5372e6f8ee6f",
-    "engineering/electrical.py": "393fba2d50126d7dbaee4acd7b15d04a7c2bf2904c360b19197e23f2c26c7d06",
-    "engineering/schematic-data.json": "435356fa6ab609724fb9adb2630ccbc6cde2025fb78b164901facb7aa012734c",
-    "kicad/GD5434.kicad_sch": "4651eb7b19e71b8c2d0b5a78a506246163b91ad827aa06b83fae06ca92c55ac7",
-    "assembly/variants.json": "b3ba328b92565be029234e9ec76b29843d593c6dcc281442cb6c6a6a5bb8124e",
+    "engineering/electrical-limits.json": "ed53ea224fe0d5d729e55c7233fdfd2a547d243366af8739b5096dd8ed7b60d2",
+    "engineering/electrical.py": "e98578b213c45e347d3c5b3987c72864fe8244d92621d4142121ff92ac71c6d5",
+    "engineering/memory_loads.py": "4f859cd1cffda51d3255a61f319e387815896e78edbaceb36011947ccb59bb7d",
+    "gerber/543xVL-006.csv": "2bf8a5a4af27d08d36b4534dcd07dec23c4b8103d33cb847bacab4d05970fa27",
+    "engineering/schematic-data.json": "383190b488ed3ab74abeafb28d1dbe836288654a9caeda45407334a1090f76e5",
+    "kicad/GD5434.kicad_sch": "d6898e83e356e1e35e5591cc852033c8d5eaee4578bc0d92a2d0dd6d6c7d23f5",
+    "assembly/variants.json": "0e54cf0246a68c059217496925619161561757c75dc6803a60492c46c65137eb",
     "datasheets/ti/SN74F260.pdf": "e45aaf2307dd3ddbea0fcdec3acd90e5aa7f9b03ebe03b7ac9ef3c9918297f82",
-    "datasheets/vishay/CRCW-C.pdf": "7071b1a94ab823ccbe1007b02e482dfe14dc990b109074530ab97a5a8453edf8",
     "datasheets/sst/SST27SF256-512-010-2005.pdf": "cd1cdda709c82a23342fdcd3d48f48c2ab25bf00f635e6f549e078df71bc29de",
-    "datasheets/abracon/ASL.pdf": "1d47b65a58225d6873c0edd9bb7f41d280f1b1111fa82e89d822adf90ba19943",
-    "datasheets/samsung/KM416C256B.pdf": "2b9cf2e44d53f0cce7c100bbacf921dc6dcec2770f30e158cf3aaae63c934934",
-    "datasheets/ti/SN74LS38.pdf": "d9f437af1d36e42983e726b3fa393797d039ad42545948ad1fb10f00a20259be",
-    "datasheets/kingbright/APT2012SGC.pdf": "f61f118b37f1bcbea22aae58711aaf6041f63dfd86837b69f9d4bb6a336bb7f2",
+    "datasheets/vishay/CRCW-HP-e3.pdf": "d0602851ec34164cb5e1320e704829a42d32b079e320c49b4ab0aa1393f516e8",
+    "datasheets/st/M27C256B.pdf": "83c6b79ab632eaba3e820515d63891a9bc1f405c3d5328007286ab5925171732",
+    "datasheets/vishay/CRCW-C.pdf": "7071b1a94ab823ccbe1007b02e482dfe14dc990b109074530ab97a5a8453edf8",
     "datasheets/cirrus/CL-GD543X-4X-v6-1996.pdf": "d3101f5cfd8277d344d55862c7e49231016c5e7854a1d239a2dc7a32aae72618",
+    "datasheets/ti/TPD4E1U06.pdf": "660abb5e6cedbf35e16ec865510f0e628dd2c101ff5de20bcf1500d035553909",
+    "datasheets/bourns/CAT-CAY16.pdf": "db7e8f2080cbfd4d7c5efbde99738dcd6cbc25ea614a39d23f6f22bdd848b4c8",
+    "datasheets/kingbright/APT2012SGC.pdf": "f61f118b37f1bcbea22aae58711aaf6041f63dfd86837b69f9d4bb6a336bb7f2",
+    "datasheets/abracon/ASL.pdf": "1d47b65a58225d6873c0edd9bb7f41d280f1b1111fa82e89d822adf90ba19943",
+    "datasheets/ti/SN74LS38.pdf": "d9f437af1d36e42983e726b3fa393797d039ad42545948ad1fb10f00a20259be",
     "datasheets/ti/SN74LS245.pdf": "4303dec02451c832ff5e17495e1a2cea2a3a988868c6b9490349e39ec463eebc",
-    "datasheets/st/M27C256B.pdf": "83c6b79ab632eaba3e820515d63891a9bc1f405c3d5328007286ab5925171732"
+    "datasheets/samsung/KM416C256B.pdf": "2b9cf2e44d53f0cce7c100bbacf921dc6dcec2770f30e158cf3aaae63c934934"
   },
   "sources": {
     "ls245": {
@@ -122,6 +127,13 @@
     "gpu": {
       "path": "datasheets/cirrus/CL-GD543X-4X-v6-1996.pdf",
       "pages": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        32,
+        33,
         51,
         52,
         64,
@@ -129,7 +141,7 @@
         78,
         79
       ],
-      "conditions": "Preliminary data book v6.0. DC 5 V +/-5%, 0..70 C; quoted output limits are for standard buffers. Other drive classes require pin-specific checks.",
+      "conditions": "Preliminary data book v6.0: DC 5 V +/-5%, 0..70 C. Memory MD outputs: +/-8 mA, 50 pF; MA/WE: +/-12 mA, 150 pF; RAS/CAS: +/-12 mA, 50 pF. These pin classes increase drive/load, not the published 2.4 V VOH minimum.",
       "vih_min_v": 2,
       "vil_max_v": 0.8,
       "input_leak_max_a": 1e-05,
@@ -195,6 +207,42 @@
       ],
       "conditions": "CRCW0805...F...C: initial +/-1%, TCR +/-100 ppm/K, 0.125 W at 70 C with permitted film temperature/PCB thermal conditions.",
       "power_w": 0.125
+    },
+    "hp_jumper": {
+      "path": "datasheets/vishay/CRCW-HP-e3.pdf",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "conditions": "CRCW12060000Z0EAHP: <=5 milliohm per jumper, maximum 10 A component rating, not PCB ampacity. Jumper TCR is unspecified; do not apply resistor 1%/100 ppm formula. Thermal/ageing/contact/trace effects require measurement.",
+      "max_resistance_ohm": 0.005,
+      "component_current_max_a": 10
+    },
+    "esd": {
+      "path": "datasheets/ti/TPD4E1U06.pdf",
+      "pages": [
+        5
+      ],
+      "conditions": "10 nA leakage is specified at 2.5 V only. MID calculations reserve 10 uA at up to 5.25 V, consistent with 5.5 V stand-off test at 10 uA; this is an explicit design envelope, not a 10 nA guarantee at 5 V.",
+      "reserved_leak_a": 1e-05
+    },
+    "strap_resistors": {
+      "path": "datasheets/vishay/CRCW-C.pdf",
+      "pages": [
+        1,
+        2
+      ],
+      "conditions": "CRCW08056K80JNEAC: 6.8k, +/-5%, +/-200 ppm/K. Combined initial tolerance/TCR over 0..70 C: +/-5.9%. Used for R25/R32 and MD configuration pull-downs.",
+      "tolerance_with_tcr": 0.059
+    },
+    "arrays": {
+      "path": "datasheets/bourns/CAT-CAY16.pdf",
+      "pages": [
+        1
+      ],
+      "conditions": "CAY16-22R0F4LF: 22 ohm, +/-1%, +/-200 ppm/K. Combined initial tolerance/TCR: +/-1.9%; used conservatively for all 22-ohm memory terminations.",
+      "tolerance_with_tcr": 0.019
     }
   },
   "calculations": [
@@ -316,14 +364,15 @@
     },
     {
       "id": "R33-pullup",
-      "title": "R33 / выход open-collector U10",
-      "status": "REVIEW_REQUIRED",
+      "title": "R33: внутренний выход LS38 → два входа LS38",
+      "status": "PASS",
       "values": {
-        "high_lower_bound_v": 1.80795,
-        "high_margin_vs_2v_v": -0.19205000000000005,
-        "low_current_ma_upper": 1.3327245053272452
+        "high_lower_bound_v": 3.3672365,
+        "high_margin_vs_2v_v": 1.3672365000000002,
+        "low_current_ma_upper": 1.9334563943132874,
+        "old_10k_high_lower_bound_v": 1.80795
       },
-      "detail": "Расчёт с максимальной утечкой выключенного LS38 250 µA (условие теста VOH=5.5 V). Два входа LS38 добавляют 40 µA; гарантированный HIGH≥2 V из этих пределов не получается. Кандидат 4.7k даёт 3.367 V при тех же допущениях. Это ограничение доказательства по даташиту, а не измеренный отказ. Номиналы платы 005 здесь не изменены.",
+      "detail": "006: 4.7k вместо 10k. Учтены 250 µA off-leakage и два входа по 20 µA; ток LOW ниже 12 mA при VOL≤0.4 V. Это DC-проверка при оговорённых условиях, не измеренный фронт.",
       "sources": [
         "ls38",
         "resistors"
@@ -331,48 +380,101 @@
     },
     {
       "id": "R31-pullup",
-      "title": "R31 / выход open-collector U10",
-      "status": "REVIEW_REQUIRED",
+      "title": "R31 + R30: MID/DDC HIGH",
+      "status": "CONDITIONAL",
       "values": {
-        "high_lower_bound_v": 1.7065000000000001,
-        "high_margin_vs_2v_v": -0.29349999999999987,
-        "low_current_ma_upper": 0.4439370877727042
+        "high_lower_bound_v": 3.3398624999999997,
+        "high_margin_vs_2v_v": 1.3398624999999997,
+        "card_external_sink_load_ma_upper": 1.1634563943132874,
+        "total_external_sink_ma_upper": 2.7543654852223782,
+        "old_12k_unloaded_high_lower_bound_v": 1.7065000000000001
       },
-      "detail": "Расчёт с максимальной утечкой выключенного LS38 250 µA (условие теста VOH=5.5 V). Внешний монитор/кабель не учтён: это MID/DDC-ветвь, её итоговый уровень зависит и от внешних подтяжек. Даже без них консервативный запас не подтверждён. Это ограничение доказательства по даташиту, а не измеренный отказ. Номиналы платы 005 здесь не изменены.",
+      "detail": "006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; J2 не должен одновременно активно управлять P1/P3. См. ELECTRICAL-006.md.",
       "sources": [
         "ls38",
-        "resistors"
+        "gpu",
+        "esd",
+        "resistors",
+        "strap_resistors"
+      ]
+    },
+    {
+      "id": "R31-return-low",
+      "title": "R30: LOW от монитора и от LS38",
+      "status": "CONDITIONAL",
+      "values": {
+        "external_low_at_gpu_max_v": 0.4730265,
+        "local_low_at_gpu_max_v": 0.6364532272727272,
+        "local_low_margin_v": 0.1635467727272728,
+        "ls38_sink_ma_upper": 2.7543654852223782,
+        "rejected_4k7_plus_1k_local_low_v": 2.1164242727272726
+      },
+      "detail": "При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к ≤5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.",
+      "sources": [
+        "ls38",
+        "gpu",
+        "resistors",
+        "strap_resistors"
       ]
     },
     {
       "id": "R35-pullup",
-      "title": "R35 / выход open-collector U10",
-      "status": "REVIEW_REQUIRED",
+      "title": "R35 + R34: MID/DDC HIGH",
+      "status": "CONDITIONAL",
       "values": {
-        "high_lower_bound_v": 1.7065000000000001,
-        "high_margin_vs_2v_v": -0.29349999999999987,
-        "low_current_ma_upper": 0.4439370877727042
+        "high_lower_bound_v": 3.3398624999999997,
+        "high_margin_vs_2v_v": 1.3398624999999997,
+        "card_external_sink_load_ma_upper": 1.1634563943132874,
+        "total_external_sink_ma_upper": 2.7543654852223782,
+        "old_12k_unloaded_high_lower_bound_v": 1.7065000000000001
       },
-      "detail": "Расчёт с максимальной утечкой выключенного LS38 250 µA (условие теста VOH=5.5 V). Внешний монитор/кабель не учтён: это MID/DDC-ветвь, её итоговый уровень зависит и от внешних подтяжек. Даже без них консервативный запас не подтверждён. Это ограничение доказательства по даташиту, а не измеренный отказ. Номиналы платы 005 здесь не изменены.",
+      "detail": "006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; J2 не должен одновременно активно управлять P1/P3. См. ELECTRICAL-006.md.",
       "sources": [
         "ls38",
-        "resistors"
+        "gpu",
+        "esd",
+        "resistors",
+        "strap_resistors"
+      ]
+    },
+    {
+      "id": "R35-return-low",
+      "title": "R34: LOW от монитора и от LS38",
+      "status": "CONDITIONAL",
+      "values": {
+        "external_low_at_gpu_max_v": 0.4730265,
+        "local_low_at_gpu_max_v": 0.6364532272727272,
+        "local_low_margin_v": 0.1635467727272728,
+        "ls38_sink_ma_upper": 2.7543654852223782,
+        "rejected_4k7_plus_1k_local_low_v": 2.1164242727272726
+      },
+      "detail": "При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к ≤5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.",
+      "sources": [
+        "ls38",
+        "gpu",
+        "resistors",
+        "strap_resistors"
       ]
     },
     {
       "id": "dram-level",
-      "title": "U1 → DRAM: запас HIGH по общим DC-пределам",
+      "title": "U1 → DRAM: pin-specific drive и запас HIGH",
       "status": "REVIEW_REQUIRED",
       "values": {
         "gpu_voh_min_v": 2.4,
         "dram_vih_min_v": 2.4,
         "static_high_margin_v": 0,
-        "static_low_margin_v": 0.3
+        "static_low_margin_v": 0.3,
+        "worst_series_high_margin_v": -0.00089672,
+        "md_drive_ma": 8,
+        "ma_ras_cas_we_drive_ma": 12
       },
-      "detail": "Общий предел стандартного буфера GPU совпадает с VIH DRAM; положительный запас на шум не следует из этих двух чисел. Нужны pin-specific drive class, реальные уровни/нагрузка и контроль формы. Обратный путь DRAM→GPU имеет 0.4 V HIGH и 0.4 V LOW.",
+      "detail": "Проверены Cirrus таблицы 1-4 и реальная топология через R6-R13/RN1-RN3/RAS. MD: 8 mA / 50 pF; MA и WE: 12 mA / 150 pF; RAS/CAS: 12 mA / 50 pF. Нагрузки выводов DRAM укладываются; трассы/щупы не извлечены. Более сильный драйвер не повышает паспортный VOH=2.4 V. На адресах/управлении падение на 22 Ω дополнительно съедает до нескольких mV. Буферы, подтяжки на 64 бит и неизвестные DRAM не добавлены: без таймингов/измерений это не обоснованное исправление.",
       "sources": [
         "gpu",
-        "dram"
+        "dram",
+        "arrays",
+        "strap_resistors"
       ]
     },
     {
@@ -424,17 +526,21 @@
     },
     {
       "id": "vdd-drop",
-      "title": "Падение на R50 || R51 в питании VDD",
-      "status": "REVIEW_REQUIRED",
+      "title": "VDD: R50 || R51 заменены на HP-перемычки",
+      "status": "CONDITIONAL",
       "values": {
-        "nominal_series_ohm": 0.5,
-        "max_series_ohm": 0.50725,
-        "max_current_at_5v_for_4_75v_a": 0.49285362247412523
+        "nominal_series_ohm": 0,
+        "max_series_ohm": 0.0025,
+        "old_nominal_series_ohm": 0.5,
+        "drop_at_0_5a_v": 0.00125,
+        "drop_at_1a_v": 0.0025,
+        "old_drop_at_0_5a_v": 0.25,
+        "min_feed_at_1a_excluding_pcb_v": 4.7525
       },
-      "detail": "При входных 4.75 V любая ненулевая нагрузка уменьшает напряжение VDD ниже 4.75 V. Ток именно этой ветви и его максимум не заданы; табличные ICC Cirrus при номинальных частотах не являются гарантированным максимальным током ветви. Измерять VDD у U1, а не только TP1.",
+      "detail": "006: обе перемычки CRCW12060000Z0EAHP, ≤5 mΩ каждая, пара ≤2.5 mΩ. При 0.5 A падение компонента ≤1.25 mV вместо номинальных 250 mV. 0.5/1 A — расчётные сценарии, не измеренный максимум. Не учитываются дорожки, контакты, старение и неуказанный TCR перемычки. AVDD-цепи и C40-C45 сохранены. Измерять VDD на выводе 1 C40 относительно местной земли: требуется 4.75..5.25 V с учётом пульсаций, а не только напряжение TP1.",
       "sources": [
         "gpu",
-        "resistors"
+        "hp_jumper"
       ]
     },
     {
@@ -18296,10 +18402,6500 @@
       }
     ]
   },
+  "memory_pin_loads": {
+    "5430": [
+      {
+        "signal": "CAS0",
+        "gpu_pin": "4",
+        "nets": [
+          "/CAS0",
+          "/RCAS0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS1",
+        "gpu_pin": "156",
+        "nets": [
+          "/CAS1",
+          "/RCAS1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS2",
+        "gpu_pin": "145",
+        "nets": [
+          "/CAS2",
+          "/RCAS2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS3",
+        "gpu_pin": "135",
+        "nets": [
+          "/CAS3",
+          "/RCAS3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS4",
+        "gpu_pin": "3",
+        "nets": [
+          "/CAS4",
+          "/RCAS4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS5",
+        "gpu_pin": "200",
+        "nets": [
+          "/CAS5",
+          "/RCAS5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS6",
+        "gpu_pin": "179",
+        "nets": [
+          "/CAS6",
+          "/RCAS6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS7",
+        "gpu_pin": "166",
+        "nets": [
+          "/CAS7",
+          "/RCAS7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA0",
+        "gpu_pin": "180",
+        "nets": [
+          "/MA0",
+          "/RMA0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA1",
+        "gpu_pin": "182",
+        "nets": [
+          "/MA1",
+          "/RMA1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA2",
+        "gpu_pin": "183",
+        "nets": [
+          "/MA2",
+          "/RMA2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA3",
+        "gpu_pin": "184",
+        "nets": [
+          "/MA3",
+          "/RMA3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA4",
+        "gpu_pin": "185",
+        "nets": [
+          "/MA4",
+          "/RMA4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA5",
+        "gpu_pin": "186",
+        "nets": [
+          "/MA5",
+          "/RMA5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA6",
+        "gpu_pin": "187",
+        "nets": [
+          "/MA6",
+          "/RMA6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA7",
+        "gpu_pin": "188",
+        "nets": [
+          "/MA7",
+          "/RMA7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA8",
+        "gpu_pin": "189",
+        "nets": [
+          "/MA8",
+          "/RMA8"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA9",
+        "gpu_pin": "190",
+        "nets": [
+          "unconnected-(U1-MA9-Pad190)"
+        ],
+        "dram_pins": [],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 0,
+        "remaining_for_tracks_probe_other_pins_pf": 150,
+        "dram_dc_leak_max_ua": 0,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "NO_DRAM_RECEIVER"
+      },
+      {
+        "signal": "MD0",
+        "gpu_pin": "12",
+        "nets": [
+          "/MD0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD1",
+        "gpu_pin": "11",
+        "nets": [
+          "/MD1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD10",
+        "gpu_pin": "153",
+        "nets": [
+          "/MD10"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD11",
+        "gpu_pin": "152",
+        "nets": [
+          "/MD11"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD12",
+        "gpu_pin": "151",
+        "nets": [
+          "/MD12"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD13",
+        "gpu_pin": "149",
+        "nets": [
+          "/MD13"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD14",
+        "gpu_pin": "148",
+        "nets": [
+          "/MD14"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD15",
+        "gpu_pin": "147",
+        "nets": [
+          "/MD15"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD16",
+        "gpu_pin": "144",
+        "nets": [
+          "/MD16"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD17",
+        "gpu_pin": "143",
+        "nets": [
+          "/MD17"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD18",
+        "gpu_pin": "142",
+        "nets": [
+          "/MD18"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD19",
+        "gpu_pin": "141",
+        "nets": [
+          "/MD19"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD2",
+        "gpu_pin": "10",
+        "nets": [
+          "/MD2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD20",
+        "gpu_pin": "140",
+        "nets": [
+          "/MD20"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD21",
+        "gpu_pin": "139",
+        "nets": [
+          "/MD21"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD22",
+        "gpu_pin": "138",
+        "nets": [
+          "/MD22"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD23",
+        "gpu_pin": "137",
+        "nets": [
+          "/MD23"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD24",
+        "gpu_pin": "134",
+        "nets": [
+          "/MD24"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD25",
+        "gpu_pin": "133",
+        "nets": [
+          "/MD25"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD26",
+        "gpu_pin": "132",
+        "nets": [
+          "/MD26"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD27",
+        "gpu_pin": "131",
+        "nets": [
+          "/MD27"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD28",
+        "gpu_pin": "130",
+        "nets": [
+          "/MD28"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD29",
+        "gpu_pin": "129",
+        "nets": [
+          "/MD29"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD3",
+        "gpu_pin": "9",
+        "nets": [
+          "/MD3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD30",
+        "gpu_pin": "128",
+        "nets": [
+          "/MD30"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD31",
+        "gpu_pin": "127",
+        "nets": [
+          "/MD31"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD32",
+        "gpu_pin": "2",
+        "nets": [
+          "/MD32"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD33",
+        "gpu_pin": "207",
+        "nets": [
+          "/MD33"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD34",
+        "gpu_pin": "206",
+        "nets": [
+          "/MD34"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD35",
+        "gpu_pin": "205",
+        "nets": [
+          "/MD35"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD36",
+        "gpu_pin": "204",
+        "nets": [
+          "/MD36"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD37",
+        "gpu_pin": "203",
+        "nets": [
+          "/MD37"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD38",
+        "gpu_pin": "202",
+        "nets": [
+          "/MD38"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD39",
+        "gpu_pin": "201",
+        "nets": [
+          "/MD39"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD4",
+        "gpu_pin": "8",
+        "nets": [
+          "/MD4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD40",
+        "gpu_pin": "199",
+        "nets": [
+          "/MD40"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD41",
+        "gpu_pin": "198",
+        "nets": [
+          "/MD41"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD42",
+        "gpu_pin": "197",
+        "nets": [
+          "/MD42"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD43",
+        "gpu_pin": "196",
+        "nets": [
+          "/MD43"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD44",
+        "gpu_pin": "194",
+        "nets": [
+          "/MD44"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD45",
+        "gpu_pin": "193",
+        "nets": [
+          "/MD45"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD46",
+        "gpu_pin": "192",
+        "nets": [
+          "/MD46"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD47",
+        "gpu_pin": "191",
+        "nets": [
+          "/MD47"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD48",
+        "gpu_pin": "177",
+        "nets": [
+          "/MD48"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD49",
+        "gpu_pin": "176",
+        "nets": [
+          "/MD49"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD5",
+        "gpu_pin": "7",
+        "nets": [
+          "/MD5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD50",
+        "gpu_pin": "175",
+        "nets": [
+          "/MD50"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD51",
+        "gpu_pin": "174",
+        "nets": [
+          "/MD51"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD52",
+        "gpu_pin": "173",
+        "nets": [
+          "/MD52"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD53",
+        "gpu_pin": "172",
+        "nets": [
+          "/MD53"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD54",
+        "gpu_pin": "171",
+        "nets": [
+          "/MD54"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD55",
+        "gpu_pin": "170",
+        "nets": [
+          "/MD55"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD56",
+        "gpu_pin": "164",
+        "nets": [
+          "/MD56"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD57",
+        "gpu_pin": "163",
+        "nets": [
+          "/MD57"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD58",
+        "gpu_pin": "162",
+        "nets": [
+          "/MD58"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD59",
+        "gpu_pin": "161",
+        "nets": [
+          "/MD59"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD6",
+        "gpu_pin": "6",
+        "nets": [
+          "/MD6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD60",
+        "gpu_pin": "160",
+        "nets": [
+          "/MD60"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD61",
+        "gpu_pin": "159",
+        "nets": [
+          "/MD61"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD62",
+        "gpu_pin": "158",
+        "nets": [
+          "/MD62"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD63",
+        "gpu_pin": "157",
+        "nets": [
+          "/MD63"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD7",
+        "gpu_pin": "5",
+        "nets": [
+          "/MD7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD8",
+        "gpu_pin": "155",
+        "nets": [
+          "/MD8"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD9",
+        "gpu_pin": "154",
+        "nets": [
+          "/MD9"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "RAS0",
+        "gpu_pin": "169",
+        "nets": [
+          "/RAS0",
+          "/RRAS0",
+          "unconnected-(RN1-R1.2-Pad8)"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 14,
+        "remaining_for_tracks_probe_other_pins_pf": 36,
+        "dram_dc_leak_max_ua": 20,
+        "series_high_drop_max_v": 0.00044836,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "RAS1",
+        "gpu_pin": "168",
+        "nets": [
+          "/RAS1",
+          "/RRAS1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 14,
+        "remaining_for_tracks_probe_other_pins_pf": 36,
+        "dram_dc_leak_max_ua": 20,
+        "series_high_drop_max_v": 0.00044836,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "WE",
+        "gpu_pin": "167",
+        "nets": [
+          "/RWE",
+          "/WE"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 28,
+        "remaining_for_tracks_probe_other_pins_pf": 122,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      }
+    ],
+    "5434": [
+      {
+        "signal": "CAS0",
+        "gpu_pin": "4",
+        "nets": [
+          "/CAS0",
+          "/RCAS0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS1",
+        "gpu_pin": "156",
+        "nets": [
+          "/CAS1",
+          "/RCAS1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS2",
+        "gpu_pin": "145",
+        "nets": [
+          "/CAS2",
+          "/RCAS2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS3",
+        "gpu_pin": "135",
+        "nets": [
+          "/CAS3",
+          "/RCAS3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS4",
+        "gpu_pin": "3",
+        "nets": [
+          "/CAS4",
+          "/RCAS4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS5",
+        "gpu_pin": "200",
+        "nets": [
+          "/CAS5",
+          "/RCAS5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS6",
+        "gpu_pin": "179",
+        "nets": [
+          "/CAS6",
+          "/RCAS6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS7",
+        "gpu_pin": "166",
+        "nets": [
+          "/CAS7",
+          "/RCAS7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA0",
+        "gpu_pin": "180",
+        "nets": [
+          "/MA0",
+          "/RMA0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA1",
+        "gpu_pin": "182",
+        "nets": [
+          "/MA1",
+          "/RMA1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA2",
+        "gpu_pin": "183",
+        "nets": [
+          "/MA2",
+          "/RMA2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA3",
+        "gpu_pin": "184",
+        "nets": [
+          "/MA3",
+          "/RMA3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA4",
+        "gpu_pin": "185",
+        "nets": [
+          "/MA4",
+          "/RMA4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA5",
+        "gpu_pin": "186",
+        "nets": [
+          "/MA5",
+          "/RMA5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA6",
+        "gpu_pin": "187",
+        "nets": [
+          "/MA6",
+          "/RMA6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA7",
+        "gpu_pin": "188",
+        "nets": [
+          "/MA7",
+          "/RMA7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA8",
+        "gpu_pin": "189",
+        "nets": [
+          "/MA8",
+          "/RMA8"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA9",
+        "gpu_pin": "190",
+        "nets": [
+          "unconnected-(U1-MA9-Pad190)"
+        ],
+        "dram_pins": [],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 0,
+        "remaining_for_tracks_probe_other_pins_pf": 150,
+        "dram_dc_leak_max_ua": 0,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "NO_DRAM_RECEIVER"
+      },
+      {
+        "signal": "MD0",
+        "gpu_pin": "12",
+        "nets": [
+          "/MD0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD1",
+        "gpu_pin": "11",
+        "nets": [
+          "/MD1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD10",
+        "gpu_pin": "153",
+        "nets": [
+          "/MD10"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD11",
+        "gpu_pin": "152",
+        "nets": [
+          "/MD11"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD12",
+        "gpu_pin": "151",
+        "nets": [
+          "/MD12"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD13",
+        "gpu_pin": "149",
+        "nets": [
+          "/MD13"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD14",
+        "gpu_pin": "148",
+        "nets": [
+          "/MD14"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD15",
+        "gpu_pin": "147",
+        "nets": [
+          "/MD15"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD16",
+        "gpu_pin": "144",
+        "nets": [
+          "/MD16"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD17",
+        "gpu_pin": "143",
+        "nets": [
+          "/MD17"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD18",
+        "gpu_pin": "142",
+        "nets": [
+          "/MD18"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD19",
+        "gpu_pin": "141",
+        "nets": [
+          "/MD19"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD2",
+        "gpu_pin": "10",
+        "nets": [
+          "/MD2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD20",
+        "gpu_pin": "140",
+        "nets": [
+          "/MD20"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD21",
+        "gpu_pin": "139",
+        "nets": [
+          "/MD21"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD22",
+        "gpu_pin": "138",
+        "nets": [
+          "/MD22"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD23",
+        "gpu_pin": "137",
+        "nets": [
+          "/MD23"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD24",
+        "gpu_pin": "134",
+        "nets": [
+          "/MD24"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD25",
+        "gpu_pin": "133",
+        "nets": [
+          "/MD25"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD26",
+        "gpu_pin": "132",
+        "nets": [
+          "/MD26"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD27",
+        "gpu_pin": "131",
+        "nets": [
+          "/MD27"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD28",
+        "gpu_pin": "130",
+        "nets": [
+          "/MD28"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD29",
+        "gpu_pin": "129",
+        "nets": [
+          "/MD29"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD3",
+        "gpu_pin": "9",
+        "nets": [
+          "/MD3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD30",
+        "gpu_pin": "128",
+        "nets": [
+          "/MD30"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD31",
+        "gpu_pin": "127",
+        "nets": [
+          "/MD31"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD32",
+        "gpu_pin": "2",
+        "nets": [
+          "/MD32"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD33",
+        "gpu_pin": "207",
+        "nets": [
+          "/MD33"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD34",
+        "gpu_pin": "206",
+        "nets": [
+          "/MD34"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD35",
+        "gpu_pin": "205",
+        "nets": [
+          "/MD35"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD36",
+        "gpu_pin": "204",
+        "nets": [
+          "/MD36"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD37",
+        "gpu_pin": "203",
+        "nets": [
+          "/MD37"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD38",
+        "gpu_pin": "202",
+        "nets": [
+          "/MD38"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD39",
+        "gpu_pin": "201",
+        "nets": [
+          "/MD39"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD4",
+        "gpu_pin": "8",
+        "nets": [
+          "/MD4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD40",
+        "gpu_pin": "199",
+        "nets": [
+          "/MD40"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD41",
+        "gpu_pin": "198",
+        "nets": [
+          "/MD41"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD42",
+        "gpu_pin": "197",
+        "nets": [
+          "/MD42"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD43",
+        "gpu_pin": "196",
+        "nets": [
+          "/MD43"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD44",
+        "gpu_pin": "194",
+        "nets": [
+          "/MD44"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD45",
+        "gpu_pin": "193",
+        "nets": [
+          "/MD45"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD46",
+        "gpu_pin": "192",
+        "nets": [
+          "/MD46"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD47",
+        "gpu_pin": "191",
+        "nets": [
+          "/MD47"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD48",
+        "gpu_pin": "177",
+        "nets": [
+          "/MD48"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD49",
+        "gpu_pin": "176",
+        "nets": [
+          "/MD49"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD5",
+        "gpu_pin": "7",
+        "nets": [
+          "/MD5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD50",
+        "gpu_pin": "175",
+        "nets": [
+          "/MD50"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD51",
+        "gpu_pin": "174",
+        "nets": [
+          "/MD51"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD52",
+        "gpu_pin": "173",
+        "nets": [
+          "/MD52"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD53",
+        "gpu_pin": "172",
+        "nets": [
+          "/MD53"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD54",
+        "gpu_pin": "171",
+        "nets": [
+          "/MD54"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD55",
+        "gpu_pin": "170",
+        "nets": [
+          "/MD55"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD56",
+        "gpu_pin": "164",
+        "nets": [
+          "/MD56"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD57",
+        "gpu_pin": "163",
+        "nets": [
+          "/MD57"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD58",
+        "gpu_pin": "162",
+        "nets": [
+          "/MD58"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD59",
+        "gpu_pin": "161",
+        "nets": [
+          "/MD59"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD6",
+        "gpu_pin": "6",
+        "nets": [
+          "/MD6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD60",
+        "gpu_pin": "160",
+        "nets": [
+          "/MD60"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD61",
+        "gpu_pin": "159",
+        "nets": [
+          "/MD61"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD62",
+        "gpu_pin": "158",
+        "nets": [
+          "/MD62"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD63",
+        "gpu_pin": "157",
+        "nets": [
+          "/MD63"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD7",
+        "gpu_pin": "5",
+        "nets": [
+          "/MD7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD8",
+        "gpu_pin": "155",
+        "nets": [
+          "/MD8"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD9",
+        "gpu_pin": "154",
+        "nets": [
+          "/MD9"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "RAS0",
+        "gpu_pin": "169",
+        "nets": [
+          "/RAS0",
+          "unconnected-(RN1-R1.2-Pad8)"
+        ],
+        "dram_pins": [],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 0,
+        "remaining_for_tracks_probe_other_pins_pf": 50,
+        "dram_dc_leak_max_ua": 0,
+        "series_high_drop_max_v": 0.0,
+        "strap_high_load_ma_upper": 0,
+        "status": "NO_DRAM_RECEIVER"
+      },
+      {
+        "signal": "RAS1",
+        "gpu_pin": "168",
+        "nets": [
+          "/RAS1",
+          "/RRAS0",
+          "/RRAS1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          },
+          {
+            "ref": "U2",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 28,
+        "remaining_for_tracks_probe_other_pins_pf": 22,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "WE",
+        "gpu_pin": "167",
+        "nets": [
+          "/RWE",
+          "/WE"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 28,
+        "remaining_for_tracks_probe_other_pins_pf": 122,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      }
+    ],
+    "5440": [
+      {
+        "signal": "CAS0",
+        "gpu_pin": "4",
+        "nets": [
+          "/CAS0",
+          "/RCAS0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS1",
+        "gpu_pin": "156",
+        "nets": [
+          "/CAS1",
+          "/RCAS1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS2",
+        "gpu_pin": "145",
+        "nets": [
+          "/CAS2",
+          "/RCAS2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS3",
+        "gpu_pin": "135",
+        "nets": [
+          "/CAS3",
+          "/RCAS3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS4",
+        "gpu_pin": "3",
+        "nets": [
+          "/CAS4",
+          "/RCAS4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS5",
+        "gpu_pin": "200",
+        "nets": [
+          "/CAS5",
+          "/RCAS5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS6",
+        "gpu_pin": "179",
+        "nets": [
+          "/CAS6",
+          "/RCAS6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "28",
+            "function": "/UCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "CAS7",
+        "gpu_pin": "166",
+        "nets": [
+          "/CAS7",
+          "/RCAS7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "29",
+            "function": "/LCAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0.00022418,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA0",
+        "gpu_pin": "180",
+        "nets": [
+          "/MA0",
+          "/RMA0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "16",
+            "function": "A0",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA1",
+        "gpu_pin": "182",
+        "nets": [
+          "/MA1",
+          "/RMA1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "17",
+            "function": "A1",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA2",
+        "gpu_pin": "183",
+        "nets": [
+          "/MA2",
+          "/RMA2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "18",
+            "function": "A2",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA3",
+        "gpu_pin": "184",
+        "nets": [
+          "/MA3",
+          "/RMA3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "19",
+            "function": "A3",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA4",
+        "gpu_pin": "185",
+        "nets": [
+          "/MA4",
+          "/RMA4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "26",
+            "function": "A8",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA5",
+        "gpu_pin": "186",
+        "nets": [
+          "/MA5",
+          "/RMA5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "25",
+            "function": "A7",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA6",
+        "gpu_pin": "187",
+        "nets": [
+          "/MA6",
+          "/RMA6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "24",
+            "function": "A6",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA7",
+        "gpu_pin": "188",
+        "nets": [
+          "/MA7",
+          "/RMA7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "23",
+            "function": "A5",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA8",
+        "gpu_pin": "189",
+        "nets": [
+          "/MA8",
+          "/RMA8"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "22",
+            "function": "A4",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 20,
+        "remaining_for_tracks_probe_other_pins_pf": 130,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MA9",
+        "gpu_pin": "190",
+        "nets": [
+          "unconnected-(U1-MA9-Pad190)"
+        ],
+        "dram_pins": [],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 0,
+        "remaining_for_tracks_probe_other_pins_pf": 150,
+        "dram_dc_leak_max_ua": 0,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "NO_DRAM_RECEIVER"
+      },
+      {
+        "signal": "MD0",
+        "gpu_pin": "12",
+        "nets": [
+          "/MD0"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD1",
+        "gpu_pin": "11",
+        "nets": [
+          "/MD1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD10",
+        "gpu_pin": "153",
+        "nets": [
+          "/MD10"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD11",
+        "gpu_pin": "152",
+        "nets": [
+          "/MD11"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD12",
+        "gpu_pin": "151",
+        "nets": [
+          "/MD12"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD13",
+        "gpu_pin": "149",
+        "nets": [
+          "/MD13"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD14",
+        "gpu_pin": "148",
+        "nets": [
+          "/MD14"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD15",
+        "gpu_pin": "147",
+        "nets": [
+          "/MD15"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD16",
+        "gpu_pin": "144",
+        "nets": [
+          "/MD16"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD17",
+        "gpu_pin": "143",
+        "nets": [
+          "/MD17"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD18",
+        "gpu_pin": "142",
+        "nets": [
+          "/MD18"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD19",
+        "gpu_pin": "141",
+        "nets": [
+          "/MD19"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD2",
+        "gpu_pin": "10",
+        "nets": [
+          "/MD2"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD20",
+        "gpu_pin": "140",
+        "nets": [
+          "/MD20"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD21",
+        "gpu_pin": "139",
+        "nets": [
+          "/MD21"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD22",
+        "gpu_pin": "138",
+        "nets": [
+          "/MD22"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD23",
+        "gpu_pin": "137",
+        "nets": [
+          "/MD23"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD24",
+        "gpu_pin": "134",
+        "nets": [
+          "/MD24"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD25",
+        "gpu_pin": "133",
+        "nets": [
+          "/MD25"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD26",
+        "gpu_pin": "132",
+        "nets": [
+          "/MD26"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD27",
+        "gpu_pin": "131",
+        "nets": [
+          "/MD27"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD28",
+        "gpu_pin": "130",
+        "nets": [
+          "/MD28"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD29",
+        "gpu_pin": "129",
+        "nets": [
+          "/MD29"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD3",
+        "gpu_pin": "9",
+        "nets": [
+          "/MD3"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD30",
+        "gpu_pin": "128",
+        "nets": [
+          "/MD30"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD31",
+        "gpu_pin": "127",
+        "nets": [
+          "/MD31"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD32",
+        "gpu_pin": "2",
+        "nets": [
+          "/MD32"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD33",
+        "gpu_pin": "207",
+        "nets": [
+          "/MD33"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD34",
+        "gpu_pin": "206",
+        "nets": [
+          "/MD34"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD35",
+        "gpu_pin": "205",
+        "nets": [
+          "/MD35"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD36",
+        "gpu_pin": "204",
+        "nets": [
+          "/MD36"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD37",
+        "gpu_pin": "203",
+        "nets": [
+          "/MD37"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD38",
+        "gpu_pin": "202",
+        "nets": [
+          "/MD38"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD39",
+        "gpu_pin": "201",
+        "nets": [
+          "/MD39"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD4",
+        "gpu_pin": "8",
+        "nets": [
+          "/MD4"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD40",
+        "gpu_pin": "199",
+        "nets": [
+          "/MD40"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD41",
+        "gpu_pin": "198",
+        "nets": [
+          "/MD41"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD42",
+        "gpu_pin": "197",
+        "nets": [
+          "/MD42"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD43",
+        "gpu_pin": "196",
+        "nets": [
+          "/MD43"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD44",
+        "gpu_pin": "194",
+        "nets": [
+          "/MD44"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD45",
+        "gpu_pin": "193",
+        "nets": [
+          "/MD45"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD46",
+        "gpu_pin": "192",
+        "nets": [
+          "/MD46"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD47",
+        "gpu_pin": "191",
+        "nets": [
+          "/MD47"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD48",
+        "gpu_pin": "177",
+        "nets": [
+          "/MD48"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD49",
+        "gpu_pin": "176",
+        "nets": [
+          "/MD49"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD5",
+        "gpu_pin": "7",
+        "nets": [
+          "/MD5"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD50",
+        "gpu_pin": "175",
+        "nets": [
+          "/MD50"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "37",
+            "function": "DQ13",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD51",
+        "gpu_pin": "174",
+        "nets": [
+          "/MD51"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "36",
+            "function": "DQ12",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD52",
+        "gpu_pin": "173",
+        "nets": [
+          "/MD52"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "34",
+            "function": "DQ11",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD53",
+        "gpu_pin": "172",
+        "nets": [
+          "/MD53"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "33",
+            "function": "DQ10",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD54",
+        "gpu_pin": "171",
+        "nets": [
+          "/MD54"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "32",
+            "function": "DQ9",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD55",
+        "gpu_pin": "170",
+        "nets": [
+          "/MD55"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "31",
+            "function": "DQ8",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD56",
+        "gpu_pin": "164",
+        "nets": [
+          "/MD56"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD57",
+        "gpu_pin": "163",
+        "nets": [
+          "/MD57"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD58",
+        "gpu_pin": "162",
+        "nets": [
+          "/MD58"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "8",
+            "function": "DQ5",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0.8204663374382697,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD59",
+        "gpu_pin": "161",
+        "nets": [
+          "/MD59"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "7",
+            "function": "DQ4",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD6",
+        "gpu_pin": "6",
+        "nets": [
+          "/MD6"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "38",
+            "function": "DQ14",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD60",
+        "gpu_pin": "160",
+        "nets": [
+          "/MD60"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "5",
+            "function": "DQ3",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD61",
+        "gpu_pin": "159",
+        "nets": [
+          "/MD61"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "4",
+            "function": "DQ2",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD62",
+        "gpu_pin": "158",
+        "nets": [
+          "/MD62"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "3",
+            "function": "DQ1",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD63",
+        "gpu_pin": "157",
+        "nets": [
+          "/MD63"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U4",
+            "pin": "2",
+            "function": "DQ0",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD7",
+        "gpu_pin": "5",
+        "nets": [
+          "/MD7"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "39",
+            "function": "DQ15",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD8",
+        "gpu_pin": "155",
+        "nets": [
+          "/MD8"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "10",
+            "function": "DQ7",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "MD9",
+        "gpu_pin": "154",
+        "nets": [
+          "/MD9"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U5",
+            "pin": "9",
+            "function": "DQ6",
+            "type": "bidirectional"
+          }
+        ],
+        "high_low_drive_ma": 8,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 7,
+        "remaining_for_tracks_probe_other_pins_pf": 43,
+        "dram_dc_leak_max_ua": 10,
+        "series_high_drop_max_v": 0,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "RAS0",
+        "gpu_pin": "169",
+        "nets": [
+          "/RAS0",
+          "/RRAS0",
+          "unconnected-(RN1-R1.2-Pad8)"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U3",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 14,
+        "remaining_for_tracks_probe_other_pins_pf": 36,
+        "dram_dc_leak_max_ua": 20,
+        "series_high_drop_max_v": 0.00044836,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "RAS1",
+        "gpu_pin": "168",
+        "nets": [
+          "/RAS1",
+          "/RRAS1"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "14",
+            "function": "/RAS",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 50,
+        "dram_pin_cap_pf": 14,
+        "remaining_for_tracks_probe_other_pins_pf": 36,
+        "dram_dc_leak_max_ua": 20,
+        "series_high_drop_max_v": 0.00044836,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      },
+      {
+        "signal": "WE",
+        "gpu_pin": "167",
+        "nets": [
+          "/RWE",
+          "/WE"
+        ],
+        "dram_pins": [
+          {
+            "ref": "U2",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U3",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U4",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          },
+          {
+            "ref": "U5",
+            "pin": "13",
+            "function": "/WE",
+            "type": "input"
+          }
+        ],
+        "high_low_drive_ma": 12,
+        "specified_load_pf": 150,
+        "dram_pin_cap_pf": 28,
+        "remaining_for_tracks_probe_other_pins_pf": 122,
+        "dram_dc_leak_max_ua": 40,
+        "series_high_drop_max_v": 0.00089672,
+        "strap_high_load_ma_upper": 0,
+        "status": "PIN_LOAD_ONLY"
+      }
+    ]
+  },
   "open_items": [
-    "R33 and MID pull-up HIGH margins under conservative LS38 leakage limits",
-    "GPU-to-DRAM noise margin and actual drive class",
-    "VDD rail drop and maximum branch current",
+    "MID external device/cable profile, rise times and shared J2 operation",
+    "GPU-to-DRAM noise margin and timing at actual pins",
+    "Measured VDD range/ripple, PCB/contact IR drop and maximum branch current",
     "Full ISA ROM / DRAM timing across temperature, BIOS modes and motherboard settings",
     "Transmission-line effects, ground bounce, analogue VGA filter/load behaviour and complete power/thermal budget"
   ]

@@ -1,11 +1,13 @@
-# Ordering MK-543xVL-005 from JLCPCB
+# Ordering MK-543xVL-006 from JLCPCB
 
-Use the **005** archives. The older 001/002/003/004 archives are historical releases.
+Use the **006** archives. The older 001/002/003/004/005 archives are historical releases.
 Revision 003 prepared contacts/silk; 004 corrected VGA/header drills. Revision
-005 adds service/Flash/LED circuits, four vias, two JP4 holes and two SW1 locating holes. See [mechanics](MECHANICAL.md).
+005 added service/Flash/LED circuits; 006 changes seven resistor values and revision
+markings, retaining the same copper and holes. Electrical qualification remains
+[REVIEW_REQUIRED](../engineering/ELECTRICAL-006.md). See [mechanics](MECHANICAL.md).
 
-For bare PCBs, upload either [DW](543xVL-005-U7-DW.zip) or
-[NS](543xVL-005-U7-NS.zip). Their copper, mask, silk, outline and drills are
+For bare PCBs, upload either [DW](543xVL-006-U7-DW.zip) or
+[NS](543xVL-006-U7-NS.zip). Their copper, mask, silk, outline and drills are
 identical. If ordering a stencil, select the archive matching the U7 package.
 The two packages are assembly alternatives on the same PCB. Both F.Paste and
 B.Paste are supplied. Before printing paste, mask DNP/alternative apertures
@@ -29,14 +31,14 @@ according to the generated population; these archives are not turnkey PCBA files
 | Confirm Production File | Yes |
 | Castellated holes / edge plating / impedance control | No |
 
-The **[fabrication notes](543xVL-005-FABRICATION.txt)** are included in both ZIPs.
+The **[fabrication notes](543xVL-006-FABRICATION.txt)** are included in both ZIPs.
 The bevel is a manufacturing operation; it is not represented by a separate
 Gerber layer or simulated in the KiCad renders. Select the order option and
 identify the three segments in the order comments.
 
 Suggested order comment:
 
-> MK-543xVL-005, 1.6 mm, 1 oz, green mask, ENIG. Please bevel both faces at
+> MK-543xVL-006, 1.6 mm, 1 oz, green mask, ENIG. Please bevel both faces at
 > 30 degrees on the ISA insertion edge and both VLB insertion-edge segments,
 > following FABRICATION.txt. Preserve outline, key slot and connector pitch.
 > Keep the supplied continuous finger mask windows and 0.12 mm QFP mask dams.
@@ -60,7 +62,7 @@ substitute a thicker copper or mask process without checking these dimensions.
 
 JLCPCB uses **ENIG**, not electroplated hard gold, on these contacts. Use this
 for occasional insertion; frequent mating needs a hard-gold-capable process.
-Revision 005 has passed local CAD and CAM checks but is not a factory-approved
+Revision 006 has passed local CAD and CAM checks but is not a factory-approved
 or bench-tested design. Build and test an initial prototype batch.
 
 Manufacturer references, checked 2026-12-13:

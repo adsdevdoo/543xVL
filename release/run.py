@@ -1,4 +1,4 @@
-"""Validate and rebuild the revision 005 release, then package representative assembly kits.
+"""Validate and rebuild the revision 006 release, then package representative assembly kits.
 
 Requires KiCad 9/Python, release/requirements.txt, Node.js and Playwright Chromium.
 On Linux use --prebuilt-dos only when the separate Windows original-tool build job passed.
@@ -32,7 +32,7 @@ def main():
         parser.error('Use KiCad 9')
     kp = a.kicad_python or (Path(cli).with_name('python.exe') if os.name=='nt' else Path('/usr/bin/python3'))
     output = a.output.resolve(); output.mkdir(parents=True,exist_ok=True)
-    report = {'revision':'005','kicad':version,'stages':[],'status':'RUNNING','physical_hardware_tested':False}
+    report = {'revision':'006','kicad':version,'stages':[],'status':'RUNNING','physical_hardware_tested':False}
     def run(label, command):
         print(label,flush=True)
         with (output/(label+'.log')).open('w',encoding='utf8') as log:
@@ -47,7 +47,7 @@ def main():
             '--output',ROOT/'kicad/validation/drc.json',ROOT/'kicad/GD5434.kicad_pcb'])
         run('erc',[cli,'sch','erc','--format','json','--severity-all','--exit-code-violations',
             '--output',ROOT/'kicad/validation/erc.json',ROOT/'kicad/GD5434.kicad_sch'])
-        for name in ['validate_revision005','validate_jlcpcb','validate_mechanical']:
+        for name in ['validate_revision006','validate_jlcpcb','validate_mechanical']:
             run(name,[kp,ROOT/f'kicad/{name}.py'])
         # Geometry/ROM/BOM evidence is audited below; standard 3D libraries are only needed for rendering.
         for package in ['dw','ns']:
@@ -77,20 +77,20 @@ def main():
         run('documents',[py,ROOT/'docs/build_guide.py','--cli',cli,'--kicad-python',kp])
         run('unit-tests',[py,'-m','unittest','discover','-s',str(ROOT/'release/tests'),'-v'])
         run('release-audit',[py,ROOT/'kicad/validate_release.py'])
-        run('kit-eprom',[py,ROOT/'release/bundle.py','--output',output/'543xVL-005-eprom-dw.zip'])
-        run('kit-jp4',[py,ROOT/'release/bundle.py','--rom','flash','--dual-bios','--output',output/'543xVL-005-flash-jp4-dw.zip'])
-        run('kit-sw1',[py,ROOT/'release/bundle.py','--rom','flash','--dual-bios','--bank-select','switch','--u7','ns','--output',output/'543xVL-005-flash-sw1-ns.zip'])
-        for archive in sorted(output.glob('543xVL-005-*.zip')):
+        run('kit-eprom',[py,ROOT/'release/bundle.py','--output',output/'543xVL-006-eprom-dw.zip'])
+        run('kit-jp4',[py,ROOT/'release/bundle.py','--rom','flash','--dual-bios','--output',output/'543xVL-006-flash-jp4-dw.zip'])
+        run('kit-sw1',[py,ROOT/'release/bundle.py','--rom','flash','--dual-bios','--bank-select','switch','--u7','ns','--output',output/'543xVL-006-flash-sw1-ns.zip'])
+        for archive in sorted(output.glob('543xVL-006-*.zip')):
             run('verify-'+archive.stem,[py,ROOT/'release/verify_bundle.py',archive])
         os.environ['PYTHON']=py
-        run('kit-browser',['node',ROOT/'release/test_bundle_browser.cjs',*sorted(output.glob('543xVL-005-*.zip'))])
+        run('kit-browser',['node',ROOT/'release/test_bundle_browser.cjs',*sorted(output.glob('543xVL-006-*.zip'))])
         run('browser-kit-library',[py,ROOT/'release/build_browser_library.py'])
         run('engineering-browser',['node',ROOT/'engineering/test_browser.cjs'])
         run('website',[py,ROOT/'web/build_site.py','--output',output/'site'])
         run('site-browser',['node',ROOT/'web/test_site.cjs',output/'site'])
-        for name in ['release-005.json','drc.json','erc.json','manufacturing-005.json']:
+        for name in ['release-006.json','drc.json','erc.json','manufacturing-006.json']:
             shutil.copyfile(ROOT/'kicad/validation'/name,output/name)
-        report['kits']={p.name:sha256(p.read_bytes()).hexdigest() for p in sorted(output.glob('543xVL-005-*.zip'))}
+        report['kits']={p.name:sha256(p.read_bytes()).hexdigest() for p in sorted(output.glob('543xVL-006-*.zip'))}
         report['status']='PASS'
         report['electrical_qualification']='REVIEW_REQUIRED; see engineering/electrical.json'
     except Exception as e:

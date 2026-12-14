@@ -9,8 +9,8 @@
 	(paper "A4")
 	(title_block
 		(title "543xVL VLB graphics card")
-		(date "2026-12-13")
-		(rev "005")
+		(date "2026-12-14")
+		(rev "006")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -10260,7 +10260,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "100"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "9bbe25c2-9184-413f-8648-8744d9cb4928")
@@ -10454,7 +10454,7 @@
 				)
 			)
 		)
-		(property "Value" "12K"
+		(property "Value" "4.7K"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "07f99362-7fda-4728-aa73-e39400f0e25f")
@@ -10842,7 +10842,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "100"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "3f6222ca-70bf-4dea-9b76-641a63c1c3b7")
@@ -11036,7 +11036,7 @@
 				)
 			)
 		)
-		(property "Value" "12K"
+		(property "Value" "4.7K"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "f1a4d4c9-fc4a-4d73-b7a9-8e09580c2a23")
@@ -12006,7 +12006,7 @@
 				)
 			)
 		)
-		(property "Value" "1"
+		(property "Value" "0"
 			(at 0 1.82 90)
 			(layer "F.Fab")
 			(uuid "536095cb-b973-4cde-ab72-ab1e7259cd2a")
@@ -12200,7 +12200,7 @@
 				)
 			)
 		)
-		(property "Value" "1"
+		(property "Value" "0"
 			(at 0 1.82 90)
 			(layer "F.Fab")
 			(uuid "5cbaa1d5-010d-4845-ac44-32922893f934")
@@ -23915,7 +23915,7 @@
 				)
 			)
 		)
-		(property "Value" "10K"
+		(property "Value" "4.7K"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "9eb435ab-4cfa-47cf-8d8e-5035b1f0e01e")
@@ -38049,7 +38049,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "MK-543xVL-005"
+	(gr_text "MK-543xVL-006"
 		(at 167.9575 114.2365 0)
 		(layer "F.SilkS")
 		(uuid "00000000-0000-0000-0000-0000617ccc7e")

@@ -1,15 +1,15 @@
 # Board test passport
 
-Use one passport per physical MK-543xVL-005 card. Start from the
+Use one passport per physical MK-543xVL-006 card. Start from the
 [blank JSON](passport-template.json) or the
-[three-page printable worksheet](../docs/print/test-passport-005.pdf).
-Neither contains test results. The [assembly guide](../docs/print/assembly-guide-005.pdf)
+[three-page printable worksheet](../docs/print/test-passport-006.pdf).
+Neither contains test results. The [assembly guide](../docs/print/assembly-guide-006.pdf)
 describes the sequence and probe locations.
 
 ```sh
-python testing/passport.py new --id 005-001 --config configuration.json --output testing/boards/005-001/passport.json
-python testing/passport.py attach testing/boards/005-001/passport.json BURN.TXT --bank 0 --environment hardware
-python testing/passport.py validate testing/boards/005-001/passport.json
+python testing/passport.py new --id 006-001 --config configuration.json --output testing/boards/006-001/passport.json
+python testing/passport.py attach testing/boards/006-001/passport.json BURN.TXT --bank 0 --environment hardware
+python testing/passport.py validate testing/boards/006-001/passport.json
 ```
 
 `--config` is optional; it accepts the assembly generator's exported JSON or
