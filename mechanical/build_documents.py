@@ -12,8 +12,8 @@ def build():
     for path,digest in json.loads((HERE/'model-sources.json').read_text()).items():
         if sha256((ROOT/path).read_bytes()).hexdigest()!=digest:raise ValueError('Rebuild FreeCAD model: '+path)
     d=json.loads((HERE/'dimensions.json').read_text());g=json.loads((HERE/'board-geometry.json').read_text())
-    c=canvas.Canvas(str(HERE/'fit-template-006.pdf'),pagesize=landscape(A4),invariant=1)
-    c.setTitle('MK-543xVL-006 mechanical fit template - actual size')
+    c=canvas.Canvas(str(HERE/'fit-template-007.pdf'),pagesize=landscape(A4),invariant=1)
+    c.setTitle('MK-543xVL-007 mechanical fit template - actual size')
     def title(text):
         c.setFont('Helvetica-Bold',16);c.drawString(15*mm,195*mm,text)
         c.setFont('Helvetica',9);c.drawString(15*mm,187*mm,'Print at 100% / Actual size. Disable Fit to page. Check the 50 mm calibration bar before use.')
@@ -70,7 +70,7 @@ def build():
     html=(HERE/'viewer_template.html').read_text(encoding='utf8').replace('__SCENE__',(HERE/'scene.json').read_text()).replace('__DIMENSIONS__',json.dumps(d))
     (HERE/'viewer.html').write_text(html,encoding='utf8',newline='\n')
     sources=['kicad/GD5434.kicad_pcb','mechanical/export_geometry.py','mechanical/build_model.py','mechanical/build_documents.py','mechanical/viewer_template.html','mechanical/reference/keystone-brackets-cutouts.pdf','datasheets/amphenol/L77HDE15SD1CH4FVGA.pdf']
-    files=['model-sources.json','board-geometry.json','dimensions.json','scene.json','viewer.html','fit-template-006.pdf','543xVL-006-mechanical.FCStd','543xVL-006-mechanical.step','PCB.step','J1_nominal_envelope.step','Keystone_9200_1_nominal.step']
+    files=['model-sources.json','board-geometry.json','dimensions.json','scene.json','viewer.html','fit-template-007.pdf','543xVL-007-mechanical.FCStd','543xVL-007-mechanical.step','PCB.step','J1_nominal_envelope.step','Keystone_9200_1_nominal.step']
     manifest={'sources':{p:sha256((ROOT/p).read_bytes()).hexdigest() for p in sources},'files':{p:sha256((HERE/p).read_bytes()).hexdigest() for p in files},'reference_url':'https://www.keyelco.com/pdfs/prod45-compbrkts.pdf','physical_fit_verified':False,'model_tool':'FreeCAD 1.0.1'}
     (HERE/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8',newline='\n')
     print('Built actual-size two-page fit template and offline 3D viewer')

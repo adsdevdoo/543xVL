@@ -1,13 +1,13 @@
-# Ordering MK-543xVL-006 from JLCPCB
+# Ordering MK-543xVL-007 from JLCPCB
 
-Use the **006** archives. The older 001/002/003/004/005 archives are historical releases.
+Use the **007** archives. The older 001/002/003/004/005 archives are historical releases.
 Revision 003 prepared contacts/silk; 004 corrected VGA/header drills. Revision
-005 added service/Flash/LED circuits; 006 changes seven resistor values and revision
+005 added service/Flash/LED circuits; 007 changes seven resistor values and revision
 markings, retaining the same copper and holes. Electrical qualification remains
 [REVIEW_REQUIRED](../engineering/ELECTRICAL-006.md). See [mechanics](MECHANICAL.md).
 
-For bare PCBs, upload either [DW](543xVL-006-U7-DW.zip) or
-[NS](543xVL-006-U7-NS.zip). Their copper, mask, silk, outline and drills are
+For bare PCBs, upload either [DW](543xVL-007-U7-DW.zip) or
+[NS](543xVL-007-U7-NS.zip). Their copper, mask, silk, outline and drills are
 identical. If ordering a stencil, select the archive matching the U7 package.
 The two packages are assembly alternatives on the same PCB. Both F.Paste and
 B.Paste are supplied. Before printing paste, mask DNP/alternative apertures
@@ -25,26 +25,26 @@ according to the generated population; these archives are not turnkey PCBA files
 | Gold Fingers | Yes |
 | Bevel | 30 degrees, both faces, only the three insertion-edge segments |
 | Via covering | Tented except supplied back-side TP openings; preserve these openings |
-| Drilling | 426 PTH + two 0.90 mm NPTH SW1 locating holes |
+| Drilling | 425 PTH; no NPTH holes |
 | Electrical test | Full test |
 | Finished-hole tolerance requiring CAM confirmation | J1 signal holes 1.10 +/-0.05 mm; JP1-JP4 holes 1.02 +/-0.05 mm |
 | Confirm Production File | Yes |
 | Castellated holes / edge plating / impedance control | No |
 
-The **[fabrication notes](543xVL-006-FABRICATION.txt)** are included in both ZIPs.
+The **[fabrication notes](543xVL-007-FABRICATION.txt)** are included in both ZIPs.
 The bevel is a manufacturing operation; it is not represented by a separate
 Gerber layer or simulated in the KiCad renders. Select the order option and
 identify the three segments in the order comments.
 
 Suggested order comment:
 
-> MK-543xVL-006, 1.6 mm, 1 oz, green mask, ENIG. Please bevel both faces at
+> MK-543xVL-007, 1.6 mm, 1 oz, green mask, ENIG. Please bevel both faces at
 > 30 degrees on the ISA insertion edge and both VLB insertion-edge segments,
 > following FABRICATION.txt. Preserve outline, key slot and connector pitch.
 > Keep the supplied continuous finger mask windows and 0.12 mm QFP mask dams.
 > Do not add order markings in contact areas or shorten fingers further
 > without confirmation. Confirm finished holes J1 1.10 +/-0.05 mm and JP1-JP4
-> 1.02 +/-0.05 mm. Preserve two 0.90 mm NPTH locating holes for SW1 and the
+> 1.02 +/-0.05 mm. There are no NPTH holes. Preserve the
 > eight deliberate back-side testpoint mask openings. Please provide production
 > files for review.
 
@@ -62,7 +62,7 @@ substitute a thicker copper or mask process without checking these dimensions.
 
 JLCPCB uses **ENIG**, not electroplated hard gold, on these contacts. Use this
 for occasional insertion; frequent mating needs a hard-gold-capable process.
-Revision 006 has passed local CAD and CAM checks but is not a factory-approved
+Revision 007 has passed local CAD and CAM checks but is not a factory-approved
 or bench-tested design. Build and test an initial prototype batch.
 
 Manufacturer references, checked 2026-12-13:

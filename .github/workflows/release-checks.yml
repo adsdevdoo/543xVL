@@ -1,4 +1,4 @@
-name: Verify and package revision 006
+name: Verify and package revision 007
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: release-006-${{ github.ref }}
+  group: release-007-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -84,7 +84,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: revision-006-kits-and-checks
+          name: revision-007-kits-and-checks
           path: |
             release/generated/
             docs/print/
@@ -108,7 +108,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
-          name: revision-006-kits-and-checks
+          name: revision-007-kits-and-checks
           path: checked-artifacts
       - name: Publish a new version without replacing existing assets
         env:
@@ -122,7 +122,7 @@ jobs:
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Version already published; existing release and assets are preserved."
           else
-            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-006 tooling 1.5.0" --notes-file release/NOTES.md --prerelease
+            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-007 tooling 1.6.0" --notes-file release/NOTES.md --prerelease
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

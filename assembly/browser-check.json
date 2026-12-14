@@ -1,8 +1,8 @@
 {
-  "revision": "006",
+  "revision": "007",
   "status": "PASS",
-  "html_sha256": "a213d332376b66b33c7c572e3e3d69386c9d7cb701d4f1e768f1eebeffad11c4",
-  "test_sha256": "a171776dfd75a53a077ac6238e00b3cbbce3b2584b370f007bff2a8bf510db51",
+  "html_sha256": "001626e6404b7d4fefd4002e91e963329c74102ad61d0ad1369eef52c5889dd4",
+  "test_sha256": "cc37bef1ac289f2e40192ff1c8cb5e73aec3b5968d5f4ac2d346456c46a88dbd",
   "browser": "158.0.8127.89",
   "checks": [
     "offline file loading",
@@ -11,7 +11,7 @@
     "foreign backup rejected",
     "purchase CSV matches engine",
     "matched Mosel quad and datasheet",
-    "switch/jumper alternatives",
+    "JP4 only; removed SW1 absent",
     "pin/net picking",
     "ROM_BANK endpoints include DNP",
     "backside GND pad count",

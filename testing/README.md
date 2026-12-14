@@ -1,15 +1,15 @@
 # Board test passport
 
-Use one passport per physical MK-543xVL-006 card. Start from the
+Use one passport per physical MK-543xVL-007 card. Start from the
 [blank JSON](passport-template.json) or the
-[three-page printable worksheet](../docs/print/test-passport-006.pdf).
-Neither contains test results. The [assembly guide](../docs/print/assembly-guide-006.pdf)
+[three-page printable worksheet](../docs/print/test-passport-007.pdf).
+Neither contains test results. The [assembly guide](../docs/print/assembly-guide-007.pdf)
 describes the sequence and probe locations.
 
 ```sh
-python testing/passport.py new --id 006-001 --config configuration.json --output testing/boards/006-001/passport.json
-python testing/passport.py attach testing/boards/006-001/passport.json BURN.TXT --bank 0 --environment hardware
-python testing/passport.py validate testing/boards/006-001/passport.json
+python testing/passport.py new --id 007-001 --config configuration.json --output testing/boards/007-001/passport.json
+python testing/passport.py attach testing/boards/007-001/passport.json BURN.TXT --bank 0 --environment hardware
+python testing/passport.py validate testing/boards/007-001/passport.json
 ```
 
 `--config` is optional; it accepts the assembly generator's exported JSON or
@@ -28,7 +28,7 @@ Fill these groups before review:
 
 - Identity: serial/board ID, date, operator, factory lot, actual chip markings.
 - System: motherboard/BIOS/CPU, VLB frequency, wait states, display and cable.
-- Configuration: ROM/bank hashes, JP1/JP2/JP3, RAS and JP4/SW1 settings.
+- Configuration: ROM/bank hashes, JP1/JP2/JP3, RAS and JP4 settings.
 - Measurements: supply, RESET, EROM, OSC/LCLK waveforms, probe/instruments.
 - Functional evidence: cold boot of each fitted bank, AUTO/BURN logs, mode
   checks and manual image-quality observations.

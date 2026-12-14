@@ -1,7 +1,7 @@
 """Compare two Git revisions without checkout, render layer overlays and verify plotted Gerber geometry.
 
 Only repository data is read from historical commits; no historical code is executed.
-KiCad 9 shared DW/NS U7 paste construction is supported for PCB revisions 004/005/006.
+KiCad 9 shared DW/NS U7 paste construction is supported for PCB revisions 004/005/006/007.
 """
 import argparse
 import base64
@@ -85,7 +85,7 @@ def build(before,after,cli,kp,output,gerber=None,package='dw'):
         temp=Path(temp)
         for index,commit in enumerate(commits):
             pcb=source(commit,'kicad/GD5434.kicad_pcb');parsed=read(pcb.decode('utf8'));rev=value(one(parsed,'title_block',[]),'rev')
-            if rev not in ['004','005','006']:raise ValueError('This exporter supports KiCad 9 revisions 004, 005 and 006')
+            if rev not in ['004','005','006','007']:raise ValueError('This exporter supports KiCad 9 revisions 004, 005, 006 and 007')
             bompath='gerber/543xVL-'+rev+'.csv';bom=source(commit,bompath);snapshots.append(snapshot(pcb,bom))
             folder=temp/str(index);folder.mkdir();pcbpath=folder/'GD5434.kicad_pcb';pcbpath.write_bytes(pcb)
             inputs.append({'commit':commit,'source_kind':'working-tree snapshot' if commit=='WORKTREE' else 'immutable Git commit','pcb_sha256':sha256(pcb).hexdigest(),'bom_path':bompath,'bom_sha256':sha256(bom).hexdigest(),'revision':rev})
@@ -106,5 +106,5 @@ def build(before,after,cli,kp,output,gerber=None,package='dw'):
     data={'report':report,'plots':plots};scripts='<script id="data" type="application/json">'+json_text(data)+'</script><script>'+(ROOT/'engineering/revision-app.js').read_text(encoding='utf8')+'</script>'
     output.write_text(page('Сравнение ревизий',body,scripts),encoding='utf8',newline='\n');print('Revision diff built; Gerber:',cam['status']);return report
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--before',default='02a1678fb458ff370440ca9836be2122ec7001b9');p.add_argument('--after',default='WORKTREE');p.add_argument('--cli',default=shutil.which('kicad-cli') or 'C:/Program Files/KiCad/9.0/bin/kicad-cli.exe');p.add_argument('--kicad-python',default='C:/Program Files/KiCad/9.0/bin/python.exe' if sys.platform=='win32' else '/usr/bin/python3');p.add_argument('--output',type=Path,default=ROOT/'engineering/revision-diff.html');p.add_argument('--gerber',type=Path);p.add_argument('--u7-package',choices=['dw','ns'],default='dw');a=p.parse_args();r=build(a.before,a.after,a.cli,a.kicad_python,a.output,a.gerber,a.u7_package)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--before',default='89627fea8d4328da19e83669d5d7555d83299fb0');p.add_argument('--after',default='WORKTREE');p.add_argument('--cli',default=shutil.which('kicad-cli') or 'C:/Program Files/KiCad/9.0/bin/kicad-cli.exe');p.add_argument('--kicad-python',default='C:/Program Files/KiCad/9.0/bin/python.exe' if sys.platform=='win32' else '/usr/bin/python3');p.add_argument('--output',type=Path,default=ROOT/'engineering/revision-diff.html');p.add_argument('--gerber',type=Path);p.add_argument('--u7-package',choices=['dw','ns'],default='dw');a=p.parse_args();r=build(a.before,a.after,a.cli,a.kicad_python,a.output,a.gerber,a.u7_package)
     if r['gerber']['status']!='MATCH':raise SystemExit(1)

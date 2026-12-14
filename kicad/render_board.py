@@ -19,14 +19,12 @@ def main():
     parser.add_argument('--output-dir', type=Path, default=ROOT/'renders')
     parser.add_argument('--bare', action='store_true',
                         help='Render only the bare board; requires KiCad Python (pcbnew and wx)')
-    parser.add_argument('--dual-bios', action='store_true',
-                        help='Render the optional SW1/R104 Flash population; requires KiCad Python')
     parser.add_argument('--bank-jumper', action='store_true',
-                        help='Render JP4/R104 instead of SW1; requires KiCad Python')
+                        help='Render JP4/R104 Flash bank population; requires KiCad Python')
     parser.add_argument('--all', action='store_true',
-                        help='Regenerate all six views, including the bare board and SW1 alternative')
+                        help='Regenerate all five views, including the bare board')
     args = parser.parse_args()
-    if sum([args.bare,args.dual_bios,args.bank_jumper,args.all])>1:parser.error('Select one render variant')
+    if sum([args.bare,args.bank_jumper,args.all])>1:parser.error('Select one render variant')
     cli = args.cli or shutil.which('kicad-cli')
     if not cli and os.name == 'nt':
         cli = Path(os.environ.get('ProgramFiles','C:/Program Files'))/'KiCad/9.0/bin/kicad-cli.exe'
@@ -40,11 +38,11 @@ def main():
     views = [('perspective','top','330,0,12',3000,1600,'1.4','jumper'),
              ('top','top','0,0,0',3000,1450,'1.6','jumper'),
              ('bottom','bottom','0,0,0',3000,1450,'1.6','jumper')]
-    alternatives = [('bare','bare'),('dual-bios','switch'),('jumper-bios','jumper')]
+    alternatives = [('bare','bare'),('jumper-bios','jumper')]
     if args.all:
         views += [(name,'top','330,0,12',3000,1600,'1.4',variant) for name,variant in alternatives]
-    elif args.bare or args.dual_bios or args.bank_jumper:
-        name,variant = alternatives[0 if args.bare else 1 if args.dual_bios else 2]
+    elif args.bare or args.bank_jumper:
+        name,variant = alternatives[0 if args.bare else 1]
         views = [(name,'top','330,0,12',3000,1600,'1.4',variant)]
     source = ROOT/'GD5434.kicad_pcb'
     try:
@@ -64,8 +62,8 @@ def main():
             for footprint in board.GetFootprints():
                 reference = footprint.GetReference()
                 if variant == 'bare':footprint.Models().clear()
-                elif reference in ['JP4','SW1','R104']:
-                    fitted = reference in ['JP4' if variant == 'jumper' else 'SW1','R104']
+                elif reference in ['JP4','R104']:
+                    fitted = reference in ['JP4','R104']
                     footprint.SetDNP(not fitted)
                     models=footprint.Models()
                     for i in range(len(models)):

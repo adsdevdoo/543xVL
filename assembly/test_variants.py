@@ -7,7 +7,7 @@ class Variants(unittest.TestCase):
     def test_all_combinations(self):
         parts=g.source_parts(); cases=[]; expected=[]; rejected=0
         for gpu,rom,u7,dram,selector,socket,dual,feature,eeprom,led in itertools.product(
-                ['5434','5430','5440'],['dip','plcc','flash'],['dw','ns'],['samsung','mosel'],['jumper','switch'],*[ [False,True] for _ in range(5)]):
+                ['5434','5430','5440'],['dip','plcc','flash'],['dw','ns'],['samsung','mosel'],['jumper'],*[ [False,True] for _ in range(5)]):
             # TEST suffix is input-validation data, not a suggested part number.
             c=dict(gpu=gpu,gpu_mpn=f'CL-GD{gpu}-QC-TEST',rom=rom,u7=u7,dram=dram,socket=socket,
                    bank_select=selector,dual_bios=dual,feature=feature,eeprom=eeprom,led=led,boards=3)
@@ -24,9 +24,9 @@ class Variants(unittest.TestCase):
             self.assertEqual(len(memory),1);self.assertEqual(memory[0]['total'],12)
             self.assertEqual(rows['RAS1']['qty'],int(gpu=='5434'))
             self.assertEqual(rows['RAS0']['qty'],int(gpu!='5434'))
-            self.assertEqual(rows['SW1']['qty'],int(dual and selector=='switch'));self.assertEqual(rows['R104']['qty'],int(dual))
+            self.assertNotIn('SW1',rows);self.assertEqual(rows['R104']['qty'],int(dual))
             self.assertEqual(rows['JP4']['qty'],int(dual and selector=='jumper'))
-            self.assertLessEqual(rows['SW1']['qty']+rows['JP4']['qty'],1)
+            self.assertEqual(rows['JP4']['qty'],int(dual))
             self.assertEqual(rows['R103']['mpn'],'CRCW080510K0FKEAC' if rom=='flash' else 'CRCW08050000Z0EAC')
             self.assertEqual(rows['U8_socket']['qty'],int(socket and rom!='plcc'))
             self.assertEqual(rows['D3']['qty'],int(led));self.assertEqual(rows['R102']['qty'],int(led))
@@ -34,7 +34,7 @@ class Variants(unittest.TestCase):
             self.assertEqual(rows['R5']['qty'],0);self.assertEqual(rows['Shunts']['total'],18 if dual and selector=='jumper' else 15)
             self.assertTrue(all(v['total']==v['qty']*3 for v in r['rows']))
             self.assertEqual(sum(v['total'] for v in g.purchase_rows(r)),sum(v['total'] for v in r['rows']))
-            self.assertEqual(len(list(csv.reader(io.StringIO(g.csv_text(r))))),137)
+            self.assertEqual(len(list(csv.reader(io.StringIO(g.csv_text(r))))),136)
             expected.append({'result':r,'purchase':g.purchase_rows(r),'csv':g.csv_text(r),'purchase_csv':g.csv_text(r,True)})
         js="""const fs=require('fs'),e=require('./engine.js'),d=JSON.parse(fs.readFileSync(0,'utf8'));
         process.stdout.write(JSON.stringify(d.cases.map(c=>{try{let r=e.generate(d.spec,d.parts,c);
@@ -44,7 +44,7 @@ class Variants(unittest.TestCase):
         print(f'{len(cases)} Python/JS combinations agree; {rejected} incompatible configurations rejected.')
 
     def test_invalid_inputs(self):
-        for c in [{'dram':'V53C16256HK50'},{'dram':None},{'gpu':'5430'},{'gpu':'5440','gpu_mpn':'CL-GD5434-QC-F'},{'boards':True},{'boards':0},
+        for c in [{'bank_select':'switch'},{'dram':'V53C16256HK50'},{'dram':None},{'gpu':'5430'},{'gpu':'5440','gpu_mpn':'CL-GD5434-QC-F'},{'boards':True},{'boards':0},
                   {'boards':1001},{'boards':1.5},{'led':'false'},{'unknown':True},{'u7':'db'},
                   {'gpu_mpn':'CL-GD5434-JQC-F'},{'rom':'dip','dual_bios':True},{'rom':'flash','socket':False}]:
             with self.subTest(c=c),self.assertRaises(ValueError):g.generate(c)

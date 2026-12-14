@@ -16,17 +16,15 @@ be applied through the installed card.
 
 | BIOS choice | U8 / U8A1 | R103 on the back | Bank selector and R104 |
 | --- | --- | --- | --- |
-| Default DIP EPROM | U8 M27C256B-10F1; socket recommended | **0 ohm**, CRCW08050000Z0EAC; VPP = +5 V | Omit SW1, JP4 and R104 |
-| PLCC OTP EPROM | U8A1 M27C256B-10C1 only; omit U8/socket | **0 ohm** in the default BOM; unused DIP VPP remains high | Omit SW1, JP4 and R104 |
-| One Flash BIOS, duplicated in both banks | U8 SST27SF512-70-3C-PGE in ICO-628-SGT socket | **10 kohm**, CRCW080510K0FKEAC | Omit SW1, JP4 and R104; upper bank 1 is selected |
-| Two Flash banks with a slide switch | Same Flash and socket | **10 kohm** | Fit **SW1 JS102011SAQN** and **R104 1 kohm CRCW08051K00FKEAC**; omit JP4 |
-| Two Flash banks with a jumper | Same Flash and socket | **10 kohm** | Fit **JP4 M20-9990245**, **M7566-05** shunt and **R104 1 kohm**; omit SW1 |
+| Default DIP EPROM | U8 M27C256B-10F1; socket recommended | **0 ohm**, CRCW08050000Z0EAC; VPP = +5 V | Omit JP4 and R104 |
+| PLCC OTP EPROM | U8A1 M27C256B-10C1 only; omit U8/socket | **0 ohm** in the default BOM; unused DIP VPP remains high | Omit JP4 and R104 |
+| One Flash BIOS, duplicated in both banks | U8 SST27SF512-70-3C-PGE in ICO-628-SGT socket | **10 kohm**, CRCW080510K0FKEAC | Omit JP4 and R104; upper bank 1 is selected |
+| Two Flash banks with a jumper | Same Flash and socket | **10 kohm** | Fit **JP4 M20-9990245**, **M7566-05** shunt and **R104 1 kohm** |
 
-**SW1 and JP4 are assembly alternatives on the same PCB.** JP4 is a normal
-1 x 2, 2.54 mm header: **shunt fitted = bank 0; open = bank 1**. Do not fit both
-selectors. The generator defaults to JP4 when two banks are enabled; select
-`--bank-select switch` for SW1. It adds one extra shunt to the purchase quantity
-for JP4.
+**JP4 is the only bank selector on revision 007.** It is a normal 1 x 2,
+2.54 mm header: **shunt fitted = bank 0; open = bank 1**. The generator fits
+JP4/R104 and buys one extra shunt when two banks are enabled. SW1 was removed
+from the PCB; old switch configurations must be regenerated for JP4.
 
 Fit only one ROM: U8 DIP or U8A1 PLCC. Their positions overlap physically.
 The canonical CAD value `R103 = 0R/10k` indicates a population choice; it is
@@ -37,20 +35,18 @@ On a 27C256, pin 1 is VPP and must be at VCC during reading. On SST27SF512,
 pin 1 is A15, selecting one of two 32 KiB banks. The card's address bus accesses
 A0-A14; the bank selector supplies A15 independently.
 
-| SW1 contacts (common is pin 2) | A15 | Flash bytes visible to the card |
+| JP4 shunt | A15 | Flash bytes visible to the card |
 | --- | --- | --- |
-| 1-2 closed | Low, through R104 | Bank 0: `0000h–7FFFh` |
-| 2-3 closed, or both selectors omitted | High, through R103 | Bank 1: `8000h–FFFFh` |
+| Fitted (1-2 closed) | Low, through R104 | Bank 0: `0000h–7FFFh` |
+| Removed, or JP4 omitted | High, through R103 | Bank 1: `8000h–FFFFh` |
 
 With the Flash population, the 10k/1k divider gives nominal A15 = 0.45 V in
 bank 0 (below the datasheet's 0.8 V low-input limit). R104 also limits current
-if the switch is mistakenly fitted with the EPROM's 0-ohm R103; that mistake
-still does not provide a working second EPROM bank. Check contact continuity
-against the [switch drawing, PDF page 5](../datasheets/ck/JS-series-2022.pdf#page=5)
-instead of assuming a slider direction from a rotated photo.
+if JP4 is mistakenly closed with the EPROM's 0-ohm R103; that mistake still
+does not provide a working second EPROM bank. Use the selected BOM values.
 
 **Switch banks only with power off, then cold-boot.** Do not remove/insert the
-ROM or operate the switch/change the jumper while powered. A motherboard may shadow the VGA BIOS;
+ROM or change the jumper while powered. A motherboard may shadow the VGA BIOS;
 an in-DOS checksum can describe the shadow copy rather than a freshly selected
 physical bank. The two banks are not automatic failover, and selecting a bank
 does not itself choose PCI/VLB operation or change the card's hardware straps.
@@ -81,7 +77,7 @@ Do not put an arbitrary PCI donor BIOS in the second bank and assume VLB support
 2. Electrically erase and blank-check the chip, then program the **entire
    65536-byte image at offset 0**. Do not load only the lower 32 KiB.
 3. Read back all 65536 bytes and compare them byte-for-byte with the packed file.
-4. With the card unpowered, check R103/R104 and SW1/JP4 population and ROM orientation,
+4. With the card unpowered, check R103/R104 and JP4 population and ROM orientation,
    insert the chip, select the desired bank, and cold-boot.
 
 The original [TASM/LINK build](BUILD.md) and [VLB build comparison](VLB.md) remain

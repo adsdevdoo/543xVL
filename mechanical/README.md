@@ -1,7 +1,7 @@
-# Mechanical fit study / revision 006
+# Mechanical fit study / revision 007
 
-Open the [offline rotatable assembly](viewer.html), download the [STEP assembly](543xVL-006-mechanical.step)
-or edit [the FreeCAD model](543xVL-006-mechanical.FCStd). Use the [two-page actual-size template](fit-template-006.pdf)
+Open the [offline rotatable assembly](viewer.html), download the [STEP assembly](543xVL-007-mechanical.step)
+or edit [the FreeCAD model](543xVL-007-mechanical.FCStd). Use the [two-page actual-size template](fit-template-007.pdf)
 with printing set to **100% / Actual size**, never Fit. Check its 50 mm bar with a ruler.
 
 The PCB outline and J1 holes come directly from KiCad. J1 is a nominal envelope
@@ -32,7 +32,7 @@ The modeled solids have zero nominal intersection after placing the threaded
 shanks through the bracket holes and screw heads outside the plate. This does
 not certify shell clearance or a tolerance stack. The viewer does not contain
 a motherboard, chassis, cable hood or screwdriver model. Those dimensions
-cannot be inferred from the available drawings. JP4/SW1 access is to be checked
+cannot be inferred from the available drawings. JP4 access is to be checked
 on the selected assembly using the [assembly map](../assembly/README.md).
 
 For the physical check, record: actual shell/cutout clearance, connector seating,

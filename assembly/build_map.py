@@ -70,13 +70,13 @@ def main():
             subprocess.run([str(cli),'pcb','export','svg','--output',str(output),'--layers',f'{side}.Fab,{side}.Silkscreen,Edge.Cuts',
                             '--sketch-pads-on-fab-layers','--black-and-white','--mode-single','--exclude-drawing-sheet',str(display)],check=True,capture_output=True)
             svg=output.read_text(encoding='utf8')
-            svg=re.sub(r'<title>.*?</title>','<title>MK-543xVL-006 assembly geometry</title>',svg,flags=re.S)
+            svg=re.sub(r'<title>.*?</title>','<title>MK-543xVL-007 assembly geometry</title>',svg,flags=re.S)
             svg=re.sub(r'viewBox="[^"]+"','viewBox="'+' '.join(map(str,bounds))+'"',svg,count=1)
             svg=re.sub(r'width="[\d.]+mm" height="[\d.]+mm"','width="'+str(bounds[2])+'mm" height="'+str(bounds[3])+'mm"',svg,count=1)
             # KiCad uses drawing coordinates in mm; keep them for clickable overlays.
             drawings[side]='data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode()
     data={'spec':generate.SPEC,'parts':parts,'footprints':fps,'nets':dict(sorted(nets.items())),'copper':copper_geometry(board),'bounds':bounds,'drawings':drawings,
-          'source_hashes':{str(path.relative_to(ROOT)).replace('\\','/'):sha256(path.read_bytes()).hexdigest() for path in [source,ROOT/'gerber/543xVL-006.csv',HERE/'variants.json']}}
+          'source_hashes':{str(path.relative_to(ROOT)).replace('\\','/'):sha256(path.read_bytes()).hexdigest() for path in [source,ROOT/'gerber/543xVL-007.csv',HERE/'variants.json']}}
     compact=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     html=(HERE/'template.html').read_text(encoding='utf8').replace('/*__ENGINE__*/',(HERE/'engine.js').read_text(encoding='utf8')).replace('/*__APP__*/',(HERE/'app.js').read_text(encoding='utf8')).replace('__DATA__',compact)
     (HERE/'assembly.html').write_text(html,encoding='utf8',newline='\n')

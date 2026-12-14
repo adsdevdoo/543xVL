@@ -14,8 +14,8 @@ for e in b.GetDrawings():
     elif e.GetShape()!=p.SHAPE_T_SEGMENT:raise ValueError('Unsupported board edge')
     edges.append(item)
 refs={f.GetReference():f for f in b.GetFootprints()}
-data={'revision':'006','pcb_sha256':sha256(source.read_bytes()).hexdigest(),'thickness_mm':b.GetDesignSettings().GetBoardThickness()/1e6,
+data={'revision':'007','pcb_sha256':sha256(source.read_bytes()).hexdigest(),'thickness_mm':b.GetDesignSettings().GetBoardThickness()/1e6,
       'edges':edges,'j1_holes':[{'at':xy(pad.GetPosition()),'diameter':pad.GetDrillSize().x/1e6,'number':pad.GetNumber()} for pad in refs['J1'].Pads()],
-      'selectors':{r:xy(refs[r].GetPosition()) for r in ['JP4','SW1']}}
+      'selectors':{r:xy(refs[r].GetPosition()) for r in ['JP4']}}
 (ROOT/'mechanical/board-geometry.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8',newline='\n')
 print('Exported exact board outline and J1 datums')

@@ -1,0 +1,9 @@
+{
+  "revision": "006",
+  "pcb_sha256": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
+  "schematic_board_pin_groups_match": true,
+  "electrical_pin_groups": 366,
+  "schematic_board_component_values_match": true,
+  "components": 143,
+  "electrical_pin_groups_unchanged_from_005": true
+}

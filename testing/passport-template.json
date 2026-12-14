@@ -1,6 +1,6 @@
 {
   "format": "543xvl-passport-1",
-  "revision": "006",
+  "revision": "007",
   "board_id": "",
   "qualification": "UNTESTED",
   "date": "",
@@ -38,7 +38,7 @@
     "JP2": "",
     "JP3_pairs_1_2_3_4_5_6": "",
     "RAS0_RAS1": "",
-    "JP4_or_SW1": ""
+    "JP4": ""
   },
   "rom_banks_sha256": {
     "0": "",
@@ -98,7 +98,7 @@
     {
       "id": "mechanics",
       "phase": "Unpowered",
-      "procedure": "Check connector fit, bracket/chassis fit and access to JP4 or SW1.",
+      "procedure": "Check connector fit, bracket/chassis fit and access to JP4.",
       "acceptance": "No interference or forced insertion; factory finished-hole acceptance recorded.",
       "status": "NOT_RUN",
       "measured": "",

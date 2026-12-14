@@ -12,7 +12,7 @@ def verify(path):
         if len(names) != len(set(names)) or any(PurePosixPath(n).is_absolute() or '..' in PurePosixPath(n).parts or '\\' in n or ':' in n for n in names):
             raise ValueError('Unsafe or duplicate archive paths')
         manifest = json.loads(z.read('MANIFEST.json'))
-        if manifest['format'] != '543xvl-kit-1' or manifest['revision'] != '006':
+        if manifest['format'] != '543xvl-kit-1' or manifest['revision'] != '007':
             raise ValueError('Unexpected kit format/revision')
         expected = set(manifest['files']) | {'MANIFEST.json', 'SHA256SUMS'}
         if set(names) != expected:

@@ -14,7 +14,7 @@ const {spawnSync}=require('child_process'),{pathToFileURL,fileURLToPath}=require
    const c=JSON.parse(fs.readFileSync(path.join(dir,'configuration.json'),'utf8')).configuration;
    const context=await browser.newContext(),page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(String(e)));await page.route(/^https?:/,r=>r.abort());
-   await page.addInitScript(()=>localStorage.setItem('543xVL:last:006',JSON.stringify({options:{rom:'dip'},build:'old configuration'})));
+   await page.addInitScript(()=>localStorage.setItem('543xVL:last:007',JSON.stringify({options:{rom:'dip'},build:'old configuration'})));
    await page.goto(pathToFileURL(path.join(dir,'assembly.html')).href);
    assert.equal(await page.inputValue('#rom'),c.rom);assert.equal(await page.inputValue('#u7'),c.u7);assert.equal(await page.inputValue('#dram'),c.dram);
    assert.equal(await page.isChecked('#dual_bios'),c.dual_bios);assert.equal(await page.inputValue('#bank_select'),c.bank_select);

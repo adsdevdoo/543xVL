@@ -1,7 +1,7 @@
 {
   "format": "543xvl-schematic-1",
-  "revision": "006",
-  "source_sha256": "d6898e83e356e1e35e5591cc852033c8d5eaee4578bc0d92a2d0dd6d6c7d23f5",
+  "revision": "007",
+  "source_sha256": "16d584d3bdab9e9c54bf46dfc58ffed7e5832af14e591cb17dac576affe7a209",
   "symbols": [
     {
       "ref": "U2",
@@ -11308,51 +11308,6 @@
       ]
     },
     {
-      "ref": "SW1",
-      "unit": 1,
-      "value": "JS102011SAQN",
-      "at": [
-        731.52,
-        520.7,
-        0
-      ],
-      "box": [
-        725.44,
-        515.89,
-        12.159999999999968,
-        9.620000000000005
-      ],
-      "pins": [
-        {
-          "number": "2",
-          "name": "B",
-          "net": "/ROM_BANK",
-          "at": [
-            726.44,
-            520.7
-          ]
-        },
-        {
-          "number": "1",
-          "name": "A",
-          "net": "/ROM_LOW",
-          "at": [
-            736.6,
-            518.16
-          ]
-        },
-        {
-          "number": "3",
-          "name": "C",
-          "net": "unconnected-(SW1-C-Pad3)",
-          "at": [
-            736.6,
-            523.24
-          ]
-        }
-      ]
-    },
-    {
       "ref": "TP1",
       "unit": 1,
       "value": "VCC",
@@ -14190,12 +14145,6 @@
         "type": "passive"
       },
       {
-        "ref": "SW1",
-        "pin": "2",
-        "function": "B",
-        "type": "passive"
-      },
-      {
         "ref": "U8",
         "pin": "1",
         "function": "VPP/A15",
@@ -14213,12 +14162,6 @@
         "ref": "R104",
         "pin": "1",
         "function": "",
-        "type": "passive"
-      },
-      {
-        "ref": "SW1",
-        "pin": "1",
-        "function": "A",
         "type": "passive"
       }
     ],
@@ -18025,14 +17968,6 @@
         "ref": "RN1",
         "pin": "8",
         "function": "R1.2",
-        "type": "passive+no_connect"
-      }
-    ],
-    "unconnected-(SW1-C-Pad3)": [
-      {
-        "ref": "SW1",
-        "pin": "3",
-        "function": "C",
         "type": "passive+no_connect"
       }
     ],

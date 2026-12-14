@@ -50,7 +50,7 @@ async function download(page,selector,name){const [d]=await Promise.all([page.wa
 
  await open('release/generated/browser-kit/kit.html');await page.setInputFiles('#library-file',{name:'wrong.zip',mimeType:'application/zip',buffer:Buffer.alloc(10)});assert(await page.locator('#generate').isDisabled());
  await page.setInputFiles('#library-file',file('release/generated/browser-kit/kit-library.zip'));await page.waitForFunction(()=>document.querySelector('#library-status').textContent.startsWith('Проверена'),null,{timeout:60000});assert(!await page.locator('#generate').isDisabled(),await page.locator('#status').textContent());
- await page.selectOption('#rom','flash');await page.check('#dual_bios');await page.selectOption('#bank_select','switch');await page.selectOption('#u7','ns');await page.uncheck('#led');await page.fill('#boards','3');await page.locator('#boards').dispatchEvent('change');
+ await page.selectOption('#rom','flash');await page.check('#dual_bios');await page.selectOption('#bank_select','jumper');await page.selectOption('#u7','ns');await page.uncheck('#led');await page.fill('#boards','3');await page.locator('#boards').dispatchEvent('change');
  await page.selectOption('#dram','mosel');assert((await page.locator('#preview').innerText()).includes('Candidate only'));
  const flash=await download(page,'#generate','browser-flash.zip');execFileSync(process.env.PYTHON||'python',[file('engineering/check_kit_parity.py'),flash],{stdio:'inherit'});
  await page.selectOption('#rom','plcc');await page.selectOption('#u7','dw');await page.selectOption('#gpu','5430');assert(await page.locator('#generate').isDisabled());await page.fill('#gpu_mpn','CL-GD5430-QC-B');await page.uncheck('#eeprom');

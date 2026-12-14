@@ -1,4 +1,4 @@
-# MK-543xVL-006 assembly kit
+# MK-543xVL-007 assembly kit
 
 Configuration: {{gpu_mpn}}; DRAM {{dram_mpn}} (U2-U5); ROM {{rom}}; U7 {{u7}}; {{boards}} board(s).
 
@@ -7,8 +7,8 @@ The PCB/schematic/silkscreen retain the default Samsung marking. For the Mosel o
 
 1. Extract this ZIP completely. Open assembly.html locally; it starts with this kit's configuration.
 2. Buy from purchase.csv, fit according to population.csv. Configuration changes in the map do not update this ZIP: generate a new kit.
-3. Before ordering, review engineering/electrical.html: revision 006 corrects R33/MID resistors and the VDD feed; external MID timing/loading, GPU/DRAM noise margin and measured local VDD remain open. See engineering/ELECTRICAL-006.md. The selected PCB archive is manufacturing/{{gerber}}; confirm the documented JLCPCB hole tolerances. For the stencil use manufacturing/stencil/; its paste files exclude DNP apertures.
-4. Read documents/assembly-guide-006.pdf. Set R103 to {{r103}}.
+3. Before ordering, review engineering/electrical.html: revision 007 corrects R33/MID resistors and the VDD feed; external MID timing/loading, GPU/DRAM noise margin and measured local VDD remain open. See engineering/ELECTRICAL-006.md. The selected PCB archive is manufacturing/{{gerber}}; confirm the documented JLCPCB hole tolerances. For the stencil use manufacturing/stencil/; its paste files exclude DNP apertures.
+4. Read documents/assembly-guide-007.pdf. Set R103 to {{r103}}.
 5. Bank selection: {{selector}}. R104 {{r104}}. Change the selector only with power off.
 6. Program rom/program.bin ({{image_bytes}} bytes) off-board using the exact device profile. Read back and compare every byte.
 7. Set JP1/JP2/JP3 for the actual motherboard/software using the PCB diagram and guide; their settings are not inferred by the generator.

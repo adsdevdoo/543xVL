@@ -37,7 +37,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(parse((ROOT/'diagnostics/bin/abort.txt').read_text())['summary']['exit_code'],5)
 
     def test_passport_never_invents_results(self):
-        p=blank('006-001',{'rom':'flash','dual_bios':True})
+        p=blank('007-001',{'rom':'flash','dual_bios':True})
         validate(p)
         self.assertEqual(p['qualification'],'UNTESTED')
         self.assertTrue(all(c['status']=='NOT_RUN' for c in p['checks']))
@@ -54,7 +54,7 @@ class DeliveryTests(unittest.TestCase):
             for pad in fp['pads']:
                 if pad['net']:
                     self.assertIn({'ref':ref,'pad':pad['number'],'at':pad['at'],'side':fp['side'],'through':pad['through']},board['nets'][pad['net']])
-        self.assertTrue({('JP4','1'),('SW1','2'),('U8','1')} <= {(p['ref'],p['pad']) for p in board['nets']['/ROM_BANK']})
+        self.assertTrue({('JP4','1'),('U8','1')} <= {(p['ref'],p['pad']) for p in board['nets']['/ROM_BANK']})
         self.assertIn(('TP2','1'),{(p['ref'],p['pad']) for p in board['nets']['GND']})
 
     def test_flash_kit_and_determinism(self):
@@ -66,7 +66,7 @@ class DeliveryTests(unittest.TestCase):
             manifest=verify(a)
             self.assertEqual(manifest['configuration']['u7'],'ns')
             with ZipFile(a) as z:
-                self.assertIn('manufacturing/543xVL-006-U7-NS.zip',z.namelist())
+                self.assertIn('manufacturing/543xVL-007-U7-NS.zip',z.namelist())
                 image=z.read('rom/program.bin');self.assertEqual(len(image),65536);self.assertEqual(image[:32768],image[32768:])
                 config=json.loads(z.read('configuration.json'));rows={r['id']:r for r in config['rows']}
                 for ref in ['U2','U3','U4','U5']:self.assertEqual(rows[ref]['mpn'],'V53C16256SHK50')
@@ -75,7 +75,8 @@ class DeliveryTests(unittest.TestCase):
                 archived=json.loads((ROOT/'datasheets/manifest.json').read_text(encoding='utf8'))
                 self.assertEqual({n[11:] for n in z.namelist() if n.startswith('datasheets/') and n.endswith('.pdf')},set(archived))
                 for name,entry in archived.items():self.assertEqual(sha256(z.read('datasheets/'+name)).hexdigest(),entry['sha256'])
-                self.assertEqual((rows['JP4']['qty'],rows['SW1']['qty'],rows['R103']['value']),(1,0,'10k'))
+                self.assertNotIn('SW1',rows)
+                self.assertEqual((rows['JP4']['qty'],rows['R103']['value']),(1,'10k'))
                 html=z.read('assembly.html').decode();embedded=json.loads(re.search(r'<script id="assembly-data" type="application/json">(.*?)</script>',html,re.S).group(1))
                 self.assertEqual(embedded['bundle_configuration']['rom'],'flash')
                 self.assertIn("a.href='datasheets/'",html)
@@ -96,13 +97,15 @@ class DeliveryTests(unittest.TestCase):
             bad=Path(temp)/'bad.bin';bad.write_bytes(b'\0'*32768)
             with self.assertRaises(ValueError):build({'rom':'flash','dual_bios':True},path,bank0=bad)
             switched=Path(temp)/'switch.zip'
-            build({'rom':'flash','dual_bios':True,'bank_select':'switch'},switched)
+            with self.assertRaises(ValueError):build({'rom':'flash','dual_bios':True,'bank_select':'switch'},switched)
+            build({'rom':'flash','dual_bios':True,'u7':'ns'},switched)
             with ZipFile(switched) as z:
                 rows={r['id']:r for r in json.loads(z.read('configuration.json'))['rows']}
                 for ref in ['U2','U3','U4','U5']:self.assertEqual(rows[ref]['mpn'],'KM416C256BJ-6')
                 for pdf in ['mosel/V53C16256SH-1998.pdf','samsung/KM416C256B.pdf']:self.assertIn('datasheets/'+pdf,z.namelist())
                 self.assertIn('Default: four identical KM416C256BJ-6',z.read('START-HERE.md').decode())
-                self.assertEqual((rows['JP4']['qty'],rows['SW1']['qty']),(0,1))
+                self.assertNotIn('SW1',rows)
+                self.assertEqual(rows['JP4']['qty'],1)
 
 
 if __name__=='__main__':unittest.main()

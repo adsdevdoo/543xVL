@@ -65,12 +65,15 @@ class EngineeringTests(unittest.TestCase):
 
     def test_mosel_margins_and_preliminary_status(self):
         r=calculate();rows={x['id']:x for x in r['calculations']}
-        self.assertEqual(len(rows),22)
+        self.assertEqual(len(rows),24)
         v=rows['mosel-dram-level']['values']
         self.assertAlmostEqual(v['worst_series_high_margin_v'],.39910328)
         self.assertAlmostEqual(v['worst_series_low_margin_v'],.29910328)
         self.assertEqual(rows['mosel-dram-level']['status'],'CONDITIONAL')
         self.assertEqual(rows['mosel-dram-timing']['values']['ras_access_max_ns'],55)
+        self.assertAlmostEqual(rows['mosel-supply']['values']['active_quad_input_w'],3.36)
+        self.assertEqual(rows['mosel-supply']['values']['active_quad_ma'],640)
+        self.assertAlmostEqual(rows['mosel-page-rate']['values']['page_cycles_max_mhz'],1000/28)
         self.assertEqual(rows['mosel-dram-timing']['status'],'OPEN')
         self.assertAlmostEqual(rows['mosel-dram-read']['values']['high_load_ma_upper'],.830466337,places=8)
         self.assertLess(rows['mosel-dram-read']['values']['high_load_ma_upper'],2)
@@ -94,13 +97,13 @@ class EngineeringTests(unittest.TestCase):
                 if pin['net']:self.assertIn((symbol['ref'],pin['number']),{(n['ref'],n['pin']) for n in sch['nets'][pin['net']]})
 
     def test_revision_diff_detects_each_class_and_ignores_identity(self):
-        original=snapshot((ROOT/'kicad/GD5434.kicad_pcb').read_bytes(),(ROOT/'gerber/543xVL-006.csv').read_bytes())
+        original=snapshot((ROOT/'kicad/GD5434.kicad_pcb').read_bytes(),(ROOT/'gerber/543xVL-007.csv').read_bytes())
         self.assertTrue(all(not entries for row in compare(original,original).values() for entries in row.values()))
         changed=copy.deepcopy(original);changed['footprints']['U7']['value']='wrong';changed['nets']['/ROM_BANK'].pop();changed['holes'][0]['drill'][0]+=.1
         changed['tracks'].pop();changed['silkscreen'].pop();changed['bom'].pop(next(iter(changed['bom'])))
         delta=compare(original,changed)
         for key in ['footprints','nets','holes','tracks','silkscreen','bom']:self.assertTrue(any(delta[key].values()),key)
-        with ZipFile(ROOT/'gerber/543xVL-006-U7-DW.zip') as z:
+        with ZipFile(ROOT/'gerber/543xVL-007-U7-DW.zip') as z:
             raw=z.read('GD5434-Edge_Cuts.gm1')
         self.assertEqual(cam_signature('outline.gm1',raw),cam_signature('outline.gm1',raw.replace(b'9.0.2',b'9.0.9')))
         moved=raw.replace(b'X101854000Y-131572000',b'X101954000Y-131572000',1);self.assertNotEqual(raw,moved)

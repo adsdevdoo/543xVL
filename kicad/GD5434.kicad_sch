@@ -4,7 +4,7 @@
 	(generator_version "9.0")
 	(uuid "8e00379e-5bec-4d12-9e65-8ffaa520747b")
 	(paper "A1")
-	(title_block (title "543xVL VLB graphics card") (date "2026-12-14") (rev "006"))
+	(title_block (title "543xVL VLB graphics card") (date "2026-12-14") (rev "007"))
 	(lib_symbols
 		(symbol "Original:74xx_74LS245"
 			(pin_names
@@ -61774,18 +61774,10 @@
 (instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "R104") (unit 1)))) )
 (label "ROM_LOW" (at 777.24 496.57 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "07833da0-e67f-5bc9-bc8f-6c7d5f122cd1"))
 (global_label "GND" (at 777.24 504.19 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2ac18454-9e72-5043-963c-60c8fe4060c0"))
-(symbol (lib_id "Original:Service_SW_SPDT") (at 731.52 520.7 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "12481ac9-5f75-50fc-bd84-ae0b5602abbe")
-(property "Reference" "SW1" (at 736.52 517.7 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Value" "JS102011SAQN" (at 736.52 520.7 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Footprint" "Original:SW1" (at 731.52 520.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "" (at 731.52 520.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(pin "1" (uuid "0fbb652a-8928-5303-adcc-47589247dad1"))
-(pin "2" (uuid "825fe72f-8544-5ac5-8455-54972c0d1ebe"))
-(pin "3" (uuid "5dd446e1-95c7-5572-820f-590cc896dc3e"))
-(instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "SW1") (unit 1)))) )
-(label "ROM_BANK" (at 726.44 520.7 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fa534f4d-b29a-563b-924c-db13d707ea73"))
-(label "ROM_LOW" (at 736.6 518.16 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "29128c6b-5273-5fa1-b209-ee2a460e3e2f"))
-(no_connect (at 736.6 523.24) (uuid "93f4bf59-c8c0-5727-be2a-9da8003c9fde"))
+
+
+
+
 (label "ROM_BANK" (at 466.09 417.83 0)  (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f8ad1783-8211-50b0-bba0-a3f05caa54a5"))
 (symbol (lib_id "Original:Service_TestPoint") (at 548.64 490.22 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "bf714053-b006-5ee4-8cc2-38e566661d43")
 (property "Reference" "TP1" (at 553.64 487.22 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -61851,8 +61843,8 @@
 (pin "1" (uuid "58f247f3-078a-5b55-a494-d1aed45e5488"))
 (instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "TP8") (unit 1)))) )
 (global_label "GND" (at 632.46 518.16 0) (shape input) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "719aa09c-45dd-56be-af13-bbe3be26b945"))
-(text "REV 006 SERVICE POINTS (solder side) / POWER INDICATOR / OPTIONAL FLASH BANK" (at 548.64 472.44 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "c9087f45-b422-55a2-9750-16026bd5b50f"))
-(text "U8: 27C256 DIP or SST27SF512-70-3C-PGE (NOS), not both. U8A1 remains an alternative.\nR103 = 0R for EPROM (VPP=VCC), 10k for Flash (default bank 1).\nOptional SW1 + R104=1k select bank 0: 1k/(10k+1k) keeps A15 below 0.8V.\nR104 also limits current if SW1 is mistakenly fitted with EPROM. Change bank with power OFF.\nFlash is erased/programmed OFF BOARD using the exact programmer profile. No in-system write path." (at 548.64 543.56 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "dc31d082-78a3-5c91-9be8-d2aa76076cb0"))
+(text "REV 007 SERVICE POINTS (solder side) / POWER INDICATOR / OPTIONAL FLASH BANK" (at 548.64 472.44 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "c9087f45-b422-55a2-9750-16026bd5b50f"))
+(text "Optional JP4 + R104=1k select Flash bank 0 when closed; open selects bank 1.\nPower OFF before changing JP4. R103=10k for Flash; R103=0R for EPROM." (at 548.64 543.56 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "dc31d082-78a3-5c91-9be8-d2aa76076cb0"))
 
 (symbol (lib_id "Original:Jumper_Jumper_2_Bridged") (at 777.24 520.7 0) (unit 1)
  (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "f714a192-3d7b-440b-925a-ae4c1c053915")
@@ -61864,7 +61856,7 @@
  (instances (project "" (path "/8e00379e-5bec-4d12-9e65-8ffaa520747b" (reference "JP4") (unit 1)))))
  (label "ROM_BANK" (at 772.16 520.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b5594028-2c9b-471d-9db4-75278c2fb20e"))
  (label "ROM_LOW" (at 782.32 520.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a9908409-7b58-47d5-b9e4-1a36d6a16ec5"))
- (text "JP4 is an alternative to SW1: shunt fitted = bank 0, open = bank 1.\nFit R104=1k with either selector and R103=10k for Flash. Fit only one selector.\nRemove power before changing the shunt. EPROM: omit SW1, JP4 and R104."
+ (text "JP4 is the only bank selector. Fit JP4 and R104 only with dual-bank Flash.\nFor EPROM, omit JP4 and R104. No live bank changes."
  (at 548.64 568.96 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "4531b723-901c-4159-994b-64f45802c4ef"))
 
 )

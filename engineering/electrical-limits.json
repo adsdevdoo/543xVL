@@ -155,11 +155,21 @@
     },
     "dram_mosel": {
       "path": "datasheets/mosel/V53C16256SH-1998.pdf",
-      "pages": [1, 2, 3, 4, 5, 6, 7, 8, 18],
-      "conditions": "V53C16256SHK50 candidate; preliminary Rev.0.1 Dec 1998. DC table p.4: 0..70 C, 4.75..5.25 V. P.2 incorrectly/conflictingly labels VCC +3.3 V; p.1/4 specify 5 V. Use p.5 tRAC=55 ns, not p.1 50 ns. These conflicts and actual device provenance remain open. Capacitance at 25 C only; no physical qualification.",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        18
+      ],
+      "conditions": "V53C16256SHK50 candidate; only preliminary Rev.0.1 Dec 1998 found in checked mirrors (2026-12-14). DC p.4: 0..70 C, 4.75..5.25 V; use this intersection with AC range. P.2 +3.3 V conflicts with 5 V on p.1/3/4/5; likely editorial error, not confirmed erratum. P.5 tRAC=55 ns overrides headline 50 ns conservatively. P.7 tRCD max is a reference for tRAC, not a restrictive operating maximum. Currents exclude output load. Capacitance sampled at 25 C. Exact lot, self-refresh and physical timing remain unqualified.",
       "vih_min_v": 2.0,
       "vil_max_v": 0.8,
-      "input_leak_max_a": 0.00001,
+      "input_leak_max_a": 1e-05,
       "voh_min_v": 2.4,
       "voh_test_a": 0.002,
       "vol_max_v": 0.4,
@@ -173,8 +183,15 @@
       "ras_precharge_min_ns": 30,
       "ras_pulse_min_ns": 50,
       "ras_to_cas_min_ns": 19,
-      "ras_to_cas_max_ns": 36,
-      "refresh_ms": 8
+      "refresh_ms": 8,
+      "supply_min_v": 4.75,
+      "supply_max_v": 5.25,
+      "active_current_max_a": 0.16,
+      "fast_page_current_max_a": 0.15,
+      "ttl_standby_max_a": 0.002,
+      "cmos_standby_max_a": 0.001,
+      "page_cycle_min_ns": 28,
+      "ras_to_cas_reference_max_ns": 36
     },
     "oscillator": {
       "path": "datasheets/abracon/ASL.pdf",

@@ -1276,17 +1276,6 @@
     ]
   },
   {
-    "reference": "SW1",
-    "model": "${KIPRJMOD}/models/JS102011SAQN.wrl",
-    "shown": false,
-    "dnp": true,
-    "offset_mm": [
-      0.0,
-      0.0,
-      0.0
-    ]
-  },
-  {
     "reference": "U1",
     "model": "${KICAD9_3DMODEL_DIR}/Package_QFP.3dshapes/PQFP-208_28x28mm_P0.5mm.wrl",
     "shown": true,

@@ -1,7 +1,7 @@
-"""Independently parse the revision 006 Gerber/Excellon release archives.
+"""Independently parse the revision 007 Gerber/Excellon release archives.
 
 Run with Python 3.10+ and gerbonara 1.6.3 (pip install gerbonara==1.6.3).
-Does not modify CAD or archives; writes validation/manufacturing-006.json.
+Does not modify CAD or archives; writes validation/manufacturing-007.json.
 """
 from collections import Counter
 from dataclasses import asdict
@@ -39,7 +39,7 @@ def outline_signature(data):
 
 
 def main():
-    archives={name:ROOT.parent/'gerber'/f'543xVL-006-U7-{name}.zip' for name in ['DW','NS']}
+    archives={name:ROOT.parent/'gerber'/f'543xVL-007-U7-{name}.zip' for name in ['DW','NS']}
     contents={}
     for name,path in archives.items():
         with ZipFile(path) as z:
@@ -49,7 +49,7 @@ def main():
         # Git may check the text file out with CRLF on Windows; line endings
         # do not change the fabrication instructions stored in the ZIP.
         assert contents[name]['FABRICATION.txt'].decode('utf-8').splitlines()==(
-            ROOT.parent/'gerber/543xVL-006-FABRICATION.txt').read_text(encoding='utf-8').splitlines()
+            ROOT.parent/'gerber/543xVL-007-FABRICATION.txt').read_text(encoding='utf-8').splitlines()
     a,b=contents['DW'],contents['NS']
     assert a.keys()==b.keys()
     differences=sorted(n for n in a if normal(a[n])!=normal(b[n]))
@@ -57,7 +57,7 @@ def main():
     with ZipFile(ROOT.parent/'gerber/543xVL-004-U7-DW.zip') as old:
         previous_drills=old.read('GD5434-PTH.drl')
         assert outline_signature(a['GD5434-Edge_Cuts.gm1'])==outline_signature(old.read('GD5434-Edge_Cuts.gm1')),'Plotted outline geometry differs from 004'
-    report={'revision':'006','date':'2026-12-14','members_per_zip':13,
+    report={'revision':'007','date':'2026-12-14','members_per_zip':13,
             'archive_sha256':{k:sha256(v.read_bytes()).hexdigest() for k,v in archives.items()},
             'variant_differences':differences,'outline_matches_004':True,
             'copper_setback_mm':{},'mask_windows_per_side':3}
@@ -99,14 +99,14 @@ def main():
         def holes(drill):
             return Counter((round(o.x,6),round(o.y,6),round(o.tool.diameter,6)) for o in drill.objects)
         old_holes,new_holes=holes(previous),holes(plated)
-        expected=Counter({(247.0,-59.0,.3):1,(255.0,-59.0,.3):1,(214.8,-69.5,.3):1,(216.0,-70.5,.3):1,
+        expected=Counter({(247.0,-59.0,.3):1,(255.0,-59.0,.3):1,(214.8,-69.5,.3):1,
                           (225.0,-74.9,1.02):1,(225.0,-77.44,1.02):1})
         assert not old_holes-new_holes and new_holes-old_holes==expected
-        assert holes(nonplated)==Counter({(212.6,-75.0,.9):1,(219.4,-75.0,.9):1})
-        report['new_vias_from_004']=4;report['jp4_header_holes_added']=2;report['all_420_old_drills_preserved']=True
-        assert len(plated.objects)==426 and len(nonplated.objects)==2
+        assert holes(nonplated)==Counter()
+        report['new_vias_from_004']=3;report['jp4_header_holes_added']=2;report['all_420_old_drills_preserved']=True
+        assert len(plated.objects)==425 and len(nonplated.objects)==0
         assert min(o.tool.diameter for o in plated.objects)==.3
-        report['pth_holes']=426;report['npth_holes']=2
+        report['pth_holes']=425;report['npth_holes']=0
         report['drill_diameters_mm']=dict(sorted(Counter(o.tool.diameter for o in plated.objects).items()))
         # 0.8 mm lands plus the PCB setup's 0.0508 mm mask expansion.
         # KiCad tessellates mask circles; allow up to 0.01 mm polygon error.
@@ -119,8 +119,8 @@ def main():
         report['backside_testpoint_mask_openings_verified']=8
         assert len(gerbers['GD5434-B_Paste.gbp'].objects)>=2
     report['status']='PASS - independent CAM parsing, not factory acceptance'
-    (ROOT/'validation/manufacturing-006.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-    print('PASS: both 006 archives, six continuous mask windows, four copper setbacks, outline, eight TP mask openings and 426 PTH + 2 NPTH holes')
+    (ROOT/'validation/manufacturing-007.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print('PASS: both 007 archives, six continuous mask windows, four copper setbacks, outline, eight TP mask openings and 425 PTH + 0 NPTH holes')
 
 
 if __name__=='__main__':

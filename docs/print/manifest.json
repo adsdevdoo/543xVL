@@ -1,33 +1,33 @@
 {
-  "revision": "006",
+  "revision": "007",
   "sources": {
-    "docs/build_guide.py": "d6420b829c7a85794bdade61b37720d4774e74b1dcf4c83ca26d1326cc0cfb73",
-    "docs/export_drawings.py": "1030e20aece41af38d33d70af0aac11401f8b6bf0a6f0cab491c85778f2f7f44",
-    "testing/passport.py": "7862297f6eb32b6f35f59a6d657eb79c7894d70fda2d8a5e29e7b0dbb62983ce",
-    "kicad/GD5434.kicad_pcb": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
-    "kicad/GD5434.kicad_sch": "d6898e83e356e1e35e5591cc852033c8d5eaee4578bc0d92a2d0dd6d6c7d23f5",
+    "docs/build_guide.py": "aede13cd8ed4bf5f4df380303677dde169ae6921ed9af90c5c64c75c7ba0723c",
+    "docs/export_drawings.py": "3056a8bd927825f9fe0f0c593c3901de7526f0475feb965b5b5f14d6da4de929",
+    "testing/passport.py": "7164004d98a26ff11566c593b8fa3d00446c5504f96856e6201f0fe7881f86f6",
+    "kicad/GD5434.kicad_pcb": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
+    "kicad/GD5434.kicad_sch": "16d584d3bdab9e9c54bf46dfc58ffed7e5832af14e591cb17dac576affe7a209",
     "kicad/GD5434.kicad_pro": "02eddd999d1b2dcc6beadbf96720364d677c56ecf8faa4e4f1ec2b68ca83a611",
-    "kicad/renders/543xVL-perspective.png": "27567fdf74e892165495454536cf07372c9b76c97f027c5550e89ba83c4e7709"
+    "kicad/renders/543xVL-perspective.png": "f4931a668097eb672ca4d0f5926272b1d0d6b508e190e820a6812faa1237d0f5"
   },
   "files": {
-    "assembly-back-006.pdf": {
-      "sha256": "f556cfdc6e6da1b272bc8430776a541f4f397b86105eba6c1929abdc294a5f52",
+    "assembly-back-007.pdf": {
+      "sha256": "470dc6bb5b9263bada9dd761540cc36bf64a8786cf374cbb023f0b0d06ba2696",
       "pages": 1
     },
-    "assembly-front-006.pdf": {
-      "sha256": "32469864badbf3fdd73f89ffa11e154c6717e32663e88c146c307b02fa3c26fc",
+    "assembly-front-007.pdf": {
+      "sha256": "4b1fae7969a952da8d5f80970dd94e752670296cce9adbaf42563ee97082d7b5",
       "pages": 1
     },
-    "assembly-guide-006.pdf": {
-      "sha256": "c12cc6fbdf52cee07ddcf5e94ec91d1814a84b60e1cbc6e270dea3eebe1833b4",
+    "assembly-guide-007.pdf": {
+      "sha256": "90ed0706412fbc4a43135f810cc8396524e51c013334edbda5b93a5020ecc4e1",
       "pages": 7
     },
-    "schematic-006.pdf": {
-      "sha256": "2673ee7ae31e4f20d65c6920150b100270a2bbc78a236e600fa9ccf9c458191e",
+    "schematic-007.pdf": {
+      "sha256": "ebcee5fef818efeefe1a68c3fd02edaf65f89b05549ceedfe45b781dacaecca1",
       "pages": 1
     },
-    "test-passport-006.pdf": {
-      "sha256": "b824786cebcae9c4694057e935552aacb53ef3eb37400228271acbc1ac35a2e9",
+    "test-passport-007.pdf": {
+      "sha256": "5612f1b118d5b7f5d66a68cf9e826bee75e0f6c8a711086fbc26a81cf5bb8bd3",
       "pages": 4
     }
   }

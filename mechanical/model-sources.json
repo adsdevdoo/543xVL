@@ -1,6 +1,6 @@
 {
-  "mechanical/board-geometry.json": "81a1c6342ecd387539350105b2a3e6b326123a1f0fccb0cf6b6f7a065fb90c60",
-  "mechanical/build_model.py": "8ca27544861a4aaa6bb4e7afeba5dba3bca7b0f7f1cd81151a7473e6ea834e11",
+  "mechanical/board-geometry.json": "e51226ccbe5ca3fe5bf5daa273c960bac04050a837a547387deba2ffb3d25b9a",
+  "mechanical/build_model.py": "5b50a5ddd7cb912cbfba5152f4d89cdf4654f08832869481bde7cf836b901f42",
   "mechanical/reference/keystone-brackets-cutouts.pdf": "99cc5ffc6239b7bd1a22357e154cf9841c68e82c80f6ef747c7aad833e2aacc1",
   "datasheets/amphenol/L77HDE15SD1CH4FVGA.pdf": "c126d3f2ea941ac838361904a50bef8779aa02844f69bd4d1fe1bda38ff32e8c"
 }

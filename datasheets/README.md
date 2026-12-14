@@ -1,8 +1,8 @@
 # Component datasheets
 
-Manufacturer documents for the **revision 006 BOM**, checked 2026-12-14.
+Manufacturer documents for the **revision 007 BOM**, checked 2026-12-14.
 The archive contains **48 original PDFs**. The [position index](bom-index.json)
-covers **all 136 BOM purchase rows**, including removable jumper shunts.
+covers **all 135 BOM purchase rows**, including removable jumper shunts.
 The BOM specifies full manufacturer codes; Qty describes the GD5434 + DIP-ROM
 population, and Qty 0 identifies DNP/optional/alternative rows.
 Repeated parts share family documents. A family PDF does not approve every
@@ -26,7 +26,6 @@ references; they are not the selected revision 004 headers/socket.
 | D1 | FDLL457A | [FDLL457A](onsemi/FDLL457A.pdf) |
 | D3 | APT2012SGC | [Kingbright LED](kingbright/APT2012SGC.pdf) |
 | R102, R103, R104 | CRCW08051K00FKEAC, CRCW08050000Z0EAC, CRCW080510K0FKEAC | [CRCW-C](vishay/CRCW-C.pdf) |
-| SW1 | JS102011SAQN | [C&K JS, PDF page 5](ck/JS-series-2022.pdf#page=5) |
 | U8_FLASH | SST27SF512-70-3C-PGE | [SST September 2005](sst/SST27SF256-512-010-2005.pdf) |
 | D2 | TMMBAT42FILM | [TMMBAT42-43](st/TMMBAT42-43.pdf) |
 | F1 | 0805L020/16YR | [0805L](littelfuse/0805L.pdf) |
@@ -53,16 +52,16 @@ references; they are not the selected revision 004 headers/socket.
 | Slot-bracket | 9200-1 | [computer-brackets](keystone/computer-brackets.pdf) |
 | Shunts | M7566-05 | [M7565-M7571](harwin/M7565-M7571.pdf) |
 
-## Revision 006 additions
+## Service-component documents (introduced in 005)
 
 - **SST27SF512:** the manufacturer September 2005 PDF includes 28-pin PGE;
   this obsolete/NOS option is not a current-stock claim. It is programmed outside
   the card. See [Flash instructions](../rom/FLASH.md) for exact population rules.
 - **JP4:** M20-9990245 and M7566-05 are the existing Harwin header/shunt types;
-  no new manufacturer PDF is needed. Fit JP4 instead of SW1, not alongside it.
-- **JS102011SAQN:** the C&K 8 Apr 2022 manufacturer PDF is preserved from a
+  no new manufacturer PDF is needed. JP4 is the only bank selector in 007.
+- **Historical JS102011SAQN (removed in 007):** the C&K 8 Apr 2022 manufacturer PDF is preserved from a
   distributor mirror. Its filename names another JS device, but PDF page 5
-  explicitly covers the selected right-angle SMD switch, 2.5 mm signal pitch
+  explicitly covers the former right-angle SMD switch, 2.5 mm signal pitch
   and two 0.9 mm locating holes. The through-hole CQN version is not a substitute.
 - **APT2012SGC:** manufacturer green-LED datasheet; the default 1k resistor
   gives about 3 mA at 5 V. R102/R103/R104 use the existing Vishay family document.
@@ -90,7 +89,7 @@ references; they are not the selected revision 004 headers/socket.
 - **U1/U2-U5:** CL-GD5434-QC-F and KM416C256BJ-6 are donor/NOS targets, not a claim
   of current stock. Check the full QC-package donor marking rather than guessing a silicon-revision
   suffix; the archived Cirrus volume is not a complete ordering catalog. Samsung documents 5 V FPM timing and the SOJ package. These selections have not
-  been qualified by running an assembled revision 006 card.
+  been qualified by running an assembled revision 007 card.
 - **C2/C6:** selected **C0805C225K4RACAUTO**, standard automotive grade,
   2.2 uF, 16 V, X7R, 10%, 0805. It replaces the legacy custom `3123` purchase
   suffix while retaining the required electrical values and package.
@@ -127,3 +126,11 @@ See [DRAM options and all exceptions](../engineering/DRAM-OPTIONS.md).
 The BOM position index lists both PDFs; the population generator selects the
 active one. Source URL, retrieval date, length, page count and hash are recorded
 in the manifest. Existing 47 PDF entries and bytes remain unchanged.
+
+## Revision 007 document audit
+
+No new manufacturer specification was found for V53C16256SHK50. The exact-part
+archive contains the same preliminary Rev. 0.1 as the saved PDF. See the
+[search record, supply/timing conflicts and calculations](../engineering/DRAM-OPTIONS.md#search-for-the-final-specification-2026-12-14).
+The removed SW1 PDF is retained for historical builds; it is no longer indexed
+as an active BOM item. All 48 archived PDF bytes and checksums are preserved.

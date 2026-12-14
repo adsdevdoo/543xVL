@@ -35,3 +35,6 @@ engineering/*.svg text eol=lf
 engineering/schematic.svg whitespace=-blank-at-eol
 engineering/schematic.html whitespace=-blank-at-eol
 release/start-here.md text eol=lf
+
+gerber/543xVL-007.csv text eol=lf
+engineering/DRAM-OPTIONS.md text eol=lf

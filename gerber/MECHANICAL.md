@@ -1,7 +1,7 @@
-# Revision 006 connector and purchasing review
+# Revision 007 connector and purchasing review
 
 Checked against the current KiCad board and the archived manufacturer drawings
-on **2026-12-14**. The [machine-readable result](../kicad/validation/mechanical-006.json)
+on **2026-12-14**. The [machine-readable result](../kicad/validation/mechanical-007.json)
 contains every connector pad centre, drill size, nominal body envelope and nearby
 F.Fab clearance. Run `kicad/validate_mechanical.py` with KiCad 9 Python to repeat it.
 
@@ -14,10 +14,9 @@ F.Fab clearance. Run `kicad/validate_mechanical.py` with KiCad 9 Python to repea
 | J2 | Samtec **TST-113-01-L-D** | 2 x 13; 2.54 mm grid, 30.48 mm pin span; drawing 0.040 inch holes = PCB **1.016 mm**. Nominal body 40.64 x 9.27 mm. | Fits the nominal board envelope; optional. **Do not append -26**: that removes pin 26. Check pin 1 and key orientation against the actual mating cable. No add-on has been tested. |
 | JP1, JP2 | Harwin **M20-9990245** | 1 x 2, 2.54 mm pitch, 0.64 mm square pins. Drawing specifies 1.02 +/-0.05 mm finished holes. | Revision 004 changed two holes per header **1.00 -> 1.02 mm**. Nominal body 5.08 x 2.54 mm; 6.10 mm mating length above a 2.54 mm insulator. |
 | JP3 | Harwin **M20-9980345** | 2 x 3, 2.54 mm grid; same pins and hole recommendation. | Revision 004 changed six holes **1.00 -> 1.02 mm**. Nominal body 7.62 x 5.08 mm. Each pair is a separate LFB address strap. |
-| JP4 (optional) | Harwin **M20-9990245** | Same 1 x 2 / 2.54 mm grid and 1.02 +/-0.05 mm finished holes as JP1/JP2. | Alternative to SW1: M7566-05 fitted = bank 0; open = bank 1. Requires R104=1k. Two new PTH holes; original holes unchanged. |
+| JP4 (optional) | Harwin **M20-9990245** | Same 1 x 2 / 2.54 mm grid and 1.02 +/-0.05 mm finished holes as JP1/JP2. | Only bank selector: M7566-05 fitted = bank 0; open = bank 1. Requires R104=1k. Two new PTH holes; original holes unchanged. |
 | Removable shunts | Harwin **M7566-05** | 2.54 mm pitch; accepts 0.64 mm square pins; nominal body 5.00 x 2.30 mm. | Five supplied in the default purchase BOM; a JP4 population buys six; install only the number needed for the selected IRQ, clock and LFB settings. They do not add PCB footprints. |
 | U8 optional socket | Samtec **ICO-628-SGT** | 28 pins, 15.24 mm row spacing, 2.54 mm pitch, 33.02 mm pin span; standard round solder tails nominally 0.51 mm. PCB holes remain **0.80 mm**. Nominal body 35.56 x 17.65 mm. | Replaces the legacy DILB selection. No **-L** locking suffix: locking leads need larger holes. The 0.80 mm hole choice is a tail-clearance assessment, not a Samtec recommended-layout certification. |
-| SW1 (optional) | C&K **JS102011SAQN** | Three 1.25 x 2.5 mm SMD pads, 2.5 mm pitch; two 0.90 mm NPTH pegs at 6.8 mm spacing. | Matched to [JS PDF page 5](../datasheets/ck/JS-series-2022.pdf#page=5). Nominal body plus actuator envelope has no F.Fab overlap. Manual access inside the chassis remains unverified. |
 | Slot bracket | Keystone **9200-1** | ISA/EISA Type 9 D-sub cutout; HD15 VGA uses the same shell size as DE9. Catalog gives cutout centre 1.962 inch (49.9 mm rounded) from the folded-end datum. | Retained upstream choice. **9200-2 is the displaced PCI version**, not an equivalent. Full chassis fit remains a physical check. |
 
 Original PDFs: [FVGA](../datasheets/amphenol/L77HDE15SD1CH4FVGA.pdf),
@@ -34,7 +33,7 @@ Original PDFs: [FVGA](../datasheets/amphenol/L77HDE15SD1CH4FVGA.pdf),
 
 Nominal selected-body envelopes do not intersect another component's F.Fab
 outline. Nearest separations are J1 **6.236 mm**, J2 **4.494 mm**, JP1 **1.001 mm**,
-JP2 **1.481 mm**, JP3 **12.069 mm**, JP4 **2.047 mm**, the DIP socket **2.955 mm**, and SW1 **3.025 mm**. This is a
+JP2 **1.481 mm**, JP3 **12.069 mm**, JP4 **2.047 mm**, the DIP socket **2.955 mm**. This is a
 2D nominal check against the project's body outlines, not tolerance-stack or
 3D cable-access certification. U8A1 is excluded when checking the DIP socket
 because the DIP and PLCC assemblies are mutually exclusive.
@@ -71,9 +70,9 @@ corrected to 33.02 mm. Do not silently substitute DILB28P-223TLF into the curren
 records its end-of-life schedule. The selected standard-tail ICO socket avoids
 the locking-lead option and leaves the U8 copper/drilling unchanged.
 
-Revision 006 preserves connector positions, existing hole diameters, card
+Revision 007 preserves connector positions, existing hole diameters, card
 outline, finger pitch and the revision 003 bevel setbacks/mask windows. Those 005 service/Flash/LED circuits and selector holes are retained. Revision
-006 changes seven resistor values, with no mechanical changes.
+007 changes seven resistor values, with no mechanical changes.
 Physical bracket fit, factory CAM acceptance and the assembled card's operation
 remain to be tested; this release is a documented prototype build.
 

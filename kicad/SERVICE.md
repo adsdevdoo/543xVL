@@ -1,7 +1,7 @@
-# Revision 006 service features
+# Revision 007 service features
 
 The new circuitry is included in both U7 Gerber variants. These are prototype
-features verified by CAD/CAM and datasheet checks; no assembled 006 card has
+features verified by CAD/CAM and datasheet checks; no assembled 007 card has
 yet been measured.
 
 ## Test points
@@ -41,14 +41,12 @@ The default BOM fits both parts; the generator can omit the pair.
 ## Flash and bank selectors
 
 See [Flash population and programming](../rom/FLASH.md) for the exact ROM,
-R103 values, SW1 or JP4 with R104, bank offsets and off-board programming procedure.
-R103 is on the back near DIP pin 1. SW1 is a front-side C&K JS102011SAQN with
-two 0.9 mm non-plated locating holes; its body and actuator envelope have been
-checked against neighbouring fabrication outlines. This does not establish
-finger/tool access inside every chassis. Alternatively fit JP4 (M20-9990245,
-2.54 mm) and a removable M7566-05 shunt: closed = bank 0, open = bank 1. JP4
-holes are 1.02 mm, matching the selected Harwin header. Use one selector only,
-with R104=1k and R103=10k; remove power before changing the jumper.
+R103 values, JP4 with R104, bank offsets and off-board programming procedure.
+R103 is on the back near DIP pin 1. JP4 (M20-9990245, 2.54 mm) is the only
+bank selector on revision 007: M7566-05 shunt fitted = bank 0; open = bank 1.
+Its 1.02 mm holes match the selected Harwin header. Fit R104=1k and R103=10k
+for dual-bank Flash; remove power before changing the jumper. SW1 and its
+pads, locating holes and exclusive route branches were removed in 007.
 
 ## First prototype checks
 

@@ -1,7 +1,7 @@
 # Interactive assembly map and population generator
 
-For **MK-543xVL-006**. The map uses the actual KiCad footprint/pad geometry and
-the [006 purchase BOM](../gerber/543xVL-006.csv). It runs locally without a server,
+For **MK-543xVL-007**. The map uses the actual KiCad footprint/pad geometry and
+the [007 purchase BOM](../gerber/543xVL-007.csv). It runs locally without a server,
 account or network connection. Datasheet links open the archived PDFs on GitHub.
 
 **[Download assembly.html](https://github.com/adsdevdoo/543xVL/raw/refs/heads/main/assembly/assembly.html)**
@@ -94,22 +94,22 @@ Python 3.10+, standard library only; run from the repository root:
 ```sh
 python assembly/generate.py --output assembly/generated/default
 python assembly/generate.py --rom flash --dual-bios --u7 ns --boards 2 --output assembly/generated/dual
-python assembly/generate.py --rom flash --dual-bios --bank-select switch --output assembly/generated/switch
+python assembly/generate.py --rom flash --dual-bios --bank-select jumper --output assembly/generated/jumper
 python assembly/generate.py --rom plcc --no-led --output assembly/generated/plcc
 ```
 
 Options: `--gpu 5434|5430|5440`, `--gpu-mpn FULL-MARKING`, `--rom dip|plcc|flash`,
-`--u7 dw|ns`, `--bank-select jumper|switch`, `--boards 1..1000`, `--socket/--no-socket`, `--dual-bios`,
+`--u7 dw|ns`, `--bank-select jumper`, `--boards 1..1000`, `--socket/--no-socket`, `--dual-bios`,
 `--feature` (J2), `--eeprom` (U11), and `--led/--no-led`. Boolean flags also accept
 their `--no-...` form. Defaults: GD5434, DIP EPROM/socket, wide U7, LED fitted,
-J2/U11/SW1/JP4/R104 omitted, one board.
+J2/U11/JP4/R104 omitted, one board.
 
 Each output directory receives:
 
 | File | Contents |
 | --- | --- |
 | `purchase.csv` | Active parts grouped by manufacturer code and package; per-board and total quantities |
-| `population.csv` | All 136 purchase positions, including DNP/alternatives and PCB-reference mapping |
+| `population.csv` | All 135 purchase positions, including DNP/alternatives and PCB-reference mapping |
 | `configuration.json` | Normalized options, full rows, matching U7 Gerber filename and source BOM hash |
 
 CSV uses UTF-8 with a BOM for spreadsheet compatibility. Existing output files
@@ -118,12 +118,8 @@ are overwritten when the generator is rerun in the same directory.
 Rules select RAS1 for GD5434 and RAS0 for GD5430/GD5440, exactly one ROM,
 matching U7 purchase code/stencil, and the appropriate R103 value. Flash forces
 a socket for off-board programming; two banks require Flash and R104. `--bank-select jumper` (default) fits JP4
-and buys one extra shunt; `--bank-select switch` fits SW1. Both selectors have
-footprints on the same board, but only one is fitted. JP4 closed = bank 0, open
-= bank 1. Change it only with power off. `--bank-select` has no effect unless
-`--dual-bios` is enabled. PLCC omits the DIP socket. LED omission removes D3 and R102 together.
-The generator does **not** flash a chip, select a PCI/VLB BIOS automatically,
-create a revised PCB, or provide a turnkey JLCPCB placement file.
+and buys one extra shunt. JP4 is the only bank selector on revision 007;
+legacy `bank_select: "switch"` configurations are rejected.
 
 ## Rebuilding and checking
 
@@ -136,8 +132,8 @@ template or datasheet mappings change:
 python assembly/test_variants.py
 ```
 
-The rule tests require Node.js and compare Python and JavaScript for all **2304**
-combinations of GPU/DRAM/ROM/U7, selector type and five Boolean options: **1152 valid, 1152 rejected**.
+The rule tests require Node.js and compare Python and JavaScript for all **1152**
+combinations of GPU/DRAM/ROM/U7, selector type and five Boolean options: **576 valid, 576 rejected**.
 Browser checks cover offline loading, selection, CSV export, saved progress,
 configuration constraints and mobile layout; see `test_browser.cjs` for setup.
 `board-data.json` records source hashes, component coordinates and BOM mappings.

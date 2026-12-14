@@ -1,42 +1,17 @@
 {
-  "revision": "006",
-  "baseline_commit": "02a1678fb458ff370440ca9836be2122ec7001b9",
-  "pcb_sha256": "5ebde7482e6cebf55e9ece0b317a83caf4aaa9688781a9719fdac0770df0813c",
-  "cad_components": 143,
-  "electrical_pin_groups": 366,
-  "track_via_objects": 3887,
-  "value_changes": {
-    "R30": {
-      "before": "1K",
-      "after": "100"
-    },
-    "R34": {
-      "before": "1K",
-      "after": "100"
-    },
-    "R31": {
-      "before": "12K",
-      "after": "4.7K"
-    },
-    "R33": {
-      "before": "10K",
-      "after": "4.7K"
-    },
-    "R35": {
-      "before": "12K",
-      "after": "4.7K"
-    },
-    "R50": {
-      "before": "1",
-      "after": "0"
-    },
-    "R51": {
-      "before": "1",
-      "after": "0"
-    }
-  },
-  "copper_pad_drill_zone_and_net_geometry_unchanged": true,
+  "revision": "007",
+  "baseline_commit": "89627fea8d4328da19e83669d5d7555d83299fb0",
+  "pcb_sha256": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
+  "cad_components": 142,
+  "electrical_pin_groups": 365,
+  "track_via_objects": 3882,
+  "removed_component": "SW1",
+  "removed_segments": 4,
+  "removed_vias": 1,
+  "removed_npth_holes": 2,
+  "remaining_components_and_routing_unchanged": true,
+  "zone_boundaries_and_settings_unchanged": true,
   "only_expected_cad_changes": true,
   "reviewed_geometry_delta_matches": true,
-  "status": "PASS - exact seven resistor changes and revision labels; physical qualification pending"
+  "status": "PASS - exact SW1 removal and revision labels; physical qualification pending"
 }

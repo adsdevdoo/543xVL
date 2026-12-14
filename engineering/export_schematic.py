@@ -75,7 +75,7 @@ def build(cli):
         if len(names)>1:raise ValueError('Conflicting pin transforms/wire connectivity: '+str([(s['ref'],p) for s in symbols for p in s['pins'] if tuple(p['at']) in group]))
         name=next(iter(names),'')
         assigned.update({q:name for q in group})
-    data={'format':'543xvl-schematic-1','revision':'006','source_sha256':sha256(source.read_bytes()).hexdigest(),'symbols':symbols,'nets':nets,
+    data={'format':'543xvl-schematic-1','revision':'007','source_sha256':sha256(source.read_bytes()).hexdigest(),'symbols':symbols,'nets':nets,
           'wires':[{'points':w,'net':assigned[ps[0]] if ps else ''} for w,ps in zip(wires,wire_points)]}
     out=ROOT/'engineering';(out/'schematic-data.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
     (out/'schematic.svg').write_text(svg,encoding='utf8',newline='\n')

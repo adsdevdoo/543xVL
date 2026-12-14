@@ -1,4 +1,4 @@
-"""Create a complete, hash-manifested revision 006 assembly kit from a selected configuration."""
+"""Create a complete, hash-manifested revision 007 assembly kit from a selected configuration."""
 import argparse
 from hashlib import sha256
 import json
@@ -26,7 +26,7 @@ def json_bytes(data):
 
 def render_start(result, image):
     c=result['configuration']
-    selector=('JP4: closed=bank 0, open=bank 1' if c['bank_select']=='jumper' else 'SW1: contacts 1-2=bank 0, 2-3=bank 1') if c['dual_bios'] else 'No bank selector; Flash defaults to upper bank 1'
+    selector='JP4: closed=bank 0, open=bank 1' if c['dual_bios'] else 'No bank selector; Flash defaults to upper bank 1'
     values=dict(gpu_mpn=c['gpu_mpn'],rom=c['rom'],u7=c['u7'].upper(),boards=c['boards'],gerber=result['gerber'],
                 dram_mpn=SPEC['dram_options'][c['dram']]['mpn'],dram_note=SPEC['dram_options'][c['dram']]['note'],
                 r103='10 kohm' if c['rom']=='flash' else '0 ohm',selector=selector,r104='1 kohm fitted' if c['dual_bios'] else 'omitted',
@@ -58,9 +58,9 @@ def verify_inputs():
     for path, entry in docs['files'].items():
         if sha256((ROOT/'docs/print'/path).read_bytes()).hexdigest() != entry['sha256']:
             raise ValueError('Printable document hash mismatch: '+path)
-    cam = json.loads((ROOT/'kicad/validation/manufacturing-006.json').read_text())
+    cam = json.loads((ROOT/'kicad/validation/manufacturing-007.json').read_text())
     for variant, digest in cam['archive_sha256'].items():
-        if sha256((ROOT/f'gerber/543xVL-006-U7-{variant}.zip').read_bytes()).hexdigest() != digest:
+        if sha256((ROOT/f'gerber/543xVL-007-U7-{variant}.zip').read_bytes()).hexdigest() != digest:
             raise ValueError('Gerber archive does not match reviewed CAM evidence')
     diag = json.loads((ROOT/'diagnostics/bin/build.json').read_text())
     if sha256((ROOT/'diagnostics/bin/DIAG543X.COM').read_bytes()).hexdigest() != diag['sha256'] or sha256((ROOT/'diagnostics/DIAG543X.ASM').read_bytes()).hexdigest() != diag['source_sha256']:
@@ -94,9 +94,9 @@ def build(options, output, bank0=None, bank1=None):
     add('manufacturing/'+result['gerber'], ROOT/'gerber'/result['gerber'])
     for name,content in stencil_files(result).items():
         files['manufacturing/stencil/'+name]=content
-    for path in ['ORDERING-JLCPCB.md', 'MECHANICAL.md', '543xVL-006-FABRICATION.txt']:
+    for path in ['ORDERING-JLCPCB.md', 'MECHANICAL.md', '543xVL-007-FABRICATION.txt']:
         add('manufacturing/'+path, ROOT/'gerber'/path)
-    for file in (ROOT/'docs/print').glob('*-006.pdf'):
+    for file in (ROOT/'docs/print').glob('*-007.pdf'):
         add('documents/'+file.name, file)
     for path in ['DIAG543X.COM', 'build.json']:
         add('diagnostics/bin/'+path, ROOT/'diagnostics/bin'/path)
@@ -149,7 +149,7 @@ def build(options, output, bank0=None, bank1=None):
         dirty = bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain']))
     except (OSError, subprocess.CalledProcessError):
         commit, dirty = None, None
-    manifest = {'format': '543xvl-kit-1', 'revision': '006', 'configuration': c, 'source_commit': commit,
+    manifest = {'format': '543xvl-kit-1', 'revision': '007', 'configuration': c, 'source_commit': commit,
         'source_worktree_dirty': dirty, 'source_hashes': embedded['source_hashes'],
         'files': {name: {'sha256': sha256(content).hexdigest(), 'bytes': len(content)} for name, content in sorted(files.items())}}
     files['MANIFEST.json'] = json_bytes(manifest)
@@ -159,7 +159,7 @@ def build(options, output, bank0=None, bank1=None):
     temporary = output.with_name(output.name+'.tmp')
     with ZipFile(temporary, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
         for name, content in sorted(files.items()):
-            info = ZipInfo(name, (2026, 12, 13, 0, 0, 0)); info.compress_type=ZIP_DEFLATED; info.external_attr=0o100644 << 16
+            info = ZipInfo(name, (2026, 12, 13, 0, 0, 0)); info.compress_type=ZIP_DEFLATED; info.external_attr=0o100744 << 16
             archive.writestr(info, content)
     temporary.replace(output)
     return manifest

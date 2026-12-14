@@ -1,5 +1,5 @@
 {
-  "revision": "006",
+  "revision": "007",
   "defaults": {
     "gpu": "5434",
     "gpu_mpn": "",
@@ -34,8 +34,7 @@
       "ns"
     ],
     "bank_select": [
-      "jumper",
-      "switch"
+      "jumper"
     ]
   },
   "dram_options": {
@@ -43,14 +42,18 @@
       "mpn": "KM416C256BJ-6",
       "value": "KM416C256",
       "package": "SOJ-40",
-      "documents": ["samsung/KM416C256B.pdf"],
+      "documents": [
+        "samsung/KM416C256B.pdf"
+      ],
       "note": "Default: four identical KM416C256BJ-6, 5 V FPM 256K x16, 60 ns, SOJ-40. VIH=2.4 V leaves no guaranteed GPU-to-DRAM HIGH margin. See engineering/DRAM-OPTIONS.md."
     },
     "mosel": {
       "mpn": "V53C16256SHK50",
       "value": "V53C16256SH",
       "package": "SOJ-40",
-      "documents": ["mosel/V53C16256SH-1998.pdf"],
+      "documents": [
+        "mosel/V53C16256SH-1998.pdf"
+      ],
       "note": "Candidate only: fit four identical V53C16256SHK50, 5 V FPM 256K x16, SOJ-40 K. Preliminary Dec 1998 PDF: VIH=2.0 V at 4.75..5.25 V; use 55 ns tRAC from AC table, not 50 ns headline. Conflicting PDF supply/timing entries, exact parts and real waveforms need confirmation. Not generic HK50, EDO or 3.3 V. See engineering/DRAM-OPTIONS.md."
     }
   },
@@ -135,7 +138,7 @@
         "R103": {
           "value": "10k",
           "mpn": "CRCW080510K0FKEAC",
-          "note": "Flash A15 pull-up. Default/omitted-switch bank 1 = upper 32 KiB. Do not fit 0R with Flash bank switching."
+          "note": "Flash A15 pull-up. Default/open-jumper bank 1 = upper 32 KiB. Do not fit 0R with Flash bank switching."
         }
       }
     },
@@ -188,17 +191,6 @@
       },
       "set": {
         "R104": {
-          "qty": 1
-        }
-      }
-    },
-    {
-      "when": {
-        "dual_bios": true,
-        "bank_select": "switch"
-      },
-      "set": {
-        "SW1": {
           "qty": 1
         }
       }

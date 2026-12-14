@@ -25,14 +25,14 @@ def calculate():
     assert all(parts[r]['mpn']=='CRCW08054K70FKEAC' for r in ['R31','R33','R35'])
     assert all(parts[r]['mpn']=='CRCW0805100RFKEAC' for r in ['R30','R34'])
     def members(n):return {(p['ref'],p['pin']) for p in nets[n]}
-    assert {('U8','1'),('R103','1'),('JP4','1'),('SW1','2')}<=members('/ROM_BANK')
+    assert {('U8','1'),('R103','1'),('JP4','1')}<=members('/ROM_BANK')
     assert members('Net-(R33-Pad2)')=={('R33','2'),('U10','3'),('U10','4'),('U10','9')}
     for n in range(8):assert {('U8',str([11,12,13,15,16,17,18,19][n])),('U7',str(18-n))}<=members('/XD'+str(n))
     rows=[]
     def row(id,title,status,values,detail,sources):rows.append(dict(id=id,title=title,status=status,values=values,detail=detail,sources=sources))
     hi=10000*(1+tol);lo=10000*(1-tol);pull_hi=1000*(1+tol);pull_lo=1000*(1-tol);leak=s['flash']['input_leak_max_a']
     lowmax=(vmax/lo+leak)/(1/lo+1/pull_hi);lowmin=(vmin/hi-leak)/(1/hi+1/pull_lo);highmin=vmin-leak*hi
-    row('bank-divider','A15 Flash: R103/R104 и JP4/SW1','PASS',{'low_min_v':lowmin,'low_max_v':lowmax,'low_margin_v':.8-lowmax,'high_min_v':highmin,'high_margin_v':highmin-2,'max_divider_ma':1000*vmax/(lo+pull_lo)},'Полная область 0..70 °C с начальным допуском и TCR резисторов; утечка A15 ±1 µA. Паразитные токи/загрязнение платы не включены.',['flash','resistors'])
+    row('bank-divider','A15 Flash: R103/R104 и JP4','PASS',{'low_min_v':lowmin,'low_max_v':lowmax,'low_margin_v':.8-lowmax,'high_min_v':highmin,'high_margin_v':highmin-2,'max_divider_ma':1000*vmax/(lo+pull_lo)},'Полная область 0..70 °C с начальным допуском и TCR резисторов; утечка A15 ±1 µA. Паразитные токи/загрязнение платы не включены.',['flash','resistors'])
     row('eprom-selector-current','Ограничение тока при ошибочной EPROM-комплектации','PASS',{'max_r104_current_ma':1000*vmax/pull_lo,'max_r104_power_mw':1000*vmax*vmax/pull_lo,'resistor_rating_mw':125},'Это проверка ограничения тока R104, а не разрешение сочетать EPROM с переключением банков.',['resistors'])
     row('led','D3/R102: консервативные верхние границы','CONDITIONAL',{'max_current_ma':1000*vmax/pull_lo,'max_r102_power_mw':1000*vmax*vmax/pull_lo,'max_led_power_mw':1000*vmax*vmax/(4*pull_lo)},'При VF≥0; для мощности LED максимум функции VF*(VCC−VF)/R. Пределы LED приведены при 25 °C, яркость и работа в горячем корпусе не подтверждены.',['led','resistors'])
     for name in ['flash','eprom']:
@@ -95,6 +95,20 @@ def calculate():
             {'high_margin_v':d['voh_min_v']-s['gpu']['vih_min_v'],'low_margin_v':s['gpu']['vil_max_v']-d['vol_max_v'],
              'high_load_ma_upper':load*1000,'voh_test_ma':d['voh_test_a']*1000},
             'Один вход GPU на MD; учтены установленные конфигурационные pull-down 6.8k ±5.9%. На MD нет последовательных 22 Ω. Запас относится к DC при условиях выбранного PDF; turnaround, ёмкость трасс и шум требуют проверки.'+(' Mosel остаётся кандидатом по предварительному документу.' if choice=='mosel' else ''),[source,'gpu','strap_resistors'])
+    m=s['dram_mosel']
+    assert vmin>=m['supply_min_v'] and vmax<=m['supply_max_v']
+    for ref in ['U2','U3','U4','U5']:
+        assert all((ref,str(pin)) in members('VCC') for pin in [1,6,20])
+    row('mosel-supply','V53C16256SHK50: питание четырёх чипов','CONDITIONAL',
+        {'local_supply_min_v':m['supply_min_v'],'local_supply_max_v':m['supply_max_v'],
+         'active_quad_ma':4*m['active_current_max_a']*1000,'active_quad_input_w':4*m['active_current_max_a']*vmax,
+         'page_quad_ma':4*m['fast_page_current_max_a']*1000,'page_quad_input_w':4*m['fast_page_current_max_a']*vmax,
+         'ttl_standby_quad_ma':4*m['ttl_standby_max_a']*1000,'cmos_standby_quad_ma':4*m['cmos_standby_max_a']*1000},
+        'Пересечение DC/AC условий: 4.75..5.25 V на выводах. Сумма пределов p.4 для grade 50; выходной ток исключён условиями PDF. Это не полный бюджет платы. DRAM питается от VCC, а не через R50/R51 GPU VDD. При источнике 4.75 V запас на дополнительное падение не гарантирован.',['dram_mosel'])
+    row('mosel-page-rate','V53C16256SHK50: предел цикла страницы','OPEN',
+        {'page_cycle_min_ns':m['page_cycle_min_ns'],'page_cycles_max_mhz':1000/m['page_cycle_min_ns'],
+         'ras_access_used_ns':m['ras_access_max_ns'],'headline_discrepancy_ns':m['ras_access_max_ns']-50},
+        '28 ns соответствует 35.714 млн циклов страницы/с, не 43 MHz и не допустимой частоте GPU MCLK. Используется 55 ns tRAC; tRCD=36 ns — опорный максимум для получения tRAC. Нужны все зависимости адреса/CAS/OE, refresh, setup/hold и задержки платы. Self-refresh не квалифицирован.',['dram_mosel','gpu'])
     memory=memory_variants['samsung']['pin_loads']
     row('dram-level','U1 → DRAM: pin-specific drive и запас HIGH','REVIEW_REQUIRED',
         {'gpu_voh_min_v':2.4,'dram_vih_min_v':2.4,'static_high_margin_v':0,'static_low_margin_v':.3,
@@ -113,7 +127,7 @@ def calculate():
         '006: обе перемычки CRCW12060000Z0EAHP, ≤5 mΩ каждая, пара ≤2.5 mΩ. При 0.5 A падение компонента ≤1.25 mV вместо номинальных 250 mV. 0.5/1 A — расчётные сценарии, не измеренный максимум. Не учитываются дорожки, контакты, старение и неуказанный TCR перемычки. AVDD-цепи и C40-C45 сохранены. Измерять VDD на выводе 1 C40 относительно местной земли: требуется 4.75..5.25 V с учётом пульсаций, а не только напряжение TP1.',['gpu','hp_jumper'])
     row('dram-timing','DRAM -6: контрольные ограничения для проверки регистров','OPEN',{'ras_access_max_ns':60,'cas_access_max_ns':15,'row_cycle_min_ns':110,'ras_precharge_min_ns':40,'ras_pulse_min_ns':60,'ras_to_cas_min_ns':20,'ras_to_cas_max_ns':40,'refresh_period_ms':8},'Нет измеренного MCLK, полной раскладки программируемых интервалов BIOS по режимам и извлечённых задержек трасс. Одной маркировки «60 ns» недостаточно для закрытия таймингов. Проверить каждый режим/донор/частоту по таблицам Cirrus 7-25..7-28 и Samsung.',['dram','gpu'])
     row('mosel-dram-timing','V53C16256SHK50: ограничения AC, вариант mosel','OPEN',
-        {k:s['dram_mosel'][k] for k in ['ras_access_max_ns','cas_access_max_ns','row_cycle_min_ns','ras_precharge_min_ns','ras_pulse_min_ns','ras_to_cas_min_ns','ras_to_cas_max_ns','refresh_ms']},
+        {k:s['dram_mosel'][k] for k in ['ras_access_max_ns','cas_access_max_ns','row_cycle_min_ns','ras_precharge_min_ns','ras_pulse_min_ns','ras_to_cas_min_ns','ras_to_cas_reference_max_ns','refresh_ms']},
         'Использовано tRAC=55 ns из подробной таблицы p.5, несмотря на 50 ns на титуле. Refresh 512/8 ms. Меньшее tRAC не доказывает весь цикл: нужны интервалы BIOS, setup/hold, CAS-precharge, turnaround и проверка выхода из self-refresh. Предварительный PDF содержит противоречивые строки; подтверждение партии и физических сигналов обязательно.',['dram_mosel','gpu'])
     fanout={}
     for name,result in configs.items():
@@ -123,14 +137,14 @@ def calculate():
             if net in ['GND','VCC','VDD'] or net.startswith('unconnected-'):continue
             selected=[p for p in pins if p['ref'] in active]
             fanout[name].append({'net':net,'endpoints':selected,'input_count':sum(p['type']=='input' for p in selected),'bidirectional_count':sum(p['type'] in ['bidirectional','tri_state'] for p in selected),'electrical_status':'TOPOLOGY_ONLY'})
-    paths=['engineering/electrical-limits.json','engineering/electrical.py','engineering/memory_loads.py','gerber/543xVL-006.csv','engineering/schematic-data.json','kicad/GD5434.kicad_sch','assembly/variants.json']+list({x['path'] for x in s.values()})
-    report={'format':'543xvl-electrical-audit-1','revision':'006','status':'REVIEW_REQUIRED','physical_hardware_tested':False,'resistor_tolerance_with_tcr':tol,'conditions':c,'source_sha256':{p:sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},'sources':s,'calculations':rows,'fanout':fanout,'memory_pin_loads':memory,'open_items':['MID external device/cable profile, rise times and shared J2 operation','GPU-to-DRAM noise margin and timing at actual pins','Measured VDD range/ripple, PCB/contact IR drop and maximum branch current','Full ISA ROM / DRAM timing across temperature, BIOS modes and motherboard settings','Transmission-line effects, ground bounce, analogue VGA filter/load behaviour and complete power/thermal budget']}
+    paths=['engineering/DRAM-OPTIONS.md','engineering/electrical-limits.json','engineering/electrical.py','engineering/memory_loads.py','gerber/543xVL-007.csv','engineering/schematic-data.json','kicad/GD5434.kicad_sch','assembly/variants.json']+list({x['path'] for x in s.values()})
+    report={'format':'543xvl-electrical-audit-1','revision':'007','status':'REVIEW_REQUIRED','physical_hardware_tested':False,'resistor_tolerance_with_tcr':tol,'conditions':c,'source_sha256':{p:sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},'sources':s,'calculations':rows,'fanout':fanout,'memory_pin_loads':memory,'open_items':['MID external device/cable profile, rise times and shared J2 operation','GPU-to-DRAM noise margin and timing at actual pins','Measured VDD range/ripple, PCB/contact IR drop and maximum branch current','Full ISA ROM / DRAM timing across temperature, BIOS modes and motherboard settings','Transmission-line effects, ground bounce, analogue VGA filter/load behaviour and complete power/thermal budget']}
     report['memory_variants']=memory_variants
     assert lowmax<.8 and highmin>2
     return report
 def build():
     r=calculate();(HERE/'electrical.json').write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
-    body='<section><h2>Есть незакрытые электрические запасы</h2><p>Расчётный аудит прототипа 006: REVIEW_REQUIRED. Положительный результат отдельной строки относится только к её условиям. Полная работоспособность, тайминги и готовность к серийному заказу не установлены.</p><p>Использованы производительские PDF из репозитория, точная топология KiCad и выбранные комплектации. Новые 0805 F/K: допуск ±1.45%; 6.8k J/N: ±5.9%; массивы 22 Ω: ±1.9% с TCR. Для HP-перемычек используется предел сопротивления, без выдуманного TCR. Старение, падение в разъёмах и разводке, шум и тепловой режим требуют отдельных данных.</p></section>'
+    body='<section><h2>Есть незакрытые электрические запасы</h2><p>Расчётный аудит прототипа 007: REVIEW_REQUIRED. Положительный результат отдельной строки относится только к её условиям. Полная работоспособность, тайминги и готовность к серийному заказу не установлены.</p><p>Использованы производительские PDF из репозитория, точная топология KiCad и выбранные комплектации. Новые 0805 F/K: допуск ±1.45%; 6.8k J/N: ±5.9%; массивы 22 Ω: ±1.9% с TCR. Для HP-перемычек используется предел сопротивления, без выдуманного TCR. Старение, падение в разъёмах и разводке, шум и тепловой режим требуют отдельных данных.</p></section>'
     for row in r['calculations']:
         body+='<section><span class="badge">'+row['status']+'</span><h2>'+html.escape(row['title'])+'</h2><table><tbody>'+''.join('<tr><td>'+html.escape(k)+'</td><td>'+f'{v:.6g}'+'</td></tr>' for k,v in row['values'].items())+'</tbody></table><p>'+html.escape(row['detail'])+'</p><p>'+ ' · '.join('<a href="https://github.com/adsdevdoo/543xVL/blob/main/'+r['sources'][s]['path']+'">'+html.escape(s)+' PDF, стр. '+','.join(map(str,r['sources'][s]['pages']))+'</a>' for s in row['sources'])+'</p></section>'
     body+='<section><h2>Полный отчёт и пересчёт</h2><p><a href="https://github.com/adsdevdoo/543xVL/blob/main/engineering/electrical.json">JSON с расчётами, цепями, условиями и SHA-256 источников</a>. Локальный пересчёт: <code>python engineering/electrical.py</code>. Список нагрузок содержит все активные конечные точки для DIP, PLCC и Flash; TOPOLOGY_ONLY не означает проверки электрических параметров каждой цепи.</p></section>'

@@ -18,7 +18,7 @@ CHECKS = [
     ('polarity', 'Unpowered', 'Inspect D1/D2/D3 and polarized C4/C90/C91/C92.', 'Orientation matches pad numbering and manufacturer drawing. C1/C3/C7 selected parts are bipolar.'),
     ('power_short', 'Unpowered', 'Measure VCC to GND with the card disconnected.', 'No persistent short; record resistance and meter conditions. No universal resistance threshold is implied.'),
     ('rom_readback', 'Unpowered', 'Read programmed ROM back and compare the whole device image.', 'Byte-for-byte match to the selected image; record SHA-256 for every bank.'),
-    ('mechanics', 'Unpowered', 'Check connector fit, bracket/chassis fit and access to JP4 or SW1.', 'No interference or forced insertion; factory finished-hole acceptance recorded.'),
+    ('mechanics', 'Unpowered', 'Check connector fit, bracket/chassis fit and access to JP4.', 'No interference or forced insertion; factory finished-hole acceptance recorded.'),
     ('power', 'Powered', 'Measure TP1 relative to TP2 at idle and during diagnostics.', 'Nominal +5 V; record measured limits and compare with the fitted parts datasheets and system specification.'),
     ('vdd', 'Powered', 'Measure C40 pad 1 to pad 2 at startup, idle and memory/video load; compare with TP1/TP2. Check AVDD branches too.', 'VDD 4.75..5.25 V including ripple. Record min/max, drop, current scenario, probe and captures; jumper rating is not PCB ampacity.'),
     ('mid', 'Powered', 'Measure J1 pins 12/15 and GPU-side P1/P3 with the actual display/cable; keep J2 undriven.', 'Check HIGH/LOW and edges against both receivers and ELECTRICAL-006.md external-load profile. Record pull-ups, display/cable and captures.'),
@@ -34,12 +34,12 @@ CHECKS = [
 
 
 def blank(board_id='', configuration=None):
-    return {'format': '543xvl-passport-1', 'revision': '006', 'board_id': board_id,
+    return {'format': '543xvl-passport-1', 'revision': '007', 'board_id': board_id,
         'qualification': 'UNTESTED', 'date': '', 'operator': '',
         'configuration': normalize(configuration or {}),
         'hardware': {k: '' for k in ['gpu_marking', 'dram_markings', 'motherboard', 'motherboard_bios', 'cpu',
             'vlb_clock_mhz', 'wait_states', 'display', 'vga_cable', 'factory_lot', 'bracket', 'instruments']},
-        'jumpers': {k: '' for k in ['JP1', 'JP2', 'JP3_pairs_1_2_3_4_5_6', 'RAS0_RAS1', 'JP4_or_SW1']},
+        'jumpers': {k: '' for k in ['JP1', 'JP2', 'JP3_pairs_1_2_3_4_5_6', 'RAS0_RAS1', 'JP4']},
         'rom_banks_sha256': {'0': '', '1': ''},
         'checks': [{'id': i, 'phase': phase, 'procedure': procedure, 'acceptance': acceptance,
                     'status': 'NOT_RUN', 'measured': '', 'notes': '', 'evidence': []}
@@ -50,7 +50,7 @@ def blank(board_id='', configuration=None):
 def validate(data, directory=None):
     if len(json.dumps(data,indent=2,ensure_ascii=False).encode('utf8'))>60*1024*1024:
         raise ValueError('Passport exceeds 60 MiB; reduce embedded attachments')
-    if data.get('format') != '543xvl-passport-1' or data.get('revision') != '006':
+    if data.get('format') != '543xvl-passport-1' or data.get('revision') != '007':
         raise ValueError('Wrong passport format/revision')
     normalize(data['configuration'])
     if data['qualification'] not in ['UNTESTED', 'IN_PROGRESS', 'REVIEWED']:

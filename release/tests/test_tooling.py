@@ -21,7 +21,7 @@ from build_matrix import record
 class ToolingTests(unittest.TestCase):
     def test_stencil_dnp_and_geometry(self):
         for config in [{},{'rom':'plcc','eeprom':True,'led':False,'u7':'ns'},
-                       {'rom':'flash','dual_bios':True},{'rom':'flash','dual_bios':True,'bank_select':'switch','u7':'ns'}]:
+                       {'rom':'flash','dual_bios':True},{'rom':'flash','dual_bios':True,'bank_select':'jumper','u7':'ns'}]:
             result=generate(config);files=stencil_files(result);report=json.loads(files['stencil.json'])
             active={r['ref'] for r in result['rows'] if r['qty'] and r['ref']}
             with ZipFile(ROOT/'gerber'/result['gerber']) as z:
@@ -41,12 +41,12 @@ class ToolingTests(unittest.TestCase):
                         for x,y in zip(sum(a.bounding_box(),()),sum(b.bounding_box(),())):self.assertAlmostEqual(x,y,places=5)
                     self.assertLessEqual(set(report['sides'][side]['references']),active)
             self.assertEqual('U8A1' in report['sides']['F']['references'],result['configuration']['rom']=='plcc')
-            self.assertEqual('SW1' in report['sides']['F']['references'],result['configuration']['dual_bios'] and result['configuration']['bank_select']=='switch')
+            self.assertNotIn('SW1',report['sides']['F']['references'])
             self.assertEqual(any('R104' in side['references'] for side in report['sides'].values()),result['configuration']['dual_bios'])
 
     def test_copper_contains_real_geometry(self):
         b=json.loads((ROOT/'assembly/board-data.json').read_text());c=b['copper']
-        self.assertEqual(len(c['tracks'])+len(c['vias']),3887)
+        self.assertEqual(len(c['tracks'])+len(c['vias']),3882)
         self.assertEqual(len(c['zones']),4)
         self.assertTrue(any(len(z['rings'])>1 for z in c['zones']))
         self.assertTrue(any(t['net']=='/ROM_BANK' for t in c['tracks']))

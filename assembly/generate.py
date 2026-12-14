@@ -1,4 +1,4 @@
-"""Generate a revision 006 purchasing BOM and complete fit/DNP manifest. Python 3.10+, stdlib only."""
+"""Generate a revision 007 purchasing BOM and complete fit/DNP manifest. Python 3.10+, stdlib only."""
 import argparse
 import csv
 from hashlib import sha256
@@ -12,7 +12,7 @@ ROOT=HERE.parent
 SPEC=json.loads((HERE/'variants.json').read_text(encoding='utf8'))
 
 def source_parts():
-    with (ROOT/'gerber/543xVL-006.csv').open(encoding='utf8',newline='') as f:
+    with (ROOT/'gerber/543xVL-007.csv').open(encoding='utf8',newline='') as f:
         raw=list(csv.reader(f))
     start=next(i for i,r in enumerate(raw) if r and r[0]=='Item')
     docs={r['reference']:r['documents'] for r in json.loads((ROOT/'datasheets/bom-index.json').read_text(encoding='utf8'))}
@@ -55,7 +55,7 @@ def generate(options,parts=None):
     for r in rows:r['total']=r['qty']*c['boards']
     assert sum(byid[r]['qty'] for r in ['U8_EPROM','U8A1_EPROM','U8_FLASH'])==1
     assert byid['RAS0']['qty']+byid['RAS1']['qty']==1
-    return {'revision':SPEC['revision'],'configuration':c,'rows':rows,'gerber':f'543xVL-006-U7-{c["u7"].upper()}.zip',
+    return {'revision':SPEC['revision'],'configuration':c,'rows':rows,'gerber':f'543xVL-007-U7-{c["u7"].upper()}.zip',
             'notice':'Prototype, not hardware-qualified. Shunts: five general strap spares, plus one for a JP4 bank-selector population; fit according to the assembly instructions. Flash programming is off-board; no DOS flashing or automatic PCI/VLB BIOS selection.'}
 
 def purchase_rows(result):
@@ -92,7 +92,7 @@ def main():
     output.mkdir(parents=True,exist_ok=True)
     (output/'population.csv').write_text(csv_text(result),encoding='utf-8-sig',newline='')
     (output/'purchase.csv').write_text(csv_text(result,True),encoding='utf-8-sig',newline='')
-    result['source_bom_sha256']=sha256((ROOT/'gerber/543xVL-006.csv').read_bytes()).hexdigest()
+    result['source_bom_sha256']=sha256((ROOT/'gerber/543xVL-007.csv').read_bytes()).hexdigest()
     (output/'configuration.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
     print(f'{len(purchase_rows(result))} purchase groups; {sum(r["total"] for r in result["rows"])} items including accessories; {result["gerber"]}')
 

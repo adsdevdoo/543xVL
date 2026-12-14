@@ -1,0 +1,52 @@
+MK-543xVL-007 / JLCPCB FABRICATION NOTES / 2026-12-14
+
+2-layer FR-4 PCB, finished thickness 1.6 mm, 1 oz outer copper.
+Nominal routed outline: 237.744 x 89.027 mm. Single PCB, CNC routing, no V-score.
+Green solder mask, white silkscreen, ENIG surface finish (2 uin preferred).
+Gold Fingers: YES. Bevel: 30 degrees, both faces, insertion edges only.
+Keep the original board outline, connector pitch and key slot unchanged.
+
+BEVEL LOCATIONS (KiCad source coordinates, mm; Gerber Y has the opposite sign):
+VLB first tongue:  X 27.686 to 42.1132, at Y 131.572.
+VLB second tongue: X 44.2468 to 101.854, at Y 131.572.
+ISA tongue:        X 164.592 to 245.8085, at Y 131.953.
+Do not bevel the VGA/bracket edge, key-slot walls or recessed non-contact edges.
+
+ISA fingers end 1.250 mm before the insertion edge on both copper layers.
+ISA finger size is 1.780 x 6.497 mm; the trace-side boundary stays at Y 124.206.
+The VLB geometry is unchanged, with minimum copper setback 1.652 mm.
+These setbacks exceed the approx. 1.13 mm shown in JLCPCB's 1.6 mm / 30-degree
+copper-setback drawing. Do not shorten contacts further without confirmation.
+Continuous mask openings are supplied on both faces of all three tongues.
+There must be no mask bridges or silkscreen in the mating contact areas.
+
+Minimum copper trace width in this design: 0.200 mm.
+Minimum drilled hole: 0.300 mm. 425 PTH holes; no NPTH holes. SW1 and its locating holes are removed.
+Connector finished PTH diameters: J1 signal pins 1.100 mm, mounting posts 3.200 mm;
+J2 1.016 mm; JP1/JP2/JP3/JP4 1.020 mm; U8 0.800 mm.
+Preserve Amphenol J1 signal finished-hole range 1.050-1.150 mm.
+For JP1/JP2/JP3/JP4, preserve the Harwin specified finished-hole range 0.970-1.070 mm;
+confirm this tolerance with CAM before production. Do not replace with 1.0 mm tooling.
+Vias are tented except where a deliberately exposed TP pad overlaps one.
+Preserve the supplied mask openings for TP1-TP8 on the BACK of the board.
+Do not automatically expose other vias or tent the measurement pads.
+U1 QFP solder-mask dams are nominally 0.120 mm; preserve them (minimum 0.100 mm).
+Do not use 2 oz copper or a mask process requiring wider dams.
+Visible silkscreen text height >=1.000 mm; stroke >=0.150 mm.
+
+Electrical test: full test. Confirm Production File: YES.
+Before production, check both finger rows, all three bevel segments, continuous
+mask openings, QFP mask dams, and absence of added order markings on contacts.
+No castellated holes, edge plating, blind/buried vias or controlled impedance.
+
+The DW and NS archives contain the same PCB copper, mask, silk and drills.
+Only U7 solder-paste apertures and ASSEMBLY.txt differ. Use one archive.
+Both F.Paste and B.Paste are included. Mask optional/DNP apertures to match
+the chosen population before printing paste. These are not turnkey PCBA files.
+JLCPCB ENIG fingers are suitable for occasional insertion, not frequent mating.
+Revision 007 is a prototype revision; assembled hardware has not been tested.
+
+Manufacturer references checked 2026-12-13:
+https://jlcpcb.com/help/article/jlcpcb-gold-fingers
+https://rs.jlcpcb.com/static/image/blog/pcb/copper-setback-definition.png
+https://jlcpcb.com/capabilities/pcb-capabilities

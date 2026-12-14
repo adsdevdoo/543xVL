@@ -1,6 +1,7 @@
-# Engineering workbench 1.5.0
+# Engineering workbench 1.6.0
 
-Revision **006** corrects seven resistor selections; copper and BIOS are unchanged.
+Revision **007** removes SW1 and its exclusive copper branches; JP4 is retained.
+The seven resistor corrections introduced in 006 and BIOS bytes are preserved.
 See the [complete electrical review](ELECTRICAL-006.md).
 [Open the published workbench](https://adsdevdoo.github.io/543xVL/).
 Self-contained HTML tools work from disk; the complete-kit generator additionally
@@ -10,11 +11,11 @@ needs its matching `kit-library.zip` (the generator shows the current download s
 | --- | --- |
 | [86Box bench](../emulator/README.md) | Boots the original-source VLB ROM on GD5430 and GD5434 VLB models and records actual FreeDOS diagnostic logs. |
 | [Electrical audit](electrical.html) | Explicit manufacturer limits, calculations, full population-specific endpoint lists and unresolved margins. |
-| [Schematic ↔ PCB](schematic.html) | Native KiCad SVG, 149 symbol units and 366 nets. Components, pins and wires cross-probe into the existing map in both directions, including DNP endpoints. |
-| [Complete kit generator](https://adsdevdoo.github.io/543xVL/kit.html) | Browser ZIP containing the same configuration payload as the Python generator; uses 192 stencil recipes including the GPU-dependent RAS strap. |
+| [Schematic ↔ PCB](schematic.html) | Native KiCad SVG, 148 symbol units and 365 nets. Components, pins and wires cross-probe into the existing map in both directions, including DNP endpoints. |
+| [Complete kit generator](https://adsdevdoo.github.io/543xVL/kit.html) | Browser ZIP containing the same configuration payload as the Python generator; uses 96 stencil recipes including the GPU-dependent RAS strap. |
 | [ROM inspector](rom.html) | Checks 32/64 KiB headers, declared sizes, checksum, SHA-256 and known images; compares the entire readback, exports 32 KiB banks or a 64 KiB two-bank image. |
 | [Troubleshooting wizard](troubleshooting.html) | Four symptom paths, linked circuit locations and explicit observations. Exports a log or adds notes to a board passport. |
-| [Revision comparison](revision-diff.html) | Example 005 → 006; footprints, values, nets, drills, tracks/vias, silk, zones and BOM, native layer overlays and source/Gerber comparison. |
+| [Revision comparison](revision-diff.html) | Example 006 → 007; footprints, values, nets, drills, tracks/vias, silk, zones and BOM, native layer overlays and source/Gerber comparison. |
 
 No input file is uploaded by these tools. The map's bought/fitted state remains
 local to the browser. External datasheet/source links need a network connection.
@@ -22,7 +23,7 @@ local to the browser. External datasheet/source links need a network connection.
 ## Electrical audit
 
 **The audit is REVIEW_REQUIRED, not a complete electrical sign-off.**
-[electrical.json](electrical.json) contains 22 bounded calculations, source PDF
+[electrical.json](electrical.json) contains 24 bounded calculations, source PDF
 pages/hashes, conditions and endpoint lists for DIP, PLCC and Flash populations.
 [electrical-limits.json](electrical-limits.json) records the transcribed limits;
 recalculate with `python engineering/electrical.py`.
@@ -53,7 +54,7 @@ Other checks are conditional or open:
 
 The analysis distinguishes specified limits, conservative bounds, test-condition
 restrictions and missing data. It does not extrapolate an absolute maximum rating
-into an operating guarantee or label all 366 nets electrically qualified.
+into an operating guarantee or label all 365 nets electrically qualified.
 Resolve these findings before treating the design as ready for a production order.
 
 ## Browser kits
@@ -85,10 +86,10 @@ python release/verify_bundle.py downloaded-kit.zip
 ## Revision comparisons
 
 The default compares immutable revision-005 commit
-`02a1678fb458ff370440ca9836be2122ec7001b9` with `WORKTREE` (current 006 source).
+`02a1678fb458ff370440ca9836be2122ec7001b9` with `WORKTREE` (current 007 source).
 The working-tree endpoint is explicitly labelled and bound to PCB/BOM SHA-256;
 it is not presented as an immutable commit. You can also compare two Git commits
-containing supported KiCad 9 revisions 004/005/006:
+containing supported KiCad 9 revisions 004/005/007:
 
 ```powershell
 python engineering/revision_diff.py --before COMMIT_A --after COMMIT_B --output comparison.html
@@ -123,3 +124,8 @@ Node/Playwright is required for browser tests. `release/run.py` runs the complet
 sequence, rebuilds the library and site, and checks both the standalone tools
 and generated kits. Source, derivative and emulator-evidence hashes prevent
 silently publishing stale project data.
+
+Revision 007 removes SW1 and preserves the 006 electrical corrections. The audit
+now has 24 calculation rows, including conditional Mosel four-chip supply and
+page-cycle budgets. Only the preliminary SH Rev. 0.1 was found; the
+[document audit](DRAM-OPTIONS.md) distinguishes evidence from interpretation.

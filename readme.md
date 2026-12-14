@@ -1,21 +1,20 @@
 
 
-![543xVL revision 006 — JP4 jumper assembly, KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
+![543xVL revision 007 — JP4 jumper assembly, KiCad 9 raytraced render](kicad/renders/543xVL-perspective.png)
 
-![543xVL revision 006 — bare board without components](kicad/renders/543xVL-bare.png)
+![543xVL revision 007 — bare board without components](kicad/renders/543xVL-bare.png)
 
-![543xVL revision 006 — JP4 jumper assembly, top view](kicad/renders/543xVL-top.png)
+![543xVL revision 007 — JP4 jumper assembly, top view](kicad/renders/543xVL-top.png)
 
-![543xVL revision 006 — JP4 jumper assembly, bottom view](kicad/renders/543xVL-bottom.png)
+![543xVL revision 007 — JP4 jumper assembly, bottom view](kicad/renders/543xVL-bottom.png)
 
-The populated views show the two-bank Flash option with **JP4 instead of SW1**.
-JP4 is open (shunt removed, bank 1). The bare board retains both selector footprints.
+The populated views show the two-bank Flash option with **JP4 as the only bank selector**.
+JP4 is open (shunt removed, bank 1). SW1 and its locating holes have been removed.
 
 [KiCad 9 project and verification](kicad/README.md) ·
 [Bare board](kicad/renders/543xVL-bare.png) ·
 [Top view](kicad/renders/543xVL-top.png) ·
 [Bottom view](kicad/renders/543xVL-bottom.png) ·
-[Optional SW1 assembly](kicad/renders/543xVL-dual-bios.png) ·
 [Optional JP4 assembly](kicad/renders/543xVL-jumper-bios.png)
 
 
@@ -25,24 +24,25 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current PCB revision: **MK-543xVL-006**; tools **1.5.0**.
+Current PCB revision: **MK-543xVL-007**; tools **1.6.0**.
 [Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
-[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v006-tools-1.5.0) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.6.0) ·
 [Mechanical model and 1:1 template](mechanical/README.md) ·
 [Physical compatibility records](compatibility/README.md).
  [Assembly map and population generator](assembly/README.md) ·
 [Flash BIOS / two banks](rom/FLASH.md) · [Test points and power LED](kicad/SERVICE.md) ·
 [DOS diagnostic](diagnostics/README.md).
-[Printable assembly guide](docs/print/assembly-guide-006.pdf) ·
+[Printable assembly guide](docs/print/assembly-guide-007.pdf) ·
 [Configuration kits and release checks](release/README.md) · [Board test passport](testing/README.md).
 
 The hardware remains a prototype. CAD and software checks pass, including
 booting the rebuilt VLB ROM on two emulated Cirrus models. The new
 [electrical audit](engineering/README.md#electrical-audit) is **REVIEW_REQUIRED**:
-Revision 006 corrects LS38 pull-ups/series resistors and reduces the VDD feed
+Revision 006 corrected LS38 pull-ups/series resistors and reduces the VDD feed
 drop. Samsung GPU-to-DRAM HIGH margin remains unproven; the optional Mosel
 V53C16256SHK50 has a conditional calculated margin of about 0.399 V, based on a
-preliminary document. Actual memory timing/levels, external MID loading and local
+preliminary document. A search for a final SHK50 specification found only the same
+Rev. 0.1 (December 1998); use 4.75–5.25 V and 55 ns tRAC. Actual memory timing/levels, external MID loading and local
 supply/ripple remain open. See [DRAM options and document conflicts](engineering/DRAM-OPTIONS.md). See the [006 electrical review](engineering/ELECTRICAL-006.md). Factory hole-tolerance confirmation and physical card
 tests are also pending. Passing DRC or emulation does not close these items.
 
@@ -55,13 +55,45 @@ tests are also pending. Passing DRC or emulation does not close these items.
 [Revision comparison](https://adsdevdoo.github.io/543xVL/revision-diff.html).
 
 
-The photographs below show the original author's hardware, not revision 006.
+The photographs below show the original author's hardware, not revision 007.
 
 ![543xVL component side](photo/543xVL_1.jpg)
 ![543xVL solder side](photo/543xVL_2.jpg)
 
 
 # PCB Revision History
+
+## 007 — JP4-only BIOS bank selection and DRAM document audit (2026-12-14)
+
+- Removed the optional C&K SW1 from the schematic, PCB and active BOM. Removed
+  its three SMD lands, two 0.90 mm NPTH locating holes, four exclusive track
+  segments and one 0.30 mm via. Deleted the unused SW1 pin-3 net and obsolete
+  bank legend; the power-off reminder now names JP4.
+- Kept JP4 at the same position and preserved its routing. With Flash and
+  R103=10k/R104=1k, JP4 closed selects bank 0 and open selects bank 1. Change it
+  only with power off. EPROM populations omit JP4/R104 and use R103=0R.
+- Preserved every remaining component position/value, pad and routed segment,
+  board outline, JLCPCB edge-contact geometry and zone boundaries/settings.
+  Refilled the four copper zones after removal. Counts: 142 electrical
+  footprints, 365 pin groups, 3,882 track/via objects, 425 PTH and no NPTH holes.
+- Bumped PCB/schematic markings to **MK-543xVL-007** and tools to **1.6.0**.
+  Regenerated DW/NS Gerbers, current BOM (135 purchase rows), schematic/PCB PDFs,
+  mechanical exports, assembly maps and all five current renders. The old SW1
+  render is kept only under `renders/revision-006/` for historical reference.
+- Removed switch choices from Python/browser kit generators. Old switch
+  configurations are rejected; 1,152 option combinations (576 valid, 576
+  rejected) and 96 stencil recipes cover JP4 configurations and both DRAM options.
+- Rechecked the exact V53C16256SHK50 document across independent mirrors:
+  no final specification or manufacturer erratum was found. The exact-part
+  archive contains the same preliminary December 1998 Rev. 0.1 text plus an
+  advertising page. Retained 4.75–5.25 V, tRAC=55 ns and candidate status;
+  documented the 3.3 V, 50 ns and self-refresh contradictions, and added
+  conditional four-chip current/power and page-cycle calculations.
+- DRC/ERC, connectivity/parity, exact CAD delta, CAM, model, BOM/document,
+  generator and browser checks are reproduced by the release pipeline.
+  Hardware qualification remains **UNTESTED / REVIEW_REQUIRED**; no physical
+  timing, supply or chassis-fit result is claimed.
+
 
 ## Tools 1.5.0 — optional DRAM, PCB 006 unchanged — 2026-12-14
 
@@ -402,7 +434,7 @@ hardware, not a tested frequency or motherboard compatibility guarantee for 005.
 The upstream notes also report lower performance with GD5430 than with S3 Trio
 cards and occasional stripes/noise on TFT displays with some donor chips.
 This repository does not contain a controlled benchmark or a verified fix for
-that analogue-output issue. No physical tests of revision 006 have been run.
+that analogue-output issue. No physical tests of revision 007 have been run.
 
 
 # Assembly notes
@@ -413,10 +445,10 @@ that analogue-output issue. No physical tests of revision 006 have been run.
 - U11 is an optional 93C46A **Microwire (3-wire)** EEPROM, separate from the video BIOS EPROM. Use **93C46AT-I/SN** with the standard SOIC-8 pinout. The **93C46AX** rotated-pinout variant does not fit electrically.
 - J2 is an optional 26-pin VGA Feature Connector carrying digital pixel data and timing/control signals for compatible video add-ons. It is not required for normal VGA output and may be left unpopulated. Add-on compatibility has not been tested; verify its pinout before connecting anything.
 - Electrolytic labels match the BOM ratings: C1/C3/C7 **10 uF, 16 V**; C4 **33 uF, 25 V**; C90/C91/C92 **47 uF, 16 V**. The specified EEEHP1C100R parts at C1/C3/C7 are **bipolar**. C4 and C90-C92 are polarized; follow their polarity marks. The original CAD symbols and pads retain their polarity markings.
-- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revisions 002–006**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
+- U7 is a 5 V 74LS245 bus transceiver between the ROM data pins and the ISA data bus. On **revisions 002–007**, fit either SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20); both use 1.27 mm pitch. Use the matching DW or NS paste/stencil export. SSOP DBR and TSSOP parts do not fit. The original 001 PCB supports the wide package only. See [U7 packages and fabrication](kicad/README.md#u7-packages-and-fabrication).
 - The selected ROMs are **M27C256B-10F1** (100 ns, UV-erasable FDIP-28) or **M27C256B-10C1** (100 ns, OTP PLCC-32). The PLCC part cannot be UV-erased. The optional DIP socket is **ICO-628-SGT**, without a locking-lead suffix.
 - Fit one BIOS ROM: U8 (27C256 or SST27SF512, DIP-28, 15.24 mm row spacing) or U8A1 (27C256, PLCC-32). The footprints overlap and are alternatives. U8A1 is a direct-solder PLCC footprint; the project does not specify a compatible socket. The unsupported PLCC socket purchase row has been removed from the BOM.
-- For Flash, fit **SST27SF512-70-3C-PGE** in the U8 socket and **R103 = 10 kohm**. For either EPROM option, retain **R103 = 0 ohm**. Optional **SW1 or JP4**, with R104, selects two banks. See [population and off-board programming](rom/FLASH.md); U11 is separate from this BIOS storage.
+- For Flash, fit **SST27SF512-70-3C-PGE** in the U8 socket and **R103 = 10 kohm**. For either EPROM option, retain **R103 = 0 ohm**. Optional **JP4**, with R104, selects two banks. See [population and off-board programming](rom/FLASH.md); U11 is separate from this BIOS storage.
 - D3/R102 are the optional +5 V indicator pair. TP1-TP8 are exposed copper pads on the back and require no fitted components. See [service features](kicad/SERVICE.md).
 - X1 requires a **5 V**, 14.31818 MHz, 7.0 x 5.08 mm SMD oscillator. Pin 1 is enable, pin 2 GND, pin 3 output and pin 4 VCC. The footprint name contains `ASV`, but the 3.3 V Abracon ASV series is not suitable for this board's 5 V supply. The BOM specifies the 5 V ASL series with the matching pinout; the complete ASL-14.31818MHZ code uses the default +/-100 ppm, -10 to +70 C, tri-state, bulk configuration.
 
@@ -454,20 +486,20 @@ before committing to a large PCB batch.
 
 # Bill of materials and design files
 
-- [Revision 006 bill of materials (CSV)](gerber/543xVL-006.csv)
+- [Revision 007 bill of materials (CSV)](gerber/543xVL-007.csv)
 - [Connector mechanics and purchasing details](gerber/MECHANICAL.md)
 - [JLCPCB ordering settings and fabrication notes](gerber/ORDERING-JLCPCB.md)
 - [Component datasheets, drawings and complete BOM index](datasheets/README.md)
 - [KiCad 9 project, local libraries, 3D renders and validation](kicad/README.md)
-- [Revision 006 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-006-U7-DW.zip)
-- [Revision 006 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-006-U7-NS.zip)
+- [Revision 007 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-007-U7-DW.zip)
+- [Revision 007 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-007-U7-NS.zip)
 - [Historical revision 001 archive: Gerbers, KiCad 5 sources and PDFs](gerber/543xVL-001.zip)
 
 The BOM was initially reconciled on 2026-12-13 against **both** `GD5434.sch` and
 `GD5434.kicad_pcb` inside the revision 001 archive. The archive contains older
 documentation too. The revision 002 BOM carries these corrections forward and
 adds U7's narrow NS package and corrects U11's pinout-specific order code for
-the current KiCad 9 PCB. Revision 003 retained those selections; revision 004 adds exact connector, memory, ROM and passive order codes plus removable shunts. Revision 005 adds the service/Flash/LED parts and explicit population rules. Revision 006 corrects the LS38/MID resistors and VDD feed; see the electrical review before assembly.
+the current KiCad 9 PCB. Revision 003 retained those selections; revision 004 adds exact connector, memory, ROM and passive order codes plus removable shunts. Revision 005 adds the service/Flash/LED parts and explicit population rules. Revision 006 corrected the LS38/MID resistors and VDD feed; revision 007 removes SW1 and keeps only JP4; see the electrical review before assembly.
 
 | References | Value/package in the schematic and PCB | Corrected manufacturer part |
 | --- | --- | --- |
@@ -480,11 +512,11 @@ the current KiCad 9 PCB. Revision 003 retained those selections; revision 004 ad
 | C4 | 33 uF, 5 x 5.8 mm can | EEEFPE330UAR (25 V, polarized) |
 | C90-C92 | 47 uF, 5 x 5.8 mm can | EEEFPC470UAR (16 V, polarized) |
 | D1 | FDLL457A, MiniMELF / SOD-80 | FDLL457A |
-| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002–006 PCB) | SN74LS245DWR **or** SN74LS245NSR |
+| U7 | 74LS245, shared SOIC-20 DW / SOP-20 NS, pitch 1.27 mm (002–007 PCB) | SN74LS245DWR **or** SN74LS245NSR |
 | U11 | Optional 93C46A, standard SOIC-8 pinout | 93C46AT-I/SN; do not use the rotated-pinout AX variant |
 | D3, R102 | Optional green 0805 power LED, 1 kohm series resistor | APT2012SGC, CRCW08051K00FKEAC |
 | R103 | Back-side 0805: 0 ohm EPROM / 10 kohm Flash | CRCW08050000Z0EAC / CRCW080510K0FKEAC |
-| SW1, R104 | Optional Flash bank selector, 1 kohm pull-down | JS102011SAQN, CRCW08051K00FKEAC |
+| R104 | Optional Flash bank pull-down, 1 kohm, used with JP4 | CRCW08051K00FKEAC |
 | U8 Flash alternative | 64 KiB, 70 ns, 5 V read, DIP-28 | SST27SF512-70-3C-PGE (obsolete/NOS) |
 | X1 | 14.318 MHz label, 7.0 x 5.1 mm SMD footprint | ASL-14.31818MHZ (5 V; full frequency retained from the original BOM) |
 
@@ -503,9 +535,9 @@ the ambiguity in the old `~500mA` description.
 
 The CSV keeps its export metadata before the `Item,Qty,Reference(s),...` header.
 Import the component table starting at that header; each subsequent non-empty
-row has **eight comma-separated fields**. There are **136 purchase rows**, including
+row has **eight comma-separated fields**. There are **135 purchase rows**, including
 optional/alternative devices, the bracket and five removable shunts. This is not
-136 simultaneously fitted PCB components. The item and quantity columns describe
+135 simultaneously fitted PCB components. The item and quantity columns describe
 the GD5434 + DIP/socket + LED population; Qty 0 marks DNP/optional/alternative rows. The MPN
 column contains manufacturer codes, and the final column explains population
 choices. The base CSV uses Samsung; select the optional Mosel quad in the generator
@@ -566,7 +598,7 @@ tests clear the screen and do not replace physical prototype qualification.
 
 The original project lists Windows 3.1, Windows 9x, Windows NT 3.51 and NT 4.0
 drivers. Driver packages are **not included** in this repository and have not
-been tested with revision 006 in this work. Select drivers for the installed
+been tested with revision 007 in this work. Select drivers for the installed
 chip and operating system. The files linked below are BIOS ROMs, not drivers.
 
 For the new electrically erasable DIP option, follow [Flash population, bank
@@ -720,8 +752,8 @@ The [release instructions](release/README.md) describe custom ROM banks, archive
 contents and the full local/CI validation pipeline. Kits use the rebuilt VLB
 BIOS by default; Flash is always programmed off-board.
 
-The [printable guide](docs/print/assembly-guide-006.pdf) includes assembly order,
+The [printable guide](docs/print/assembly-guide-007.pdf) includes assembly order,
 polarity and strap notes, both mounting sides and the schematic. Use the
-[blank worksheet](docs/print/test-passport-006.pdf) and
+[blank worksheet](docs/print/test-passport-007.pdf) and
 [JSON passport tool](testing/README.md) for actual board measurements and DOS logs.
 The physical prototype remains untested until those records are completed.

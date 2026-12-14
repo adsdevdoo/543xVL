@@ -8,7 +8,7 @@ complete build/check environment. KiCad is needed to regenerate CAD exports.
 ```sh
 python release/bundle.py --config configuration.json --output release/generated/my-kit.zip
 python release/bundle.py --rom flash --dual-bios --bank-select jumper --u7 dw --output release/generated/flash-jp4.zip
-python release/bundle.py --rom flash --dual-bios --bank-select switch --u7 ns --output release/generated/flash-sw1.zip
+python release/bundle.py --rom flash --dual-bios --bank-select jumper --u7 ns --output release/generated/flash-jp4-ns.zip
 python release/verify_bundle.py release/generated/flash-jp4.zip
 ```
 
@@ -78,18 +78,18 @@ existing Node package. No 3D library is needed unless you regenerate renders.
 The runner fails on fresh ERC/DRC violations, schematic/PCB parity or geometry
 differences, manufacturing checks, BOM/datasheet inconsistencies, ROM build
 mismatches, diagnostic tests, browser tests, stale map/PDF sources, invalid
-kit manifests or broken local documentation links. It regenerates the 006
+kit manifests or broken local documentation links. It regenerates the 007
 Gerbers, map, PDFs and validation evidence; inspect these working-tree changes
 before committing. It does not rewrite PCB routing or older release archives.
 
 Successful runs create four representative ZIPs (Samsung EPROM/DW, Flash+JP4/DW,
-Flash+SW1/NS, and Mosel Flash+JP4/DW), logs and `pipeline.json` in ignored `release/generated/`.
+Flash+JP4/NS, and Mosel Flash+JP4/DW), logs and `pipeline.json` in ignored `release/generated/`.
 An error leaves a FAIL report and the stage log; do not distribute its partial
 outputs as a completed release.
 
 ## GitHub Actions
 
-[Verify and package revision 006](../.github/workflows/release-checks.yml) runs
+[Verify and package revision 007](../.github/workflows/release-checks.yml) runs
 on pushes to main, pull requests and manual dispatch. Its Windows job rebuilds
 PCI/VLB ROMs and DIAG543X with original hash-pinned TASM/LINK tools, checks the
 published diagnostic binary, runs DOSBox-X regressions, then boots both Cirrus
@@ -99,7 +99,7 @@ installs KiCad 9, runs fresh CAD/CAM/software/document checks and packages kits.
 The Linux runner's `--prebuilt-dos` flag means the Windows job already passed;
 it is not a substitute for an original-tool rebuild when used independently.
 
-Download `revision-006-kits-and-checks` from a **successful** Actions run.
+Download `revision-007-kits-and-checks` from a **successful** Actions run.
 `original-tool-evidence` contains the DOS build/test output. Artifacts from a
 failed run are diagnostic evidence, not a qualified release. The workflow has
 read-only permissions for verification jobs and never commits generated files or
@@ -126,7 +126,7 @@ unknown/unattributed objects rather than guessing. Tests compare retained apertu
 primitives and positions against the original DW/NS plots, including PLCC, LED
 and selector alternatives. Copper, mask and drilling are unaffected.
 
-[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v006-tools-1.5.0)
+[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.6.0)
 assets outlive the 30-day Actions artifact retention. `release/version.json`
 defines the tooling tag; `release/NOTES.md` defines its notes. To change published
 kit contents, increment the tooling version/tag and update the notes and download
@@ -144,7 +144,7 @@ hashes. To change them, rebuild explicitly with KiCad and FreeCAD as described
 in [mechanical/README.md](../mechanical/README.md); CI does not silently regenerate
 a new mechanical model from changed dimensions.
 
-## Browser kits and engineering tools (1.5.0)
+## Browser kits and engineering tools (1.6.0)
 
 Open the [complete browser generator](https://adsdevdoo.github.io/543xVL/kit.html),
 load its SHA-256-pinned library, choose a population and download a full ZIP.
@@ -155,7 +155,7 @@ Python remains available for other environments and batch use.
 
 `python release/build_browser_library.py` builds the library after the map,
 engineering pages, Gerbers and printable documents have been regenerated.
-Its **192 recipes** include GPU-dependent RAS0/RAS1 paste. Python and JavaScript
+Its **96 recipes** include GPU-dependent RAS0/RAS1 paste. Python and JavaScript
 share population rules, a START-HERE template and the same archived payloads.
 Integration tests verify both ZIP manifests and compare binary/text payloads
 byte-for-byte and JSON semantically. Browser ZIPs use stored entries; Python
@@ -163,7 +163,7 @@ uses deflate, so whole-archive hashes differ.
 
 The release runner also rebuilds the linked schematic, electrical calculations,
 ROM inspector, troubleshooting wizard, emulator results page and default
-005-to-006 visual diff. It tests their offline UI, malformed inputs, exported
+005-to-007 visual diff. It tests their offline UI, malformed inputs, exported
 passports, full readback differences and configuration-specific ZIPs. Kits
 include all six engineering pages; the full generator/library are separate
 assets to avoid recursively packaging a generator inside its own library.
@@ -175,13 +175,13 @@ It explicitly retains **electrical_qualification: REVIEW_REQUIRED** and
 Portable `emulator/run.py --verify` checks recorded evidence; repeat the actual
 emulation on Windows with `python emulator/run.py` (see [bench](../emulator/README.md)).
 
-## Optional Mosel memory (tools 1.5.0)
+## Optional Mosel memory (tools 1.6.0)
 
 Pass `--dram mosel` or choose V53C16256SHK50 in the browser generator to select
 four matching U2–U5. Samsung remains the default. The additional ready-made
-`543xVL-006-mosel-flash-jp4-dw.zip` uses Mosel, Flash, JP4 and U7 DW.
+`543xVL-007-mosel-flash-jp4-dw.zip` uses Mosel, Flash, JP4 and U7 DW.
 The preliminary document and conditional margins are described in
 [DRAM options](../engineering/DRAM-OPTIONS.md), included in every kit.
 All 48 component PDFs are retained, including both memory PDFs, so an offline
-option change keeps its datasheet available. The 192 paste geometries are shared
+option change keeps its datasheet available. The 96 paste geometries are shared
 by both DRAM choices; no hardware revision or layout change is introduced.

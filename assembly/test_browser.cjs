@@ -30,7 +30,7 @@ const engine=require('./engine.js');
  assert(await page.locator('#details a[href*="mosel/V53C16256SH-1998.pdf"]').count());
  await page.screenshot({path:path.join(output,'map-mosel.png'),fullPage:true});
  await page.fill('#search','JP4');assert(await page.getByRole('button',{name:'JP4',exact:true}).count());
- await page.selectOption('#bank_select','switch');await page.fill('#search','SW1');assert(await page.getByRole('button',{name:'SW1',exact:true}).count());
+ await page.fill('#search','SW1');assert.equal(await page.getByRole('button',{name:'SW1',exact:true}).count(),0);assert.equal(await page.locator('#bank_select option').count(),1);
  await page.selectOption('#bank_select','jumper');
  await page.fill('#search','R103');assert((await page.locator('#parts').innerText()).includes('CRCW080510K0FKEAC'));
  const [purchase]=await Promise.all([page.waitForEvent('download'),page.click('#purchase')]);const csv=path.join(output,'purchase.csv');await purchase.saveAs(csv);
@@ -51,7 +51,7 @@ const engine=require('./engine.js');
  // A selected U8 pin must expose its exact physical net, including DNP alternatives.
  await page.locator('#details button[data-pin="1"]').click();
  const bankNet=await page.locator('#net-search').inputValue();assert(bankNet.includes('ROM_BANK'));
- for(const endpoint of ['U8.1','JP4.1','SW1.2'])assert.equal(await page.locator(`[data-endpoint="${endpoint}"]`).count(),1);
+ for(const endpoint of ['U8.1','JP4.1'])assert.equal(await page.locator(`[data-endpoint="${endpoint}"]`).count(),1);
  assert((await page.locator('[data-endpoint="JP4.1"]').innerText()).includes('DNP'));
  await page.click('[data-endpoint="JP4.1"]');
  const jp4pad=page.locator('.pad-hit[data-ref="JP4"][data-pad="1"]');
@@ -77,10 +77,10 @@ const engine=require('./engine.js');
  assert(!await other.locator('#purchase').isDisabled(),'Blocked storage must not block export');
  assert.deepEqual(errors,[]);
  const crypto=require('crypto'),sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
- fs.writeFileSync(path.join(__dirname,'browser-check.json'),JSON.stringify({revision:'006',status:'PASS',
+ fs.writeFileSync(path.join(__dirname,'browser-check.json'),JSON.stringify({revision:'007',status:'PASS',
    html_sha256:sha(path.join(__dirname,'assembly.html')),test_sha256:sha(__filename),browser:await browser.version(),
    checks:['offline file loading','localStorage persistence','progress backup/restore','foreign backup rejected','purchase CSV matches engine',
-     'matched Mosel quad and datasheet','switch/jumper alternatives','pin/net picking','ROM_BANK endpoints include DNP','backside GND pad count','all track/via counts','copper layer filter','zone toggle','clear net selection','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');
+     'matched Mosel quad and datasheet','JP4 only; removed SW1 absent','pin/net picking','ROM_BANK endpoints include DNP','backside GND pad count','all track/via counts','copper layer filter','zone toggle','clear net selection','backside selection','overlapping DIP/PLCC selection','blocked storage','390px mobile layout','no page errors']},null,2)+'\n');
  console.log('PASS: offline UI, persistence/backup/restore, incompatible backup, matching CSV, variant dependencies, backside/overlap selection, blocked storage and mobile layout.');
  console.log(output);
  }finally{await browser.close()}
