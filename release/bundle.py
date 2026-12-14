@@ -118,9 +118,11 @@ def build(options, output, bank0=None, bank1=None):
     selected_docs = sorted({name for row in result['rows'] if row['qty'] for name in row['documents']})
     for name in selected_docs:
         add('datasheets/'+name, ROOT/'datasheets'/name)
-    # Keep all datasheet links valid when DNP rows are revealed in the offline map.
+    # Keep the complete archived reference set, including documents not directly
+    # indexed by a fitted BOM row, and preserve offline alternate/DNP links.
     all_docs = {name for row in result['rows'] for name in row['documents']}
     all_docs.update(name for option in SPEC['dram_options'].values() for name in option['documents'])
+    all_docs.update(json.loads((ROOT/'datasheets/manifest.json').read_text(encoding='utf8')))
     for name in sorted(all_docs):
         add('datasheets/'+name, ROOT/'datasheets'/name)
     html = (ROOT/'assembly/assembly.html').read_text(encoding='utf8')
