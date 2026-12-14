@@ -98,9 +98,12 @@ jobs:
     if: github.repository == 'adsdevdoo/543xVL' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: write
       pages: write
       id-token: write
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -124,10 +127,35 @@ jobs:
           else
             gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-007 tooling 1.6.1" --notes-file release/NOTES.md --prerelease
           fi
+      - name: Keep site downloads identical to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(python3 -c "import json; print(json.load(open('release/version.json'))['tag'])")
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir published-assets
+          python3 release/sync_site_release.py published-assets checked-artifacts/release/generated/site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
+        id: pages_artifact
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: checked-artifacts/release/generated/site
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ steps.pages_artifact.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"$PAGES_ARTIFACT\") | .id")
+            if [ "$found" = "$EXPECTED_ARTIFACT_ID" ]; then exit 0; fi
+            sleep 5
+          done
+          echo 'The uploaded Pages artifact is not visible in the run metadata.' >&2
+          exit 1
       - name: Deploy the checked project site
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}

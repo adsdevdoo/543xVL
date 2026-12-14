@@ -133,6 +133,12 @@ kit contents, increment the tooling version/tag and update the notes and downloa
 links. The workflow preserves an existing release and does not replace its assets.
 Hardware revision changes only when the PCB/schematic change.
 
+Pages uses a unique artifact name for each workflow attempt and waits for its
+metadata before deployment. On publication retries, `sync_site_release.py`
+verifies the published `SHA256SUMS` before copying the release's pages, PDFs and
+kit library into the site. This keeps site downloads identical to the immutable
+release even when regenerated build timestamps differ.
+
 `publish_assets.py` accepts only a successful pipeline and rechecks kit hashes.
 `SHA256SUMS` covers the four ZIPs and standalone tools/documents. Each kit also
 has its own payload manifest. Releases remain prereleases until physical

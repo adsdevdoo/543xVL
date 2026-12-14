@@ -87,6 +87,9 @@ The photographs below show the original author's hardware, not revision 007.
 - Regenerated the offline map/passport, electrical pages, printable documents
   and kit payloads. Published matching site and versioned downloads under
   **v007-tools-1.6.1**. Hardware, BOM selections, ROM and renders are unchanged.
+- Fixed Pages publication retries: each attempt uses a unique artifact name,
+  waits for artifact metadata, and verifies/copies immutable release assets
+  so site downloads match the published release.
 
 ## 007 — JP4-only BIOS bank selection and DRAM document audit (2026-12-14)
 
