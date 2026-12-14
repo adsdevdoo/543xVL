@@ -1,4 +1,4 @@
-DIAG543X 1.4 - MK-543xVL diagnostic utility
+DIAG543X 1.5 - MK-543xVL diagnostic utility
 Banked VRAM test; reported memory KiB = 2048
 FAIL: VBE bank/mode operation failed.
 RESULT,VBE,1,0101,0000,0000,0000,0000,0,ERROR

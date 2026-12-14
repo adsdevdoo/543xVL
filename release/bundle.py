@@ -17,6 +17,7 @@ from generate import SPEC, generate, csv_text
 from pack_flash import read_bank
 from passport import blank
 from stencil import stencil_files
+from placement import files as placement_files
 from build_web import compile_editor
 
 
@@ -82,6 +83,8 @@ def build(options, output, bank0=None, bank1=None):
     files['purchase.csv'] = b'\xef\xbb\xbf'+csv_text(result, True).encode('utf8')
     files['population.csv'] = b'\xef\xbb\xbf'+csv_text(result).encode('utf8')
     files['configuration.json'] = json_bytes(result)
+    for name,content in placement_files(result).items():files['manufacturing/placement/'+name]=content
+    add('assembly/placement-data.json',ROOT/'assembly/placement-data.json')
     files['rom/program.bin'] = image
     files['rom/bank0.bin'] = first
     if c['rom'] == 'flash':
@@ -103,7 +106,7 @@ def build(options, output, bank0=None, bank1=None):
     add('diagnostics/report.py', ROOT/'diagnostics/report.py')
     add('diagnostics/README.md', ROOT/'diagnostics/README.md')
     add('rom/FLASH.md', ROOT/'rom/FLASH.md')
-    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md','ELECTRICAL-006.md','DRAM-OPTIONS.md','TOOLS-1.7.md','registers.html','routing.html','simulations.html','cam-connectivity.html','tolerances.html','bootdisk.html','routing.json','simulations.json','cam-connectivity.json']:
+    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md','ELECTRICAL-006.md','DRAM-OPTIONS.md','TOOLS-1.7.md','registers.html','routing.html','simulations.html','cam-connectivity.html','tolerances.html','bootdisk.html','routing.json','simulations.json','cam-connectivity.json','TOOLS-1.8.md','memory-paths.html','memory-faults.html','bus-logic.html','placement.html','compare.html','memory-paths.json','bus-logic.json']:
         add('engineering/'+name,ROOT/'engineering'/name)
     add('manufacturing/543xVL-007.d356',ROOT/'gerber/543xVL-007.d356')
     for path in (ROOT/'engineering/simulation').glob('*.cir'):add('engineering/simulation/'+path.name,path)

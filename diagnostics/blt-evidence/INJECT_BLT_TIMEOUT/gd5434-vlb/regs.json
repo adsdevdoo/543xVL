@@ -1,0 +1,24 @@
+{
+  "format": "diag543x-report-1",
+  "results": [],
+  "modes": [],
+  "summary": {
+    "completed_burn_cycles": 0,
+    "mismatching_words": 0,
+    "bios_ticks": 2,
+    "exit_code": 0,
+    "elapsed_seconds_approx": 0.11
+  },
+  "bank_errors": [],
+  "bit_errors": [],
+  "error_samples": [],
+  "hardware_identity": "Not recorded by the utility; attach the board test passport.",
+  "registers": {
+    "SR0F": 24,
+    "SR16": 113,
+    "SR1E": 42,
+    "SR1F": 28,
+    "CR27": 168,
+    "CR11": 142
+  }
+}

@@ -10,12 +10,12 @@
 <a class="card" href="mechanical/viewer.html"><small>03 / МЕХАНИКА</small><h2>Плата и кронштейн</h2><p>Вращаемая модель, STEP и шаблон 1:1 для проверки выбранного VGA-разъёма и кронштейна.</p></a>
 <a class="card" href="compatibility.html"><small>04 / СОВМЕСТИМОСТЬ</small><h2>Результаты сборок</h2><p>Матрица GPU, памяти, систем и настроек. Только опубликованные результаты реальных экземпляров.</p></a>
 <a class="card" href="guide.pdf"><small>05 / ИНСТРУКЦИЯ</small><h2>Печатное руководство</h2><p>Порядок сборки, варианты ROM, схема и монтажные виды обеих сторон.</p></a>
-<a class="card" href="https://github.com/adsdevdoo/543xVL/blob/main/diagnostics/README.md"><small>06 / DOS</small><h2>DIAG543X 1.4</h2><p>Тесты памяти и режимов. Проверка VBE-банка устраняет ложные ошибки при адресном заворачивании.</p></a>
+<a class="card" href="https://github.com/adsdevdoo/543xVL/blob/main/diagnostics/README.md"><small>06 / DOS</small><h2>DIAG543X 1.5</h2><p>Тесты памяти и режимов. Проверка VBE-банка устраняет ложные ошибки при адресном заворачивании.</p></a>
 <a class="card" href="schematic.html"><small>07 / СХЕМА</small><h2>Схема ↔ плата</h2><p>Компоненты и цепи связаны в обоих направлениях. Выводы, DNP, поиск и подсветка.</p></a>
 <a class="card" href="kit.html"><small>08 / КОМПЛЕКТ</small><h2>Полный ZIP в браузере</h2><p>Выберите сборку: BOM, ROM, Gerber, трафарет, документы и паспорт в одном архиве.</p></a>
 <a class="card" href="rom.html"><small>09 / BIOS</small><h2>Инспектор ROM</h2><p>Хеши, checksum, побайтное сравнение, полный readback и два банка Flash.</p></a>
 <a class="card" href="troubleshooting.html"><small>10 / ДИАГНОСТИКА</small><h2>Найти причину</h2><p>Четыре маршрута проверки. Наблюдения переходят в паспорт; результаты не придумываются.</p></a>
-<a class="card" href="emulator.html"><small>11 / ЭМУЛЯЦИЯ</small><h2>Cirrus в 86Box</h2><p>Оригинальный VLB ROM и шесть DOS-команд на двух моделях с 2 MiB VRAM. Логи и инструкция повторения.</p></a>
+<a class="card" href="emulator.html"><small>11 / ЭМУЛЯЦИЯ</small><h2>Cirrus в 86Box</h2><p>Оригинальный VLB ROM и семь DOS-команд на двух моделях с 2 MiB VRAM. Логи и инструкция повторения.</p></a>
 <a class="card" href="electrical.html"><small>12 / РАСЧЁТЫ</small><h2>Электрический аудит</h2><p>24 расчёта по даташитам и их условия. Штатная Samsung подходит; замена не обязательна. Паспортный расчёт не измеряет реальный запас уровней. Испытания ревизии 007 ещё не проведены.</p></a>
 <a class="card" href="revision-diff.html"><small>13 / ИЗМЕНЕНИЯ</small><h2>Сравнить ревизии</h2><p>Наложение слоёв 005 → 007, детали, цепи и отверстия. Сверка исходника с Gerber.</p></a>
 <a class="card" href="registers.html"><small>14 / РЕГИСТРЫ</small><h2>Настройки Cirrus</h2><p>Снимок REGS: MCLK, память, регенерация и опубликованные временные границы.</p></a>
@@ -24,6 +24,11 @@
 <a class="card" href="cam-connectivity.html"><small>17 / ПРОИЗВОДСТВО</small><h2>Связность Gerber</h2><p>Независимое восстановление меди и металлизированных отверстий против IPC-D-356.</p></a>
 <a class="card" href="tolerances.html"><small>18 / ДОПУСКИ</small><h2>Размерные цепи</h2><p>Известные интервалы, недостающие допуски и расчёт минимального зазора.</p></a>
 <a class="card" href="bootdisk.html"><small>19 / ЗАГРУЗКА</small><h2>Дискета / Gotek</h2><p>Сборщик FreeDOS IMG, меню диагностики и сохранение логов; проверка в 86Box.</p></a>
+<a class="card" href="memory-paths.html"><small>20 / ИНЖЕНЕРИЯ</small><h2>Пути GPU → DRAM</h2><p>Отдельные приёмники, переходы, резисторы и разброс длин.</p></a>
+<a class="card" href="memory-faults.html"><small>21 / ИНЖЕНЕРИЯ</small><h2>Ошибки → выводы</h2><p>Биты ошибок и связанные выводы; неоднозначность сохраняется.</p></a>
+<a class="card" href="bus-logic.html"><small>22 / ИНЖЕНЕРИЯ</small><h2>Логика ROM и шин</h2><p>Таблицы U7, LS38, F260 и обнаружение конфликта драйверов.</p></a>
+<a class="card" href="placement.html"><small>23 / ИНЖЕНЕРИЯ</small><h2>Координаты монтажа</h2><p>CPL для выбранной комплектации и направление площадки 1.</p></a>
+<a class="card" href="compare.html"><small>24 / ИНЖЕНЕРИЯ</small><h2>Сравнить сеансы</h2><p>Регистры, режимы и ошибки до/после с пояснениями.</p></a>
 </section><section class="downloads"><h2>Проверенные комплекты</h2><p>Готовые ZIP включают BOM, ROM, Gerber, трафареты под комплектацию, документы и офлайн-инструменты.</p>
 <a href="https://github.com/adsdevdoo/543xVL/releases/download/__TAG__/543xVL-007-eprom-dw.zip">EPROM · DIP · широкий U7</a>
 <a href="https://github.com/adsdevdoo/543xVL/releases/download/__TAG__/543xVL-007-flash-jp4-dw.zip">Flash · два банка · JP4 · широкий U7</a>

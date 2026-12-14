@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 HERE=Path(__file__).resolve().parent
 def json_text(value):return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 def page(title,body,scripts=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · 543xVL</title><style>'+ (HERE/'style.css').read_text(encoding='utf8')+'</style><header><a href="https://adsdevdoo.github.io/543xVL/">543xVL · инструменты проекта</a><h1>'+title+'</h1><span class="badge">PCB 007 · tools 1.7.0</span></header><main>'+body+'</main>'+scripts+'</html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · 543xVL</title><style>'+ (HERE/'style.css').read_text(encoding='utf8')+'</style><header><a href="https://adsdevdoo.github.io/543xVL/">543xVL · инструменты проекта</a><h1>'+title+'</h1><span class="badge">PCB 007 · tools 1.8.0</span></header><main>'+body+'</main>'+scripts+'</html>'
 def build_schematic():
     raw=(HERE/'schematic.svg').read_text(encoding='utf8');raw=raw[raw.index('<svg'):]
     raw=re.sub(r'<svg\s','<svg id="schematic" class="schematic" aria-label="Электрическая схема" ',raw,count=1)
@@ -36,7 +36,8 @@ def build_wizard():
     (HERE/'troubleshooting.html').write_text(page('Мастер диагностики',body,scripts),encoding='utf8',newline='\n')
 def build_emulator():
     report=json.loads((ROOT/'emulator/evidence/results.json').read_text())
-    body='<section><h2>'+report['status']+' · две модели Cirrus VLB</h2><p>86Box 6.0 build 9001 · AMI SiS471 · i486DX2/66 · 16 MiB RAM · FreeDOS 1.4. В каждом адаптере 2 MiB видеопамяти. Использован неизменённый VLB ROM из оригинальных исходников Alpine 1.10B.</p><p>Проверена программная работа BIOS и DIAG543X 1.4 в модели эмулятора. Это не испытание разводки, аналогового VGA, уровней сигналов, частотного запаса или конкретного экземпляра карты.</p></section>'
+    faults=json.loads((ROOT/'diagnostics/blt-evidence/results.json').read_text())
+    body='<section><h2>'+report['status']+' · две модели Cirrus VLB</h2><p>86Box 6.0 build 9001 · AMI SiS471 · i486DX2/66 · 16 MiB RAM · FreeDOS 1.4. В каждом адаптере 2 MiB видеопамяти. Использован неизменённый VLB ROM из оригинальных исходников Alpine 1.10B.</p><p>Проверена программная работа BIOS и DIAG543X 1.5 в модели эмулятора. Это не испытание разводки, аналогового VGA, уровней сигналов, частотного запаса или конкретного экземпляра карты.</p></section>'
     for run in report['runs']:
         body+='<section><h2>'+run['card']+' · '+run['status']+'</h2><table><tr><th>Команда</th><th>DOS</th><th>Ошибок</th><th>BIOS ticks</th></tr>'
         for name,r in run['commands'].items():body+='<tr><td>'+name+'</td><td>'+str(r['summary']['exit_code'])+'</td><td>'+str(r['summary']['mismatching_words'])+'</td><td>'+str(r['summary']['bios_ticks'])+'</td></tr>'
@@ -46,5 +47,6 @@ def build_emulator():
             body+='<details><summary>'+name+' · исходный лог</summary><pre>'+html.escape(log)+'</pre></details>'
         body+='</section>'
     body+='<section><h2>Найденная и исправленная ошибка диагностики</h2><p>DIAG543X 1.2 считал, что VBE 101h позволяет адресовать всю заявленную память. Alpine 1.10B в этом режиме использует 8-битный банк с шагом 4 KiB: адреса выше 1 MiB возвращались в начало. Версия 1.3 сверяет установленный банк через VBE 4F05h и при усечении выбирает режим 107h с шагом 16 KiB. На обеих моделях AUTO и DEEP теперь проверяют все 2 MiB без ошибок; оригинальные ROM не изменены.</p><p><a href="https://github.com/adsdevdoo/543xVL/blob/main/emulator/README.md">Повторить стенд, зависимости и ограничения</a> · <a href="https://github.com/adsdevdoo/543xVL/blob/main/emulator/evidence/results.json">Хеши и машинный отчёт</a></p></section>'
+    body+='<section><h2>BitBLT: отрицательные проверки</h2><p>'+faults['status']+' · отдельные тестовые сборки обнаружили повреждение VRAM и тайм-аут, завершились кодами 1/3 и восстановили видеорежим. Публичный COM собран без этих инъекций.</p><p><a href="https://github.com/adsdevdoo/543xVL/blob/main/diagnostics/blt-evidence/results.json">Журналы и хеши тестовых сборок</a> · <a href="https://github.com/adsdevdoo/543xVL/blob/main/engineering/TOOLS-1.8.md">Методика и ограничения</a></p></section>'
     (HERE/'emulator.html').write_text(page('Стенд BIOS в 86Box',body),encoding='utf8',newline='\n')
 if __name__=='__main__':build_schematic();build_rom();build_wizard();build_emulator()

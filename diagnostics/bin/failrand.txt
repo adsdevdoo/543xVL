@@ -1,4 +1,4 @@
-DIAG543X 1.4 - MK-543xVL diagnostic utility
+DIAG543X 1.5 - MK-543xVL diagnostic utility
 Banked VRAM test; reported memory KiB = 2048
 BANK,RANDOM,0000,1
 BANK,RANDOM,0001,1

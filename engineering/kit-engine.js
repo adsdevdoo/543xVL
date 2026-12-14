@@ -4,7 +4,7 @@
   async function library(raw,expected){
     if(raw.length!==expected.bytes||await ROMTools.sha(raw)!==expected.sha256)throw Error('Библиотека относится к другой версии страницы или повреждена (SHA-256).');
     const files=await KitZip.unzip(raw),recipe=parse(files['LIBRARY.json']);
-    if(recipe.format!=='543xvl-kit-library-1'||recipe.tooling_version!=='1.7.0'||Object.keys(files).length!==Object.keys(recipe.files).length+1)throw Error('Неполная библиотека');
+    if(recipe.format!=='543xvl-kit-library-1'||recipe.tooling_version!=='1.8.0'||Object.keys(files).length!==Object.keys(recipe.files).length+1)throw Error('Неполная библиотека');
     for(const[n,entry]of Object.entries(recipe.files))if(!files[n]||files[n].length!==entry.bytes||await ROMTools.sha(files[n])!==entry.sha256)throw Error('Повреждён файл библиотеки: '+n);
     return {files,recipe};
   }
@@ -16,6 +16,7 @@
     for(const[n,b]of Object.entries(lib.files))if(n.startsWith('base/'))files[n.slice(5)]=b;
     for(const[n,h]of Object.entries(lib.recipe.document_variants[c.u7]))files[n]=lib.files['objects/'+h];
     files['purchase.csv']=bytes('\ufeff'+Assembly.csv(result,true));files['population.csv']=bytes('\ufeff'+Assembly.csv(result));files['configuration.json']=json(result);
+    const placements=Placement.select(result,parse(files['assembly/placement-data.json']));files['manufacturing/placement/placement.json']=json(placements);files['manufacturing/placement/cpl-smd.csv']=bytes(Placement.csv(placements.rows,true));files['manufacturing/placement/assembly-coordinates.csv']=bytes(Placement.csv(placements.rows));
     files['rom/program.bin']=image;files['rom/bank0.bin']=first;if(c.rom==='flash')files['rom/bank1.bin']=second;else delete files['rom/bank1.bin'];
     const imageHash=await ROMTools.sha(image);files['rom/image.json']=json({program_bytes:image.length,sha256:imageHash,bank0_sha256:await ROMTools.sha(first),bank1_sha256:c.rom==='flash'?await ROMTools.sha(second):null,source:bank0?'custom unqualified image':'rebuilt Alpine 1.10B VL/ISA',bank1_source:bank1?'custom unqualified image':'duplicate bank 0',physical_hardware_tested:false,programming:'External programmer, correct exact device profile, whole-device readback comparison.'});
     for(const n of Object.keys(files))if(/^manufacturing\/543xVL-007-U7-.*\.zip$/.test(n))delete files[n];files['manufacturing/'+result.gerber]=lib.files['gerber/'+result.gerber];

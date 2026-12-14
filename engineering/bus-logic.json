@@ -1,0 +1,648 @@
+{
+  "format": "543xvl-bus-logic-1",
+  "revision": "007",
+  "status": "PASS_STATIC_CONTRACTS",
+  "physical_hardware_tested": false,
+  "pin_contracts": {
+    "U7.1": "/MEMR",
+    "U7.19": "/EROM",
+    "U8.20": "/EROM",
+    "U8.22": "/MEMR",
+    "U8A1.23": "/EROM",
+    "U8A1.25": "/MEMR",
+    "U14.5": "/NOR",
+    "U14.1": "/SA24",
+    "U14.2": "/SA23",
+    "U14.3": "/SA22",
+    "U14.12": "/NOR_1",
+    "U14.13": "/NOR_2",
+    "U10.1": "Net-(U1-EECS)",
+    "U10.2": "Net-(U1-EECS)",
+    "U10.3": "Net-(R33-Pad2)",
+    "U10.4": "Net-(R33-Pad2)",
+    "U10.9": "Net-(R33-Pad2)",
+    "U10.5": "ESYNC",
+    "U10.10": "EVIDEO",
+    "U10.6": "MID1",
+    "U10.8": "MID3",
+    "U7.2": "/D0_ISA",
+    "U7.18": "/XD0",
+    "U7.3": "/D1_ISA",
+    "U7.17": "/XD1",
+    "U7.4": "/D2_ISA",
+    "U7.16": "/XD2",
+    "U7.5": "/D3_ISA",
+    "U7.15": "/XD3",
+    "U7.6": "/D4_ISA",
+    "U7.14": "/XD4",
+    "U7.7": "/D5_ISA",
+    "U7.13": "/XD5",
+    "U7.8": "/D6_ISA",
+    "U7.12": "/XD6",
+    "U7.9": "/D7_ISA",
+    "U7.11": "/XD7",
+    "U14.4": "GND",
+    "U14.8": "GND",
+    "U14.9": "GND",
+    "U14.10": "GND",
+    "U14.11": "GND",
+    "R33.1": "VCC",
+    "R33.2": "Net-(R33-Pad2)",
+    "R35.1": "VCC",
+    "R35.2": "MID1",
+    "R31.1": "VCC",
+    "R31.2": "MID3"
+  },
+  "rom_states": [
+    {
+      "erom_n": 0,
+      "memr_n": 0,
+      "host_drives_ISA": false,
+      "rom_devices": 1,
+      "direction": "XD \u2192 ISA",
+      "ISA_drivers": [
+        "U7"
+      ],
+      "XD_drivers": [
+        "ROM1"
+      ],
+      "contention": false,
+      "read_path": true
+    },
+    {
+      "erom_n": 0,
+      "memr_n": 0,
+      "host_drives_ISA": true,
+      "rom_devices": 1,
+      "direction": "XD \u2192 ISA",
+      "ISA_drivers": [
+        "host",
+        "U7"
+      ],
+      "XD_drivers": [
+        "ROM1"
+      ],
+      "contention": true,
+      "read_path": false
+    },
+    {
+      "erom_n": 0,
+      "memr_n": 1,
+      "host_drives_ISA": false,
+      "rom_devices": 1,
+      "direction": "ISA \u2192 XD",
+      "ISA_drivers": [],
+      "XD_drivers": [
+        "U7"
+      ],
+      "contention": false,
+      "read_path": false
+    },
+    {
+      "erom_n": 0,
+      "memr_n": 1,
+      "host_drives_ISA": true,
+      "rom_devices": 1,
+      "direction": "ISA \u2192 XD",
+      "ISA_drivers": [
+        "host"
+      ],
+      "XD_drivers": [
+        "U7"
+      ],
+      "contention": false,
+      "read_path": false
+    },
+    {
+      "erom_n": 1,
+      "memr_n": 0,
+      "host_drives_ISA": false,
+      "rom_devices": 1,
+      "direction": "Hi-Z",
+      "ISA_drivers": [],
+      "XD_drivers": [],
+      "contention": false,
+      "read_path": false
+    },
+    {
+      "erom_n": 1,
+      "memr_n": 0,
+      "host_drives_ISA": true,
+      "rom_devices": 1,
+      "direction": "Hi-Z",
+      "ISA_drivers": [
+        "host"
+      ],
+      "XD_drivers": [],
+      "contention": false,
+      "read_path": false
+    },
+    {
+      "erom_n": 1,
+      "memr_n": 1,
+      "host_drives_ISA": false,
+      "rom_devices": 1,
+      "direction": "Hi-Z",
+      "ISA_drivers": [],
+      "XD_drivers": [],
+      "contention": false,
+      "read_path": false
+    },
+    {
+      "erom_n": 1,
+      "memr_n": 1,
+      "host_drives_ISA": true,
+      "rom_devices": 1,
+      "direction": "Hi-Z",
+      "ISA_drivers": [
+        "host"
+      ],
+      "XD_drivers": [],
+      "contention": false,
+      "read_path": false
+    }
+  ],
+  "legal_cycles": [
+    {
+      "erom_n": 1,
+      "memr_n": 1,
+      "host_drives_ISA": false,
+      "rom_devices": 1,
+      "direction": "Hi-Z",
+      "ISA_drivers": [],
+      "XD_drivers": [],
+      "contention": false,
+      "read_path": false
+    },
+    {
+      "erom_n": 1,
+      "memr_n": 0,
+      "host_drives_ISA": false,
+      "rom_devices": 1,
+      "direction": "Hi-Z",
+      "ISA_drivers": [],
+      "XD_drivers": [],
+      "contention": false,
+      "read_path": false
+    },
+    {
+      "erom_n": 0,
+      "memr_n": 0,
+      "host_drives_ISA": false,
+      "rom_devices": 1,
+      "direction": "XD \u2192 ISA",
+      "ISA_drivers": [
+        "U7"
+      ],
+      "XD_drivers": [
+        "ROM1"
+      ],
+      "contention": false,
+      "read_path": true
+    },
+    {
+      "erom_n": 0,
+      "memr_n": 1,
+      "host_drives_ISA": true,
+      "rom_devices": 1,
+      "direction": "ISA \u2192 XD",
+      "ISA_drivers": [
+        "host"
+      ],
+      "XD_drivers": [
+        "U7"
+      ],
+      "contention": false,
+      "read_path": false
+    },
+    {
+      "erom_n": 1,
+      "memr_n": 1,
+      "host_drives_ISA": true,
+      "rom_devices": 1,
+      "direction": "Hi-Z",
+      "ISA_drivers": [
+        "host"
+      ],
+      "XD_drivers": [],
+      "contention": false,
+      "read_path": false
+    }
+  ],
+  "negative_cases": {
+    "reversed_DIR_on_read": {
+      "erom_n": 0,
+      "memr_n": 0,
+      "host_drives_ISA": false,
+      "rom_devices": 1,
+      "direction": "ISA \u2192 XD",
+      "ISA_drivers": [],
+      "XD_drivers": [
+        "ROM1",
+        "U7"
+      ],
+      "contention": true,
+      "read_path": false
+    },
+    "inverted_ROM_OE_on_write": {
+      "erom_n": 0,
+      "memr_n": 1,
+      "host_drives_ISA": true,
+      "rom_devices": 1,
+      "direction": "ISA \u2192 XD",
+      "ISA_drivers": [
+        "host"
+      ],
+      "XD_drivers": [
+        "ROM1",
+        "U7"
+      ],
+      "contention": true,
+      "read_path": false
+    },
+    "two_ROMs_fitted": {
+      "erom_n": 0,
+      "memr_n": 0,
+      "host_drives_ISA": false,
+      "rom_devices": 2,
+      "direction": "XD \u2192 ISA",
+      "ISA_drivers": [
+        "U7"
+      ],
+      "XD_drivers": [
+        "ROM1",
+        "ROM2"
+      ],
+      "contention": true,
+      "read_path": false
+    },
+    "host_drives_during_ROM_read": {
+      "erom_n": 0,
+      "memr_n": 0,
+      "host_drives_ISA": true,
+      "rom_devices": 1,
+      "direction": "XD \u2192 ISA",
+      "ISA_drivers": [
+        "host",
+        "U7"
+      ],
+      "XD_drivers": [
+        "ROM1"
+      ],
+      "contention": true,
+      "read_path": false
+    }
+  },
+  "ls38_states": [
+    {
+      "EECS": 0,
+      "ESYNC": 0,
+      "EVIDEO": 0,
+      "U10.3": 1,
+      "MID1": 1,
+      "MID3": 1
+    },
+    {
+      "EECS": 0,
+      "ESYNC": 0,
+      "EVIDEO": 1,
+      "U10.3": 1,
+      "MID1": 1,
+      "MID3": 0
+    },
+    {
+      "EECS": 0,
+      "ESYNC": 1,
+      "EVIDEO": 0,
+      "U10.3": 1,
+      "MID1": 0,
+      "MID3": 1
+    },
+    {
+      "EECS": 0,
+      "ESYNC": 1,
+      "EVIDEO": 1,
+      "U10.3": 1,
+      "MID1": 0,
+      "MID3": 0
+    },
+    {
+      "EECS": 1,
+      "ESYNC": 0,
+      "EVIDEO": 0,
+      "U10.3": 0,
+      "MID1": 1,
+      "MID3": 1
+    },
+    {
+      "EECS": 1,
+      "ESYNC": 0,
+      "EVIDEO": 1,
+      "U10.3": 0,
+      "MID1": 1,
+      "MID3": 1
+    },
+    {
+      "EECS": 1,
+      "ESYNC": 1,
+      "EVIDEO": 0,
+      "U10.3": 0,
+      "MID1": 1,
+      "MID3": 1
+    },
+    {
+      "EECS": 1,
+      "ESYNC": 1,
+      "EVIDEO": 1,
+      "U10.3": 0,
+      "MID1": 1,
+      "MID3": 1
+    }
+  ],
+  "missing_R33": {
+    "EECS": 0,
+    "ESYNC": 1,
+    "EVIDEO": 1,
+    "U10.3": "Z",
+    "MID1": "X",
+    "MID3": "X"
+  },
+  "nor_states": [
+    {
+      "SA24": 0,
+      "SA23": 0,
+      "SA22": 0,
+      "NOR_1": 0,
+      "NOR_2": 0,
+      "LOMEM": 1
+    },
+    {
+      "SA24": 0,
+      "SA23": 0,
+      "SA22": 0,
+      "NOR_1": 0,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 0,
+      "SA22": 0,
+      "NOR_1": 1,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 0,
+      "SA22": 0,
+      "NOR_1": 1,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 0,
+      "SA22": 1,
+      "NOR_1": 0,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 0,
+      "SA22": 1,
+      "NOR_1": 0,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 0,
+      "SA22": 1,
+      "NOR_1": 1,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 0,
+      "SA22": 1,
+      "NOR_1": 1,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 1,
+      "SA22": 0,
+      "NOR_1": 0,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 1,
+      "SA22": 0,
+      "NOR_1": 0,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 1,
+      "SA22": 0,
+      "NOR_1": 1,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 1,
+      "SA22": 0,
+      "NOR_1": 1,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 1,
+      "SA22": 1,
+      "NOR_1": 0,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 1,
+      "SA22": 1,
+      "NOR_1": 0,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 1,
+      "SA22": 1,
+      "NOR_1": 1,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 0,
+      "SA23": 1,
+      "SA22": 1,
+      "NOR_1": 1,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 0,
+      "SA22": 0,
+      "NOR_1": 0,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 0,
+      "SA22": 0,
+      "NOR_1": 0,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 0,
+      "SA22": 0,
+      "NOR_1": 1,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 0,
+      "SA22": 0,
+      "NOR_1": 1,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 0,
+      "SA22": 1,
+      "NOR_1": 0,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 0,
+      "SA22": 1,
+      "NOR_1": 0,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 0,
+      "SA22": 1,
+      "NOR_1": 1,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 0,
+      "SA22": 1,
+      "NOR_1": 1,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 1,
+      "SA22": 0,
+      "NOR_1": 0,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 1,
+      "SA22": 0,
+      "NOR_1": 0,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 1,
+      "SA22": 0,
+      "NOR_1": 1,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 1,
+      "SA22": 0,
+      "NOR_1": 1,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 1,
+      "SA22": 1,
+      "NOR_1": 0,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 1,
+      "SA22": 1,
+      "NOR_1": 0,
+      "NOR_2": 1,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 1,
+      "SA22": 1,
+      "NOR_1": 1,
+      "NOR_2": 0,
+      "LOMEM": 0
+    },
+    {
+      "SA24": 1,
+      "SA23": 1,
+      "SA22": 1,
+      "NOR_1": 1,
+      "NOR_2": 1,
+      "LOMEM": 0
+    }
+  ],
+  "limitations": [
+    "EROM supplied externally; internal GPU decode, ISA/VLB protocol and reset sequencing are not implemented.",
+    "Zero-delay truth tables do not prove absence of transient contention. MEMR feeds both U7.DIR and ROM.OE: propagation delays differ.",
+    "Two ROMs must never be populated together. One DIP or one PLCC is supported.",
+    "LS38 is open collector: missing pull-up is Z/X, never an assumed HIGH. Analogue rise time remains in simulations.json.",
+    "JP3 NOR inputs are explicit logic inputs; open or floating straps are not assumed to be zero.",
+    "Flash writes are off-board only. ISA \u2192 XD is a transceiver direction, not support for in-system programming."
+  ],
+  "sources": [
+    "datasheets/ti/SN74LS245.pdf pp.3,8",
+    "datasheets/ti/SN74LS38.pdf logic diagram",
+    "datasheets/ti/SN74F260.pdf p.1"
+  ],
+  "source_sha256": {
+    "engineering/bus_logic.py": "9bac6d2fb43a2e419091d95785c8c88dbdd33c31fa1840a0722b9f39ccc15f2f",
+    "engineering/schematic-data.json": "fab27ebc557a372abfe2723ffc9273054f6d28ea3695224342c2495db676efa8",
+    "datasheets/ti/SN74LS245.pdf": "4303dec02451c832ff5e17495e1a2cea2a3a988868c6b9490349e39ec463eebc",
+    "datasheets/ti/SN74LS38.pdf": "d9f437af1d36e42983e726b3fa393797d039ad42545948ad1fb10f00a20259be",
+    "datasheets/ti/SN74F260.pdf": "e45aaf2307dd3ddbea0fcdec3acd90e5aa7f9b03ebe03b7ac9ef3c9918297f82"
+  }
+}

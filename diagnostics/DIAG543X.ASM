@@ -7,8 +7,9 @@
 org 100h
 start: jmp main
 
-banner db 'DIAG543X 1.4 - MK-543xVL diagnostic utility',13,10,'$'
-helpmsg db 'Usage: DIAG543X [INFO | REGS | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST | WALK | RANDOM | MARCH | DEEP]',13,10
+banner db 'DIAG543X 1.5 - MK-543xVL diagnostic utility',13,10,'$'
+helpmsg db 'BLT tests ten hardware BitBLT operations against CPU reference; destroys scratch VRAM.',13,10
+ db 'Usage: DIAG543X [INFO | REGS | BLT | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST | WALK | RANDOM | MARCH | DEEP]',13,10
  db 'INFO    ROM header/checksum, VBE memory and Cirrus ID (default)',13,10
  db 'REGS    guarded read-only Cirrus register snapshot; restores selectors',13,10
  db 'TEST    destructive 64 KiB VGA mode 13h memory test',13,10
@@ -113,6 +114,48 @@ listbad db 'FAIL: invalid or unterminated VBE mode list.',13,10,'$'
 cyclesmsg db 'BURN: requested cycles = $'
 cmdinfo db 'INFO',0
 cmdregs db 'REGS',0
+cmdblt db 'BLT',0
+kindblt db 'BLT','$'
+bltmsg db 'BLT: destructive 8 KiB scratch, ten CPU-reference cases; 8-bit pixels.',13,10,'$'
+bltskipmsg db 'BLTSKIP,UNSUPPORTED_CHIP_OR_MODE',13,10,'$'
+blttimeoutmsg db 'BLTERROR,TIMEOUT',13,10,'$'
+bltcaseprefix db 'BLTCASE,','$'
+bltrestoreok db 'BLTRESTORE,PASS',13,10,'$'
+bltrestorebad db 'BLTRESTORE,FAIL',13,10,'$'
+bltidx db 0
+bltseqidx db 0
+bltseq6 db 0
+bltregs db 20h,21h,22h,23h,24h,25h,26h,27h,28h,29h,2ah,2ch,2dh,2eh,30h,32h
+bltsaved db 16 dup(0)
+bltmask db 0
+bltdesc dw 0
+bltrow dw 0
+bltstep dw 1
+blttick dd 0
+bltstarted db 0
+bltref db 8192 dup(0)
+; src,dest,width,height,pitch, mode,ROP: pitches <=255 satisfy early 5434 restrictions.
+bltcases label byte
+ dw 0100h,1000h,32,8,128
+ db 0,0dh
+ dw 0100h,1000h,31,7,128
+ db 0,59h
+ dw 0100h,1000h,33,6,128
+ db 0,05h
+ dw 0100h,1000h,29,5,128
+ db 0,6dh
+ dw 0100h,1000h,32,8,128
+ db 0,0d0h
+ dw 0100h,1000h,32,8,128
+ db 0,00h
+ dw 0100h,1000h,32,8,128
+ db 0,0eh
+ dw 0320h,0300h,48,4,128
+ db 0,0dh
+ dw 04afh,04cfh,48,4,128
+ db 1,0dh
+ dw 0080h,1000h,29,7,128
+ db 40h,0dh
 regstart db 'REGDUMP,1',13,10,'$'
 regdone db 'REGEND,RESTORED',13,10,'$'
 regskip db 'REGSKIP,UNSUPPORTED_CHIP',13,10,'$'
@@ -1508,6 +1551,434 @@ modesreturn: ret
 querybadfields db ',0,0,0,0000,QUERY_FAILED',13,10,'$'
 modes endp
 
+
+; BLT register I/O is only reached after checksum/signature/CR27/VBE guards.
+bltwrite proc near ; AL=index AH=value; preserves DX
+ push dx
+ mov dx,03ceh
+ out dx,ax
+ pop dx
+ ret
+bltwrite endp
+bltread proc near ; AL=index -> AL=value; preserves DX
+ push dx
+ mov dx,03ceh
+ out dx,al
+ inc dx
+ in al,dx
+ pop dx
+ ret
+bltread endp
+bltword proc near ; AL=low register, BX=word
+ mov ah,bl
+ call bltwrite
+ inc al
+ mov ah,bh
+ call bltwrite
+ ret
+bltword endp
+bltwait proc near
+ pushad
+ call gettick
+ mov blttick,eax
+ mov ecx,1000000
+bltwaitloop:
+ mov al,31h
+ call bltread
+ IFDEF INJECT_BLT_TIMEOUT
+ cmp bltstarted,0
+ je bltnoforcedtimeout
+ or al,9
+bltnoforcedtimeout:
+ ENDIF
+ test al,9
+ jz bltwaitdone
+ call gettick
+ sub eax,blttick
+ jnc bltclockok
+ add eax,1800b0h
+bltclockok:
+ cmp eax,36
+ jae blttimeout
+ dec ecx
+ jnz bltwaitloop
+blttimeout:
+ mov fatal,1
+ mov ax,0431h
+ call bltwrite
+ mov ax,0031h
+ call bltwrite
+bltwaitdone:
+ popad
+ ret
+bltwait endp
+bltseed proc near
+ mov ax,0a000h
+ mov es,ax
+ xor di,di
+bltseedloop:
+ mov ax,di
+ xor al,ah
+ xor al,0a5h
+ mov bltref[di],al
+ mov es:[di],al
+ inc di
+ cmp di,8192
+ jb bltseedloop
+ ; An aligned constant 8x8 pattern for the pattern-fill case.
+ mov di,80h
+ mov cx,64
+bltpatternseed:
+ mov byte ptr bltref[di],05ah
+ mov byte ptr es:[di],05ah
+ inc di
+ loop bltpatternseed
+ ; A read drains posted writes before programming the BLT registers.
+ mov al,es:[0]
+ ret
+bltseed endp
+bltreference proc near
+ mov bp,bltdesc
+ mov si,[bp]
+ mov di,[bp+2]
+ mov bltstep,1
+ test byte ptr [bp+10],1
+ jz bltrefstart
+ mov bltstep,-1
+bltrefstart:
+ mov ax,[bp+6]
+ mov bltrow,ax
+bltrefrow:
+ mov cx,[bp+4]
+bltrefpixel:
+ mov al,bltref[si]
+ test byte ptr [bp+10],40h
+ jz bltrefrop
+ mov al,05ah
+bltrefrop:
+ mov ah,bltref[di]
+ mov dl,[bp+11]
+ cmp dl,0dh
+ je bltrefstore
+ cmp dl,59h
+ jne bltrefand
+ xor al,ah
+ jmp bltrefstore
+bltrefand:
+ cmp dl,05h
+ jne bltrefor
+ and al,ah
+ jmp bltrefstore
+bltrefor:
+ cmp dl,6dh
+ jne bltrefnot
+ or al,ah
+ jmp bltrefstore
+bltrefnot:
+ cmp dl,0d0h
+ jne bltrefblack
+ not al
+ jmp bltrefstore
+bltrefblack:
+ xor al,al
+ cmp dl,00h
+ je bltrefstore
+ mov al,0ffh
+bltrefstore:
+ mov bltref[di],al
+ add si,bltstep
+ add di,bltstep
+ loop bltrefpixel
+ mov ax,[bp+8]
+ sub ax,[bp+4]
+ cmp bltstep,1
+ je bltrefnext
+ neg ax
+bltrefnext:
+ add si,ax
+ add di,ax
+ dec bltrow
+ jnz bltrefrow
+ ret
+bltreference endp
+bltlaunch proc near
+ mov bp,bltdesc
+ mov bx,[bp+4]
+ dec bx
+ mov al,20h
+ call bltword
+ mov bx,[bp+6]
+ dec bx
+ mov al,22h
+ call bltword
+ mov bx,[bp+8]
+ mov al,24h
+ call bltword
+ mov al,26h
+ call bltword
+ mov bx,[bp+2]
+ mov al,28h
+ call bltword
+ mov ax,002ah
+ call bltwrite
+ mov bx,[bp]
+ mov al,2ch
+ call bltword
+ mov ax,002eh
+ call bltwrite
+ mov al,30h
+ mov ah,[bp+10]
+ call bltwrite
+ mov al,32h
+ mov ah,[bp+11]
+ call bltwrite
+ mov ax,0231h
+ call bltwrite
+ mov bltstarted,1
+ call bltwait
+ ret
+bltlaunch endp
+bltcompare proc near
+ mov ax,0a000h
+ mov es,ax
+ IFDEF INJECT_BLT_ERROR
+ xor word ptr es:[1000h],1
+ ENDIF
+ xor di,di
+bltcompareloop:
+ mov ax,word ptr bltref[di]
+ mov bx,es:[di]
+ cmp ax,bx
+ je bltcompnext
+ inc errors
+ cmp firstvalid,0
+ jne bltcompnext
+ mov firstvalid,1
+ mov firstoffset,di
+ mov firstexpected,ax
+ mov firstactual,bx
+bltcompnext:
+ add di,2
+ cmp di,8192
+ jb bltcompareloop
+ ret
+bltcompare endp
+bltsave proc near
+ mov dx,03c4h
+ in al,dx
+ mov bltseqidx,al
+ mov al,6
+ out dx,al
+ inc dx
+ in al,dx
+ mov bltseq6,al
+ mov al,12h
+ out dx,al
+ mov dx,03ceh
+ in al,dx
+ mov bltidx,al
+ xor si,si
+bltsaveloop:
+ mov al,bltregs[si]
+ call bltread
+ mov bltsaved[si],al
+ inc si
+ cmp si,16
+ jb bltsaveloop
+ mov al,chip
+ and al,0fch
+ cmp al,0a0h
+ jne bltsavedone
+ mov al,2fh
+ call bltread
+ mov bltmask,al
+ mov ax,002fh
+ call bltwrite
+bltsavedone:
+ ret
+bltsave endp
+bltunsave proc near
+ mov ax,0031h
+ call bltwrite
+ xor si,si
+bltunsaveloop:
+ mov al,bltregs[si]
+ mov ah,bltsaved[si]
+ call bltwrite
+ inc si
+ cmp si,16
+ jb bltunsaveloop
+ mov al,chip
+ and al,0fch
+ cmp al,0a0h
+ jne bltrestoreidx
+ mov al,2fh
+ mov ah,bltmask
+ call bltwrite
+bltrestoreidx:
+ mov dx,03ceh
+ mov al,bltidx
+ out dx,al
+ mov dx,03c4h
+ mov al,6
+ mov ah,bltseq6
+ out dx,ax
+ mov al,bltseqidx
+ out dx,al
+ ret
+bltunsave endp
+testblt proc near
+ mov testname,offset kindblt
+ mov reportedmode,101h
+ call info
+ cmp resultcode,0
+ jne bltskip
+ cmp cirrus,1
+ jne bltskip
+ mov al,chip
+ and al,0fch
+ cmp al,0a0h
+ je bltguardmode
+ cmp al,0a8h
+ jne bltskip
+bltguardmode:
+ cmp vbeok,1
+ jne bltskip
+ push ds
+ pop es
+ mov di,offset modeinfo
+ mov ax,4f01h
+ mov cx,101h
+ int 10h
+ cmp ax,004fh
+ jne bltskip
+ test word ptr modeinfo,1
+ jz bltskip
+ mov al,modeinfo+2
+ and al,7
+ cmp al,7
+ jne bltskip
+ cmp word ptr modeinfo+6,64
+ jne bltskip
+ cmp word ptr modeinfo+8,0a000h
+ jne bltskip
+ cmp byte ptr modeinfo+24,1
+ jne bltskip
+ cmp byte ptr modeinfo+25,8
+ jne bltskip
+ cmp byte ptr modeinfo+27,4
+ jne bltskip
+ call savemode
+ mov ax,4f02h
+ mov bx,101h
+ int 10h
+ cmp ax,004fh
+ jne bltmodeerror
+ xor bx,bx
+ xor dx,dx
+ mov ax,4f05h
+ int 10h
+ cmp ax,004fh
+ jne bltmodeerror
+ mov bx,0100h
+ mov ax,4f05h
+ int 10h
+ cmp ax,004fh
+ jne bltmodeerror
+ test dx,dx
+ jnz bltmodeerror
+ mov dx,offset bltmsg
+ call puts
+ call bltsave
+ call bltwait
+ cmp fatal,0
+ jne bltcleanup
+ mov bltdesc,offset bltcases
+ mov cycle,1
+bltcaseloop:
+ call pollabort
+ cmp aborted,0
+ jne bltcleanup
+ mov errors,0
+ mov firstvalid,0
+ mov firstbank,0
+ mov firstoffset,0
+ mov firstexpected,0
+ mov firstactual,0
+ mov dx,offset bltcaseprefix
+ call puts
+ movzx eax,cycle
+ call decimal
+ call newline
+ call bltseed
+ call bltreference
+ call bltlaunch
+ cmp fatal,0
+ jne bltcleanup
+ call bltcompare
+ call reporttest
+ cmp resultcode,0
+ jne bltcleanup
+ inc completed
+ add bltdesc,12
+ inc cycle
+ cmp cycle,11
+ jb bltcaseloop
+bltcleanup:
+ cmp fatal,0
+ je bltcleanupabort
+ mov dx,offset blttimeoutmsg
+ call puts
+ call reporttest
+bltcleanupabort:
+ cmp aborted,0
+ je bltcleanuprestore
+ call reporttest
+bltcleanuprestore:
+ call bltunsave
+ call restoremode
+ mov ax,4f03h
+ int 10h
+ cmp ax,004fh
+ jne bltchecklegacy
+ cmp oldvbevalid,0
+ je bltchecklegacy
+ and bx,3fffh
+ cmp bx,oldvbemode
+ jne bltwrongmode
+ jmp bltgoodmode
+bltchecklegacy:
+ mov ah,0fh
+ int 10h
+ and al,7fh
+ cmp al,oldmode
+ jne bltwrongmode
+bltgoodmode:
+ mov dx,offset bltrestoreok
+ call puts
+ ret
+bltwrongmode:
+ mov resultcode,3
+ mov dx,offset bltrestorebad
+ call puts
+ ret
+bltmodeerror:
+ mov fatal,1
+ call restoremode
+ call reporttest
+ ret
+bltskip:
+ cmp resultcode,0
+ jne bltskipretain
+ mov resultcode,2
+bltskipretain:
+ mov dx,offset bltskipmsg
+ call puts
+ mov csvstatus,offset statusskip
+ call csvresult
+ ret
+testblt endp
+
 main:
  cld
  push cs
@@ -1585,6 +2056,9 @@ argsdone:
  mov dx,offset cmdregs
  call iscommand
  je doregs
+ mov dx,offset cmdblt
+ call iscommand
+ je doblt
  mov dx,offset cmdtest
  call iscommand
  je dotest
@@ -1633,6 +2107,8 @@ deepnext:
 doinfo: call info
  jmp quit
 doregs: call registers
+ jmp quit
+doblt: call testblt
  jmp quit
 dotest: call testvga
  jmp quit

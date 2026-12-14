@@ -1,0 +1,143 @@
+{
+  "format": "diag543x-report-1",
+  "results": [
+    {
+      "test": "BLT",
+      "cycle": 1,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 2,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 3,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 4,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 5,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 6,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 7,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 8,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 9,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "BLT",
+      "cycle": 10,
+      "mode": 257,
+      "bank": 0,
+      "offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "errors": 0,
+      "status": "PASS"
+    }
+  ],
+  "modes": [],
+  "summary": {
+    "completed_burn_cycles": 10,
+    "mismatching_words": 0,
+    "bios_ticks": 18,
+    "exit_code": 0,
+    "elapsed_seconds_approx": 0.989
+  },
+  "bank_errors": [],
+  "bit_errors": [],
+  "error_samples": [],
+  "hardware_identity": "Not recorded by the utility; attach the board test passport.",
+  "blt": {
+    "cases_started": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "completed_cases": 10,
+    "mode_restoration": "PASS"
+  }
+}

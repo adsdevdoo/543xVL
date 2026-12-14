@@ -41,3 +41,6 @@ engineering/DRAM-OPTIONS.md text eol=lf
 diagnostics/boot-evidence/**/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
 diagnostics/boot-evidence/**/*.cfg text eol=lf
 engineering/simulation/*.cir text eol=lf
+
+diagnostics/blt-evidence/**/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
+diagnostics/blt-evidence/**/*.cfg text eol=lf

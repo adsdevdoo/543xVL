@@ -13,6 +13,7 @@ def parse(text):
     statuses = {'PASS', 'FAIL', 'SKIP', 'ERROR', 'ABORT'}
     memory_tests = {'TEST', 'VBE', 'WALK', 'RANDOM', 'MARCH'}
     register_started = register_ended = False
+    blt_cases=[]; blt_restore=None
     for row in csv.reader(io.StringIO(text)):
         if not row:
             continue
@@ -30,8 +31,14 @@ def parse(text):
         elif row[0] == 'REGEND':
             if row != ['REGEND','RESTORED'] or not register_started or register_ended: raise ValueError('Malformed REGEND')
             register_ended=True
+        elif row[0] == 'BLTCASE':
+            if len(row)!=2 or int(row[1])!=len(blt_cases)+1 or not 1<=int(row[1])<=10: raise ValueError('Malformed BLTCASE')
+            blt_cases.append(int(row[1]))
+        elif row[0] == 'BLTRESTORE':
+            if len(row)!=2 or row[1] not in {'PASS','FAIL'} or blt_restore is not None: raise ValueError('Malformed BLTRESTORE')
+            blt_restore=row[1]
         elif row[0] == 'RESULT':
-            if len(row) != 10 or row[1] not in memory_tests | {'MODETEST'} or row[9] not in statuses:
+            if len(row) != 10 or row[1] not in memory_tests | {'MODETEST','BLT'} or row[9] not in statuses:
                 raise ValueError('Malformed RESULT record')
             report['results'].append(dict(test=row[1], cycle=int(row[2]), mode=int(row[3], 16),
                 bank=int(row[4], 16), offset=int(row[5], 16), expected=int(row[6], 16),
@@ -71,6 +78,9 @@ def parse(text):
             raise ValueError('Incomplete or unsuccessful register snapshot')
     if report['summary']['exit_code'] not in range(6):
         raise ValueError('Invalid DOS exit code')
+    if blt_cases or blt_restore:
+        report['blt']={'cases_started':blt_cases,'completed_cases':report['summary']['completed_burn_cycles'],'mode_restoration':blt_restore}
+        if report['summary']['exit_code']==0 and (blt_cases!=list(range(1,11)) or blt_restore!='PASS' or len(report['results'])!=10 or any(r['status']!='PASS' for r in report['results'])):raise ValueError('Incomplete successful BLT test')
     report['summary']['elapsed_seconds_approx'] = round(report['summary']['bios_ticks'] / 18.2065, 3)
     return report
 

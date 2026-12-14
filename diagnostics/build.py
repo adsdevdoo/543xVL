@@ -61,7 +61,7 @@ def main():
             'tools':{n:sha256(path.read_bytes()).hexdigest() for n,path in tools.items()},'physical_hardware_tested':False}
     if args.test:
         teststage=Path(tempfile.mkdtemp(prefix='test-',dir=work));shutil.copyfile(output/'DIAG543X.COM',teststage/'DIAG543X.COM')
-        checked_tests(tools,teststage,[(name,name,0) for name in ['INFO','TEST','VBE','AUTO','MODES','MODETEST','WALK','RANDOM','MARCH','DEEP']]+[('BURN','BURN 2',0),('BAD','BURN 0',4),('OVERFLOW','BURN 70000',4),('UNKNOWN','TESTBOGUS',4),('REGSKIP','REGS',2)])
+        checked_tests(tools,teststage,[(name,name,0) for name in ['INFO','TEST','VBE','AUTO','MODES','MODETEST','WALK','RANDOM','MARCH','DEEP']]+[('BURN','BURN 2',0),('BAD','BURN 0',4),('OVERFLOW','BURN 70000',4),('UNKNOWN','TESTBOGUS',4),('REGSKIP','REGS',2),('BLTSKIP','BLT',2)])
         assert 'REGSKIP,UNSUPPORTED_CHIP' in (teststage/'REGSKIP.TXT').read_text()
         assert 'REG,' not in (teststage/'REGSKIP.TXT').read_text()
         logs={name:(teststage/name).read_text(encoding='cp437').replace('\r\n','\n') for name in ['INFO.TXT','TEST.TXT','VBE.TXT','AUTO.TXT','BURN.TXT','MODES.TXT','MODETEST.TXT','WALK.TXT','RANDOM.TXT','MARCH.TXT','DEEP.TXT']}

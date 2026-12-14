@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Стенд BIOS в 86Box · 543xVL</title><style>:root{font:16px/1.5 system-ui,sans-serif;color:#18343d;background:#edf3f4;color-scheme:light}*{box-sizing:border-box}body{margin:0}header{padding:24px 4vw;background:#123c49;color:#fff}header a{color:#b9edf0}h1{font-size:clamp(24px,3vw,36px);margin:4px 0}h2{font-size:22px;margin:0 0 12px}h3{font-size:18px}main{max-width:1500px;margin:auto;padding:24px 4vw}section,.panel{background:white;border:1px solid #cfdee1;border-radius:10px;padding:20px;margin-bottom:18px;min-width:0}label{display:block;font-weight:600;margin:8px 0}input,select,textarea,button{font:inherit;padding:9px;border:1px solid #a2bcc3;border-radius:5px;max-width:100%}input:not([type=checkbox]),select,textarea{width:100%}textarea{min-height:100px}button{cursor:pointer;background:#e6f5f5;color:#123c49;margin:4px 4px 4px 0}button:hover{background:#c7ebeb}button:disabled{opacity:.5;cursor:default}a{color:#006c83}small,.muted{color:#4c6871}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.row>*{flex:1;min-width:120px}.error{color:#a52326}.good{color:#087049}.status{white-space:pre-wrap;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f4;padding:12px;font:13px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d6e2e5;padding:8px;text-align:left;overflow-wrap:anywhere}.scroll{overflow:auto}summary{cursor:pointer;font-weight:600}.badge{display:inline-block;font-size:13px;background:#d6eff1;padding:3px 8px;border-radius:20px}iframe{width:100%;height:650px;border:1px solid #a2bcc3;border-radius:6px}.toolbar{display:flex;gap:6px;flex-wrap:wrap}.toolbar button{margin:0}.schematic{width:100%;height:540px;background:#fff;touch-action:none;cursor:grab;border:1px solid #cadadd}.hit{fill:transparent;stroke:none;cursor:pointer}.hit:hover{fill:#00a9c722}.hit.active{fill:#00a9c733;stroke:#007f96;stroke-width:.3}.pin-hit{fill:transparent;stroke:none;cursor:pointer}.net-mark{fill:#d8461e;stroke:#d8461e;stroke-width:.45;pointer-events:none}.wire-mark{stroke:#dc481e;stroke-width:.5;fill:none;pointer-events:none}#endpoints{max-height:240px;overflow:auto}#endpoints button{font-size:13px}code{overflow-wrap:anywhere}details{margin:12px 0}.wide{max-width:1800px}@media(max-width:700px){main{padding:14px}header{padding:20px}section,.panel{padding:14px}.schematic{height:400px}iframe{height:550px}}
-</style><header><a href="https://adsdevdoo.github.io/543xVL/">543xVL · инструменты проекта</a><h1>Стенд BIOS в 86Box</h1><span class="badge">PCB 007 · tools 1.7.0</span></header><main><section><h2>PASS · две модели Cirrus VLB</h2><p>86Box 6.0 build 9001 · AMI SiS471 · i486DX2/66 · 16 MiB RAM · FreeDOS 1.4. В каждом адаптере 2 MiB видеопамяти. Использован неизменённый VLB ROM из оригинальных исходников Alpine 1.10B.</p><p>Проверена программная работа BIOS и DIAG543X 1.4 в модели эмулятора. Это не испытание разводки, аналогового VGA, уровней сигналов, частотного запаса или конкретного экземпляра карты.</p></section><section><h2>GD5434 VLB · PASS</h2><table><tr><th>Команда</th><th>DOS</th><th>Ошибок</th><th>BIOS ticks</th></tr><tr><td>INFO</td><td>0</td><td>0</td><td>1</td></tr><tr><td>REGS</td><td>0</td><td>0</td><td>1</td></tr><tr><td>AUTO</td><td>0</td><td>0</td><td>317</td></tr><tr><td>DEEP</td><td>0</td><td>0</td><td>2147</td></tr><tr><td>MODES</td><td>0</td><td>0</td><td>2</td></tr><tr><td>MODETEST</td><td>0</td><td>0</td><td>265</td></tr></table><details><summary>INFO · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+</style><header><a href="https://adsdevdoo.github.io/543xVL/">543xVL · инструменты проекта</a><h1>Стенд BIOS в 86Box</h1><span class="badge">PCB 007 · tools 1.8.0</span></header><main><section><h2>PASS · две модели Cirrus VLB</h2><p>86Box 6.0 build 9001 · AMI SiS471 · i486DX2/66 · 16 MiB RAM · FreeDOS 1.4. В каждом адаптере 2 MiB видеопамяти. Использован неизменённый VLB ROM из оригинальных исходников Alpine 1.10B.</p><p>Проверена программная работа BIOS и DIAG543X 1.5 в модели эмулятора. Это не испытание разводки, аналогового VGA, уровней сигналов, частотного запаса или конкретного экземпляра карты.</p></section><section><h2>GD5434 VLB · PASS</h2><table><tr><th>Команда</th><th>DOS</th><th>Ошибок</th><th>BIOS ticks</th></tr><tr><td>INFO</td><td>0</td><td>0</td><td>2</td></tr><tr><td>REGS</td><td>0</td><td>0</td><td>2</td></tr><tr><td>AUTO</td><td>0</td><td>0</td><td>317</td></tr><tr><td>DEEP</td><td>0</td><td>0</td><td>2143</td></tr><tr><td>MODES</td><td>0</td><td>0</td><td>2</td></tr><tr><td>MODETEST</td><td>0</td><td>0</td><td>265</td></tr><tr><td>BLT</td><td>0</td><td>0</td><td>18</td></tr></table><details><summary>INFO · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 C000 ROM: 32 KiB; checksum=0x00 OK
 VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
 Cirrus CR27=0xA8 (GD5434)
-SUMMARY,0,0,1,0
-</pre></details><details><summary>REGS · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+SUMMARY,0,0,2,0
+</pre></details><details><summary>REGS · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 C000 ROM: 32 KiB; checksum=0x00 OK
 VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
 Cirrus CR27=0xA8 (GD5434)
@@ -16,8 +16,8 @@ REG,SR,1F,1C
 REG,CR,27,A8
 REG,CR,11,8E
 REGEND,RESTORED
-SUMMARY,0,0,1,0
-</pre></details><details><summary>AUTO · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+SUMMARY,0,0,2,0
+</pre></details><details><summary>AUTO · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 C000 ROM: 32 KiB; checksum=0x00 OK
 VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
 Cirrus CR27=0xA8 (GD5434)
@@ -29,7 +29,7 @@ Banked VRAM test; reported memory KiB = 2048
 PASS: no mismatching words.
 RESULT,VBE,1,0107,0000,0000,0000,0000,0,PASS
 SUMMARY,0,0,317,0
-</pre></details><details><summary>DEEP · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+</pre></details><details><summary>DEEP · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 Banked VRAM test; reported memory KiB = 2048
 Banked VRAM test; reported memory KiB = 2048
 PASS: no mismatching words.
@@ -42,8 +42,8 @@ Banked VRAM test; reported memory KiB = 2048
 Banked VRAM test; reported memory KiB = 2048
 PASS: no mismatching words.
 RESULT,MARCH,1,0107,0000,0000,0000,0000,0,PASS
-SUMMARY,0,0,2147,0
-</pre></details><details><summary>MODES · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+SUMMARY,0,0,2143,0
+</pre></details><details><summary>MODES · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 MODE,0014,132,25,4,000F,AVAILABLE
 MODE,010A,132,43,4,000F,AVAILABLE
 MODE,0109,132,25,4,000F,AVAILABLE
@@ -66,7 +66,7 @@ MODE,0115,800,600,32,001B,AVAILABLE
 MODE,0117,1024,768,16,001B,AVAILABLE
 MODE,0076,640,480,32,001B,AVAILABLE
 SUMMARY,0,0,2,0
-</pre></details><details><summary>MODETEST · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+</pre></details><details><summary>MODETEST · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 MODE,0014,132,25,4,000F,AVAILABLE
 MODE,010A,132,43,4,000F,AVAILABLE
 MODE,0109,132,25,4,000F,AVAILABLE
@@ -106,12 +106,49 @@ MODE,0117,1024,768,16,001B,AVAILABLE
 RESULT,MODETEST,1,0117,0000,0000,0000,0000,0,PASS
 MODE,0076,640,480,32,001B,AVAILABLE
 SUMMARY,0,0,265,0
-</pre></details></section><section><h2>GD5430 VLB · PASS</h2><table><tr><th>Команда</th><th>DOS</th><th>Ошибок</th><th>BIOS ticks</th></tr><tr><td>INFO</td><td>0</td><td>0</td><td>1</td></tr><tr><td>REGS</td><td>0</td><td>0</td><td>2</td></tr><tr><td>AUTO</td><td>0</td><td>0</td><td>319</td></tr><tr><td>DEEP</td><td>0</td><td>0</td><td>2147</td></tr><tr><td>MODES</td><td>0</td><td>0</td><td>2</td></tr><tr><td>MODETEST</td><td>0</td><td>0</td><td>259</td></tr></table><details><summary>INFO · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+</pre></details><details><summary>BLT · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
+C000 ROM: 32 KiB; checksum=0x00 OK
+VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
+Cirrus CR27=0xA8 (GD5434)
+BLT: destructive 8 KiB scratch, ten CPU-reference cases; 8-bit pixels.
+BLTCASE,1
+PASS: no mismatching words.
+RESULT,BLT,1,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,2
+PASS: no mismatching words.
+RESULT,BLT,2,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,3
+PASS: no mismatching words.
+RESULT,BLT,3,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,4
+PASS: no mismatching words.
+RESULT,BLT,4,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,5
+PASS: no mismatching words.
+RESULT,BLT,5,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,6
+PASS: no mismatching words.
+RESULT,BLT,6,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,7
+PASS: no mismatching words.
+RESULT,BLT,7,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,8
+PASS: no mismatching words.
+RESULT,BLT,8,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,9
+PASS: no mismatching words.
+RESULT,BLT,9,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,10
+PASS: no mismatching words.
+RESULT,BLT,10,0101,0000,0000,0000,0000,0,PASS
+BLTRESTORE,PASS
+SUMMARY,10,0,18,0
+</pre></details></section><section><h2>GD5430 VLB · PASS</h2><table><tr><th>Команда</th><th>DOS</th><th>Ошибок</th><th>BIOS ticks</th></tr><tr><td>INFO</td><td>0</td><td>0</td><td>2</td></tr><tr><td>REGS</td><td>0</td><td>0</td><td>1</td></tr><tr><td>AUTO</td><td>0</td><td>0</td><td>319</td></tr><tr><td>DEEP</td><td>0</td><td>0</td><td>2144</td></tr><tr><td>MODES</td><td>0</td><td>0</td><td>2</td></tr><tr><td>MODETEST</td><td>0</td><td>0</td><td>258</td></tr><tr><td>BLT</td><td>0</td><td>0</td><td>17</td></tr></table><details><summary>INFO · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 C000 ROM: 32 KiB; checksum=0x00 OK
 VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
 Cirrus CR27=0xA0 (GD5430-family; GD5440 needs package-marking check)
-SUMMARY,0,0,1,0
-</pre></details><details><summary>REGS · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+SUMMARY,0,0,2,0
+</pre></details><details><summary>REGS · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 C000 ROM: 32 KiB; checksum=0x00 OK
 VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
 Cirrus CR27=0xA0 (GD5430-family; GD5440 needs package-marking check)
@@ -124,8 +161,8 @@ REG,CR,27,A0
 REG,CR,11,8E
 REG,GR,18,FF
 REGEND,RESTORED
-SUMMARY,0,0,2,0
-</pre></details><details><summary>AUTO · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+SUMMARY,0,0,1,0
+</pre></details><details><summary>AUTO · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 C000 ROM: 32 KiB; checksum=0x00 OK
 VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
 Cirrus CR27=0xA0 (GD5430-family; GD5440 needs package-marking check)
@@ -137,7 +174,7 @@ Banked VRAM test; reported memory KiB = 2048
 PASS: no mismatching words.
 RESULT,VBE,1,0107,0000,0000,0000,0000,0,PASS
 SUMMARY,0,0,319,0
-</pre></details><details><summary>DEEP · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+</pre></details><details><summary>DEEP · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 Banked VRAM test; reported memory KiB = 2048
 Banked VRAM test; reported memory KiB = 2048
 PASS: no mismatching words.
@@ -150,8 +187,8 @@ Banked VRAM test; reported memory KiB = 2048
 Banked VRAM test; reported memory KiB = 2048
 PASS: no mismatching words.
 RESULT,MARCH,1,0107,0000,0000,0000,0000,0,PASS
-SUMMARY,0,0,2147,0
-</pre></details><details><summary>MODES · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+SUMMARY,0,0,2144,0
+</pre></details><details><summary>MODES · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 MODE,0014,132,25,4,000F,AVAILABLE
 MODE,010A,132,43,4,000F,AVAILABLE
 MODE,0109,132,25,4,000F,AVAILABLE
@@ -172,7 +209,7 @@ MODE,0107,1280,1024,8,001F,AVAILABLE
 MODE,0112,640,480,24,001B,AVAILABLE
 MODE,0117,1024,768,16,001B,AVAILABLE
 SUMMARY,0,0,2,0
-</pre></details><details><summary>MODETEST · исходный лог</summary><pre>DIAG543X 1.4 - MK-543xVL diagnostic utility
+</pre></details><details><summary>MODETEST · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
 MODE,0014,132,25,4,000F,AVAILABLE
 MODE,010A,132,43,4,000F,AVAILABLE
 MODE,0109,132,25,4,000F,AVAILABLE
@@ -208,5 +245,42 @@ MODE,0112,640,480,24,001B,AVAILABLE
 RESULT,MODETEST,1,0112,0000,0000,0000,0000,0,PASS
 MODE,0117,1024,768,16,001B,AVAILABLE
 RESULT,MODETEST,1,0117,0000,0000,0000,0000,0,PASS
-SUMMARY,0,0,259,0
-</pre></details></section><section><h2>Найденная и исправленная ошибка диагностики</h2><p>DIAG543X 1.2 считал, что VBE 101h позволяет адресовать всю заявленную память. Alpine 1.10B в этом режиме использует 8-битный банк с шагом 4 KiB: адреса выше 1 MiB возвращались в начало. Версия 1.3 сверяет установленный банк через VBE 4F05h и при усечении выбирает режим 107h с шагом 16 KiB. На обеих моделях AUTO и DEEP теперь проверяют все 2 MiB без ошибок; оригинальные ROM не изменены.</p><p><a href="https://github.com/adsdevdoo/543xVL/blob/main/emulator/README.md">Повторить стенд, зависимости и ограничения</a> · <a href="https://github.com/adsdevdoo/543xVL/blob/main/emulator/evidence/results.json">Хеши и машинный отчёт</a></p></section></main></html>
+SUMMARY,0,0,258,0
+</pre></details><details><summary>BLT · исходный лог</summary><pre>DIAG543X 1.5 - MK-543xVL diagnostic utility
+C000 ROM: 32 KiB; checksum=0x00 OK
+VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
+Cirrus CR27=0xA0 (GD5430-family; GD5440 needs package-marking check)
+BLT: destructive 8 KiB scratch, ten CPU-reference cases; 8-bit pixels.
+BLTCASE,1
+PASS: no mismatching words.
+RESULT,BLT,1,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,2
+PASS: no mismatching words.
+RESULT,BLT,2,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,3
+PASS: no mismatching words.
+RESULT,BLT,3,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,4
+PASS: no mismatching words.
+RESULT,BLT,4,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,5
+PASS: no mismatching words.
+RESULT,BLT,5,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,6
+PASS: no mismatching words.
+RESULT,BLT,6,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,7
+PASS: no mismatching words.
+RESULT,BLT,7,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,8
+PASS: no mismatching words.
+RESULT,BLT,8,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,9
+PASS: no mismatching words.
+RESULT,BLT,9,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,10
+PASS: no mismatching words.
+RESULT,BLT,10,0101,0000,0000,0000,0000,0,PASS
+BLTRESTORE,PASS
+SUMMARY,10,0,17,0
+</pre></details></section><section><h2>Найденная и исправленная ошибка диагностики</h2><p>DIAG543X 1.2 считал, что VBE 101h позволяет адресовать всю заявленную память. Alpine 1.10B в этом режиме использует 8-битный банк с шагом 4 KiB: адреса выше 1 MiB возвращались в начало. Версия 1.3 сверяет установленный банк через VBE 4F05h и при усечении выбирает режим 107h с шагом 16 KiB. На обеих моделях AUTO и DEEP теперь проверяют все 2 MiB без ошибок; оригинальные ROM не изменены.</p><p><a href="https://github.com/adsdevdoo/543xVL/blob/main/emulator/README.md">Повторить стенд, зависимости и ограничения</a> · <a href="https://github.com/adsdevdoo/543xVL/blob/main/emulator/evidence/results.json">Хеши и машинный отчёт</a></p></section><section><h2>BitBLT: отрицательные проверки</h2><p>PASS · отдельные тестовые сборки обнаружили повреждение VRAM и тайм-аут, завершились кодами 1/3 и восстановили видеорежим. Публичный COM собран без этих инъекций.</p><p><a href="https://github.com/adsdevdoo/543xVL/blob/main/diagnostics/blt-evidence/results.json">Журналы и хеши тестовых сборок</a> · <a href="https://github.com/adsdevdoo/543xVL/blob/main/engineering/TOOLS-1.8.md">Методика и ограничения</a></p></section></main></html>

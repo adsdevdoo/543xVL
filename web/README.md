@@ -44,3 +44,7 @@ The build allowlist includes six standalone engineering pages and three browser
 kit assets; it never publishes emulator downloads, system BIOS or private board
 passports. Electrical REVIEW_REQUIRED items appear on the landing page and in
 the audit; a successful deployment does not change hardware qualification.
+
+Tooling 1.8 publishes five additional offline pages: `memory-paths.html`,
+`memory-faults.html`, `bus-logic.html`, `placement.html`, `compare.html`. The home
+page now links 24 tools/documents. CPL is generated with each population kit.

@@ -1,4 +1,4 @@
-# DIAG543X 1.4 — real-mode DOS diagnostic
+# DIAG543X 1.5 — real-mode DOS diagnostic
 
 [DIAG543X.COM](bin/DIAG543X.COM) is a small **386-or-newer, real-mode DOS** utility
 with [assembly source](DIAG543X.ASM). Run from real DOS on the test machine;
@@ -80,7 +80,7 @@ Convert on the modern workstation (Python 3.10+):
 python diagnostics/report.py BURN.TXT --output burn.json --csv burn.csv
 ```
 
-[report.py](report.py) accepts 1.1–1.4 logs and reads `RESULT`, `MODE`,
+[report.py](report.py) accepts 1.1–1.5 logs and reads `RESULT`, `MODE`,
 `BANK`, `BIT`, `ERROR` and `SUMMARY` CSV records
 among the human-readable lines. It rejects missing/duplicate summaries so a
 truncated or concatenated capture cannot silently become a valid report.
@@ -181,3 +181,17 @@ The [FreeDOS floppy/Gotek builder](BOOTDISK.md) provides a default INFO/REGS
 menu and an explicitly selected VRAM-write test menu, with per-command logs.
 Both boot paths have emulator evidence. A successful emulator run does not
 qualify a real adapter or establish analogue signal/timing margins.
+
+## Version 1.5: hardware BitBLT
+
+`DIAG543X BLT > BLT.TXT` runs ten hardware/CPU-reference operations in VBE 101h,
+destroying 8 KiB scratch VRAM. It restores and queries the old mode, has a
+bounded busy timeout and rejects unsupported adapters. Common GD5430/5434
+registers and the early-GD5434 pitch constraint are respected.
+
+See [cases, source pages and limitations](../engineering/TOOLS-1.8.md#1-hardware-bitblt-diag543x-15),
+[positive emulator logs](../emulator/evidence/results.json) and
+[injected-error/timeout evidence](blt-evidence/results.json).
+The write-test boot menu now includes BLT. The new offline tools
+[map errors to candidate pins](../engineering/memory-faults.html) and
+[compare captured sessions](../engineering/compare.html).

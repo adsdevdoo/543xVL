@@ -80,7 +80,7 @@ def main():
     compact=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     html=(HERE/'template.html').read_text(encoding='utf8').replace('/*__ENGINE__*/',(HERE/'engine.js').read_text(encoding='utf8')).replace('/*__APP__*/',(HERE/'app.js').read_text(encoding='utf8')).replace('__DATA__',compact)
     (HERE/'assembly.html').write_text(html,encoding='utf8',newline='\n')
-    (HERE/'board-data.json').write_text(json.dumps({k:v for k,v in data.items() if k!='drawings'},indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+    (HERE/'board-data.json').write_text(json.dumps({k:v for k,v in data.items() if k!='drawings'},indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
     print('Built offline map:',len(fps),'footprints,',len(parts),'purchase rows')
 
 if __name__=='__main__':main()

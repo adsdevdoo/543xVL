@@ -1,0 +1,37 @@
+DIAG543X 1.5 - MK-543xVL diagnostic utility
+C000 ROM: 32 KiB; checksum=0x00 OK
+VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
+Cirrus CR27=0xA0 (GD5430-family; GD5440 needs package-marking check)
+BLT: destructive 8 KiB scratch, ten CPU-reference cases; 8-bit pixels.
+BLTCASE,1
+PASS: no mismatching words.
+RESULT,BLT,1,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,2
+PASS: no mismatching words.
+RESULT,BLT,2,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,3
+PASS: no mismatching words.
+RESULT,BLT,3,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,4
+PASS: no mismatching words.
+RESULT,BLT,4,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,5
+PASS: no mismatching words.
+RESULT,BLT,5,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,6
+PASS: no mismatching words.
+RESULT,BLT,6,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,7
+PASS: no mismatching words.
+RESULT,BLT,7,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,8
+PASS: no mismatching words.
+RESULT,BLT,8,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,9
+PASS: no mismatching words.
+RESULT,BLT,9,0101,0000,0000,0000,0000,0,PASS
+BLTCASE,10
+PASS: no mismatching words.
+RESULT,BLT,10,0101,0000,0000,0000,0000,0,PASS
+BLTRESTORE,PASS
+SUMMARY,10,0,17,0

@@ -38,6 +38,7 @@ call RUNDIAG AUTO
 call RUNDIAG DEEP
 call RUNDIAG MODES
 call RUNDIAG MODETEST
+call RUNDIAG BLT
 :done
 echo COMPLETE > DONE.TXT
 echo Completed. Inspect *.RC and *.TXT; failures are NOT hidden.
@@ -54,7 +55,7 @@ goto end
 echo FAIL > %1.RC
 :end
 '''
-    readme='''543xVL diagnostic disk / DIAG543X 1.4
+    readme='''543xVL diagnostic disk / DIAG543X 1.5
 Boot menu 1 only reads INFO/REGS; logs are written to the floppy.
 Menu 2 overwrites VRAM and changes display modes. Use on an idle test PC.
 Menu 3 enters the DOS prompt without running tests.

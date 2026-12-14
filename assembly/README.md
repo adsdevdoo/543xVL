@@ -147,3 +147,12 @@ configuration constraints and mobile layout; see `test_browser.cjs` for setup.
 `board-data.json` records source hashes, component coordinates and BOM mappings.
 Native SVG fabrication outlines/pads and silkscreen form the drawing; duplicate
 fabrication text is hidden only in a temporary display copy.
+
+## Placement exports
+
+[Placement viewer](../engineering/placement.html) imports this generator's
+configuration JSON and exports SMD CPL, all fitted assembly coordinates and
+JSON. The full Python/browser kits include these files automatically. DNP are
+excluded; a socketed ROM is a manual insert rather than a duplicate placement.
+Angles are native KiCad POS and need review in the factory assembly preview.
+See [coordinate conventions](../engineering/TOOLS-1.8.md#5-population-specific-placementcpl).

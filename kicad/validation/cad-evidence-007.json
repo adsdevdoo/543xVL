@@ -175,13 +175,13 @@
     "kicad/validate_revision007.py": "846a82781e4a7d5f3246791f4004f7fb04ae394117a6bff9505a23e1616d86ec"
   },
   "outputs": {
-    "kicad/validation/drc.json": "a436d7b9fe7834898c0472a5ba1e78af6c1b065ba88f828f80e7559f813f44cb",
-    "kicad/validation/erc.json": "567b7c2158f020140d43014fd9b99562ab713d9225eb780c0753efa8b4b24fd3",
+    "kicad/validation/drc.json": "b6cd3d00f9772dfd654bcbaa86ae1212d4a45d99ea4d69c6dd060e1929d592d3",
+    "kicad/validation/erc.json": "ee502d3ef248390b4f829e2c03d2f6a88f567eb13d37eb57f079038aa5801a4f",
     "kicad/validation/jlcpcb-007.json": "2e659d608e9281aebe8115c6367203f3bccb036d1f542c4714584da0689d37fc",
     "kicad/validation/mechanical-007.json": "f64fe31d07e07aba8dff9c35e818aa252a3024b1b41fd27e9463530fbb4548ed",
-    "kicad/validation/manufacturing-007.json": "08e1fed06838400dce8c08dfeaa198f4a72cfb283fff4ee1e586ed61cb72cfae",
+    "kicad/validation/manufacturing-007.json": "f70b83e910240b3c829ad53601e32ab7533cb8c9552720c5c875de4bce56ea41",
     "kicad/validation/revision-007-changes.json": "b74cce678e324b9be9252b67068d1e3e0a94c25b8547eade808fbf218c18da38",
-    "gerber/543xVL-007-U7-DW.zip": "4c17efaa2e34a4acc41940b4f08df66c3e7fd48eaaef5dd5b88032e85b0f339c",
-    "gerber/543xVL-007-U7-NS.zip": "369069d61e3e0d6167bf49ee9f66f30c931eab6f8703f5bcb38ae4c4f895beb0"
+    "gerber/543xVL-007-U7-DW.zip": "3274438d267c54f22e8399760b86a2603f453e68b9d9f7e7a1558d0de3656210",
+    "gerber/543xVL-007-U7-NS.zip": "121d61288aadb216776a2a3b36e87f2018a4ca94786bb37652b1b2285eae4e22"
   }
 }

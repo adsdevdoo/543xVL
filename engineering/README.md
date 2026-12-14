@@ -1,4 +1,4 @@
-# Engineering workbench 1.7.0
+# Engineering workbench 1.8.0
 
 Revision **007** removes SW1 and its exclusive copper branches; JP4 is retained.
 The seven resistor corrections introduced in 006 and BIOS bytes are preserved.
@@ -136,3 +136,9 @@ page-cycle budgets. Only the preliminary SH Rev. 0.1 was found; the
 
 
 Tools 1.7: [registers, routing, simulation, independent CAM, boot disk, tolerances and CI](../engineering/TOOLS-1.7.md).
+
+## Tools 1.8
+
+[Six additions, methods and repeatable checks](TOOLS-1.8.md): hardware BitBLT,
+memory fault candidates, static bus logic, receiver paths, population CPL and
+session comparison. All five new pages work offline and are included in kits.

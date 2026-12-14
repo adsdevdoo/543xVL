@@ -3,7 +3,7 @@
 The unmodified rebuilt Alpine 1.10B **VLB** ROM boots in **86Box 6.0 build 9001**
 with both GD5430 VLB and GD5434 VLB, each configured for **2 MiB** VRAM.
 The machine is AMI SiS471 / i486DX2-66 / 16 MiB RAM, booting FreeDOS 1.4.
-`INFO`, `REGS`, `AUTO`, `DEEP`, `MODES` and `MODETEST` complete with DOS exit code 0
+`INFO`, `REGS`, `AUTO`, `DEEP`, `MODES` and `MODETEST`, `BLT` complete with DOS exit code 0
 on both models. [Exact logs and hashes](evidence/results.json) are emulator
 evidence; the [physical compatibility matrix](../compatibility/README.md) remains empty.
 
@@ -67,3 +67,7 @@ BIOS tick durations are not hardware benchmarks. No claims follow about VGA
 signal quality, real DRAM timing, 50 MHz operation, electrical noise, supply
 margin, thermal behaviour or connector fit. See the separate
 [electrical audit](../engineering/README.md#electrical-audit).
+
+BitBLT now compares ten hardware operations against the CPU reference.
+`python diagnostics/test_blt.py` additionally checks separate corrupted/timeout
+binaries on GD5434; the public COM never enables these injections.

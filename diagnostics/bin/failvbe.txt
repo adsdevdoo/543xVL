@@ -1,4 +1,4 @@
-DIAG543X 1.4 - MK-543xVL diagnostic utility
+DIAG543X 1.5 - MK-543xVL diagnostic utility
 Banked VRAM test; reported memory KiB = 2048
 BANK,VBE,0000,5
 BANK,VBE,0001,5
@@ -100,4 +100,4 @@ ERROR,VBE,001F,0000,0000,0001
 FAIL: mismatching words = 160
 First mismatch: bank/offset/expected/actual = 0000,0000,0000,0001
 RESULT,VBE,1,0101,0000,0000,0000,0001,160,FAIL
-SUMMARY,0,160,52,1
+SUMMARY,0,160,54,1

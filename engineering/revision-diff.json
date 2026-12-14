@@ -169278,7 +169278,7 @@
   },
   "gerber": {
     "status": "MATCH",
-    "archive_sha256": "4c17efaa2e34a4acc41940b4f08df66c3e7fd48eaaef5dd5b88032e85b0f339c",
+    "archive_sha256": "3274438d267c54f22e8399760b86a2603f453e68b9d9f7e7a1558d0de3656210",
     "rounding_mm": 1e-05,
     "scope": "All plotted Gerber/Excellon primitives including polarity/order; metadata and assembly text excluded. No factory acceptance implied.",
     "layers": {

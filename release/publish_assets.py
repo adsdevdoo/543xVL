@@ -17,7 +17,7 @@ def main():
         '543xVL-007-mechanical.step':'mechanical/543xVL-007-mechanical.step',
         'assembly-guide-007.pdf':'docs/print/assembly-guide-007.pdf','test-passport-007.pdf':'docs/print/test-passport-007.pdf'}
     for name,src in files.items():shutil.copyfile(ROOT/src,output/name)
-    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','registers.html','routing.html','simulations.html','cam-connectivity.html','tolerances.html','bootdisk.html','routing.json','simulations.json','cam-connectivity.json']:
+    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','registers.html','routing.html','simulations.html','cam-connectivity.html','tolerances.html','bootdisk.html','routing.json','simulations.json','cam-connectivity.json','memory-paths.html','memory-faults.html','bus-logic.html','placement.html','compare.html','memory-paths.json','bus-logic.json']:
         shutil.copyfile(ROOT/'engineering'/name,output/name)
     for name in ['kit.html','kit-library.zip','kit-library.json']:
         shutil.copyfile(GENERATED/'browser-kit'/name,output/name)
@@ -26,6 +26,8 @@ def main():
     shutil.copyfile(ROOT/'diagnostics/boot-evidence/results.json',output/'bootdisk-results.json')
     from bootdisk_package import build
     build(output/'543xVL-007-bootdisk-builder.zip')
+    shutil.copyfile(ROOT/'diagnostics/blt-evidence/results.json',output/'blt-fault-results.json')
+    shutil.copyfile(ROOT/'assembly/placement-data.json',output/'placement-data.json')
     shutil.copyfile(ROOT/'emulator/evidence/results.json',output/'emulator-results.json')
     (output/'SHA256SUMS').write_text(''.join(sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in sorted(output.iterdir()) if p.is_file() and p.name!='SHA256SUMS'),encoding='ascii')
     print('Prepared verified release assets:',output)

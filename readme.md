@@ -24,9 +24,9 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current PCB revision: **MK-543xVL-007**; tools **1.7.0**.
+Current PCB revision: **MK-543xVL-007**; tools **1.8.0**.
 [Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
-[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.7.0) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.8.0) ·
 [Mechanical model and 1:1 template](mechanical/README.md) ·
 [Physical compatibility records](compatibility/README.md).
  [Assembly map and population generator](assembly/README.md) ·
@@ -72,10 +72,17 @@ DRC or emulation does not close these items.
 [Tolerance stack](https://adsdevdoo.github.io/543xVL/tolerances.html) ·
 [Bootable diagnostic image builder](diagnostics/BOOTDISK.md).
 
-Tools 1.7 add checks that can be reproduced without a physical card. The
-[methods and limitations](engineering/TOOLS-1.7.md) distinguish geometry,
+Tools 1.8 add BitBLT testing, memory-pin mapping, bus logic, receiver routing,
+placement exports and session comparison. The
+[methods and limitations](engineering/TOOLS-1.8.md) distinguish geometry,
 calculation and emulator evidence from actual measurements. Board revision,
 component population and renders remain **007**.
+
+[GPU→DRAM paths](https://adsdevdoo.github.io/543xVL/memory-paths.html) ·
+[Memory faults→pins](https://adsdevdoo.github.io/543xVL/memory-faults.html) ·
+[Bus logic](https://adsdevdoo.github.io/543xVL/bus-logic.html) ·
+[Placement/CPL](https://adsdevdoo.github.io/543xVL/placement.html) ·
+[Compare sessions](https://adsdevdoo.github.io/543xVL/compare.html).
 
 The photographs below show the original author's hardware, not revision 007.
 
@@ -84,6 +91,41 @@ The photographs below show the original author's hardware, not revision 007.
 
 
 # PCB Revision History
+
+## Tools 1.8.0 — six diagnostic and assembly additions, PCB 007 unchanged (2026-12-14)
+
+- **Hardware BitBLT:** DIAG543X 1.5 adds ten CPU-reference cases: copy, four
+  raster operations, black/white fills, forward/reverse overlapping copies and
+  constant pattern fill. Uses the common GD5430/5434 registers and a pitch
+  compatible with the documented early-GD5434 restriction. Guards, bounded
+  timeout, engine reset and queried mode restoration are included. Both Cirrus
+  models pass; separate injected corruption/timeout builds fail as expected.
+- **Memory fault map:** reads word-bit distributions and samples, links GPU/DRAM
+  nets and pins. CPU-word-to-MD mapping remains ambiguous; the tool keeps all
+  candidates unless a physical MD line is independently identified. It does not
+  turn an error bit into an unsupported single-chip replacement instruction.
+- **Digital bus model:** checked schematic pin contracts, eight ROM/U7 states,
+  eight LS38 states and 32 F260 states. Added wrong-direction, wrong-OE,
+  double-ROM, host-contention and missing-pull-up fault scenarios. GPU decode
+  and propagation-delay/transient contention remain outside the static model.
+- **GPU-to-DRAM paths:** 116 receiver routes for each GPU population, with
+  actual copper/layer connectivity, fitted series resistors, via transitions
+  and within-signal receiver length spread. Delay requires an explicit stackup
+  coefficient; geometric paths are not electrical timing qualification.
+- **Placement exports:** 131 footprint anchors/angles cross-checked against
+  KiCad POS. Each selected population produces SMD CPL, assembly CSV and JSON;
+  DNP and duplicate socket/ROM placements are excluded; the legacy SOJ anchor
+  offset is corrected to the body centre and Gerber/CPL share one origin. Added a pin-1 direction
+  viewer and Python/browser parity checks. Factory rotation review remains required.
+- **Session comparison:** local TXT imports compare registers/decoded settings,
+  modes, results, errors and timing counters, preserving hashes and user-entered
+  conditions. Missing tests and changed test sequences are marked explicitly.
+- Added five offline/site/release pages, CPL in every generated kit, BLT in the
+  write-test boot menu, source-bound fault evidence and regression/browser tests.
+  Updated instructions and publication checks. No schematic, copper, ROM image
+  or render change: hardware stays **007**, tools advance to **1.8.0**.
+  **Samsung remains recommended; replacement is not required. Physical testing
+  remains UNTESTED / REVIEW_REQUIRED.**
 
 ## Tools 1.7.0 — seven offline engineering improvements, PCB 007 unchanged (2026-12-14)
 

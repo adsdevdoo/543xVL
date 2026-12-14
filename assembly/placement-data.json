@@ -1,0 +1,2899 @@
+{
+  "format": "543xvl-placement-1",
+  "revision": "007",
+  "origin_board_mm": [
+    0.0,
+    0.0
+  ],
+  "convention": "mm, X right, Y up; absolute KiCad/Gerber origin (0,0), so Y is negative on this board; both sides use the same board view. KiCad POS angle normalized to [0,360), without JLCPCB library correction. U2-U5 use the symmetric SOJ pad-row centre rather than their displaced native anchor.",
+  "status": "REVIEW_ORIENTATION_IN_ASSEMBLY_PREVIEW",
+  "rows": {
+    "C1": {
+      "x_mm": 88.138,
+      "y_mm": -100.33,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        88.138,
+        100.33
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        88.138,
+        100.33
+      ],
+      "pin1": [
+        85.938,
+        100.33
+      ],
+      "footprint": "C1"
+    },
+    "C3": {
+      "x_mm": 101.854,
+      "y_mm": -56.982,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        101.854,
+        56.982
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        101.854,
+        56.982
+      ],
+      "pin1": [
+        101.854,
+        59.182
+      ],
+      "footprint": "C3"
+    },
+    "C5": {
+      "x_mm": 118.872,
+      "y_mm": -63.509,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        118.872,
+        63.509
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        118.872,
+        63.509
+      ],
+      "pin1": [
+        118.872,
+        64.534
+      ],
+      "footprint": "C5"
+    },
+    "C7": {
+      "x_mm": 121.752,
+      "y_mm": -74.676,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        121.752,
+        74.676
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        121.752,
+        74.676
+      ],
+      "pin1": [
+        119.552,
+        74.676
+      ],
+      "footprint": "C7"
+    },
+    "C8": {
+      "x_mm": 236.6795,
+      "y_mm": -95.504,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        236.6795,
+        95.504
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        236.6795,
+        95.504
+      ],
+      "pin1": [
+        235.742,
+        95.504
+      ],
+      "footprint": "C8"
+    },
+    "C10": {
+      "x_mm": 225.18,
+      "y_mm": -81.407,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        225.18,
+        81.407
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        225.18,
+        81.407
+      ],
+      "pin1": [
+        226.1175,
+        81.407
+      ],
+      "footprint": "C10"
+    },
+    "C11": {
+      "x_mm": 225.18,
+      "y_mm": -84.582,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        225.18,
+        84.582
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        225.18,
+        84.582
+      ],
+      "pin1": [
+        226.1175,
+        84.582
+      ],
+      "footprint": "C11"
+    },
+    "C12": {
+      "x_mm": 225.18,
+      "y_mm": -87.63,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        225.18,
+        87.63
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        225.18,
+        87.63
+      ],
+      "pin1": [
+        226.1175,
+        87.63
+      ],
+      "footprint": "C12"
+    },
+    "C13": {
+      "x_mm": 234.052,
+      "y_mm": -81.407,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        234.052,
+        81.407
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        234.052,
+        81.407
+      ],
+      "pin1": [
+        233.1145,
+        81.407
+      ],
+      "footprint": "C13"
+    },
+    "C14": {
+      "x_mm": 234.052,
+      "y_mm": -84.582,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        234.052,
+        84.582
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        234.052,
+        84.582
+      ],
+      "pin1": [
+        233.1145,
+        84.582
+      ],
+      "footprint": "C14"
+    },
+    "C15": {
+      "x_mm": 234.052,
+      "y_mm": -87.63,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        234.052,
+        87.63
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        234.052,
+        87.63
+      ],
+      "pin1": [
+        233.1145,
+        87.63
+      ],
+      "footprint": "C15"
+    },
+    "C20": {
+      "x_mm": 88.383,
+      "y_mm": -96.266,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        88.383,
+        96.266
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        88.383,
+        96.266
+      ],
+      "pin1": [
+        87.4455,
+        96.266
+      ],
+      "footprint": "C20"
+    },
+    "C24": {
+      "x_mm": 112.268,
+      "y_mm": -72.3115,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        112.268,
+        72.3115
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        112.268,
+        72.3115
+      ],
+      "pin1": [
+        112.268,
+        73.249
+      ],
+      "footprint": "C24"
+    },
+    "C25": {
+      "x_mm": 42.164,
+      "y_mm": -118.627,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        42.164,
+        118.627
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        42.164,
+        118.627
+      ],
+      "pin1": [
+        42.164,
+        119.5645
+      ],
+      "footprint": "C25"
+    },
+    "C50": {
+      "x_mm": 136.525,
+      "y_mm": -103.2025,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        136.525,
+        103.2025
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        136.525,
+        103.2025
+      ],
+      "pin1": [
+        136.525,
+        102.265
+      ],
+      "footprint": "C50"
+    },
+    "C51": {
+      "x_mm": 229.108,
+      "y_mm": -101.5215,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        229.108,
+        101.5215
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        229.108,
+        101.5215
+      ],
+      "pin1": [
+        229.108,
+        102.459
+      ],
+      "footprint": "C51"
+    },
+    "C52": {
+      "x_mm": 115.316,
+      "y_mm": -107.1095,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        115.316,
+        107.1095
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        115.316,
+        107.1095
+      ],
+      "pin1": [
+        115.316,
+        108.047
+      ],
+      "footprint": "C52"
+    },
+    "C53": {
+      "x_mm": 196.215,
+      "y_mm": -63.627,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        196.215,
+        63.627
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        196.215,
+        63.627
+      ],
+      "pin1": [
+        197.1525,
+        63.627
+      ],
+      "footprint": "C53"
+    },
+    "C54": {
+      "x_mm": 206.8045,
+      "y_mm": -67.691,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        206.8045,
+        67.691
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        206.8045,
+        67.691
+      ],
+      "pin1": [
+        207.742,
+        67.691
+      ],
+      "footprint": "C54"
+    },
+    "C68": {
+      "x_mm": 257.6345,
+      "y_mm": -105.156,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        257.6345,
+        105.156
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        257.6345,
+        105.156
+      ],
+      "pin1": [
+        258.572,
+        105.156
+      ],
+      "footprint": "C68"
+    },
+    "C90": {
+      "x_mm": 134.96,
+      "y_mm": -114.554,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        134.96,
+        114.554
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        134.96,
+        114.554
+      ],
+      "pin1": [
+        132.76,
+        114.554
+      ],
+      "footprint": "C90"
+    },
+    "C91": {
+      "x_mm": 251.206,
+      "y_mm": -115.316,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        251.206,
+        115.316
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        251.206,
+        115.316
+      ],
+      "pin1": [
+        249.006,
+        115.316
+      ],
+      "footprint": "C91"
+    },
+    "D2": {
+      "x_mm": 247.015,
+      "y_mm": -108.204,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        247.015,
+        108.204
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        247.015,
+        108.204
+      ],
+      "pin1": [
+        248.765,
+        108.204
+      ],
+      "footprint": "D2"
+    },
+    "F1": {
+      "x_mm": 252.467,
+      "y_mm": -108.204,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        252.467,
+        108.204
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        252.467,
+        108.204
+      ],
+      "pin1": [
+        253.492,
+        108.204
+      ],
+      "footprint": "F1"
+    },
+    "FB1": {
+      "x_mm": 257.547,
+      "y_mm": -108.204,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        257.547,
+        108.204
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        257.547,
+        108.204
+      ],
+      "pin1": [
+        258.572,
+        108.204
+      ],
+      "footprint": "FB1"
+    },
+    "J2": {
+      "x_mm": 199.39,
+      "y_mm": -55.118,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "THT",
+      "native_anchor": [
+        199.39,
+        55.118
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        199.39,
+        55.118
+      ],
+      "pin1": [
+        199.39,
+        55.118
+      ],
+      "footprint": "J2"
+    },
+    "JP1": {
+      "x_mm": 133.604,
+      "y_mm": -104.14,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "THT",
+      "native_anchor": [
+        133.604,
+        104.14
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        133.604,
+        104.14
+      ],
+      "pin1": [
+        133.604,
+        104.14
+      ],
+      "footprint": "JP1"
+    },
+    "R6": {
+      "x_mm": 77.461,
+      "y_mm": -61.468,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        77.461,
+        61.468
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        77.461,
+        61.468
+      ],
+      "pin1": [
+        78.3985,
+        61.468
+      ],
+      "footprint": "R6"
+    },
+    "R9": {
+      "x_mm": 74.921,
+      "y_mm": -87.63,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        74.921,
+        87.63
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        74.921,
+        87.63
+      ],
+      "pin1": [
+        75.8585,
+        87.63
+      ],
+      "footprint": "R9"
+    },
+    "R10": {
+      "x_mm": 75.946,
+      "y_mm": -93.472,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        75.946,
+        93.472
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        75.946,
+        93.472
+      ],
+      "pin1": [
+        76.8835,
+        93.472
+      ],
+      "footprint": "R10"
+    },
+    "R11": {
+      "x_mm": 75.937,
+      "y_mm": -95.504,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        75.937,
+        95.504
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        75.937,
+        95.504
+      ],
+      "pin1": [
+        76.8745,
+        95.504
+      ],
+      "footprint": "R11"
+    },
+    "R12": {
+      "x_mm": 86.36,
+      "y_mm": -60.189,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        86.36,
+        60.189
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        86.36,
+        60.189
+      ],
+      "pin1": [
+        86.36,
+        61.1265
+      ],
+      "footprint": "R12"
+    },
+    "R14": {
+      "x_mm": 81.797,
+      "y_mm": -100.838,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        81.797,
+        100.838
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        81.797,
+        100.838
+      ],
+      "pin1": [
+        82.7345,
+        100.838
+      ],
+      "footprint": "R14"
+    },
+    "R16": {
+      "x_mm": 180.0075,
+      "y_mm": -53.086,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        180.0075,
+        53.086
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        180.0075,
+        53.086
+      ],
+      "pin1": [
+        180.945,
+        53.086
+      ],
+      "footprint": "R16"
+    },
+    "R17": {
+      "x_mm": 175.6895,
+      "y_mm": -53.086,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        175.6895,
+        53.086
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        175.6895,
+        53.086
+      ],
+      "pin1": [
+        176.627,
+        53.086
+      ],
+      "footprint": "R17"
+    },
+    "R18": {
+      "x_mm": 180.0075,
+      "y_mm": -55.372,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        180.0075,
+        55.372
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        180.0075,
+        55.372
+      ],
+      "pin1": [
+        180.945,
+        55.372
+      ],
+      "footprint": "R18"
+    },
+    "R23": {
+      "x_mm": 44.196,
+      "y_mm": -118.609,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        44.196,
+        118.609
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        44.196,
+        118.609
+      ],
+      "pin1": [
+        44.196,
+        117.6715
+      ],
+      "footprint": "R23"
+    },
+    "R24": {
+      "x_mm": 38.862,
+      "y_mm": -118.609,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        38.862,
+        118.609
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        38.862,
+        118.609
+      ],
+      "pin1": [
+        38.862,
+        117.6715
+      ],
+      "footprint": "R24"
+    },
+    "R25": {
+      "x_mm": 180.2615,
+      "y_mm": -61.468,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        180.2615,
+        61.468
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        180.2615,
+        61.468
+      ],
+      "pin1": [
+        179.324,
+        61.468
+      ],
+      "footprint": "R25"
+    },
+    "R26": {
+      "x_mm": 184.0715,
+      "y_mm": -61.468,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        184.0715,
+        61.468
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        184.0715,
+        61.468
+      ],
+      "pin1": [
+        185.009,
+        61.468
+      ],
+      "footprint": "R26"
+    },
+    "R27": {
+      "x_mm": 184.0715,
+      "y_mm": -64.008,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        184.0715,
+        64.008
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        184.0715,
+        64.008
+      ],
+      "pin1": [
+        185.009,
+        64.008
+      ],
+      "footprint": "R27"
+    },
+    "R30": {
+      "x_mm": 180.2615,
+      "y_mm": -64.008,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        180.2615,
+        64.008
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        180.2615,
+        64.008
+      ],
+      "pin1": [
+        179.324,
+        64.008
+      ],
+      "footprint": "R30"
+    },
+    "R31": {
+      "x_mm": 180.2615,
+      "y_mm": -66.548,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        180.2615,
+        66.548
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        180.2615,
+        66.548
+      ],
+      "pin1": [
+        179.324,
+        66.548
+      ],
+      "footprint": "R31"
+    },
+    "R32": {
+      "x_mm": 176.1975,
+      "y_mm": -61.468,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        176.1975,
+        61.468
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        176.1975,
+        61.468
+      ],
+      "pin1": [
+        175.26,
+        61.468
+      ],
+      "footprint": "R32"
+    },
+    "R34": {
+      "x_mm": 176.1975,
+      "y_mm": -64.008,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        176.1975,
+        64.008
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        176.1975,
+        64.008
+      ],
+      "pin1": [
+        175.26,
+        64.008
+      ],
+      "footprint": "R34"
+    },
+    "R35": {
+      "x_mm": 176.1975,
+      "y_mm": -66.548,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        176.1975,
+        66.548
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        176.1975,
+        66.548
+      ],
+      "pin1": [
+        175.26,
+        66.548
+      ],
+      "footprint": "R35"
+    },
+    "R36": {
+      "x_mm": 232.918,
+      "y_mm": -95.504,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        232.918,
+        95.504
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        232.918,
+        95.504
+      ],
+      "pin1": [
+        233.8555,
+        95.504
+      ],
+      "footprint": "R36"
+    },
+    "R38": {
+      "x_mm": 135.001,
+      "y_mm": -69.46,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        135.001,
+        69.46
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        135.001,
+        69.46
+      ],
+      "pin1": [
+        135.001,
+        68.435
+      ],
+      "footprint": "R38"
+    },
+    "R39": {
+      "x_mm": 137.287,
+      "y_mm": -69.46,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        137.287,
+        69.46
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        137.287,
+        69.46
+      ],
+      "pin1": [
+        137.287,
+        68.435
+      ],
+      "footprint": "R39"
+    },
+    "R40": {
+      "x_mm": 139.573,
+      "y_mm": -69.46,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        139.573,
+        69.46
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        139.573,
+        69.46
+      ],
+      "pin1": [
+        139.573,
+        68.435
+      ],
+      "footprint": "R40"
+    },
+    "R50": {
+      "x_mm": 113.03,
+      "y_mm": -95.2865,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        113.03,
+        95.2865
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        113.03,
+        95.2865
+      ],
+      "pin1": [
+        113.03,
+        96.774
+      ],
+      "footprint": "R50"
+    },
+    "R51": {
+      "x_mm": 115.57,
+      "y_mm": -95.2865,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        115.57,
+        95.2865
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        115.57,
+        95.2865
+      ],
+      "pin1": [
+        115.57,
+        96.774
+      ],
+      "footprint": "R51"
+    },
+    "RN2": {
+      "x_mm": 74.842,
+      "y_mm": -79.826,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        74.842,
+        79.826
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        74.842,
+        79.826
+      ],
+      "pin1": [
+        75.692,
+        81.026
+      ],
+      "footprint": "RN2"
+    },
+    "RN3": {
+      "x_mm": 71.286,
+      "y_mm": -82.112,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        71.286,
+        82.112
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        71.286,
+        82.112
+      ],
+      "pin1": [
+        72.136,
+        83.312
+      ],
+      "footprint": "RN3"
+    },
+    "RN4": {
+      "x_mm": 51.054,
+      "y_mm": -117.348,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        51.054,
+        117.348
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        51.054,
+        117.348
+      ],
+      "pin1": [
+        49.854,
+        118.198
+      ],
+      "footprint": "RN4"
+    },
+    "U1": {
+      "x_mm": 93.599,
+      "y_mm": -78.867,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        93.599,
+        78.867
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        93.599,
+        78.867
+      ],
+      "pin1": [
+        80.849,
+        93.8295
+      ],
+      "footprint": "U1"
+    },
+    "U2": {
+      "x_mm": 46.228,
+      "y_mm": -101.473,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        45.593,
+        101.6
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "SOJ-40 symmetric pad-row centre; offset agrees with existing body model",
+      "board_at": [
+        46.227999999999994,
+        101.473
+      ],
+      "pin1": [
+        58.293,
+        96.02
+      ],
+      "footprint": "U2"
+    },
+    "U3": {
+      "x_mm": 46.228,
+      "y_mm": -53.086,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        45.593,
+        53.213
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "SOJ-40 symmetric pad-row centre; offset agrees with existing body model",
+      "board_at": [
+        46.227999999999994,
+        53.086
+      ],
+      "pin1": [
+        58.293,
+        47.633
+      ],
+      "footprint": "U3"
+    },
+    "U4": {
+      "x_mm": 46.228,
+      "y_mm": -85.174666,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        45.593,
+        85.301666
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "SOJ-40 symmetric pad-row centre; offset agrees with existing body model",
+      "board_at": [
+        46.227999999999994,
+        85.174666
+      ],
+      "pin1": [
+        58.293,
+        79.721666
+      ],
+      "footprint": "U4"
+    },
+    "U5": {
+      "x_mm": 46.228,
+      "y_mm": -69.130333,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        45.593,
+        69.257333
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "SOJ-40 symmetric pad-row centre; offset agrees with existing body model",
+      "board_at": [
+        46.227999999999994,
+        69.130333
+      ],
+      "pin1": [
+        58.293,
+        63.677333
+      ],
+      "footprint": "U5"
+    },
+    "U7": {
+      "x_mm": 234.95,
+      "y_mm": -109.855,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        234.95,
+        109.855
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        234.95,
+        109.855
+      ],
+      "pin1": [
+        229.235,
+        114.0425
+      ],
+      "footprint": "U7"
+    },
+    "U8": {
+      "x_mm": 224.155,
+      "y_mm": -100.33,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "THT",
+      "native_anchor": [
+        224.155,
+        100.33
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        224.155,
+        100.33
+      ],
+      "pin1": [
+        224.155,
+        100.33
+      ],
+      "footprint": "U8"
+    },
+    "U10": {
+      "x_mm": 194.691,
+      "y_mm": -69.596,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        194.691,
+        69.596
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        194.691,
+        69.596
+      ],
+      "pin1": [
+        192.216,
+        65.786
+      ],
+      "footprint": "U10"
+    },
+    "U11": {
+      "x_mm": 205.294,
+      "y_mm": -71.501,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        205.294,
+        71.501
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        205.294,
+        71.501
+      ],
+      "pin1": [
+        202.819,
+        69.596
+      ],
+      "footprint": "U11"
+    },
+    "U12": {
+      "x_mm": 245.284,
+      "y_mm": -84.14,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        245.284,
+        84.14
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        245.284,
+        84.14
+      ],
+      "pin1": [
+        243.934,
+        83.19
+      ],
+      "footprint": "U12"
+    },
+    "U13": {
+      "x_mm": 243.031,
+      "y_mm": -94.046,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        243.031,
+        94.046
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        243.031,
+        94.046
+      ],
+      "pin1": [
+        241.681,
+        93.096
+      ],
+      "footprint": "U13"
+    },
+    "X1": {
+      "x_mm": 145.542,
+      "y_mm": -104.902,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        145.542,
+        104.902
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        145.542,
+        104.902
+      ],
+      "pin1": [
+        142.912,
+        107.402
+      ],
+      "footprint": "X1"
+    },
+    "R13": {
+      "x_mm": 91.694,
+      "y_mm": -59.953,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        91.694,
+        59.953
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        91.694,
+        59.953
+      ],
+      "pin1": [
+        91.694,
+        60.8905
+      ],
+      "footprint": "R13"
+    },
+    "C92": {
+      "x_mm": 33.274,
+      "y_mm": -113.538,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        33.274,
+        113.538
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        33.274,
+        113.538
+      ],
+      "pin1": [
+        31.074,
+        113.538
+      ],
+      "footprint": "C92"
+    },
+    "JP2": {
+      "x_mm": 39.878,
+      "y_mm": -112.268,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "THT",
+      "native_anchor": [
+        39.878,
+        112.268
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        39.878,
+        112.268
+      ],
+      "pin1": [
+        39.878,
+        112.268
+      ],
+      "footprint": "JP2"
+    },
+    "R7": {
+      "x_mm": 70.621,
+      "y_mm": -77.724,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        70.621,
+        77.724
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        70.621,
+        77.724
+      ],
+      "pin1": [
+        71.5585,
+        77.724
+      ],
+      "footprint": "R7"
+    },
+    "C9": {
+      "x_mm": 236.6495,
+      "y_mm": -92.964,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        236.6495,
+        92.964
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        236.6495,
+        92.964
+      ],
+      "pin1": [
+        235.712,
+        92.964
+      ],
+      "footprint": "C9"
+    },
+    "R37": {
+      "x_mm": 232.918,
+      "y_mm": -92.964,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        232.918,
+        92.964
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        232.918,
+        92.964
+      ],
+      "pin1": [
+        233.8555,
+        92.964
+      ],
+      "footprint": "R37"
+    },
+    "R8": {
+      "x_mm": 74.921,
+      "y_mm": -76.962,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        74.921,
+        76.962
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        74.921,
+        76.962
+      ],
+      "pin1": [
+        75.8585,
+        76.962
+      ],
+      "footprint": "R8"
+    },
+    "C6": {
+      "x_mm": 116.332,
+      "y_mm": -72.3115,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        116.332,
+        72.3115
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        116.332,
+        72.3115
+      ],
+      "pin1": [
+        116.332,
+        71.374
+      ],
+      "footprint": "C6"
+    },
+    "R20": {
+      "x_mm": 114.3,
+      "y_mm": -72.3115,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        114.3,
+        72.3115
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        114.3,
+        72.3115
+      ],
+      "pin1": [
+        114.3,
+        73.249
+      ],
+      "footprint": "R20"
+    },
+    "R19": {
+      "x_mm": 107.2665,
+      "y_mm": -61.722,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        107.2665,
+        61.722
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        107.2665,
+        61.722
+      ],
+      "pin1": [
+        106.329,
+        61.722
+      ],
+      "footprint": "R19"
+    },
+    "R33": {
+      "x_mm": 188.1655,
+      "y_mm": -61.468,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        188.1655,
+        61.468
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        188.1655,
+        61.468
+      ],
+      "pin1": [
+        187.228,
+        61.468
+      ],
+      "footprint": "R33"
+    },
+    "JP3": {
+      "x_mm": 78.232,
+      "y_mm": -114.808,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "THT",
+      "native_anchor": [
+        78.232,
+        114.808
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        78.232,
+        114.808
+      ],
+      "pin1": [
+        78.232,
+        114.808
+      ],
+      "footprint": "JP3"
+    },
+    "J1": {
+      "x_mm": 256.898,
+      "y_mm": -76.911,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "THT",
+      "native_anchor": [
+        256.898,
+        76.911
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        256.898,
+        76.911
+      ],
+      "pin1": [
+        255.8185,
+        76.911
+      ],
+      "footprint": "J1"
+    },
+    "R29": {
+      "x_mm": 126.746,
+      "y_mm": -65.541,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        126.746,
+        65.541
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        126.746,
+        65.541
+      ],
+      "pin1": [
+        126.746,
+        66.566
+      ],
+      "footprint": "R29"
+    },
+    "U9": {
+      "x_mm": 122.809,
+      "y_mm": -63.562,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        122.809,
+        63.562
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        122.809,
+        63.562
+      ],
+      "pin1": [
+        124.714,
+        61.087
+      ],
+      "footprint": "U9"
+    },
+    "R28": {
+      "x_mm": 126.746,
+      "y_mm": -61.731,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        126.746,
+        61.731
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        126.746,
+        61.731
+      ],
+      "pin1": [
+        126.746,
+        62.756
+      ],
+      "footprint": "R28"
+    },
+    "D1": {
+      "x_mm": 130.429,
+      "y_mm": -63.456,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        130.429,
+        63.456
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        130.429,
+        63.456
+      ],
+      "pin1": [
+        130.429,
+        65.206
+      ],
+      "footprint": "D1"
+    },
+    "C4": {
+      "x_mm": 114.808,
+      "y_mm": -62.9615,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        114.808,
+        62.9615
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        114.808,
+        62.9615
+      ],
+      "pin1": [
+        114.808,
+        65.024
+      ],
+      "footprint": "C4"
+    },
+    "L1": {
+      "x_mm": 229.553245,
+      "y_mm": -81.407,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        229.553245,
+        81.407
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        229.553245,
+        81.407
+      ],
+      "pin1": [
+        228.528245,
+        81.407
+      ],
+      "footprint": "L1"
+    },
+    "L2": {
+      "x_mm": 229.553245,
+      "y_mm": -84.582,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        229.553245,
+        84.582
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        229.553245,
+        84.582
+      ],
+      "pin1": [
+        228.528245,
+        84.582
+      ],
+      "footprint": "L2"
+    },
+    "L3": {
+      "x_mm": 229.553245,
+      "y_mm": -87.660483,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        229.553245,
+        87.660483
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        229.553245,
+        87.660483
+      ],
+      "pin1": [
+        228.528245,
+        87.660483
+      ],
+      "footprint": "L3"
+    },
+    "U14": {
+      "x_mm": 109.474,
+      "y_mm": -105.729,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        109.474,
+        105.729
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        109.474,
+        105.729
+      ],
+      "pin1": [
+        113.284,
+        103.254
+      ],
+      "footprint": "U14"
+    },
+    "U8A1": {
+      "x_mm": 207.01,
+      "y_mm": -108.204,
+      "rotation_deg": 270.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        207.01,
+        108.204
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        207.01,
+        108.204
+      ],
+      "pin1": [
+        213.8475,
+        108.204
+      ],
+      "footprint": "U8A1"
+    },
+    "RN1": {
+      "x_mm": 74.93,
+      "y_mm": -71.12,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        74.93,
+        71.12
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        74.93,
+        71.12
+      ],
+      "pin1": [
+        75.78,
+        72.32
+      ],
+      "footprint": "RN1"
+    },
+    "RAS0": {
+      "x_mm": 71.12,
+      "y_mm": -69.9,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        71.12,
+        69.9
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        71.12,
+        69.9
+      ],
+      "pin1": [
+        72.0575,
+        69.9
+      ],
+      "footprint": "RAS0"
+    },
+    "RAS1": {
+      "x_mm": 71.12,
+      "y_mm": -72.39,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        71.12,
+        72.39
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        71.12,
+        72.39
+      ],
+      "pin1": [
+        72.0575,
+        72.39
+      ],
+      "footprint": "RAS1"
+    },
+    "R41": {
+      "x_mm": 136.525,
+      "y_mm": -108.2825,
+      "rotation_deg": 90.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        136.525,
+        108.2825
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        136.525,
+        108.2825
+      ],
+      "pin1": [
+        136.525,
+        109.22
+      ],
+      "footprint": "R41"
+    },
+    "C2": {
+      "x_mm": 91.44,
+      "y_mm": -89.798,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        91.44,
+        89.798
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        91.44,
+        89.798
+      ],
+      "pin1": [
+        91.44,
+        90.7355
+      ],
+      "footprint": "C2"
+    },
+    "C21": {
+      "x_mm": 87.376,
+      "y_mm": -89.798,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        87.376,
+        89.798
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        87.376,
+        89.798
+      ],
+      "pin1": [
+        87.376,
+        90.7355
+      ],
+      "footprint": "C21"
+    },
+    "C22": {
+      "x_mm": 102.362,
+      "y_mm": -67.31,
+      "rotation_deg": 270.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        102.362,
+        67.31
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        102.362,
+        67.31
+      ],
+      "pin1": [
+        102.362,
+        66.3725
+      ],
+      "footprint": "C22"
+    },
+    "C23": {
+      "x_mm": 105.2345,
+      "y_mm": -70.612,
+      "rotation_deg": 180.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        105.2345,
+        70.612
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        105.2345,
+        70.612
+      ],
+      "pin1": [
+        106.172,
+        70.612
+      ],
+      "footprint": "C23"
+    },
+    "C40": {
+      "x_mm": 98.298,
+      "y_mm": -67.31,
+      "rotation_deg": 270.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        98.298,
+        67.31
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        98.298,
+        67.31
+      ],
+      "pin1": [
+        98.298,
+        66.3725
+      ],
+      "footprint": "C40"
+    },
+    "C41": {
+      "x_mm": 82.437,
+      "y_mm": -76.708,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        82.437,
+        76.708
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        82.437,
+        76.708
+      ],
+      "pin1": [
+        81.4995,
+        76.708
+      ],
+      "footprint": "C41"
+    },
+    "C42": {
+      "x_mm": 105.156,
+      "y_mm": -76.708,
+      "rotation_deg": 180.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        105.156,
+        76.708
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        105.156,
+        76.708
+      ],
+      "pin1": [
+        106.0935,
+        76.708
+      ],
+      "footprint": "C42"
+    },
+    "C43": {
+      "x_mm": 105.043,
+      "y_mm": -86.106,
+      "rotation_deg": 180.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        105.043,
+        86.106
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        105.043,
+        86.106
+      ],
+      "pin1": [
+        105.9805,
+        86.106
+      ],
+      "footprint": "C43"
+    },
+    "C44": {
+      "x_mm": 81.534,
+      "y_mm": -90.17,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        81.534,
+        90.17
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        81.534,
+        90.17
+      ],
+      "pin1": [
+        81.534,
+        91.1075
+      ],
+      "footprint": "C44"
+    },
+    "C45": {
+      "x_mm": 85.852,
+      "y_mm": -67.423,
+      "rotation_deg": 270.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        85.852,
+        67.423
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        85.852,
+        67.423
+      ],
+      "pin1": [
+        85.852,
+        66.4855
+      ],
+      "footprint": "C45"
+    },
+    "C57": {
+      "x_mm": 52.324,
+      "y_mm": -95.9335,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        52.324,
+        95.9335
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        52.324,
+        95.9335
+      ],
+      "pin1": [
+        52.324,
+        96.871
+      ],
+      "footprint": "C57"
+    },
+    "C59": {
+      "x_mm": 56.8175,
+      "y_mm": -74.676,
+      "rotation_deg": 180.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        56.8175,
+        74.676
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        56.8175,
+        74.676
+      ],
+      "pin1": [
+        57.755,
+        74.676
+      ],
+      "footprint": "C59"
+    },
+    "C60": {
+      "x_mm": 52.324,
+      "y_mm": -83.566,
+      "rotation_deg": 270.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        52.324,
+        83.566
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        52.324,
+        83.566
+      ],
+      "pin1": [
+        52.324,
+        82.6285
+      ],
+      "footprint": "C60"
+    },
+    "C62": {
+      "x_mm": 58.166,
+      "y_mm": -59.944,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        58.166,
+        59.944
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        58.166,
+        59.944
+      ],
+      "pin1": [
+        58.166,
+        60.8815
+      ],
+      "footprint": "C62"
+    },
+    "C63": {
+      "x_mm": 51.816,
+      "y_mm": -60.0225,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        51.816,
+        60.0225
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        51.816,
+        60.0225
+      ],
+      "pin1": [
+        51.816,
+        60.96
+      ],
+      "footprint": "C63"
+    },
+    "C64": {
+      "x_mm": 34.036,
+      "y_mm": -59.944,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        34.036,
+        59.944
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        34.036,
+        59.944
+      ],
+      "pin1": [
+        34.036,
+        60.8815
+      ],
+      "footprint": "C64"
+    },
+    "C65": {
+      "x_mm": 59.182,
+      "y_mm": -49.6085,
+      "rotation_deg": 270.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        59.182,
+        49.6085
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        59.182,
+        49.6085
+      ],
+      "pin1": [
+        59.182,
+        48.671
+      ],
+      "footprint": "C65"
+    },
+    "C67": {
+      "x_mm": 34.036,
+      "y_mm": -51.6405,
+      "rotation_deg": 270.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        34.036,
+        51.6405
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        34.036,
+        51.6405
+      ],
+      "pin1": [
+        34.036,
+        50.703
+      ],
+      "footprint": "C67"
+    },
+    "R1": {
+      "x_mm": 44.441,
+      "y_mm": -92.964,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        44.441,
+        92.964
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        44.441,
+        92.964
+      ],
+      "pin1": [
+        43.5035,
+        92.964
+      ],
+      "footprint": "R1"
+    },
+    "R2": {
+      "x_mm": 44.441,
+      "y_mm": -87.63,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        44.441,
+        87.63
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        44.441,
+        87.63
+      ],
+      "pin1": [
+        43.5035,
+        87.63
+      ],
+      "footprint": "R2"
+    },
+    "R3": {
+      "x_mm": 44.45,
+      "y_mm": -84.963,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        44.45,
+        84.963
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        44.45,
+        84.963
+      ],
+      "pin1": [
+        43.5125,
+        84.963
+      ],
+      "footprint": "R3"
+    },
+    "R4": {
+      "x_mm": 44.441,
+      "y_mm": -82.296,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        44.441,
+        82.296
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        44.441,
+        82.296
+      ],
+      "pin1": [
+        43.5035,
+        82.296
+      ],
+      "footprint": "R4"
+    },
+    "R15": {
+      "x_mm": 89.408,
+      "y_mm": -89.798,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        89.408,
+        89.798
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        89.408,
+        89.798
+      ],
+      "pin1": [
+        89.408,
+        90.7355
+      ],
+      "footprint": "R15"
+    },
+    "R21": {
+      "x_mm": 105.2345,
+      "y_mm": -72.644,
+      "rotation_deg": 180.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        105.2345,
+        72.644
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        105.2345,
+        72.644
+      ],
+      "pin1": [
+        106.172,
+        72.644
+      ],
+      "footprint": "R21"
+    },
+    "R52": {
+      "x_mm": 100.33,
+      "y_mm": -67.31,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        100.33,
+        67.31
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        100.33,
+        67.31
+      ],
+      "pin1": [
+        100.33,
+        68.2475
+      ],
+      "footprint": "R52"
+    },
+    "R100": {
+      "x_mm": 44.441,
+      "y_mm": -95.631,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        44.441,
+        95.631
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        44.441,
+        95.631
+      ],
+      "pin1": [
+        43.5035,
+        95.631
+      ],
+      "footprint": "R100"
+    },
+    "R101": {
+      "x_mm": 44.441,
+      "y_mm": -98.552,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        44.441,
+        98.552
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        44.441,
+        98.552
+      ],
+      "pin1": [
+        43.5035,
+        98.552
+      ],
+      "footprint": "R101"
+    },
+    "C61": {
+      "x_mm": 34.036,
+      "y_mm": -83.566,
+      "rotation_deg": 270.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        34.036,
+        83.566
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        34.036,
+        83.566
+      ],
+      "pin1": [
+        34.036,
+        82.6285
+      ],
+      "footprint": "C61"
+    },
+    "C58": {
+      "x_mm": 34.29,
+      "y_mm": -95.9335,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        34.29,
+        95.9335
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        34.29,
+        95.9335
+      ],
+      "pin1": [
+        34.29,
+        96.871
+      ],
+      "footprint": "C58"
+    },
+    "C56": {
+      "x_mm": 58.928,
+      "y_mm": -94.1555,
+      "rotation_deg": 90.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        58.928,
+        94.1555
+      ],
+      "native_rotation_deg": 90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        58.928,
+        94.1555
+      ],
+      "pin1": [
+        58.928,
+        95.093
+      ],
+      "footprint": "C56"
+    },
+    "C66": {
+      "x_mm": 52.07,
+      "y_mm": -49.8625,
+      "rotation_deg": 270.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        52.07,
+        49.8625
+      ],
+      "native_rotation_deg": -90.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        52.07,
+        49.8625
+      ],
+      "pin1": [
+        52.07,
+        48.925
+      ],
+      "footprint": "C66"
+    },
+    "R5": {
+      "x_mm": 44.441,
+      "y_mm": -90.424,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        44.441,
+        90.424
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        44.441,
+        90.424
+      ],
+      "pin1": [
+        43.5035,
+        90.424
+      ],
+      "footprint": "R5"
+    },
+    "R102": {
+      "x_mm": 249.0,
+      "y_mm": -59.0,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        249.0,
+        59.0
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        249.0,
+        59.0
+      ],
+      "pin1": [
+        248.0875,
+        59.0
+      ],
+      "footprint": "R102"
+    },
+    "D3": {
+      "x_mm": 253.0,
+      "y_mm": -59.0,
+      "rotation_deg": 180.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        253.0,
+        59.0
+      ],
+      "native_rotation_deg": 180.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        253.0,
+        59.0
+      ],
+      "pin1": [
+        253.9375,
+        59.0
+      ],
+      "footprint": "D3"
+    },
+    "R104": {
+      "x_mm": 212.5,
+      "y_mm": -69.5,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "SMD",
+      "native_anchor": [
+        212.5,
+        69.5
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        212.5,
+        69.5
+      ],
+      "pin1": [
+        211.5875,
+        69.5
+      ],
+      "footprint": "R104"
+    },
+    "R103": {
+      "x_mm": 226.5,
+      "y_mm": -100.33,
+      "rotation_deg": 0.0,
+      "side": "Bottom",
+      "mount": "SMD",
+      "native_anchor": [
+        226.5,
+        100.33
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        226.5,
+        100.33
+      ],
+      "pin1": [
+        225.5875,
+        100.33
+      ],
+      "footprint": "R103"
+    },
+    "JP4": {
+      "x_mm": 225.0,
+      "y_mm": -74.9,
+      "rotation_deg": 0.0,
+      "side": "Top",
+      "mount": "THT",
+      "native_anchor": [
+        225.0,
+        74.9
+      ],
+      "native_rotation_deg": 0.0,
+      "centre_method": "native KiCad footprint anchor",
+      "board_at": [
+        225.0,
+        74.9
+      ],
+      "pin1": [
+        225.0,
+        74.9
+      ],
+      "footprint": "JP4"
+    }
+  },
+  "cli_cross_checked": 131,
+  "source_sha256": {
+    "kicad/GD5434.kicad_pcb": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
+    "assembly/export_placement.py": "c0fc43f28e7bdf22139c56e100468f9e48994c1a0452a6c627195171b0cdc602"
+  }
+}

@@ -59,6 +59,8 @@ jobs:
           if ((Get-FileHash diagnostics/bin/DIAG543X.COM -Algorithm SHA256).Hash -ne $before) { throw 'Published diagnostic binary differs from clean build' }
       - name: Boot the original VLB ROM on both Cirrus models in 86Box
         run: python emulator/run.py
+      - name: Detect injected BitBLT corruption and timeout
+        run: python diagnostics/test_blt.py
       - name: Boot the public FreeDOS menu in read-only and VRAM-test modes
         run: python diagnostics/test_bootdisk.py
       - uses: actions/upload-artifact@v4
@@ -71,6 +73,7 @@ jobs:
             rom/build/pci/*.json
             emulator/evidence/
             diagnostics/boot-evidence/
+            diagnostics/blt-evidence/
           if-no-files-found: error
 
   cad-and-kits:
@@ -98,6 +101,7 @@ jobs:
         run: |
           cp -r ci-evidence/emulator/evidence/. emulator/evidence/
           cp -r ci-evidence/diagnostics/boot-evidence/. diagnostics/boot-evidence/
+          cp -r ci-evidence/diagnostics/blt-evidence/. diagnostics/blt-evidence/
       - name: Install KiCad 9 and build dependencies
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
