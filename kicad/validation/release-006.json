@@ -107,11 +107,11 @@
   },
   "printable_documents": {
     "assembly-back-006.pdf": {
-      "sha256": "b991f66808f10b1689f0cc30dec77b5e6b032432bbf655289d0a9694585d16e3",
+      "sha256": "dc3165deaa11e211275e33047a0400b75219ea6fb8a016a455c660fb80587997",
       "pages": 1
     },
     "assembly-front-006.pdf": {
-      "sha256": "48ef37454bc44526744b852c8d414bd44092347e6a09abd860184c4728f4e267",
+      "sha256": "3c9854adb62196e028c53fcdb72c3d68c9b1579ae9b2e2de454a8e8d83030665",
       "pages": 1
     },
     "assembly-guide-006.pdf": {
@@ -119,7 +119,7 @@
       "pages": 7
     },
     "schematic-006.pdf": {
-      "sha256": "4c2696f2cfbb235bdb0bbf02efb0d0107649ebe103fbbb6e8ad214a97d5a33a4",
+      "sha256": "fdd8ec7aa29abff3c02744e4ff7bdb04023264bd48afe19b970699831a2fbe7b",
       "pages": 1
     },
     "test-passport-006.pdf": {
