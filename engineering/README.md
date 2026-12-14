@@ -4,7 +4,7 @@ Revision **006** corrects seven resistor selections; copper and BIOS are unchang
 See the [complete electrical review](ELECTRICAL-006.md).
 [Open the published workbench](https://adsdevdoo.github.io/543xVL/).
 Self-contained HTML tools work from disk; the complete-kit generator additionally
-needs its matching `kit-library.zip` (about 33 MiB compressed).
+needs its matching `kit-library.zip` (the generator shows the current download size).
 
 | Tool | What it checks / produces |
 | --- | --- |
