@@ -134,7 +134,7 @@ jobs:
 
   publish:
     needs: cad-and-kits
-    if: github.repository == 'adsdevdoo/543xVL' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: ${{ !cancelled() && needs.cad-and-kits.result == 'success' && github.repository == 'adsdevdoo/543xVL' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
     permissions:
       actions: read
