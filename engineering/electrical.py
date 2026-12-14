@@ -51,7 +51,7 @@ def calculate():
         assert members('Net-(J1-Pad'+pin+')')=={('J1',pin),(series,'1'),(sense,'2'),('U13','6' if pin=='15' else '4')}
         rs_hi=100*(1+tol);sense_hi=6800*(1+s['strap_resistors']['tolerance_with_tcr']);gpu_leak=s['gpu']['input_leak_max_a']
         # Explicit external envelope: receiver leakage <=10 uA, VOL<=0.4 V,
-        # and any external pull-up >=3.3k to <=5.25 V. Feature connector undriven.
+        # and any external pull-up >=3.3k to 4.75..5.25 V. No device/cable attached to J2.
         leakage=oc['off_leak_max_a']+gpu_leak+s['esd']['reserved_leak_a']+10e-6
         high=vmin-rp_hi*leakage-rs_hi*(leakage-oc['off_leak_max_a'])-sense_hi*gpu_leak
         current_max=vmax/rp_lo+gpu_leak+s['esd']['reserved_leak_a']+10e-6
@@ -60,13 +60,14 @@ def calculate():
         local_low=.4+rs_hi*(vmax/3300+gpu_leak+20e-6)+sense_hi*gpu_leak
         row(ref+'-pullup',ref+' + '+series+': MID/DDC HIGH','CONDITIONAL',
             {'high_lower_bound_v':high,'high_margin_vs_2v_v':high-2,'card_external_sink_load_ma_upper':current_max*1000,'total_external_sink_ma_upper':(current_max+vmax/3300)*1000,
+             'external_pullup_supply_min_v':4.75,'external_pullup_supply_max_v':5.25,'external_pullup_min_ohm':3300,
              'old_12k_unloaded_high_lower_bound_v':vmin-12000*(1+tol)*oc['off_leak_max_a']},
-            '006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; J2 не должен одновременно активно управлять P1/P3. См. ELECTRICAL-006.md.',['ls38','gpu','esd','resistors','strap_resistors'])
+            '006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; в данном профиле J2 без подключённого устройства/кабеля. См. ELECTRICAL-006.md.',['ls38','gpu','esd','resistors','strap_resistors'])
         row(ref+'-return-low',series+': LOW от монитора и от LS38','CONDITIONAL',
             {'external_low_at_gpu_max_v':external_low,'local_low_at_gpu_max_v':local_low,
              'local_low_margin_v':.8-local_low,'ls38_sink_ma_upper':local_current*1000,
              'rejected_4k7_plus_1k_local_low_v':.4+1000*(1+tol)*(vmax/3300+gpu_leak+20e-6)+sense_hi*gpu_leak},
-            'При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к ≤5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.',['ls38','gpu','resistors','strap_resistors'])
+            'При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к 4.75..5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.',['ls38','gpu','resistors','strap_resistors'])
     # QC-A is a synthetic marking solely to select population rules; no donor is qualified.
     memory={gpu:memory_loads(nets,generate({'gpu':gpu,'gpu_mpn':'CL-GD'+gpu+'-QC-A'})['rows'],s['strap_resistors']['tolerance_with_tcr'],s['arrays']['tolerance_with_tcr']) for gpu in ['5430','5434','5440']}
     row('dram-level','U1 → DRAM: pin-specific drive и запас HIGH','REVIEW_REQUIRED',

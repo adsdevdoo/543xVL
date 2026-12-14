@@ -16,25 +16,25 @@
   },
   "source_sha256": {
     "engineering/electrical-limits.json": "0b07df5a6468d1ed3ae557c567e9ee0a0a4594f8f3a45cfc0ae2fd724c824623",
-    "engineering/electrical.py": "08dec616974b377567b7795d73664137a294b22c240f4c60f9b73c3e9154fb75",
+    "engineering/electrical.py": "17d62f4e36204d5c1f83d68012d68016b350b7a73a4e04f9016acc3a39f2abe4",
     "engineering/memory_loads.py": "b27f1bf1994a851231501e95ed31511d32c67b06d23b68cc66800232cf544b6d",
     "gerber/543xVL-006.csv": "2bf8a5a4af27d08d36b4534dcd07dec23c4b8103d33cb847bacab4d05970fa27",
     "engineering/schematic-data.json": "383190b488ed3ab74abeafb28d1dbe836288654a9caeda45407334a1090f76e5",
     "kicad/GD5434.kicad_sch": "d6898e83e356e1e35e5591cc852033c8d5eaee4578bc0d92a2d0dd6d6c7d23f5",
     "assembly/variants.json": "0e54cf0246a68c059217496925619161561757c75dc6803a60492c46c65137eb",
-    "datasheets/bourns/CAT-CAY16.pdf": "db7e8f2080cbfd4d7c5efbde99738dcd6cbc25ea614a39d23f6f22bdd848b4c8",
-    "datasheets/abracon/ASL.pdf": "1d47b65a58225d6873c0edd9bb7f41d280f1b1111fa82e89d822adf90ba19943",
-    "datasheets/ti/SN74LS245.pdf": "4303dec02451c832ff5e17495e1a2cea2a3a988868c6b9490349e39ec463eebc",
-    "datasheets/sst/SST27SF256-512-010-2005.pdf": "cd1cdda709c82a23342fdcd3d48f48c2ab25bf00f635e6f549e078df71bc29de",
-    "datasheets/st/M27C256B.pdf": "83c6b79ab632eaba3e820515d63891a9bc1f405c3d5328007286ab5925171732",
     "datasheets/ti/SN74LS38.pdf": "d9f437af1d36e42983e726b3fa393797d039ad42545948ad1fb10f00a20259be",
-    "datasheets/ti/SN74F260.pdf": "e45aaf2307dd3ddbea0fcdec3acd90e5aa7f9b03ebe03b7ac9ef3c9918297f82",
-    "datasheets/vishay/CRCW-HP-e3.pdf": "d0602851ec34164cb5e1320e704829a42d32b079e320c49b4ab0aa1393f516e8",
-    "datasheets/cirrus/CL-GD543X-4X-v6-1996.pdf": "d3101f5cfd8277d344d55862c7e49231016c5e7854a1d239a2dc7a32aae72618",
     "datasheets/ti/TPD4E1U06.pdf": "660abb5e6cedbf35e16ec865510f0e628dd2c101ff5de20bcf1500d035553909",
     "datasheets/samsung/KM416C256B.pdf": "2b9cf2e44d53f0cce7c100bbacf921dc6dcec2770f30e158cf3aaae63c934934",
+    "datasheets/abracon/ASL.pdf": "1d47b65a58225d6873c0edd9bb7f41d280f1b1111fa82e89d822adf90ba19943",
+    "datasheets/st/M27C256B.pdf": "83c6b79ab632eaba3e820515d63891a9bc1f405c3d5328007286ab5925171732",
     "datasheets/kingbright/APT2012SGC.pdf": "f61f118b37f1bcbea22aae58711aaf6041f63dfd86837b69f9d4bb6a336bb7f2",
-    "datasheets/vishay/CRCW-C.pdf": "7071b1a94ab823ccbe1007b02e482dfe14dc990b109074530ab97a5a8453edf8"
+    "datasheets/vishay/CRCW-HP-e3.pdf": "d0602851ec34164cb5e1320e704829a42d32b079e320c49b4ab0aa1393f516e8",
+    "datasheets/sst/SST27SF256-512-010-2005.pdf": "cd1cdda709c82a23342fdcd3d48f48c2ab25bf00f635e6f549e078df71bc29de",
+    "datasheets/ti/SN74F260.pdf": "e45aaf2307dd3ddbea0fcdec3acd90e5aa7f9b03ebe03b7ac9ef3c9918297f82",
+    "datasheets/cirrus/CL-GD543X-4X-v6-1996.pdf": "d3101f5cfd8277d344d55862c7e49231016c5e7854a1d239a2dc7a32aae72618",
+    "datasheets/bourns/CAT-CAY16.pdf": "db7e8f2080cbfd4d7c5efbde99738dcd6cbc25ea614a39d23f6f22bdd848b4c8",
+    "datasheets/vishay/CRCW-C.pdf": "7071b1a94ab823ccbe1007b02e482dfe14dc990b109074530ab97a5a8453edf8",
+    "datasheets/ti/SN74LS245.pdf": "4303dec02451c832ff5e17495e1a2cea2a3a988868c6b9490349e39ec463eebc"
   },
   "sources": {
     "ls245": {
@@ -387,9 +387,12 @@
         "high_margin_vs_2v_v": 1.3398624999999997,
         "card_external_sink_load_ma_upper": 1.1634563943132874,
         "total_external_sink_ma_upper": 2.7543654852223782,
+        "external_pullup_supply_min_v": 4.75,
+        "external_pullup_supply_max_v": 5.25,
+        "external_pullup_min_ohm": 3300,
         "old_12k_unloaded_high_lower_bound_v": 1.7065000000000001
       },
-      "detail": "006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; J2 не должен одновременно активно управлять P1/P3. См. ELECTRICAL-006.md.",
+      "detail": "006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; в данном профиле J2 без подключённого устройства/кабеля. См. ELECTRICAL-006.md.",
       "sources": [
         "ls38",
         "gpu",
@@ -409,7 +412,7 @@
         "ls38_sink_ma_upper": 2.7543654852223782,
         "rejected_4k7_plus_1k_local_low_v": 2.1164242727272726
       },
-      "detail": "При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к ≤5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.",
+      "detail": "При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к 4.75..5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.",
       "sources": [
         "ls38",
         "gpu",
@@ -426,9 +429,12 @@
         "high_margin_vs_2v_v": 1.3398624999999997,
         "card_external_sink_load_ma_upper": 1.1634563943132874,
         "total_external_sink_ma_upper": 2.7543654852223782,
+        "external_pullup_supply_min_v": 4.75,
+        "external_pullup_supply_max_v": 5.25,
+        "external_pullup_min_ohm": 3300,
         "old_12k_unloaded_high_lower_bound_v": 1.7065000000000001
       },
-      "detail": "006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; J2 не должен одновременно активно управлять P1/P3. См. ELECTRICAL-006.md.",
+      "detail": "006: подтяжка 4.7k и последовательный резистор 100 Ω меняются вместе. Расчёт на входе GPU включает LS38, GPU, U13 и внешнюю утечку. Внешний профиль и ёмкость кабеля требуют проверки; в данном профиле J2 без подключённого устройства/кабеля. См. ELECTRICAL-006.md.",
       "sources": [
         "ls38",
         "gpu",
@@ -448,7 +454,7 @@
         "ls38_sink_ma_upper": 2.7543654852223782,
         "rejected_4k7_plus_1k_local_low_v": 2.1164242727272726
       },
-      "detail": "При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к ≤5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.",
+      "detail": "При внешнем VOL≤0.4 V и подтяжке не сильнее 3.3k к 4.75..5.25 V оба LOW ниже 0.8 V. Ток LS38 ниже 12 mA. Простой переход на 4.7k с прежними 1k не проходит этот профиль. Это не сертификация DDC/I2C и не разрешение конфликтующих push-pull выходов.",
       "sources": [
         "ls38",
         "gpu",

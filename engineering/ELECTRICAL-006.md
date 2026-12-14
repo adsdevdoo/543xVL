@@ -42,10 +42,11 @@ Legacy monitor ID grounding and bidirectional LOW paths are retained.
 
 The calculation explicitly assumes:
 
-- J2 is absent or its connected device leaves P1/P3 undriven during MID/DDC use.
+- No device/cable is attached to J2. Its shared P1/P3 loading is outside this profile.
 - External LOW is <=0.4 V at the total sink load; external leakage <=10 microamp.
 - Any external pull-ups together are equivalent to **at least 3.3k**, to a rail
-  no higher than 5.25 V. This is an analysis profile, not a claim about all monitors.
+  in **4.75..5.25 V**. A 3.3 V or unpowered external pull-up is outside this
+  HIGH-bound calculation. This profile does not describe all monitors.
 - GPU leakage is bounded by 10 microamp. Another 10 microamp is reserved for U13.
   [TPD4E1U06 p.5](../datasheets/ti/TPD4E1U06.pdf) gives 10 nA only at 2.5 V;
   that number is not extrapolated to 5 V. The 10 microamp reservation is consistent
