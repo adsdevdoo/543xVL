@@ -7,9 +7,10 @@
 org 100h
 start: jmp main
 
-banner db 'DIAG543X 1.3 - MK-543xVL diagnostic utility',13,10,'$'
-helpmsg db 'Usage: DIAG543X [INFO | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST | WALK | RANDOM | MARCH | DEEP]',13,10
+banner db 'DIAG543X 1.4 - MK-543xVL diagnostic utility',13,10,'$'
+helpmsg db 'Usage: DIAG543X [INFO | REGS | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST | WALK | RANDOM | MARCH | DEEP]',13,10
  db 'INFO    ROM header/checksum, VBE memory and Cirrus ID (default)',13,10
+ db 'REGS    guarded read-only Cirrus register snapshot; restores selectors',13,10
  db 'TEST    destructive 64 KiB VGA mode 13h memory test',13,10
  db 'VBE     destructive full reported banked VRAM test (up to 4 MiB)',13,10
  db 'PATTERN RGB/gray ramps; 1..5 fills, G ramps, H grid, Esc restores mode',13,10
@@ -111,6 +112,20 @@ abortmsg db 'ABORT: Escape requested; previous mode restored.',13,10,'$'
 listbad db 'FAIL: invalid or unterminated VBE mode list.',13,10,'$'
 cyclesmsg db 'BURN: requested cycles = $'
 cmdinfo db 'INFO',0
+cmdregs db 'REGS',0
+regstart db 'REGDUMP,1',13,10,'$'
+regdone db 'REGEND,RESTORED',13,10,'$'
+regskip db 'REGSKIP,UNSUPPORTED_CHIP',13,10,'$'
+regsr db 'REG,SR,','$'
+regcr db 'REG,CR,','$'
+reggr db 'REG,GR,','$'
+regcomma db ',','$'
+regindices db 0fh,16h,1eh,1fh
+regvalues db 4 dup(0)
+regcr11 db 0
+reggr18 db 0
+reggridx db 0
+regcrport dw 0
 cmdtest db 'TEST',0
 cmdvbe db 'VBE',0
 cmdpattern db 'PATTERN',0
@@ -367,6 +382,146 @@ chipprint:
  call puts
  ret
 info endp
+
+; A bounded snapshot, not a register editor. Only documented SR/CR registers
+; are read, plus GR18 on the A0 family where that register is implemented.
+; No timing/mode/clock register is written. The SR6 unlock and selectors are
+; restored before interrupts or DOS output resume.
+registers proc near
+ call info
+ cmp cirrus,1
+ jne regunsupported
+ mov al,chip
+ and al,0fch
+ cmp al,0a0h
+ je regcapture
+ cmp al,0a8h
+ jne regunsupported
+regcapture:
+ pushf
+ cli
+ mov dx,03c4h
+ in al,dx
+ mov seqidx,al
+ mov al,6
+ out dx,al
+ inc dx
+ in al,dx
+ mov seq6,al
+ mov al,12h
+ out dx,al
+ xor si,si
+regreadsr:
+ mov dx,03c4h
+ mov al,regindices[si]
+ out dx,al
+ inc dx
+ in al,dx
+ mov regvalues[si],al
+ inc si
+ cmp si,4
+ jb regreadsr
+ mov dx,03cch
+ in al,dx
+ and al,1
+ mov dx,03b4h
+ jz regcrready
+ mov dx,03d4h
+regcrready:
+ mov regcrport,dx
+ in al,dx
+ mov cridx,al
+ mov al,11h
+ out dx,al
+ inc dx
+ in al,dx
+ mov regcr11,al
+ dec dx
+ mov al,cridx
+ out dx,al
+ mov al,chip
+ and al,0fch
+ cmp al,0a0h
+ jne regrestore
+ mov dx,03ceh
+ in al,dx
+ mov reggridx,al
+ mov al,18h
+ out dx,al
+ inc dx
+ in al,dx
+ mov reggr18,al
+ dec dx
+ mov al,reggridx
+ out dx,al
+regrestore:
+ mov dx,03c4h
+ mov al,6
+ out dx,al
+ inc dx
+ mov al,seq6
+ out dx,al
+ dec dx
+ mov al,seqidx
+ out dx,al
+ popf
+ mov dx,offset regstart
+ call puts
+ xor si,si
+regprintsr:
+ mov dx,offset regsr
+ call puts
+ mov al,regindices[si]
+ call hexbyte
+ mov dx,offset regcomma
+ call puts
+ mov al,regvalues[si]
+ call hexbyte
+ call newline
+ inc si
+ cmp si,4
+ jb regprintsr
+ mov dx,offset regcr
+ call puts
+ mov al,27h
+ call hexbyte
+ mov dx,offset regcomma
+ call puts
+ mov al,chip
+ call hexbyte
+ call newline
+ mov dx,offset regcr
+ call puts
+ mov al,11h
+ call hexbyte
+ mov dx,offset regcomma
+ call puts
+ mov al,regcr11
+ call hexbyte
+ call newline
+ mov al,chip
+ and al,0fch
+ cmp al,0a0h
+ jne regfinish
+ mov dx,offset reggr
+ call puts
+ mov al,18h
+ call hexbyte
+ mov dx,offset regcomma
+ call puts
+ mov al,reggr18
+ call hexbyte
+ call newline
+regfinish:
+ mov dx,offset regdone
+ call puts
+ ret
+regunsupported:
+ mov dx,offset regskip
+ call puts
+ mov resultcode,2
+ ret
+registers endp
 
 savemode proc near
  mov ah,0fh
@@ -1427,6 +1582,9 @@ argsdone:
  mov dx,offset cmdinfo
  call iscommand
  je doinfo
+ mov dx,offset cmdregs
+ call iscommand
+ je doregs
  mov dx,offset cmdtest
  call iscommand
  je dotest
@@ -1473,6 +1631,8 @@ deepnext:
  jb deepnext
  jmp quit
 doinfo: call info
+ jmp quit
+doregs: call registers
  jmp quit
 dotest: call testvga
  jmp quit

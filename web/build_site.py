@@ -10,7 +10,7 @@ def build(output):
             'compatibility.html':'compatibility/index.html','board.png':'kicad/renders/543xVL-perspective.png',
             'guide.pdf':'docs/print/assembly-guide-007.pdf','worksheet.pdf':'docs/print/test-passport-007.pdf'}
     for name,src in copies.items():shutil.copyfile(ROOT/src,output/name)
-    for name in ['schematic','rom','troubleshooting','electrical','emulator','revision-diff']:
+    for name in ['schematic','rom','troubleshooting','electrical','emulator','revision-diff','registers','routing','simulations','cam-connectivity','tolerances','bootdisk']:
         shutil.copyfile(ROOT/'engineering'/(name+'.html'),output/(name+'.html'))
     for name in ['kit.html','kit-library.zip','kit-library.json']:
         shutil.copyfile(ROOT/'release/generated/browser-kit'/name,output/name)

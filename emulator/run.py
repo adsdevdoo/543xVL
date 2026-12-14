@@ -21,7 +21,7 @@ from report import parse
 DEPENDENCIES=json.loads((HERE/'dependencies.json').read_text())
 CARDS={'5434':('cl_gd5434_vlb','Cirrus Logic GD5434 (VLB) (Orchid KELVIN 64)','CL5434_Kelvin.BIN','A8'),
        '5430':('cl_gd5430_migrated_vlb','Cirrus Logic GD5430 (VLB)','orchidvlbus.bin','A0')}
-COMMANDS=['INFO','AUTO','DEEP','MODES','MODETEST']
+COMMANDS=['INFO','REGS','AUTO','DEEP','MODES','MODETEST']
 def digest(data):return sha256(data).hexdigest()
 def cmos():
     b=bytearray(128)

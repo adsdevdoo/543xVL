@@ -12,10 +12,25 @@ def parse(text):
               'hardware_identity': 'Not recorded by the utility; attach the board test passport.'}
     statuses = {'PASS', 'FAIL', 'SKIP', 'ERROR', 'ABORT'}
     memory_tests = {'TEST', 'VBE', 'WALK', 'RANDOM', 'MARCH'}
+    register_started = register_ended = False
     for row in csv.reader(io.StringIO(text)):
         if not row:
             continue
-        if row[0] == 'RESULT':
+        if row[0] == 'REGDUMP':
+            if row != ['REGDUMP', '1'] or register_started: raise ValueError('Malformed REGDUMP')
+            register_started = True
+            report['registers'] = {}
+        elif row[0] == 'REG':
+            import re
+            if not register_started or register_ended or len(row)!=4 or row[1] not in {'SR','CR','GR'} or not all(re.fullmatch('[0-9A-F]{2}', x) for x in row[2:]):
+                raise ValueError('Malformed REG')
+            key=row[1]+row[2]
+            if key not in {'SR0F','SR16','SR1E','SR1F','CR11','CR27','GR18'} or key in report['registers']: raise ValueError('Unexpected register')
+            report['registers'][key]=int(row[3],16)
+        elif row[0] == 'REGEND':
+            if row != ['REGEND','RESTORED'] or not register_started or register_ended: raise ValueError('Malformed REGEND')
+            register_ended=True
+        elif row[0] == 'RESULT':
             if len(row) != 10 or row[1] not in memory_tests | {'MODETEST'} or row[9] not in statuses:
                 raise ValueError('Malformed RESULT record')
             report['results'].append(dict(test=row[1], cycle=int(row[2]), mode=int(row[3], 16),
@@ -49,6 +64,11 @@ def parse(text):
                 bios_ticks=int(row[3]), exit_code=int(row[4]))
     if report['summary'] is None:
         raise ValueError('Missing SUMMARY: output may be truncated or from an older diagnostic')
+    if register_started:
+        regs=report['registers'];chip=regs.get('CR27',0)&252
+        wanted={'SR0F','SR16','SR1E','SR1F','CR11','CR27'} | ({'GR18'} if chip==160 else set())
+        if not register_ended or set(regs)!=wanted or chip not in {160,168} or report['summary']['exit_code']!=0:
+            raise ValueError('Incomplete or unsuccessful register snapshot')
     if report['summary']['exit_code'] not in range(6):
         raise ValueError('Invalid DOS exit code')
     report['summary']['elapsed_seconds_approx'] = round(report['summary']['bios_ticks'] / 18.2065, 3)

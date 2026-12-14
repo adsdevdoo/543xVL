@@ -103,8 +103,12 @@ def build(options, output, bank0=None, bank1=None):
     add('diagnostics/report.py', ROOT/'diagnostics/report.py')
     add('diagnostics/README.md', ROOT/'diagnostics/README.md')
     add('rom/FLASH.md', ROOT/'rom/FLASH.md')
-    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md','ELECTRICAL-006.md','DRAM-OPTIONS.md']:
+    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','README.md','ELECTRICAL-006.md','DRAM-OPTIONS.md','TOOLS-1.7.md','registers.html','routing.html','simulations.html','cam-connectivity.html','tolerances.html','bootdisk.html','routing.json','simulations.json','cam-connectivity.json']:
         add('engineering/'+name,ROOT/'engineering'/name)
+    add('manufacturing/543xVL-007.d356',ROOT/'gerber/543xVL-007.d356')
+    for path in (ROOT/'engineering/simulation').glob('*.cir'):add('engineering/simulation/'+path.name,path)
+    for name in ['diagnostics/bootdisk.py','diagnostics/BOOTDISK.md','diagnostics/DIAG543X.ASM','emulator/fat12.py','emulator/dependencies.json','mechanical/tolerances.json']:
+        add(name,ROOT/name)
     add('LICENSE',ROOT/'LICENSE')
     for name in ['testing/passport.py','assembly/generate.py','assembly/variants.json']:
         add(name,ROOT/name)

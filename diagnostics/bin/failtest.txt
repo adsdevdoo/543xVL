@@ -1,4 +1,4 @@
-DIAG543X 1.3 - MK-543xVL diagnostic utility
+DIAG543X 1.4 - MK-543xVL diagnostic utility
 TEST: 64 KiB VGA window, five write/read passes...
 BANK,TEST,0000,5
 BIT,TEST,0,5

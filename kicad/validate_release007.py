@@ -57,7 +57,7 @@ def main():
         assert a[1:5]==r[1:5] and a[6]==r[6],r[2]
         assert a[5].replace('PCB 006','PCB 007')==r[5]
     manifest=data('datasheets/manifest.json');index={r['reference']:r for r in data('datasheets/bom-index.json')}
-    assert len(manifest)==48 and set(index)=={r[2] for r in rows}
+    assert len(manifest)==49 and set(index)=={r[2] for r in rows}
     for r in rows:
         entry=index[r[2]];assert entry['quantity']==int(r[1]) and entry['value']==r[3] and entry['bom_order_code']==r[6]
         assert entry['documents'] and all(p in manifest for p in entry['documents'])
@@ -140,6 +140,6 @@ def main():
         'Assembled-card operation, both BIOS banks, rebuilt VLB BIOS and DOS utility on Cirrus hardware']
     report['status']='PASS - local CAD/CAM/BOM/software/document checks; electrical REVIEW_REQUIRED; physical qualification pending'
     OUT.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8',newline='\n')
-    print(f'PASS: DRC/ERC 0; 135 BOM rows; 48 PDFs; 1152 population cases; ROM packer/DOS evidence; {links} local links; five renders.')
+    print(f'PASS: DRC/ERC 0; 135 BOM rows; 49 PDFs; 1152 population cases; ROM packer/DOS evidence; {links} local links; five renders.')
 
 if __name__=='__main__':main()

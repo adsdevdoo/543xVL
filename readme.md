@@ -24,9 +24,9 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current PCB revision: **MK-543xVL-007**; tools **1.6.1**.
+Current PCB revision: **MK-543xVL-007**; tools **1.7.0**.
 [Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
-[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.6.1) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.7.0) ·
 [Mechanical model and 1:1 template](mechanical/README.md) ·
 [Physical compatibility records](compatibility/README.md).
  [Assembly map and population generator](assembly/README.md) ·
@@ -64,6 +64,19 @@ DRC or emulation does not close these items.
 [Revision comparison](https://adsdevdoo.github.io/543xVL/revision-diff.html).
 
 
+
+[Register/timing decoder](https://adsdevdoo.github.io/543xVL/registers.html) ·
+[Critical routing](https://adsdevdoo.github.io/543xVL/routing.html) ·
+[LS38/VDD simulations](https://adsdevdoo.github.io/543xVL/simulations.html) ·
+[Gerber connectivity](https://adsdevdoo.github.io/543xVL/cam-connectivity.html) ·
+[Tolerance stack](https://adsdevdoo.github.io/543xVL/tolerances.html) ·
+[Bootable diagnostic image builder](diagnostics/BOOTDISK.md).
+
+Tools 1.7 add checks that can be reproduced without a physical card. The
+[methods and limitations](engineering/TOOLS-1.7.md) distinguish geometry,
+calculation and emulator evidence from actual measurements. Board revision,
+component population and renders remain **007**.
+
 The photographs below show the original author's hardware, not revision 007.
 
 ![543xVL component side](photo/543xVL_1.jpg)
@@ -71,6 +84,51 @@ The photographs below show the original author's hardware, not revision 007.
 
 
 # PCB Revision History
+
+## Tools 1.7.0 — seven offline engineering improvements, PCB 007 unchanged (2026-12-14)
+
+- **Cirrus readback:** added `DIAG543X REGS` in version 1.4. The bounded snapshot
+  reads SR0F/16/1E/1F, CR11/27 and GR18 only on its supported family, restores
+  index/unlock state and never writes clock/timing values. Unsupported chips
+  are rejected. Added an offline decoder for MCLK, memory organization,
+  refresh, VLB delays and a documented subset of Samsung timing bounds.
+- **Register reference:** archived the original 700-page Cirrus Alpine Technical
+  Reference (1995), with provenance, SHA-256 and the U1 index. The archive now
+  contains **49 PDFs**; previous document bytes remain intact. GD5430/5440
+  ambiguity and the nominal-clock/timing-model limitations are explicit.
+- **Routing inventory:** generated per-layer centreline totals, via counts,
+  branch junctions and endpoint links for **145 critical DRAM/ROM/clock nets**.
+  Added per-GPU Samsung pin loads. Network totals include branches and DNP
+  lands; they are not point-to-point delays, skew or measured capacitance.
+- **Local simulations:** added **14 ngspice cases**, reproducible netlists,
+  waveform charts and JSON. LS38 release timing is checked against its RC
+  solution; VDD settling against Ohm's law. Capacitive/inductive loading and
+  contact impedance are labelled scenario assumptions, not measurements.
+- **Independent CAM connectivity:** reconstructed front/back copper and PTH
+  connectivity from both Gerber variants, compared **1,103 component endpoints**
+  and **425 plated holes** with IPC-D-356, and added the production netlist.
+  Explicit NT1 GND/GNDA tying is accounted for; extra bridges inside that tied
+  group are outside this comparison. Fault tests inject opens, shorts and
+  missing barrels. Manufacturing geometry itself is unchanged.
+- **Diagnostic boot disk:** added a hash-pinned FreeDOS 1.4 image builder for
+  a floppy/Gotek, a default read-only menu, optional VRAM-write tests and
+  per-command logs. Both menu paths are exercised in 86Box; the original VLB
+  BIOS and DIAG543X also run on both GD5430/GD5434 models. Upstream OS binaries
+  are downloaded locally, not included in our builder distribution.
+- **Tolerance stack:** added manufacturer dimension intervals, nominal pitch
+  mismatches, missing-tolerance records and an interactive worst-case rigid-pin
+  clearance calculation. Unknown hole, pin, boardlock, bracket and chassis
+  tolerances remain unresolved instead of becoming a fit approval.
+- **CI/publication:** classify CAD, DOS and documentation dependencies. Reuse
+  evidence only when its exact inputs and outputs still match; new versions
+  and unclassified changes force full checks. Added durable live Pages/release
+  SHA checks and a browser test that downloads and verifies a generated kit.
+- Added six site/report pages, matching offline kit contents, builder ZIP,
+  updated README/release instructions and automated negative/browser tests.
+  **Samsung remains recommended and replacement is not required.** No copper,
+  schematic, BOM selection, BIOS binary or render change; physical qualification
+  remains **UNTESTED / REVIEW_REQUIRED**.
+
 
 ## Tools 1.6.1 — standard Samsung clarified, PCB 007 unchanged (2026-12-14)
 

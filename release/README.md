@@ -126,7 +126,7 @@ unknown/unattributed objects rather than guessing. Tests compare retained apertu
 primitives and positions against the original DW/NS plots, including PLCC, LED
 and selector alternatives. Copper, mask and drilling are unaffected.
 
-[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.6.1)
+[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.7.0)
 assets outlive the 30-day Actions artifact retention. `release/version.json`
 defines the tooling tag; `release/NOTES.md` defines its notes. To change published
 kit contents, increment the tooling version/tag and update the notes and download
@@ -150,7 +150,7 @@ hashes. To change them, rebuild explicitly with KiCad and FreeCAD as described
 in [mechanical/README.md](../mechanical/README.md); CI does not silently regenerate
 a new mechanical model from changed dimensions.
 
-## Browser kits and engineering tools (1.6.1)
+## Browser kits and engineering tools (1.7.0)
 
 Open the [complete browser generator](https://adsdevdoo.github.io/543xVL/kit.html),
 load its SHA-256-pinned library, choose a population and download a full ZIP.
@@ -195,6 +195,9 @@ V53C16256SHK50 in the browser generator. The additional ready-made
 `543xVL-007-mosel-flash-jp4-dw.zip` uses Mosel, Flash, JP4 and U7 DW.
 The preliminary document and conditional margins are described in
 [DRAM options](../engineering/DRAM-OPTIONS.md), included in every kit.
-All 48 component PDFs are retained, including both memory PDFs, so an offline
+All 49 archived PDFs are retained, including both memory PDFs, so an offline
 option change keeps its datasheet available. The 96 paste geometries are shared
 by both DRAM choices; no hardware revision or layout change is introduced.
+
+
+Tools 1.7: [registers, routing, simulation, independent CAM, boot disk, tolerances and CI](../engineering/TOOLS-1.7.md).

@@ -1563,7 +1563,8 @@
       "mpn": "CL-GD5434-QC-F",
       "note": "Donor/NOS target; QC = 208-pin QFP/commercial; F is silicon revision, not a speed grade. No new hardware qualification.",
       "documents": [
-        "cirrus/CL-GD543X-4X-v6-1996.pdf"
+        "cirrus/CL-GD543X-4X-v6-1996.pdf",
+        "cirrus/Alpine-Technical-1995.pdf"
       ]
     },
     {

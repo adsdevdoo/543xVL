@@ -1,0 +1,14 @@
+DIAG543X 1.4 - MK-543xVL diagnostic utility
+C000 ROM: 32 KiB; checksum=0x00 OK
+VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
+Cirrus CR27=0xA0 (GD5430-family; GD5440 needs package-marking check)
+REGDUMP,1
+REG,SR,0F,18
+REG,SR,16,78
+REG,SR,1E,2A
+REG,SR,1F,1C
+REG,CR,27,A0
+REG,CR,11,8E
+REG,GR,18,FF
+REGEND,RESTORED
+SUMMARY,0,0,2,0

@@ -1235,7 +1235,8 @@
     "footprint_or_package": "PQFP-208",
     "bom_order_code": "CL-GD5434-QC-F",
     "documents": [
-      "cirrus/CL-GD543X-4X-v6-1996.pdf"
+      "cirrus/CL-GD543X-4X-v6-1996.pdf",
+      "cirrus/Alpine-Technical-1995.pdf"
     ],
     "scope": "Donor/NOS target; QC = 208-pin QFP/commercial; F is silicon revision, not a speed grade. No new hardware qualification."
   },

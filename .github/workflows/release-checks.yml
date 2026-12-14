@@ -14,7 +14,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      dos: ${{ steps.scope.outputs.dos }}
+      cad: ${{ steps.scope.outputs.cad }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Classify dependencies conservatively
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            python3 release/classify_changes.py --force --github-output "$GITHUB_OUTPUT"
+          else
+            python3 release/classify_changes.py --base "$BASE" --github-output "$GITHUB_OUTPUT"
+          fi
   original-dos-tools:
+    needs: changes
+    if: needs.changes.outputs.dos == 'true'
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
@@ -37,6 +59,8 @@ jobs:
           if ((Get-FileHash diagnostics/bin/DIAG543X.COM -Algorithm SHA256).Hash -ne $before) { throw 'Published diagnostic binary differs from clean build' }
       - name: Boot the original VLB ROM on both Cirrus models in 86Box
         run: python emulator/run.py
+      - name: Boot the public FreeDOS menu in read-only and VRAM-test modes
+        run: python diagnostics/test_bootdisk.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -46,10 +70,12 @@ jobs:
             rom/build/vlb/*.json
             rom/build/pci/*.json
             emulator/evidence/
+            diagnostics/boot-evidence/
           if-no-files-found: error
 
   cad-and-kits:
-    needs: original-dos-tools
+    needs: [changes, original-dos-tools]
+    if: ${{ !cancelled() && needs.changes.result == 'success' && (needs.original-dos-tools.result == 'success' || needs.original-dos-tools.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -63,22 +89,31 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/download-artifact@v4
+        if: needs.changes.outputs.dos == 'true'
         with:
           name: original-tool-evidence
           path: ci-evidence
       - name: Use the fresh Windows Cirrus evidence
-        run: cp -r ci-evidence/emulator/evidence/. emulator/evidence/
+        if: needs.changes.outputs.dos == 'true'
+        run: |
+          cp -r ci-evidence/emulator/evidence/. emulator/evidence/
+          cp -r ci-evidence/diagnostics/boot-evidence/. diagnostics/boot-evidence/
       - name: Install KiCad 9 and build dependencies
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
           sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes kicad kicad-symbols kicad-footprints python3-wxgtk4.0 python3-venv xvfb xauth
+          sudo apt-get install --no-install-recommends --yes kicad kicad-symbols kicad-footprints python3-wxgtk4.0 python3-venv libngspice0 xvfb xauth
           python3 -m venv --system-site-packages .venv
           .venv/bin/python -m pip install -r release/requirements.txt
           npm install --no-save playwright@1.62.1
           npx playwright install --with-deps chromium
       - name: ERC, DRC, CAM, BOM, map, PDFs and configuration kits
-        run: xvfb-run -a .venv/bin/python release/run.py --prebuilt-dos --kicad-python /usr/bin/python3 --cli /usr/bin/kicad-cli
+        env:
+          RUN_CAD: ${{ needs.changes.outputs.cad }}
+        run: |
+          extra=()
+          if [ "$RUN_CAD" != true ]; then extra+=(--reuse-cad); fi
+          xvfb-run -a .venv/bin/python release/run.py --prebuilt-dos --kicad-python /usr/bin/python3 --cli /usr/bin/kicad-cli "${extra[@]}"
       - name: Prepare release assets
         run: .venv/bin/python release/publish_assets.py
       - uses: actions/upload-artifact@v4
@@ -125,7 +160,8 @@ jobs:
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Version already published; existing release and assets are preserved."
           else
-            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-007 tooling 1.6.1" --notes-file release/NOTES.md --prerelease
+            version=$(python3 -c "import json; print(json.load(open('release/version.json'))['tooling_version'])")
+            gh release create "$tag" "$asset_dir"/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MK-543xVL-007 tooling $version" --notes-file release/NOTES.md --prerelease
           fi
       - name: Keep site downloads identical to the published release
         env:
@@ -159,3 +195,12 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify live pages, release downloads and generated kit
+        run: |
+          npm install --no-save playwright@1.62.1
+          npx playwright install --with-deps chromium
+          python3 release/check_published.py --assets published-assets
+          node web/test_published.cjs

@@ -1,7 +1,7 @@
 {
   "revision": "007",
   "sources": {
-    "docs/build_guide.py": "80e7375dcb21782797950ead5047be3a9b8d3b92573e4d7a666afcf399bc43d2",
+    "docs/build_guide.py": "e6ff6dab44dafbe26234f82941769b610d7d96a78aaf3dec76931488a8eb08c1",
     "docs/export_drawings.py": "3056a8bd927825f9fe0f0c593c3901de7526f0475feb965b5b5f14d6da4de929",
     "testing/passport.py": "3c59a9dc86d05ad37a17a66d007d3d5d4068062a11557424ae44cbbc6f0c235a",
     "kicad/GD5434.kicad_pcb": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
@@ -11,19 +11,19 @@
   },
   "files": {
     "assembly-back-007.pdf": {
-      "sha256": "cf3f97bac04234c2d0742abab8bcb73d5c169e502a4277a902b4ae1c511ffd75",
+      "sha256": "abddfb11ad9ec0ea3295b554bcf965fb6f073be65e553d5aa6be937643bf9878",
       "pages": 1
     },
     "assembly-front-007.pdf": {
-      "sha256": "4343d5c4ddaeadbe465fa0eb5058362f41303832efe980287031d82d764df03f",
+      "sha256": "d20c4d1448a4fe76b7d5be13849e47a9913c54d9575624c0e53b3d409eaeb306",
       "pages": 1
     },
     "assembly-guide-007.pdf": {
-      "sha256": "abef893f5d9688197255c12345410f983e6e8f7e93c86d7a6dcd815b2a95e3e0",
+      "sha256": "548eb9f8cd67f10cb9c2bcf807f456a5773bd299b58e02fbf00e899f04667410",
       "pages": 7
     },
     "schematic-007.pdf": {
-      "sha256": "49896d001d98b1346f3aac46ffeac32836c28d094fe9e85e9a35c3137ba60c16",
+      "sha256": "bf3b8c554f703d6af4eb898c0b25a2e4d959f5dc11739a9ce224b7875863201b",
       "pages": 1
     },
     "test-passport-007.pdf": {

@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--kicad-python', type=Path)
     parser.add_argument('--prebuilt-dos', action='store_true', help='Verify committed DOS evidence instead of rebuilding it (separate Windows CI job required)')
     parser.add_argument('--offline', action='store_true', help='Require cached DOS toolchain')
+    parser.add_argument('--reuse-cad', action='store_true', help='Reuse only exact hash-bound CAD evidence for documentation-only CI')
     parser.add_argument('--output', type=Path, default=ROOT/'release/generated')
     a = parser.parse_args()
     cli = a.cli or shutil.which('kicad-cli') or ('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe' if os.name=='nt' else None)
@@ -43,16 +44,22 @@ def main():
             raise RuntimeError(label+' failed; see '+str(output/(label+'.log')))
     py=sys.executable
     try:
-        run('drc',[cli,'pcb','drc','--format','json','--schematic-parity','--severity-all','--exit-code-violations',
+        if a.reuse_cad:
+            from cad_evidence import verify
+            verify()
+        else:
+            run('drc',[cli,'pcb','drc','--format','json','--schematic-parity','--severity-all','--exit-code-violations',
             '--output',ROOT/'kicad/validation/drc.json',ROOT/'kicad/GD5434.kicad_pcb'])
-        run('erc',[cli,'sch','erc','--format','json','--severity-all','--exit-code-violations',
+            run('erc',[cli,'sch','erc','--format','json','--severity-all','--exit-code-violations',
             '--output',ROOT/'kicad/validation/erc.json',ROOT/'kicad/GD5434.kicad_sch'])
-        for name in ['validate_revision007','validate_jlcpcb','validate_mechanical']:
-            run(name,[kp,ROOT/f'kicad/{name}.py'])
+            for name in ['validate_revision007','validate_jlcpcb','validate_mechanical']:
+                run(name,[kp,ROOT/f'kicad/{name}.py'])
         # Geometry/ROM/BOM evidence is audited below; standard 3D libraries are only needed for rendering.
-        for package in ['dw','ns']:
-            run('gerber-'+package,[kp,ROOT/'kicad/export_manufacturing.py','--u7-package',package])
-        run('cam',[py,ROOT/'kicad/validate_manufacturing.py'])
+            for package in ['dw','ns']:
+                run('gerber-'+package,[kp,ROOT/'kicad/export_manufacturing.py','--u7-package',package])
+            run('cam',[py,ROOT/'kicad/validate_manufacturing.py'])
+            from cad_evidence import record
+            record()
         if not a.prebuilt_dos:
             if os.name!='nt':
                 raise RuntimeError('Original DOS toolchain execution requires Windows; use the Windows CI job')
@@ -69,7 +76,14 @@ def main():
         run('schematic',[py,ROOT/'engineering/export_schematic.py','--cli',cli])
         run('electrical',[py,ROOT/'engineering/electrical.py'])
         run('cirrus-evidence',[py,ROOT/'emulator/run.py','--verify'])
+        run('bootdisk-evidence',[py,ROOT/'diagnostics/test_bootdisk.py','--verify'])
+        run('routing',[py,ROOT/'engineering/routing.py'])
+        run('cam-connectivity',[py,ROOT/'engineering/cam_connectivity.py','--cli',cli])
+        run('simulations',[py,ROOT/'engineering/simulate.py'])
+        run('tolerances',[py,ROOT/'mechanical/tolerances.py'])
         run('engineering-web',[py,ROOT/'engineering/build_web.py'])
+        run('observatory-web',[py,ROOT/'engineering/build_observatory.py'])
+        run('observatory-tests',['node',ROOT/'engineering/test_observatory.cjs'])
         run('revision-diff',[py,ROOT/'engineering/revision_diff.py','--cli',cli,'--kicad-python',kp])
         run('mechanical-audit',[py,ROOT/'mechanical/check.py'])
         os.environ['PYTHON']=py

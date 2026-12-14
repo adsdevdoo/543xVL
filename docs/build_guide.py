@@ -113,8 +113,9 @@ def guide(path):
             ['DIAG543X DEEP > DEEP.TXT', 'Walking bits, pseudorandom data and word-oriented March C-.'],
             ['DIAG543X MODES > MODES.TXT', 'List BIOS-reported mode capabilities.'],
             ['DIAG543X MODETEST > MODTEST.TXT', 'Set/query supported graphics modes; previous mode restored. This does not inspect image quality.'],
+            ['DIAG543X REGS > REGS.TXT', 'Read-only Cirrus snapshot for the offline register/timing decoder.'],
             ['DIAG543X PATTERN', 'Manually inspect ramps, colours and grid.']], [70*mm, 104*mm]),
-        Spacer(1, 3*mm), para('DIAG543X 1.3 verifies VBE banks and may use 107h (1280x1024x8) if 101h wraps. Use a compatible display. Tests clear VRAM. Exit: 0 complete, 1 mismatch, 2 skip, 3 BIOS error, 4 bad argument, 5 Esc. Convert logs with diagnostics/report.py; attach with the actual bank/environment.'),
+        Spacer(1, 3*mm), para('DIAG543X 1.4 verifies VBE banks and may use 107h (1280x1024x8) if 101h wraps. Use a compatible display. Tests clear VRAM. Exit: 0 complete, 1 mismatch, 2 skip, 3 BIOS error, 4 bad argument, 5 Esc. Convert logs with diagnostics/report.py; attach with the actual bank/environment.'),
         para('007 electrical checks: measure MID, DRAM timing/levels and local VDD. The worst-case HIGH calculation (2.4 - 2.4 = 0 V) does not mean that Samsung is incompatible or that actual margin is zero. Replacement is not required. DOS/86Box PASS does not measure these signals. See engineering/ELECTRICAL-006.md.'),
           para('Cold-boot each BIOS bank after changing the selector with power off. A passing emulator log or CAD report is not a physical-board result. Use testing/passport.html or passport.py for the board record; unresolved tests remain NOT_RUN.'),
         para('Appendices: front assembly view, mirrored back assembly view, full schematic. Drawings are vector exports; zoom or print the large schematic on an appropriate sheet.', 'Small007')]

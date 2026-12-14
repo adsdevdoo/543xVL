@@ -386,5 +386,13 @@
     "sha256": "5d4d492a035026bda10d13133fd9facc777c99f2ca7992ede0e1248ab70125a2",
     "bytes": 149345,
     "pages": 19
+  },
+  "cirrus/Alpine-Technical-1995.pdf": {
+    "source_url": "https://vgamuseum.info/images/doc/cirrus/cl-gd543-4x_technical.pdf",
+    "download_url": "https://vgamuseum.info/images/doc/cirrus/cl-gd543-4x_technical.pdf",
+    "retrieved": "2026-12-14",
+    "sha256": "d3f8f1b9bd4e9b8e9eb398d013934477376e17139fff9c266d247877cef9aee8",
+    "bytes": 28352592,
+    "pages": 700
   }
 }

@@ -3,7 +3,7 @@
 The unmodified rebuilt Alpine 1.10B **VLB** ROM boots in **86Box 6.0 build 9001**
 with both GD5430 VLB and GD5434 VLB, each configured for **2 MiB** VRAM.
 The machine is AMI SiS471 / i486DX2-66 / 16 MiB RAM, booting FreeDOS 1.4.
-`INFO`, `AUTO`, `DEEP`, `MODES` and `MODETEST` complete with DOS exit code 0
+`INFO`, `REGS`, `AUTO`, `DEEP`, `MODES` and `MODETEST` complete with DOS exit code 0
 on both models. [Exact logs and hashes](evidence/results.json) are emulator
 evidence; the [physical compatibility matrix](../compatibility/README.md) remains empty.
 

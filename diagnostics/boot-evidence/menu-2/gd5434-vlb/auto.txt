@@ -1,0 +1,12 @@
+DIAG543X 1.4 - MK-543xVL diagnostic utility
+C000 ROM: 32 KiB; checksum=0x00 OK
+VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
+Cirrus CR27=0xA8 (GD5434)
+TEST: 64 KiB VGA window, five write/read passes...
+PASS: no mismatching words.
+RESULT,TEST,1,0013,0000,0000,0000,0000,0,PASS
+Banked VRAM test; reported memory KiB = 2048
+Banked VRAM test; reported memory KiB = 2048
+PASS: no mismatching words.
+RESULT,VBE,1,0107,0000,0000,0000,0000,0,PASS
+SUMMARY,0,0,317,0

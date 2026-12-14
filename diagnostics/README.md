@@ -1,4 +1,4 @@
-# DIAG543X 1.3 — real-mode DOS diagnostic
+# DIAG543X 1.4 — real-mode DOS diagnostic
 
 [DIAG543X.COM](bin/DIAG543X.COM) is a small **386-or-newer, real-mode DOS** utility
 with [assembly source](DIAG543X.ASM). Run from real DOS on the test machine;
@@ -8,6 +8,7 @@ physical card. It does not program a ROM or change card clock/voltage settings.
 | Command | Operation |
 | --- | --- |
 | `DIAG543X` or `DIAG543X INFO` | C000 ROM header, declared size and checksum; VBE-reported memory/OEM; guarded Cirrus CR27 identification |
+| `DIAG543X REGS` | Read-only bounded Cirrus register snapshot for the offline decoder; unsupported GPUs return status 2 |
 | `DIAG543X TEST` | Destructive **64 KiB** mode-13h video-memory test, five passes |
 | `DIAG543X VBE` | Destructive test of all VBE-reported banked memory, up to **4 MiB**, via mode 101h or the verified-bank fallback 107h |
 | `DIAG543X WALK` | 32 walking-one/walking-zero 16-bit patterns across the VBE-reported banked memory |
@@ -79,7 +80,7 @@ Convert on the modern workstation (Python 3.10+):
 python diagnostics/report.py BURN.TXT --output burn.json --csv burn.csv
 ```
 
-[report.py](report.py) accepts 1.1–1.3 logs and reads `RESULT`, `MODE`,
+[report.py](report.py) accepts 1.1–1.4 logs and reads `RESULT`, `MODE`,
 `BANK`, `BIT`, `ERROR` and `SUMMARY` CSV records
 among the human-readable lines. It rejects missing/duplicate summaries so a
 truncated or concatenated capture cannot silently become a valid report.
@@ -149,7 +150,7 @@ return codes **0–5**, including invalid/overflowing arguments, injected BIOS f
 DOSBox-X **svga_s3** and **vgaonly** exercise control flow, memory patterns and
 error reporting. The separate [86Box bench](../emulator/README.md) boots the
 rebuilt VLB BIOS on **GD5430 VLB and GD5434 VLB**, verifies CR27 identification
-and passes INFO/AUTO/DEEP/MODES/MODETEST with 2 MiB on each model. Neither bench
+and passes INFO/REGS/AUTO/DEEP/MODES/MODETEST with 2 MiB on each model. Neither bench
 qualifies physical hardware, signal integrity, temperature or 50 MHz operation.
 
 ## Version 1.3: bank aliasing found on the Cirrus bench
@@ -167,3 +168,16 @@ mode/window capabilities remain SKIP. Regression evidence:
 [forced bank failure](bin/bankwrap.json), [forced 101h fallback](bin/fallback.json),
 [actual two-chip Cirrus runs](../emulator/evidence/results.json). ROM source and
 binary bytes are unchanged; only the diagnostic's bank handling changed.
+
+## Version 1.4: register snapshot and boot disk
+
+`DIAG543X REGS > REGS.TXT` emits bounded `REGDUMP/REG/REGEND` records followed
+by `SUMMARY`. The [decoder](../engineering/registers.html) accepts only complete
+supported captures and explains MCLK, memory, refresh and selected documented
+timing bounds. It does not program frequencies. See the
+[register allowlist and limitations](../engineering/TOOLS-1.7.md).
+
+The [FreeDOS floppy/Gotek builder](BOOTDISK.md) provides a default INFO/REGS
+menu and an explicitly selected VRAM-write test menu, with per-command logs.
+Both boot paths have emulator evidence. A successful emulator run does not
+qualify a real adapter or establish analogue signal/timing margins.

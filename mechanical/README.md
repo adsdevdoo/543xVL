@@ -56,3 +56,8 @@ python mechanical/check.py
 `manifest.json` tracks sources and exports. `model-sources.json` prevents new
 documentation from silently accepting stale STEP models. The mechanical study
 does not modify the manufacturing PCB, its footprints or the main board renders.
+
+
+The [tolerance report and calculator](../engineering/tolerances.html) now record
+manufacturer intervals and missing bounds separately. Nominal fit does not
+establish minimum clearance; see [machine-readable inputs](tolerances.json).

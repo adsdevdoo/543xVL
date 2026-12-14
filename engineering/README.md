@@ -1,4 +1,4 @@
-# Engineering workbench 1.6.1
+# Engineering workbench 1.7.0
 
 Revision **007** removes SW1 and its exclusive copper branches; JP4 is retained.
 The seven resistor corrections introduced in 006 and BIOS bytes are preserved.
@@ -79,7 +79,7 @@ Python ZIP; binary payloads/CSVs and parsed JSON configurations are equivalent.
 
 Custom banks must be valid 32 KiB images. A separate bank 1 requires two-bank Flash.
 Without custom files the original rebuilt VLB image is used, duplicated for Flash.
-All 48 component PDFs remain included, as do matching DW/NS Gerbers, DNP-filtered
+All 49 archived PDFs remain included, as do matching DW/NS Gerbers, DNP-filtered
 paste, instructions, printable guides, diagnostic and preset map/passport.
 After changing options, generate a new ZIP. Verify a downloaded browser kit with:
 
@@ -133,3 +133,6 @@ Revision 007 removes SW1 and preserves the 006 electrical corrections. The audit
 now has 24 calculation rows, including conditional Mosel four-chip supply and
 page-cycle budgets. Only the preliminary SH Rev. 0.1 was found; the
 [document audit](DRAM-OPTIONS.md) distinguishes evidence from interpretation.
+
+
+Tools 1.7: [registers, routing, simulation, independent CAM, boot disk, tolerances and CI](../engineering/TOOLS-1.7.md).

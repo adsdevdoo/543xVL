@@ -1,0 +1,207 @@
+{
+  "format": "543xvl-tolerances-1",
+  "revision": "007",
+  "status": "REVIEW_REQUIRED",
+  "physical_hardware_tested": false,
+  "drawing_intervals_mm": {
+    "J1_overall_depth": [
+      20.42,
+      21.18
+    ],
+    "J1_flange_width": [
+      30.43,
+      31.19
+    ],
+    "J1_height": [
+      12.17,
+      12.93
+    ]
+  },
+  "drawing_notes": [
+    "Amphenol drawing rev.2 p.1 explicitly specifies 20.80 +/-0.38, 30.81 +/-0.38 and 12.55 +/-0.38 mm.",
+    "Recommended PCB layout is labelled +/-0.05 mm. This does not specify the actual connector pin diameter or the PCB factory finished-hole process.",
+    "Unspecified two-decimal connector dimensions use the title-block +/-0.30 mm; this is distinct from the recommended PCB layout tolerance.",
+    "Legacy Keystone Type-9 cutout: screw pitch 24.9936 mm, nominal holes 3.048 mm; manufacturing/position tolerances are absent from the selected cutout sheet."
+  ],
+  "nominal_mount_pitch_mismatch_per_side_mm": 0.005000000000000782,
+  "nominal_bracket_pitch_mismatch_per_side_mm": 0.0017999999999993577,
+  "j1_max_nominal_grid_offset_mm": 0.0405,
+  "connectors": [
+    {
+      "ref": "J1",
+      "nominal_hole_mm": 1.1,
+      "finished_hole_minus_tolerance_mm": null,
+      "maximum_pin_envelope_mm": null,
+      "relative_position_tolerance_mm": null,
+      "nearest_nominal_fab_outlines": [
+        [
+          6.235996,
+          "D3"
+        ],
+        [
+          7.85899,
+          "R102"
+        ],
+        [
+          7.875,
+          "C68"
+        ]
+      ],
+      "guaranteed_clearance_mm": null,
+      "status": "MISSING_TOLERANCES"
+    },
+    {
+      "ref": "J2",
+      "nominal_hole_mm": 1.016,
+      "finished_hole_minus_tolerance_mm": null,
+      "maximum_pin_envelope_mm": null,
+      "relative_position_tolerance_mm": null,
+      "nearest_nominal_fab_outlines": [
+        [
+          4.494,
+          "C53"
+        ],
+        [
+          5.604119,
+          "R33"
+        ],
+        [
+          6.738,
+          "U10"
+        ]
+      ],
+      "guaranteed_clearance_mm": null,
+      "status": "MISSING_TOLERANCES"
+    },
+    {
+      "ref": "JP1",
+      "nominal_hole_mm": 1.02,
+      "finished_hole_minus_tolerance_mm": null,
+      "maximum_pin_envelope_mm": null,
+      "relative_position_tolerance_mm": null,
+      "nearest_nominal_fab_outlines": [
+        [
+          1.001,
+          "C50"
+        ],
+        [
+          1.001,
+          "R41"
+        ],
+        [
+          3.904,
+          "C90"
+        ]
+      ],
+      "guaranteed_clearance_mm": null,
+      "status": "MISSING_TOLERANCES"
+    },
+    {
+      "ref": "JP2",
+      "nominal_hole_mm": 1.02,
+      "finished_hole_minus_tolerance_mm": null,
+      "maximum_pin_envelope_mm": null,
+      "relative_position_tolerance_mm": null,
+      "nearest_nominal_fab_outlines": [
+        [
+          1.481,
+          "R24"
+        ],
+        [
+          1.543035,
+          "C25"
+        ],
+        [
+          2.634,
+          "C92"
+        ]
+      ],
+      "guaranteed_clearance_mm": null,
+      "status": "MISSING_TOLERANCES"
+    },
+    {
+      "ref": "JP3",
+      "nominal_hole_mm": 1.02,
+      "finished_hole_minus_tolerance_mm": null,
+      "maximum_pin_envelope_mm": null,
+      "relative_position_tolerance_mm": null,
+      "nearest_nominal_fab_outlines": [
+        [
+          12.068727,
+          "C1"
+        ],
+        [
+          12.114146,
+          "R14"
+        ],
+        [
+          17.384,
+          "R11"
+        ]
+      ],
+      "guaranteed_clearance_mm": null,
+      "status": "MISSING_TOLERANCES"
+    },
+    {
+      "ref": "JP4",
+      "nominal_hole_mm": 1.02,
+      "finished_hole_minus_tolerance_mm": null,
+      "maximum_pin_envelope_mm": null,
+      "relative_position_tolerance_mm": null,
+      "nearest_nominal_fab_outlines": [
+        [
+          2.047,
+          "C10"
+        ],
+        [
+          3.029454,
+          "L1"
+        ],
+        [
+          5.087,
+          "C11"
+        ]
+      ],
+      "guaranteed_clearance_mm": null,
+      "status": "MISSING_TOLERANCES"
+    },
+    {
+      "ref": "U8",
+      "nominal_hole_mm": 0.8,
+      "finished_hole_minus_tolerance_mm": null,
+      "maximum_pin_envelope_mm": null,
+      "relative_position_tolerance_mm": null,
+      "nearest_nominal_fab_outlines": [
+        [
+          2.955,
+          "U7"
+        ],
+        [
+          3.033,
+          "C51"
+        ],
+        [
+          7.095005,
+          "R36"
+        ]
+      ],
+      "guaranteed_clearance_mm": null,
+      "status": "MISSING_TOLERANCES"
+    }
+  ],
+  "pending": [
+    "JLCPCB written finished-hole and true-position tolerances for this order",
+    "Actual maximum signal-pin cross sections and connector position tolerances",
+    "Compressed/uncompressed boardlock envelope and insertion force (rigid-pin model does not apply)",
+    "Bracket hole/slot tolerances, bend datum, shell outer radii, screw engagement",
+    "Motherboard, chassis, cable hood and screwdriver envelopes"
+  ],
+  "formula": "Rigid round pin or circumscribed rigid-pin envelope: minimum radial clearance = (finished_hole_min - pin_envelope_max)/2 - hypot(abs(dx)+relative_position_x, abs(dy)+relative_position_y). Sum independent worst-case positional bounds per axis; do not use RSS for a guarantee. Negative means an interference scenario. Positive only clears this model.",
+  "source_sha256": {
+    "mechanical/tolerances.py": "46a7d217886c0f1df8ab9cd6ef94ba13f7660c838be7d02db5269048a90b08d6",
+    "mechanical/dimensions.json": "14568ec9a36852a30c77cf9d3fd757f52e39c4d406d5c1544de88ad51c6edfb1",
+    "kicad/validation/mechanical-007.json": "1d67cca1bc60c2851adf3aa36e8d4a74d59023fd4d84a911815fef75abb7f41c",
+    "datasheets/amphenol/L77HDE15SD1CH4FVGA.pdf": "c126d3f2ea941ac838361904a50bef8779aa02844f69bd4d1fe1bda38ff32e8c",
+    "mechanical/reference/keystone-brackets-cutouts.pdf": "99cc5ffc6239b7bd1a22357e154cf9841c68e82c80f6ef747c7aad833e2aacc1"
+  }
+}

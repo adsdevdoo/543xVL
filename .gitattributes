@@ -38,3 +38,6 @@ release/start-here.md text eol=lf
 
 gerber/543xVL-007.csv text eol=lf
 engineering/DRAM-OPTIONS.md text eol=lf
+diagnostics/boot-evidence/**/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
+diagnostics/boot-evidence/**/*.cfg text eol=lf
+engineering/simulation/*.cir text eol=lf

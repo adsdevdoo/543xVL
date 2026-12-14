@@ -1,7 +1,7 @@
 # Component datasheets
 
 Manufacturer documents for the **revision 007 BOM**, checked 2026-12-14.
-The archive contains **48 original PDFs**. The [position index](bom-index.json)
+The archive contains **49 original PDFs**. The [position index](bom-index.json)
 covers **all 135 BOM purchase rows**, including removable jumper shunts.
 The BOM specifies full manufacturer codes; Qty describes the GD5434 + DIP-ROM
 population, and Qty 0 identifies DNP/optional/alternative rows.
@@ -141,3 +141,8 @@ archive contains the same preliminary Rev. 0.1 as the saved PDF. See the
 [search record, supply/timing conflicts and calculations](../engineering/DRAM-OPTIONS.md#search-for-the-final-specification-2026-12-14).
 The removed SW1 PDF is retained for historical builds; it is no longer indexed
 as an active BOM item. All 48 archived PDF bytes and checksums are preserved.
+
+
+Tools 1.7 adds [Cirrus Alpine Technical Reference, 1995](cirrus/Alpine-Technical-1995.pdf),
+700 pages, to the U1 document index. Register/timing references are listed in
+[the engineering notes](../engineering/TOOLS-1.7.md). The previous 48 PDFs are preserved.
