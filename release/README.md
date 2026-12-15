@@ -238,6 +238,9 @@ cross-platform byte reproducibility of generated PDF/CAD exports is not claimed.
 Four new offline pages and three machine reports are included in every kit.
 
 The Linux CI FreeDOS download uses IPv4, a 300-second transfer limit and up to
-three attempts (5-second retry delay, 30-second connect limit). A temporary file
+three attempts per source (5-second retry delay, 120-second connect limit).
+It first uses the official ibiblio distribution archive, then the original
+download.freedos.org URL if transport fails. Both must match the same pinned
+archive digest. A temporary file
 is promoted into the cache only after its pinned SHA-256 matches. Test/ROM
 timeouts and integrity checks are unchanged.
