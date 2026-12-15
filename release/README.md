@@ -225,6 +225,8 @@ with hashes for CPython 3.12 on Linux x86-64 before publication.
 Before starting the long DOS/ROM/CAD jobs, CI installs both locked dependency
 sets on Ubuntu 24.04 with the pinned Python/Node runtimes, runs `pip check`,
 audits all versions and imports the Python/native and Playwright modules.
+It also checks publication retries and the complete download-to-verifier
+handoff, including saving `SHA256SUMS` in a fresh download directory.
 Local Windows checks alone do not qualify changes to the Linux release path.
 Validate that path with the pinned Linux runtimes/CAD versions before pushing;
 publication is complete only after the live-site and signed-download checks pass.

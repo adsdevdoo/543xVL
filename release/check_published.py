@@ -32,6 +32,7 @@ def main():
         if Path(n).name!=n or n in expected or len(h)!=64:raise ValueError('Unsafe release manifest')
         expected[n]=h
     if a.assets and sums!=(a.assets/'SHA256SUMS').read_text(encoding='ascii'):raise ValueError('Published manifest differs from downloaded release')
+    (a.output/'SHA256SUMS').write_text(sums,encoding='ascii',newline='\n')
     for name,h in expected.items():
         content=fetch(base+name,h);target=a.output/name;target.write_bytes(content)
         if name.startswith('543xVL-007-') and name.endswith('.zip') and 'bootdisk' not in name:verify(target)

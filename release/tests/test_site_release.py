@@ -1,14 +1,45 @@
 import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sync_site_release import SITE_ASSETS, sync
+import check_published
 
 
 class PublishedSiteTests(unittest.TestCase):
+    def test_fresh_download_passes_complete_manifest_to_signature_verifier(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'release').mkdir()
+            version={'tag':'fixture','tooling_version':'fixture'}
+            (root/'release/version.json').write_text(json.dumps(version))
+            payload=b'published page'
+            digest=hashlib.sha256(payload).hexdigest()
+            manifest=(digest+'  page.html\n').encode('ascii')
+            def fetch(url,expected=None):
+                if url.endswith('/SHA256SUMS'):return manifest
+                if 'page.html' in url:
+                    self.assertEqual(expected,digest)
+                    return payload
+                return 'fixture; замена не обязательна'.encode('utf8')
+            def verify(directory):
+                self.assertEqual((directory/'SHA256SUMS').read_bytes(),manifest)
+                self.assertEqual((directory/'page.html').read_bytes(),payload)
+                return {'status':'fixture verifier'}
+            output=root/'fresh-download'
+            with patch.object(check_published,'ROOT',root), \
+                 patch.object(check_published,'SITE_ASSETS',{'page.html':'page.html'}), \
+                 patch.object(check_published,'fetch',side_effect=fetch), \
+                 patch('provenance.verify',side_effect=verify) as verifier, \
+                 patch.object(sys,'argv',['check_published.py','--output',str(output)]):
+                check_published.main()
+            verifier.assert_called_once_with(output)
+            self.assertEqual(json.loads((output/'check.json').read_text())['status'],'PASS')
+
     def fixture(self, root):
         assets, site = root / 'assets', root / 'site'
         assets.mkdir()

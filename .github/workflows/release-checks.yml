@@ -50,6 +50,7 @@ jobs:
           .preflight/bin/python release/environment.py
           .preflight/bin/python -c "import fitz, gerbonara, shapely, PIL.Image, pypdf, reportlab"
           node -e "require('./release/node_modules/playwright')"
+          .preflight/bin/python -m unittest discover -s release/tests -p test_site_release.py -v
   original-dos-tools:
     needs: changes
     if: needs.changes.outputs.dos == 'true'
