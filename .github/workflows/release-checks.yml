@@ -95,6 +95,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install --no-install-recommends --yes build-essential cmake ninja-build pkg-config libsdl2-dev libfreetype-dev libgles2-mesa-dev libpng-dev libsndfile1-dev libopenal-dev libslirp-dev libvdeplug-dev libserialport-dev xvfb xauth
           python emulator/build_trace.py
+      - name: Download FreeDOS with bounded network retries
+        run: |
+          set -euo pipefail
+          mkdir -p emulator/.cache
+          url=$(python -c "import json; print(json.load(open('emulator/dependencies.json'))['freedos.zip']['url'])")
+          curl --ipv4 --fail --location --retry 2 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 300 "$url" --output emulator/.cache/freedos.zip.part
+          python -c "import hashlib,json,pathlib; p=pathlib.Path('emulator/.cache/freedos.zip.part'); expected=json.load(open('emulator/dependencies.json'))['freedos.zip']['sha256']; actual=hashlib.sha256(p.read_bytes()).hexdigest(); assert actual==expected, 'FreeDOS SHA-256 mismatch'; p.replace(p.with_suffix(''))"
       - name: Capture original BIOS startup on both Cirrus models
         run: python emulator/run_trace.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
