@@ -133,6 +133,7 @@ The photographs below show the original author's hardware, not revision 007.
 - **CI compatibility:** FreeDOS downloads use bounded retries and an official
   mirror with the same pinned SHA-256. Quart 0.22.0 supports the pinned Python
   3.12 runtimes; lock generation rejects incompatible Python requirements.
+  A Linux dependency install/version/import gate runs before long build jobs.
 - **Delivery and limits:** four new offline viewers bring the site to **28**
   tools/documents. Updated README, methods, guides, four configuration kits and
   release **v007-tools-1.9.0**. No schematic/copper/BOM/render revision is needed.

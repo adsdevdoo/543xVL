@@ -16,6 +16,7 @@ concurrency:
 jobs:
   changes:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       dos: ${{ steps.scope.outputs.dos }}
       cad: ${{ steps.scope.outputs.cad }}
@@ -34,6 +35,21 @@ jobs:
           else
             python3 release/classify_changes.py --base "$BASE" --github-output "$GITHUB_OUTPUT"
           fi
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.24.0'
+      - name: Check the locked environment before long build jobs
+        run: |
+          python -m venv .preflight
+          .preflight/bin/python -m pip install --require-hashes -r release/requirements.lock
+          .preflight/bin/python -m pip check
+          npm ci --prefix release --ignore-scripts
+          .preflight/bin/python release/environment.py
+          .preflight/bin/python -c "import fitz, gerbonara, shapely, PIL.Image, pypdf, reportlab"
+          node -e "require('./release/node_modules/playwright')"
   original-dos-tools:
     needs: changes
     if: needs.changes.outputs.dos == 'true'
