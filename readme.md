@@ -24,9 +24,9 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current PCB revision: **MK-543xVL-007**; tools **1.8.0**.
+Current PCB revision: **MK-543xVL-007**; tools **1.9.0**.
 [Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
-[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.8.0) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.9.0) ·
 [Mechanical model and 1:1 template](mechanical/README.md) ·
 [Physical compatibility records](compatibility/README.md).
  [Assembly map and population generator](assembly/README.md) ·
@@ -72,6 +72,13 @@ DRC or emulation does not close these items.
 [Tolerance stack](https://adsdevdoo.github.io/543xVL/tolerances.html) ·
 [Bootable diagnostic image builder](diagnostics/BOOTDISK.md).
 
+Tools 1.9 add [ROM/U7 timing scenarios](engineering/bus-timing.html),
+[64-case BitBLT and 14-case BIOS regression](engineering/diagnostic-coverage.html),
+[original-ROM I/O traces with ASM lines](engineering/rom-trace.html),
+[real-file mutation checks](engineering/mutations.html), locked dependencies and
+signed release provenance. [Methods and limitations](engineering/TOOLS-1.9.md)
+distinguish software evidence from physical qualification.
+
 Tools 1.8 add BitBLT testing, memory-pin mapping, bus logic, receiver routing,
 placement exports and session comparison. The
 [methods and limitations](engineering/TOOLS-1.8.md) distinguish geometry,
@@ -91,6 +98,45 @@ The photographs below show the original author's hardware, not revision 007.
 
 
 # PCB Revision History
+
+## Tools 1.9.0 — six verification additions, PCB 007 unchanged (2026-12-15)
+
+- **ROM/U7 temporal model:** ten transition-envelope scenarios cover EPROM/Flash,
+  delayed EROM, early host drive and explicit DIR assumptions. Reports separate
+  active drive from valid data, possible contention from guaranteed overlap,
+  and missing limits from datasheet values. The archived LS245 table has no
+  separate DIR-switching bound; physical qualification remains REVIEW_REQUIRED.
+- **Extended BitBLT:** DIAG543X **1.6** adds `BLTEXT`, 64 seeded 8-bit cases with
+  seven ROPs, forward/reverse overlap and 64 KiB crossings. Every case compares
+  all 128 KiB, including guards, against a separate CPU reference. Pitch ≤255,
+  bank readback, bounded timeout and mode restoration are checked.
+- **VGA BIOS regression:** `BIOS` checks 14 text/cursor/scroll/string/DAC/font/pixel
+  cases, with direct VRAM/port checks. Both new commands join the write-test boot
+  menu. Logs include case IDs and restoration; Python/browser parsers reject
+  incomplete successful captures. Positive GD5430/GD5434 runs and five injected
+  corruption/timeout/BIOS-failure runs are preserved separately.
+- **Original ROM trace:** a pinned 86Box source build records actual VGA/enable
+  I/O during POST and boot to a DOS marker. Every write is checked against the
+  unchanged ROM opcode and original LINK source line. The viewer compares
+  GD5430/GD5434, shows ASM lines and exports complete compressed logs. This is
+  event order in an emulator, not physical timing. Clean original-tool PCI/VLB
+  builds retain byte-for-byte equality; the VLB line map is also reproduced.
+- **Mutation tests:** eight defects in copies of PCB, Gerber, Excellon and kits
+  must be detected after clean baselines. Kit checking now validates population,
+  MPN/package, coordinates and both CPL/assembly CSVs even when an invalid kit's
+  hashes were recomputed. Canonical fabrication inputs remain unchanged.
+- **Reproducibility/publication:** exact Python dependency versions/distribution
+  hashes, npm integrity lock, full Action SHAs and pinned CI runtimes/CAD packages.
+  Releases include actual build-environment metadata and GitHub/Sigstore
+  provenance; publication verifies signature identity, source commit and every
+  payload digest. Existing immutable versions are preserved on retry.
+- **Delivery and limits:** four new offline viewers bring the site to **28**
+  tools/documents. Updated README, methods, guides, four configuration kits and
+  release **v007-tools-1.9.0**. No schematic/copper/BOM/render revision is needed.
+  Samsung KM416C256BJ-6 remains recommended; replacement is not required.
+  Physical results remain **UNTESTED / REVIEW_REQUIRED**.
+
+[Methods, source pages and reproduction](engineering/TOOLS-1.9.md).
 
 ## Tools 1.8.0 — six diagnostic and assembly additions, PCB 007 unchanged (2026-12-14)
 

@@ -103,7 +103,7 @@ def compare(graph,records,ties=()):
         'opens':{n:sorted(c) for n,c in nets.items() if len(c)>1},
         'shorts':{str(i):sorted(n) for i,n in islands.items() if len(n)>1},'endpoints':locations}
 
-def build(cli):
+def load_inputs(cli):
     path=ROOT/'gerber/543xVL-007.d356'
     subprocess.run([str(cli),'pcb','export','ipcd356','--output',str(path),str(ROOT/'kicad/GD5434.kicad_pcb')],check=True,capture_output=True)
     ipc=Netlist.open(path);board=json.loads((ROOT/'assembly/board-data.json').read_text(encoding='utf8'))
@@ -140,6 +140,10 @@ def build(cli):
                 pins=[p.strip() for p in group.split(',')]
                 nets=[lookup[(ref,p)] for p in pins]
                 ties.append(nets);tie_details.append({'reference':ref,'pins':pins,'nets':nets})
+    return ipc,records,layers,holes,ties,tie_details,archives
+
+def build(cli):
+    ipc,records,layers,holes,ties,tie_details,archives=load_inputs(cli)
     graph=Connectivity(layers,holes);result=compare(graph,records,ties)
     result.update(format='543xvl-cam-connectivity-1',revision='007',physical_hardware_tested=False,
         scope='Bare copper, including DNP lands. Explicit KiCad net ties are collapsed; additional bridges within a tied net group cannot be distinguished. No component-internal connections; not factory e-test or clearance sign-off.',

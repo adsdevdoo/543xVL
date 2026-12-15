@@ -1,5 +1,5 @@
-DIAG543X 1.5 - MK-543xVL diagnostic utility
+DIAG543X 1.6 - MK-543xVL diagnostic utility
 TEST: 64 KiB VGA window, five write/read passes...
 PASS: no mismatching words.
 RESULT,TEST,1,0013,0000,0000,0000,0000,0,PASS
-SUMMARY,0,0,9,0
+SUMMARY,0,0,12,0

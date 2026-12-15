@@ -35,10 +35,12 @@ def main():
     for name,h in expected.items():
         content=fetch(base+name,h);target=a.output/name;target.write_bytes(content)
         if name.startswith('543xVL-007-') and name.endswith('.zip') and 'bootdisk' not in name:verify(target)
+    from provenance import verify as verify_provenance
+    provenance=verify_provenance(a.output)
     site='https://adsdevdoo.github.io/543xVL/'
     for page,asset in SITE_ASSETS.items():fetch(site+page+'?verify='+tag,expected[asset])
     homepage=fetch(site+'?verify='+tag).decode('utf8')
     if version['tooling_version'] not in homepage or 'замена не обязательна' not in homepage:raise ValueError('Stale homepage')
-    report={'status':'PASS','tag':tag,'release_assets':len(expected),'site_hash_matches':len(SITE_ASSETS),'physical_hardware_tested':False}
+    report={'status':'PASS','tag':tag,'provenance':provenance,'release_assets':len(expected),'site_hash_matches':len(SITE_ASSETS),'physical_hardware_tested':False}
     (a.output/'check.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 if __name__=='__main__':main()

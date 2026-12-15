@@ -1,28 +1,21 @@
-# MK-543xVL-007 · tools 1.8.0
+# MK-543xVL-007 · tools 1.9.0
 
-Six additions that can be verified without a physical card:
+Six additions verified without a physical board:
 
-- DIAG543X 1.5 hardware BitBLT: ten CPU-reference cases, guarded register access,
-  bounded timeout and mode restoration. Positive GD5430/GD5434 runs in 86Box;
-  separate corruption/timeout negative builds on GD5434.
-- Memory-error records linked to GPU/DRAM pins. Ambiguous CPU-word-to-MD mapping
-  remains explicit; no unsupported single-chip diagnosis.
-- Static ROM/U7, LS38 and F260 model with schematic pin checks and negative cases.
-- 116 GPU-to-DRAM receiver paths per GPU population, via transitions, series
-  resistors and receiver length spread; delay requires stackup assumptions.
-- Population-specific SMD CPL, assembly coordinates and JSON in Python/browser
-  kits, plus a pin-1 direction viewer. Factory library rotation review is required.
-- Local diagnostic-session comparison, including registers, modes, errors,
-  calculated settings, input hashes and test conditions.
+- ROM/U7/ISA transition envelopes with explicit unknown DIR timing and assumptions.
+- DIAG543X 1.6: BLTEXT, 64 seeded overlap/bank-boundary cases and full 128 KiB guards.
+- BIOS: 14 functional text/cursor/scroll/font/DAC/pixel cases; five injected failure tests.
+- Actual original-ROM I/O traces on GD5430/GD5434, checked against opcodes and original LINK/ASM lines.
+- Eight defects in copies of PCB/Gerber/Excellon/kit files; semantic placement validation beyond checksums.
+- Locked dependencies/Actions, build-environment metadata and GitHub/Sigstore signed provenance for every release payload.
 
-Five new offline pages are included in the site, release and kits. The write-test
-boot menu includes BLT. README/history, reproducible checks and release/live-site
-validation are updated. See engineering/TOOLS-1.8.md for methods and boundaries.
+Four new offline viewers, 28 homepage tools/documents, updated printable guide,
+boot menu and four configuration kits. Original TASM/LINK ROM builds retain
+byte-for-byte equality; no PCB, BOM, ROM-image or render change.
 
-PCB revision remains **007**. No schematic, copper, ROM-image or render change.
-Four Samsung KM416C256BJ-6 remain recommended; **replacement is not required**.
-Mosel remains experimental. Physical qualification is still
-**UNTESTED / REVIEW_REQUIRED**. Emulator/static-model PASS is not a bench result.
+PCB remains **007**. Samsung KM416C256BJ-6 remains recommended;
+**replacement is not required**. Physical qualification is still
+**UNTESTED / REVIEW_REQUIRED**. Emulator/model/checker PASS is not a bench result.
 
-The release includes four configuration kits, standalone tools, printable
-instructions, diagnostic binary, boot-image builder, evidence and SHA256SUMS.
+See engineering/TOOLS-1.9.md for sources, reproduction and limits.
+Verify the complete download with SHA256SUMS and `python release/provenance.py DIR`.

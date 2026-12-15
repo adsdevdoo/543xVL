@@ -20,7 +20,7 @@ jobs:
       dos: ${{ steps.scope.outputs.dos }}
       cad: ${{ steps.scope.outputs.cad }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
       - name: Classify dependencies conservatively
@@ -40,12 +40,12 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: '3.12'
+          python-version: '3.12.10'
       - name: Rebuild both ROMs and the diagnostic with original tools
         shell: pwsh
         run: |
@@ -57,13 +57,17 @@ jobs:
           python diagnostics/build.py --test
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((Get-FileHash diagnostics/bin/DIAG543X.COM -Algorithm SHA256).Hash -ne $before) { throw 'Published diagnostic binary differs from clean build' }
+      - name: Compare the original LINK source map
+        shell: pwsh
+        run: |
+          if ((Get-FileHash rom/build/vlb/source-map.json).Hash -ne (Get-FileHash rom/rebuilt/vlb-source-map.json).Hash) { throw 'Source map differs' }
       - name: Boot the original VLB ROM on both Cirrus models in 86Box
         run: python emulator/run.py
       - name: Detect injected BitBLT corruption and timeout
         run: python diagnostics/test_blt.py
       - name: Boot the public FreeDOS menu in read-only and VRAM-test modes
         run: python diagnostics/test_bootdisk.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: original-tool-evidence
@@ -76,26 +80,58 @@ jobs:
             diagnostics/blt-evidence/
           if-no-files-found: error
 
+  rom-trace:
+    needs: changes
+    if: needs.changes.outputs.dos == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - name: Build the pinned read-only I/O observer
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes build-essential cmake ninja-build pkg-config libsdl2-dev libfreetype-dev libgles2-mesa-dev libpng-dev libsndfile1-dev libopenal-dev libslirp-dev libvdeplug-dev libserialport-dev xvfb xauth
+          python emulator/build_trace.py
+      - name: Capture original BIOS startup on both Cirrus models
+        run: python emulator/run_trace.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: original-rom-traces
+          path: emulator/trace-evidence/
+          if-no-files-found: error
+
   cad-and-kits:
-    needs: [changes, original-dos-tools]
-    if: ${{ !cancelled() && needs.changes.result == 'success' && (needs.original-dos-tools.result == 'success' || needs.original-dos-tools.result == 'skipped') }}
+    needs: [changes, original-dos-tools, rom-trace]
+    if: ${{ !cancelled() && needs.changes.result == 'success' && (needs.original-dos-tools.result == 'success' || needs.original-dos-tools.result == 'skipped') && (needs.rom-trace.result == 'success' || needs.rom-trace.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       PYTHONUNBUFFERED: '1'
+      PLAYWRIGHT_MODULE: ${{ github.workspace }}/release/node_modules/playwright
       TEST_OUTPUT: ${{ github.workspace }}/release/generated/browser
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
+          node-version: '22.24.0'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         if: needs.changes.outputs.dos == 'true'
         with:
           name: original-tool-evidence
           path: ci-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: needs.changes.outputs.dos == 'true'
+        with:
+          name: original-rom-traces
+          path: emulator/trace-evidence
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
       - name: Use the fresh Windows Cirrus evidence
         if: needs.changes.outputs.dos == 'true'
         run: |
@@ -106,11 +142,11 @@ jobs:
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
           sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes kicad kicad-symbols kicad-footprints python3-wxgtk4.0 python3-venv libngspice0 xvfb xauth
-          python3 -m venv --system-site-packages .venv
-          .venv/bin/python -m pip install -r release/requirements.txt
-          npm install --no-save playwright@1.62.1
-          npx playwright install --with-deps chromium
+          sudo apt-get install --no-install-recommends --yes kicad=9.0.9~ubuntu24.04.1 kicad-symbols=9.0.9~ubuntu24.04.1 kicad-footprints=9.0.9~ubuntu24.04.1 python3-wxgtk4.0 python3-venv libngspice0=42+ds-3build1 xvfb xauth
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes -r release/requirements.lock
+          npm ci --prefix release --ignore-scripts
+          release/node_modules/.bin/playwright install --with-deps chromium
       - name: ERC, DRC, CAM, BOM, map, PDFs and configuration kits
         env:
           RUN_CAD: ${{ needs.changes.outputs.cad }}
@@ -120,7 +156,7 @@ jobs:
           xvfb-run -a .venv/bin/python release/run.py --prebuilt-dos --kicad-python /usr/bin/python3 --cli /usr/bin/kicad-cli "${extra[@]}"
       - name: Prepare release assets
         run: .venv/bin/python release/publish_assets.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: revision-007-kits-and-checks
@@ -141,17 +177,46 @@ jobs:
       contents: write
       pages: write
       id-token: write
+      attestations: write
     env:
+      PLAYWRIGHT_MODULE: ${{ github.workspace }}/release/node_modules/playwright
       PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: revision-007-kits-and-checks
           path: checked-artifacts
+      - name: Determine whether this immutable release already exists
+        id: release_state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(python3 -c "import json; print(json.load(open('release/version.json'))['tag'])")
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "create=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "create=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Sign verified release payloads with GitHub build provenance
+        if: steps.release_state.outputs.create == 'true'
+        id: provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-checksums: checked-artifacts/release/generated/release-assets/SHA256SUMS
+      - name: Save signature bundle and verify all signed payloads
+        if: steps.release_state.outputs.create == 'true'
+        env:
+          BUNDLE_PATH: ${{ steps.provenance.outputs.bundle-path }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          asset_dir=checked-artifacts/release/generated/release-assets
+          cp "$BUNDLE_PATH" "$asset_dir/provenance.json"
+          (cd "$asset_dir" && sha256sum provenance.json >> SHA256SUMS)
+          python3 release/provenance.py "$asset_dir" --commit "$GITHUB_SHA"
       - name: Publish a new version without replacing existing assets
         env:
           GH_TOKEN: ${{ github.token }}
@@ -174,9 +239,10 @@ jobs:
           set -euo pipefail
           tag=$(python3 -c "import json; print(json.load(open('release/version.json'))['tag'])")
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir published-assets
+          python3 release/provenance.py published-assets
           python3 release/sync_site_release.py published-assets checked-artifacts/release/generated/site
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         id: pages_artifact
         with:
           name: ${{ env.PAGES_ARTIFACT }}
@@ -196,15 +262,17 @@ jobs:
           exit 1
       - name: Deploy the checked project site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT }}
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '22'
+          node-version: '22.24.0'
       - name: Verify live pages, release downloads and generated kit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          npm install --no-save playwright@1.62.1
-          npx playwright install --with-deps chromium
+          npm ci --prefix release --ignore-scripts
+          release/node_modules/.bin/playwright install --with-deps chromium
           python3 release/check_published.py --assets published-assets
           node web/test_published.cjs

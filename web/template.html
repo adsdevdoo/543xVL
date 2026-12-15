@@ -10,7 +10,7 @@
 <a class="card" href="mechanical/viewer.html"><small>03 / МЕХАНИКА</small><h2>Плата и кронштейн</h2><p>Вращаемая модель, STEP и шаблон 1:1 для проверки выбранного VGA-разъёма и кронштейна.</p></a>
 <a class="card" href="compatibility.html"><small>04 / СОВМЕСТИМОСТЬ</small><h2>Результаты сборок</h2><p>Матрица GPU, памяти, систем и настроек. Только опубликованные результаты реальных экземпляров.</p></a>
 <a class="card" href="guide.pdf"><small>05 / ИНСТРУКЦИЯ</small><h2>Печатное руководство</h2><p>Порядок сборки, варианты ROM, схема и монтажные виды обеих сторон.</p></a>
-<a class="card" href="https://github.com/adsdevdoo/543xVL/blob/main/diagnostics/README.md"><small>06 / DOS</small><h2>DIAG543X 1.5</h2><p>Тесты памяти и режимов. Проверка VBE-банка устраняет ложные ошибки при адресном заворачивании.</p></a>
+<a class="card" href="https://github.com/adsdevdoo/543xVL/blob/main/diagnostics/README.md"><small>06 / DOS</small><h2>DIAG543X 1.6</h2><p>Тесты памяти и режимов. Проверка VBE-банка устраняет ложные ошибки при адресном заворачивании.</p></a>
 <a class="card" href="schematic.html"><small>07 / СХЕМА</small><h2>Схема ↔ плата</h2><p>Компоненты и цепи связаны в обоих направлениях. Выводы, DNP, поиск и подсветка.</p></a>
 <a class="card" href="kit.html"><small>08 / КОМПЛЕКТ</small><h2>Полный ZIP в браузере</h2><p>Выберите сборку: BOM, ROM, Gerber, трафарет, документы и паспорт в одном архиве.</p></a>
 <a class="card" href="rom.html"><small>09 / BIOS</small><h2>Инспектор ROM</h2><p>Хеши, checksum, побайтное сравнение, полный readback и два банка Flash.</p></a>
@@ -29,8 +29,12 @@
 <a class="card" href="bus-logic.html"><small>22 / ИНЖЕНЕРИЯ</small><h2>Логика ROM и шин</h2><p>Таблицы U7, LS38, F260 и обнаружение конфликта драйверов.</p></a>
 <a class="card" href="placement.html"><small>23 / ИНЖЕНЕРИЯ</small><h2>Координаты монтажа</h2><p>CPL для выбранной комплектации и направление площадки 1.</p></a>
 <a class="card" href="compare.html"><small>24 / ИНЖЕНЕРИЯ</small><h2>Сравнить сеансы</h2><p>Регистры, режимы и ошибки до/после с пояснениями.</p></a>
+<a class="card" href="bus-timing.html"><small>25 / ВРЕМЯ</small><h2>ROM ↔ U7 ↔ ISA</h2><p>Сценарии задержек и возможной коллизии. Неизвестные параметры остаются неизвестными.</p></a>
+<a class="card" href="diagnostic-coverage.html"><small>26 / РЕГРЕССИЯ</small><h2>BitBLT и VGA BIOS</h2><p>64 случая BitBLT, 14 проверок BIOS и отдельные проверки отказов.</p></a>
+<a class="card" href="rom-trace.html"><small>27 / ТРАССА</small><h2>Как запускается ROM</h2><p>Операции I/O оригинального BIOS, строки ASM и различия GD5430/GD5434.</p></a>
+<a class="card" href="mutations.html"><small>28 / ДЕФЕКТЫ</small><h2>Проверка проверяющих</h2><p>Восемь ошибок в копиях PCB, Gerber, сверловки и комплекта: каждая должна обнаруживаться.</p></a>
 </section><section class="downloads"><h2>Проверенные комплекты</h2><p>Готовые ZIP включают BOM, ROM, Gerber, трафареты под комплектацию, документы и офлайн-инструменты.</p>
 <a href="https://github.com/adsdevdoo/543xVL/releases/download/__TAG__/543xVL-007-eprom-dw.zip">EPROM · DIP · широкий U7</a>
 <a href="https://github.com/adsdevdoo/543xVL/releases/download/__TAG__/543xVL-007-flash-jp4-dw.zip">Flash · два банка · JP4 · широкий U7</a>
 <a href="https://github.com/adsdevdoo/543xVL/releases/download/__TAG__/543xVL-007-flash-jp4-ns.zip">Flash · два банка · JP4 · узкий U7</a>
-<a href="https://github.com/adsdevdoo/543xVL/releases/tag/__TAG__">Все файлы релиза и SHA-256 ↗</a></section><p class="status">Для своей комплектации откройте <a href="kit.html">генератор полного ZIP</a> или используйте Python по инструкции в репозитории. Изменение настроек карты не меняет уже скачанный комплект.</p><footer>Офлайн-версии входят в комплекты. Ни одна форма на этой странице не публикует паспорт автоматически.</footer></main></html>
+<a href="https://github.com/adsdevdoo/543xVL/releases/tag/__TAG__">Все файлы релиза, SHA-256 и подписанное происхождение ↗</a></section><p class="status">Для своей комплектации откройте <a href="kit.html">генератор полного ZIP</a> или используйте Python по инструкции в репозитории. Изменение настроек карты не меняет уже скачанный комплект.</p><footer>Офлайн-версии входят в комплекты. Ни одна форма на этой странице не публикует паспорт автоматически.</footer></main></html>

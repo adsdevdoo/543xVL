@@ -1,4 +1,4 @@
-# Engineering workbench 1.8.0
+# Engineering workbench 1.9.0
 
 Revision **007** removes SW1 and its exclusive copper branches; JP4 is retained.
 The seven resistor corrections introduced in 006 and BIOS bytes are preserved.
@@ -142,3 +142,11 @@ Tools 1.7: [registers, routing, simulation, independent CAM, boot disk, toleranc
 [Six additions, methods and repeatable checks](TOOLS-1.8.md): hardware BitBLT,
 memory fault candidates, static bus logic, receiver paths, population CPL and
 session comparison. All five new pages work offline and are included in kits.
+
+## Tools 1.9
+
+[Six additions and full methods](TOOLS-1.9.md): temporal ROM/U7/ISA envelopes,
+64-case BitBLT, 14-case BIOS suite, real original-ROM trace, eight real-file
+mutations and locked/signed releases. New offline viewers: [timing](bus-timing.html),
+[diagnostics](diagnostic-coverage.html), [trace](rom-trace.html), [mutations](mutations.html).
+Physical status remains REVIEW_REQUIRED; Samsung replacement is not required.

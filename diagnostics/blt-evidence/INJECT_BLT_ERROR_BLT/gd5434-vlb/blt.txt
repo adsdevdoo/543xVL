@@ -1,0 +1,11 @@
+DIAG543X 1.6 - MK-543xVL diagnostic utility
+C000 ROM: 32 KiB; checksum=0x00 OK
+VBE memory: 2048 KiB; OEM: Cirrus Logic GD-54xx VGA
+Cirrus CR27=0xA8 (GD5434)
+BLT: destructive 8 KiB scratch, ten CPU-reference cases; 8-bit pixels.
+BLTCASE,1
+FAIL: mismatching words = 1
+First mismatch: bank/offset/expected/actual = 0000,1000,A5A4,A5A5
+RESULT,BLT,1,0101,0000,1000,A5A4,A5A5,1,FAIL
+BLTRESTORE,PASS
+SUMMARY,0,1,15,1

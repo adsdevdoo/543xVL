@@ -1,0 +1,1503 @@
+{
+  "format": "543xvl-bus-timing-1",
+  "revision": "007",
+  "physical_hardware_tested": false,
+  "limits": {
+    "format": "543xvl-bus-timing-limits-1",
+    "units": "ns",
+    "u7": {
+      "part": "SN74LS245",
+      "source": "datasheets/ti/SN74LS245.pdf",
+      "pdf_page": 5,
+      "conditions": "5 V, 25 C only; enable/data 45 pF/667 ohm; disable 5 pF/667 ohm. Not a 0..70 C timing guarantee.",
+      "oe_on": {
+        "min": null,
+        "max": 40,
+        "symbols": "tPZL/tPZH"
+      },
+      "oe_off": {
+        "min": null,
+        "max": 28,
+        "symbols": "max(tPLZ=25,tPHZ=28)"
+      },
+      "data": {
+        "min": null,
+        "max": 12,
+        "symbols": "tPLH/tPHL"
+      },
+      "dir_on": {
+        "min": null,
+        "max": null,
+        "symbols": "No separately identified DIR switching bound in the archived table"
+      },
+      "dir_off": {
+        "min": null,
+        "max": null,
+        "symbols": "No separately identified DIR switching bound in the archived table"
+      }
+    },
+    "roms": {
+      "eprom": {
+        "part": "M27C256B-10",
+        "source": "datasheets/st/M27C256B.pdf",
+        "pdf_page": 6,
+        "conditions": "Table 8B -10 column; VPP=VCC, selected commercial temperature/5 V operating range; table AC measurement conditions apply.",
+        "ce_valid": 100,
+        "oe_valid": 50,
+        "address_valid": 100,
+        "ce_active_min": null,
+        "oe_active_min": null,
+        "ce_off": {
+          "min": 0,
+          "max": 30,
+          "symbols": "tEHQZ"
+        },
+        "oe_off": {
+          "min": 0,
+          "max": 30,
+          "symbols": "tGHQZ"
+        },
+        "note": "High-Z release is sampled, not 100% tested. No active-output minimum is specified; data-valid time is only an upper bound on active drive."
+      },
+      "flash": {
+        "part": "SST27SF512-70",
+        "source": "datasheets/sst/SST27SF256-512-010-2005.pdf",
+        "pdf_page": 9,
+        "conditions": "4.5..5.5 V, 0..70 C, 30 pF load; read operation only.",
+        "ce_valid": 70,
+        "oe_valid": 35,
+        "address_valid": 70,
+        "ce_active_min": 0,
+        "oe_active_min": 0,
+        "ce_off": {
+          "min": null,
+          "max": 25,
+          "symbols": "TCHZ"
+        },
+        "oe_off": {
+          "min": null,
+          "max": 25,
+          "symbols": "TOHZ"
+        },
+        "note": "Active/release timing parameters are initial/design-change qualification parameters."
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "simultaneous_release",
+      "title": "Одновременное снятие /EROM и /MEMR",
+      "rom": "eprom",
+      "part": "M27C256B-10",
+      "events_ns": {
+        "erom_fall": 0,
+        "erom_rise": 400,
+        "memr_fall": 40,
+        "memr_rise": 400,
+        "address_valid": -100,
+        "host_on": 450,
+        "end": 600
+      },
+      "dir_assumption": null,
+      "conclusion": "UNKNOWN_DIR_TIMING",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            40,
+            430
+          ],
+          "definite_active_ns": [
+            100,
+            400
+          ],
+          "start_ns": [
+            40,
+            100
+          ],
+          "stop_ns": [
+            400,
+            430
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": [
+            0,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            0,
+            40
+          ],
+          "stop_ns": [
+            40,
+            428
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": [
+            400,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            400,
+            null
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            40,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            40,
+            null
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            450,
+            600
+          ],
+          "definite_active_ns": [
+            450,
+            600
+          ],
+          "start_ns": [
+            450,
+            450
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_before"
+          ],
+          "possible_ns": [
+            40,
+            428
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            428
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "U7_XD_before",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            428
+          ],
+          "definite_ns": null
+        }
+      ],
+      "rom_data_valid_by_ns": 100,
+      "isa_data_valid_by_ns": null,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "late_erom",
+      "title": "/EROM снимается на 40 нс позже /MEMR",
+      "rom": "eprom",
+      "part": "M27C256B-10",
+      "events_ns": {
+        "erom_fall": 0,
+        "erom_rise": 440,
+        "memr_fall": 40,
+        "memr_rise": 400,
+        "address_valid": -100,
+        "host_on": 450,
+        "end": 600
+      },
+      "dir_assumption": null,
+      "conclusion": "UNKNOWN_DIR_TIMING",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            40,
+            430
+          ],
+          "definite_active_ns": [
+            100,
+            400
+          ],
+          "start_ns": [
+            40,
+            100
+          ],
+          "stop_ns": [
+            400,
+            430
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": [
+            0,
+            468
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            0,
+            40
+          ],
+          "stop_ns": [
+            40,
+            468
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": [
+            400,
+            468
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            400,
+            null
+          ],
+          "stop_ns": [
+            440,
+            468
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            40,
+            468
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            40,
+            null
+          ],
+          "stop_ns": [
+            400,
+            468
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            450,
+            600
+          ],
+          "definite_active_ns": [
+            450,
+            600
+          ],
+          "start_ns": [
+            450,
+            450
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_before"
+          ],
+          "possible_ns": [
+            40,
+            430
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            430
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "U7_XD_before",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            468
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "ISA",
+          "drivers": [
+            "U7_ISA",
+            "HOST_ISA"
+          ],
+          "possible_ns": [
+            450,
+            468
+          ],
+          "definite_ns": null
+        }
+      ],
+      "rom_data_valid_by_ns": 100,
+      "isa_data_valid_by_ns": null,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "early_host",
+      "title": "Хост начинает передачу через 10 нс",
+      "rom": "eprom",
+      "part": "M27C256B-10",
+      "events_ns": {
+        "erom_fall": 0,
+        "erom_rise": 400,
+        "memr_fall": 40,
+        "memr_rise": 400,
+        "address_valid": -100,
+        "host_on": 410,
+        "end": 600
+      },
+      "dir_assumption": null,
+      "conclusion": "UNKNOWN_DIR_TIMING",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            40,
+            430
+          ],
+          "definite_active_ns": [
+            100,
+            400
+          ],
+          "start_ns": [
+            40,
+            100
+          ],
+          "stop_ns": [
+            400,
+            430
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": [
+            0,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            0,
+            40
+          ],
+          "stop_ns": [
+            40,
+            428
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": [
+            400,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            400,
+            null
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            40,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            40,
+            null
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            410,
+            600
+          ],
+          "definite_active_ns": [
+            410,
+            600
+          ],
+          "start_ns": [
+            410,
+            410
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_before"
+          ],
+          "possible_ns": [
+            40,
+            428
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            428
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "U7_XD_before",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            428
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "ISA",
+          "drivers": [
+            "U7_ISA",
+            "HOST_ISA"
+          ],
+          "possible_ns": [
+            410,
+            428
+          ],
+          "definite_ns": null
+        }
+      ],
+      "rom_data_valid_by_ns": 100,
+      "isa_data_valid_by_ns": null,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "assumed_dir",
+      "title": "Предположение DIR: включение 0–40, отключение 0–28 нс",
+      "rom": "eprom",
+      "part": "M27C256B-10",
+      "events_ns": {
+        "erom_fall": 0,
+        "erom_rise": 400,
+        "memr_fall": 40,
+        "memr_rise": 400,
+        "address_valid": -100,
+        "host_on": 450,
+        "end": 600
+      },
+      "dir_assumption": {
+        "on": {
+          "min": 0,
+          "max": 40
+        },
+        "off": {
+          "min": 0,
+          "max": 28
+        }
+      },
+      "conclusion": "POSSIBLE_OVERLAP_IN_ASSUMED_MODEL",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            40,
+            430
+          ],
+          "definite_active_ns": [
+            100,
+            400
+          ],
+          "start_ns": [
+            40,
+            100
+          ],
+          "stop_ns": [
+            400,
+            430
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": [
+            0,
+            68
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            0,
+            40
+          ],
+          "stop_ns": [
+            40,
+            68
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": [
+            400,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            400,
+            440
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            40,
+            428
+          ],
+          "definite_active_ns": [
+            80,
+            400
+          ],
+          "start_ns": [
+            40,
+            80
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            450,
+            600
+          ],
+          "definite_active_ns": [
+            450,
+            600
+          ],
+          "start_ns": [
+            450,
+            450
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_before"
+          ],
+          "possible_ns": [
+            40,
+            68
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            428
+          ],
+          "definite_ns": null
+        }
+      ],
+      "rom_data_valid_by_ns": 100,
+      "isa_data_valid_by_ns": 112,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "assumed_guard",
+      "title": "Предположение DIR и пауза вокруг переключения направления",
+      "rom": "eprom",
+      "part": "M27C256B-10",
+      "events_ns": {
+        "erom_fall": 60,
+        "erom_rise": 400,
+        "memr_fall": 0,
+        "memr_rise": 460,
+        "address_valid": -100,
+        "host_on": 500,
+        "end": 600
+      },
+      "dir_assumption": {
+        "on": {
+          "min": 0,
+          "max": 40
+        },
+        "off": {
+          "min": 0,
+          "max": 28
+        }
+      },
+      "conclusion": "NO_OVERLAP_IN_ASSUMED_MODEL",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            60,
+            430
+          ],
+          "definite_active_ns": [
+            160,
+            400
+          ],
+          "start_ns": [
+            60,
+            160
+          ],
+          "stop_ns": [
+            400,
+            430
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": null,
+          "definite_active_ns": null,
+          "start_ns": [
+            60,
+            100
+          ],
+          "stop_ns": [
+            0,
+            28
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": null,
+          "definite_active_ns": null,
+          "start_ns": [
+            460,
+            500
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            60,
+            428
+          ],
+          "definite_active_ns": [
+            100,
+            400
+          ],
+          "start_ns": [
+            60,
+            100
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            500,
+            600
+          ],
+          "definite_active_ns": [
+            500,
+            600
+          ],
+          "start_ns": [
+            500,
+            500
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [],
+      "rom_data_valid_by_ns": 160,
+      "isa_data_valid_by_ns": 172,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "simultaneous_release",
+      "title": "Одновременное снятие /EROM и /MEMR",
+      "rom": "flash",
+      "part": "SST27SF512-70",
+      "events_ns": {
+        "erom_fall": 0,
+        "erom_rise": 400,
+        "memr_fall": 40,
+        "memr_rise": 400,
+        "address_valid": -100,
+        "host_on": 450,
+        "end": 600
+      },
+      "dir_assumption": null,
+      "conclusion": "UNKNOWN_DIR_TIMING",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            40,
+            425
+          ],
+          "definite_active_ns": [
+            75,
+            400
+          ],
+          "start_ns": [
+            40,
+            75
+          ],
+          "stop_ns": [
+            400,
+            425
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": [
+            0,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            0,
+            40
+          ],
+          "stop_ns": [
+            40,
+            428
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": [
+            400,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            400,
+            null
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            40,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            40,
+            null
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            450,
+            600
+          ],
+          "definite_active_ns": [
+            450,
+            600
+          ],
+          "start_ns": [
+            450,
+            450
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_before"
+          ],
+          "possible_ns": [
+            40,
+            425
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            425
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "U7_XD_before",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            428
+          ],
+          "definite_ns": null
+        }
+      ],
+      "rom_data_valid_by_ns": 75,
+      "isa_data_valid_by_ns": null,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "late_erom",
+      "title": "/EROM снимается на 40 нс позже /MEMR",
+      "rom": "flash",
+      "part": "SST27SF512-70",
+      "events_ns": {
+        "erom_fall": 0,
+        "erom_rise": 440,
+        "memr_fall": 40,
+        "memr_rise": 400,
+        "address_valid": -100,
+        "host_on": 450,
+        "end": 600
+      },
+      "dir_assumption": null,
+      "conclusion": "UNKNOWN_DIR_TIMING",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            40,
+            425
+          ],
+          "definite_active_ns": [
+            75,
+            400
+          ],
+          "start_ns": [
+            40,
+            75
+          ],
+          "stop_ns": [
+            400,
+            425
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": [
+            0,
+            468
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            0,
+            40
+          ],
+          "stop_ns": [
+            40,
+            468
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": [
+            400,
+            468
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            400,
+            null
+          ],
+          "stop_ns": [
+            440,
+            468
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            40,
+            468
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            40,
+            null
+          ],
+          "stop_ns": [
+            400,
+            468
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            450,
+            600
+          ],
+          "definite_active_ns": [
+            450,
+            600
+          ],
+          "start_ns": [
+            450,
+            450
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_before"
+          ],
+          "possible_ns": [
+            40,
+            425
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            425
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "U7_XD_before",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            468
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "ISA",
+          "drivers": [
+            "U7_ISA",
+            "HOST_ISA"
+          ],
+          "possible_ns": [
+            450,
+            468
+          ],
+          "definite_ns": null
+        }
+      ],
+      "rom_data_valid_by_ns": 75,
+      "isa_data_valid_by_ns": null,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "early_host",
+      "title": "Хост начинает передачу через 10 нс",
+      "rom": "flash",
+      "part": "SST27SF512-70",
+      "events_ns": {
+        "erom_fall": 0,
+        "erom_rise": 400,
+        "memr_fall": 40,
+        "memr_rise": 400,
+        "address_valid": -100,
+        "host_on": 410,
+        "end": 600
+      },
+      "dir_assumption": null,
+      "conclusion": "UNKNOWN_DIR_TIMING",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            40,
+            425
+          ],
+          "definite_active_ns": [
+            75,
+            400
+          ],
+          "start_ns": [
+            40,
+            75
+          ],
+          "stop_ns": [
+            400,
+            425
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": [
+            0,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            0,
+            40
+          ],
+          "stop_ns": [
+            40,
+            428
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": [
+            400,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            400,
+            null
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            40,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            40,
+            null
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            410,
+            600
+          ],
+          "definite_active_ns": [
+            410,
+            600
+          ],
+          "start_ns": [
+            410,
+            410
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_before"
+          ],
+          "possible_ns": [
+            40,
+            425
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            425
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "U7_XD_before",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            428
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "ISA",
+          "drivers": [
+            "U7_ISA",
+            "HOST_ISA"
+          ],
+          "possible_ns": [
+            410,
+            428
+          ],
+          "definite_ns": null
+        }
+      ],
+      "rom_data_valid_by_ns": 75,
+      "isa_data_valid_by_ns": null,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "assumed_dir",
+      "title": "Предположение DIR: включение 0–40, отключение 0–28 нс",
+      "rom": "flash",
+      "part": "SST27SF512-70",
+      "events_ns": {
+        "erom_fall": 0,
+        "erom_rise": 400,
+        "memr_fall": 40,
+        "memr_rise": 400,
+        "address_valid": -100,
+        "host_on": 450,
+        "end": 600
+      },
+      "dir_assumption": {
+        "on": {
+          "min": 0,
+          "max": 40
+        },
+        "off": {
+          "min": 0,
+          "max": 28
+        }
+      },
+      "conclusion": "POSSIBLE_OVERLAP_IN_ASSUMED_MODEL",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            40,
+            425
+          ],
+          "definite_active_ns": [
+            75,
+            400
+          ],
+          "start_ns": [
+            40,
+            75
+          ],
+          "stop_ns": [
+            400,
+            425
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": [
+            0,
+            68
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            0,
+            40
+          ],
+          "stop_ns": [
+            40,
+            68
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": [
+            400,
+            428
+          ],
+          "definite_active_ns": null,
+          "start_ns": [
+            400,
+            440
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            40,
+            428
+          ],
+          "definite_active_ns": [
+            80,
+            400
+          ],
+          "start_ns": [
+            40,
+            80
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            450,
+            600
+          ],
+          "definite_active_ns": [
+            450,
+            600
+          ],
+          "start_ns": [
+            450,
+            450
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_before"
+          ],
+          "possible_ns": [
+            40,
+            68
+          ],
+          "definite_ns": null
+        },
+        {
+          "bus": "XD",
+          "drivers": [
+            "ROM_XD",
+            "U7_XD_after"
+          ],
+          "possible_ns": [
+            400,
+            425
+          ],
+          "definite_ns": null
+        }
+      ],
+      "rom_data_valid_by_ns": 75,
+      "isa_data_valid_by_ns": 87,
+      "physical_qualification": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "assumed_guard",
+      "title": "Предположение DIR и пауза вокруг переключения направления",
+      "rom": "flash",
+      "part": "SST27SF512-70",
+      "events_ns": {
+        "erom_fall": 60,
+        "erom_rise": 400,
+        "memr_fall": 0,
+        "memr_rise": 460,
+        "address_valid": -100,
+        "host_on": 500,
+        "end": 600
+      },
+      "dir_assumption": {
+        "on": {
+          "min": 0,
+          "max": 40
+        },
+        "off": {
+          "min": 0,
+          "max": 28
+        }
+      },
+      "conclusion": "NO_OVERLAP_IN_ASSUMED_MODEL",
+      "drivers": {
+        "ROM_XD": {
+          "possible_active_ns": [
+            60,
+            425
+          ],
+          "definite_active_ns": [
+            130,
+            400
+          ],
+          "start_ns": [
+            60,
+            130
+          ],
+          "stop_ns": [
+            400,
+            425
+          ]
+        },
+        "U7_XD_before": {
+          "possible_active_ns": null,
+          "definite_active_ns": null,
+          "start_ns": [
+            60,
+            100
+          ],
+          "stop_ns": [
+            0,
+            28
+          ]
+        },
+        "U7_XD_after": {
+          "possible_active_ns": null,
+          "definite_active_ns": null,
+          "start_ns": [
+            460,
+            500
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "U7_ISA": {
+          "possible_active_ns": [
+            60,
+            428
+          ],
+          "definite_active_ns": [
+            100,
+            400
+          ],
+          "start_ns": [
+            60,
+            100
+          ],
+          "stop_ns": [
+            400,
+            428
+          ]
+        },
+        "HOST_ISA": {
+          "possible_active_ns": [
+            500,
+            600
+          ],
+          "definite_active_ns": [
+            500,
+            600
+          ],
+          "start_ns": [
+            500,
+            500
+          ],
+          "stop_ns": [
+            600,
+            600
+          ]
+        }
+      },
+      "overlaps": [],
+      "rom_data_valid_by_ns": 130,
+      "isa_data_valid_by_ns": 142,
+      "physical_qualification": "REVIEW_REQUIRED"
+    }
+  ],
+  "limitations": [
+    "Transition envelopes are conservative independent OE/DIR gates, not a transistor-level LS245 model.",
+    "Missing minimum is represented by the causal lower envelope zero, never a specified zero delay.",
+    "Missing maximum remains unbounded/null. DIR assumptions are user scenarios, not manufacturer specifications.",
+    "Concurrent drive means possible contention if values differ; no current or damage prediction is made.",
+    "ROM active output is distinct from valid data. Valid-data limits only bound the latest activation.",
+    "Only one settled read pulse is modeled; glitches, inertial filtering, reset and internal GPU decode are excluded.",
+    "Input edges are supplied scenarios, not captured ISA/VLB cycles. Traces, loading and temperature qualification remain open.",
+    "No-overlap under assumed delays is not physical PASS. Only one ROM is fitted; Flash writes remain external."
+  ],
+  "source_sha256": {
+    "engineering/bus_timing.py": "fe74bb6540e5a78377a5e80491de124c68d343bc4c61047283571b99c1136971",
+    "engineering/bus-timing-limits.json": "545f5dba22be12987a1f80fe08816b5f4621138c301f9c602ea9e35cb7c980f5",
+    "engineering/bus_logic.py": "9bac6d2fb43a2e419091d95785c8c88dbdd33c31fa1840a0722b9f39ccc15f2f",
+    "engineering/schematic-data.json": "fab27ebc557a372abfe2723ffc9273054f6d28ea3695224342c2495db676efa8",
+    "datasheets/ti/SN74LS245.pdf": "4303dec02451c832ff5e17495e1a2cea2a3a988868c6b9490349e39ec463eebc",
+    "datasheets/st/M27C256B.pdf": "83c6b79ab632eaba3e820515d63891a9bc1f405c3d5328007286ab5925171732",
+    "datasheets/sst/SST27SF256-512-010-2005.pdf": "cd1cdda709c82a23342fdcd3d48f48c2ab25bf00f635e6f549e078df71bc29de"
+  }
+}

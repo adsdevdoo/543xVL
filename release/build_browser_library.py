@@ -39,7 +39,7 @@ def library(output):
         files=stencil_files(r);stencils[key]={name:put(content) for name,content in files.items()}
     for u7 in ['DW','NS']:pool['gerber/543xVL-007-U7-'+u7+'.zip']=(ROOT/('gerber/543xVL-007-U7-'+u7+'.zip')).read_bytes()
     for h,b in objects.items():pool['objects/'+h]=b
-    recipe={'format':'543xvl-kit-library-1','tooling_version':'1.8.0','stencil_fields':fields,'stencils':stencils,'document_variants':documents,'base_manifest':base_manifest,'start_template':(ROOT/'release/start-here.md').read_text(encoding='utf8')}
+    recipe={'format':'543xvl-kit-library-1','tooling_version':'1.9.0','stencil_fields':fields,'stencils':stencils,'document_variants':documents,'base_manifest':base_manifest,'start_template':(ROOT/'release/start-here.md').read_text(encoding='utf8')}
     recipe['files']={n:{'sha256':sha256(b).hexdigest(),'bytes':len(b)} for n,b in sorted(pool.items())}
     pool['LIBRARY.json']=json_bytes(recipe)
     archive=output/'kit-library.zip'

@@ -20,8 +20,8 @@
   },
   "manufacturing": {
     "archive_sha256": {
-      "DW": "3274438d267c54f22e8399760b86a2603f453e68b9d9f7e7a1558d0de3656210",
-      "NS": "121d61288aadb216776a2a3b36e87f2018a4ca94786bb37652b1b2285eae4e22"
+      "DW": "ad0b53e2ee3227b00c3589ccd31740010cd30918483e94d240afce8c6c330181",
+      "NS": "613e7207eb19c67f0057c55a3e9466d06fecf22a108c7f2a66f738accd47884f"
     },
     "pth_holes": 425,
     "npth_holes": 0,
@@ -37,18 +37,21 @@
     "dram_alternative": "V53C16256SHK50 (preliminary candidate)"
   },
   "original_rom_source_files_verified": 88,
-  "old_rom_files_and_release_archives_unchanged_except_documentation": true,
+  "original_rom_sources_images_evidence_and_previous_archives_unchanged": true,
   "allowed_rom_documentation_updates": [
     "rom/VLB.md",
     "rom/FLASH.md"
+  ],
+  "allowed_rom_build_tool_updates": [
+    "rom/build_rom.py: exports hash-bound original LINK source map"
   ],
   "rom_flash": {
     "sha256": "1bc3e138b0d546ded36b52f694cde098ab1d9a2af160e819e8a20fac7c23ddbf",
     "identical_32k_banks": true
   },
   "dos_diagnostic": {
-    "sha256": "17277b7bd9c629568cf944e9018e9dbd5529f6f20c0b714a0e490938cca5d8d2",
-    "size": 17759,
+    "sha256": "dbcee5441d127bf50455e0a746f3e632fbc8b3c27fa578251a66bf42cced3357",
+    "size": 21787,
     "emulator_tests": {
       "machine": "DOSBox-X svga_s3 / vgaonly",
       "mode13_test": "PASS",
@@ -110,19 +113,19 @@
   },
   "printable_documents": {
     "assembly-back-007.pdf": {
-      "sha256": "d9c870682a386c9d1d96f981f0ae24b68b02c744b82a4c40ff40d1dcefb5f7f0",
+      "sha256": "053a40cecca5484105fc164976360c9df5a9b2e5bbc9ccd55fd552dbe855f42a",
       "pages": 1
     },
     "assembly-front-007.pdf": {
-      "sha256": "508e49d53d4648e7917b187f1b2dc106b89d45be638093c82b1fbfba3c0179b6",
+      "sha256": "f29d0fc9a94625bb9976da76f8471ccb23541f910574b8fb4d42b73ad8ce7acf",
       "pages": 1
     },
     "assembly-guide-007.pdf": {
-      "sha256": "cf87744009f9216acd6ce78522c4bd80ca41433c2a6fbd2f04e2d77a9c6d7f52",
+      "sha256": "1a4946084592ed26cf157cc1790c392e80049fc35015510df8d687098d03dbe0",
       "pages": 7
     },
     "schematic-007.pdf": {
-      "sha256": "7f103896627365c4c4cea9c7904fa966401419e9c565925931aef41604017b64",
+      "sha256": "88adc7dc85b3daf76d2206b697a655f067f4c04e183b504af0da769f22092901",
       "pages": 1
     },
     "test-passport-007.pdf": {
@@ -130,7 +133,7 @@
       "pages": 4
     }
   },
-  "relative_document_links_verified": 366,
+  "relative_document_links_verified": 385,
   "renders": {
     "perspective": {
       "size_px": [

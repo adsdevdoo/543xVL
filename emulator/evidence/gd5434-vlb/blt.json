@@ -116,15 +116,17 @@
   "summary": {
     "completed_burn_cycles": 10,
     "mismatching_words": 0,
-    "bios_ticks": 18,
+    "bios_ticks": 17,
     "exit_code": 0,
-    "elapsed_seconds_approx": 0.989
+    "elapsed_seconds_approx": 0.934
   },
   "bank_errors": [],
   "bit_errors": [],
   "error_samples": [],
   "hardware_identity": "Not recorded by the utility; attach the board test passport.",
   "blt": {
+    "suite": "BASIC",
+    "seed": null,
     "cases_started": [
       1,
       2,

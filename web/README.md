@@ -48,3 +48,11 @@ the audit; a successful deployment does not change hardware qualification.
 Tooling 1.8 publishes five additional offline pages: `memory-paths.html`,
 `memory-faults.html`, `bus-logic.html`, `placement.html`, `compare.html`. The home
 page now links 24 tools/documents. CPL is generated with each population kit.
+
+## Tools 1.9
+
+The homepage now links **28** tools/documents. Four new offline viewers cover
+ROM/U7 timing, expanded DOS coverage, original-ROM I/O traces and mutation
+checks. They are included in release assets and complete kits. Downloads are
+pinned to the verified immutable release; signed provenance is verified before
+publication and in the public-release check. Physical status remains UNTESTED.

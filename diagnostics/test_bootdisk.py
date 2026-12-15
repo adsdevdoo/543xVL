@@ -27,7 +27,7 @@ def main():
     report={'format':'543xvl-bootdisk-test-1','physical_hardware_tested':False,'source_sha256':{n:sha256((ROOT/n).read_bytes()).hexdigest() for n in names},'runs':[]}
     for choice in ['1','2']:
         bench.floppy=lambda base,choice=choice:image(base,choice)
-        bench.COMMANDS=['INFO','REGS'] if choice=='1' else ['INFO','REGS','AUTO','DEEP','MODES','MODETEST','BLT']
+        bench.COMMANDS=['INFO','REGS'] if choice=='1' else ['INFO','REGS','AUTO','DEEP','MODES','MODETEST','BLT','BLTEXT','BIOS']
         result=bench.run_card('5434',cache,tools,base,900,out/('menu-'+choice));result['menu']=choice;report['runs'].append(result)
     report['status']='PASS' if all(r['status']=='PASS' for r in report['runs']) else 'FAIL'
     out.mkdir(exist_ok=True);(out/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')

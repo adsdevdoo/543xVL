@@ -28,7 +28,7 @@ The menu appears for five seconds:
 
 1. **Default: INFO + REGS.** Reads adapter information/registers and writes logs
    to the floppy. It does not run VRAM write tests or alter timing settings.
-2. **VRAM write tests and mode changes.** Adds AUTO, DEEP, MODES and MODETEST.
+2. **VRAM write tests and mode changes.** Adds AUTO, DEEP, MODES, MODETEST, BLT, BLTEXT and BIOS.
    Use on an idle diagnostic system; VRAM contents are overwritten.
 3. DOS prompt without tests. Run commands manually or reboot to select a menu.
 

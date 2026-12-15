@@ -14,6 +14,9 @@ sys.path.insert(0,str(HERE.parent/'rom'))
 import build_rom as toolchain
 
 def run_dos(tools,stage,commands,machine='svga_s3'):
+    if (stage/'DIAG543X.ASM').exists():
+        for include in ['BLTEXT.INC','BLTEXT.ASM','BIOSCHK.ASM']:
+            shutil.copyfile(HERE/include,stage/include)
     config=(f'[sdl]\noutput=surface\n[dosbox]\nmachine={machine}\nmemsize=16\n'
             '[cpu]\ncore=normal\ncycles=max\n[mixer]\nnosound=true\n'
             '[autoexec]\nmount c .\nc:\n'+commands+'\nexit\n')
@@ -37,6 +40,9 @@ def checked_tests(tools,stage,tests,machine='svga_s3'):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--offline',action='store_true');p.add_argument('--test',action='store_true')
     args=p.parse_args();cache=HERE.parent/'rom/.tools/original'
+    from blt_cases import cases,render
+    if (HERE/'BLTEXT.INC').read_bytes()!=render(cases()).encode('ascii'):
+        raise ValueError('Stale BLTEXT.INC: regenerate with diagnostics/blt_cases.py')
     tools={name:toolchain.get_tool(name,cache,args.offline) for name in ['TASM.EXE','LINK.EXE','EXE2BIN.EXE','dosbox-x.exe']}
     work=HERE/'build';work.mkdir(exist_ok=True)
     stage=Path(tempfile.mkdtemp(prefix='dos-',dir=work))
@@ -58,10 +64,11 @@ def main():
     (output/'DIAG543X.COM').write_bytes(image)
     (output/'build.log').write_bytes((stage/'BUILD.LOG').read_bytes())
     report={'sha256':sha256(image).hexdigest(),'size':len(image),'source_sha256':sha256((HERE/'DIAG543X.ASM').read_bytes()).hexdigest(),
+            'include_sha256':{n:sha256((HERE/n).read_bytes()).hexdigest() for n in ['BLTEXT.INC','BLTEXT.ASM','BIOSCHK.ASM']},
             'tools':{n:sha256(path.read_bytes()).hexdigest() for n,path in tools.items()},'physical_hardware_tested':False}
     if args.test:
         teststage=Path(tempfile.mkdtemp(prefix='test-',dir=work));shutil.copyfile(output/'DIAG543X.COM',teststage/'DIAG543X.COM')
-        checked_tests(tools,teststage,[(name,name,0) for name in ['INFO','TEST','VBE','AUTO','MODES','MODETEST','WALK','RANDOM','MARCH','DEEP']]+[('BURN','BURN 2',0),('BAD','BURN 0',4),('OVERFLOW','BURN 70000',4),('UNKNOWN','TESTBOGUS',4),('REGSKIP','REGS',2),('BLTSKIP','BLT',2)])
+        checked_tests(tools,teststage,[(name,name,0) for name in ['INFO','TEST','VBE','AUTO','MODES','MODETEST','WALK','RANDOM','MARCH','DEEP']]+[('BURN','BURN 2',0),('BAD','BURN 0',4),('OVERFLOW','BURN 70000',4),('UNKNOWN','TESTBOGUS',4),('REGSKIP','REGS',2),('BLTSKIP','BLT',2),('XTSKIP','BLTEXT',2),('BIOSSKIP','BIOS',2)])
         assert 'REGSKIP,UNSUPPORTED_CHIP' in (teststage/'REGSKIP.TXT').read_text()
         assert 'REG,' not in (teststage/'REGSKIP.TXT').read_text()
         logs={name:(teststage/name).read_text(encoding='cp437').replace('\r\n','\n') for name in ['INFO.TXT','TEST.TXT','VBE.TXT','AUTO.TXT','BURN.TXT','MODES.TXT','MODETEST.TXT','WALK.TXT','RANDOM.TXT','MARCH.TXT','DEEP.TXT']}

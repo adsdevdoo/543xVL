@@ -2,10 +2,10 @@
   "format": "543xvl-bootdisk-test-1",
   "physical_hardware_tested": false,
   "source_sha256": {
-    "diagnostics/bootdisk.py": "3338c28cb49d115a69b0cec8c75c0b098ded3bf5db1c85381f47c78483d260da",
-    "diagnostics/test_bootdisk.py": "ec647210c679dd9af9d70dac6b67ee4e2774d305efe9a3daf73313c2a1887f9b",
-    "diagnostics/bin/DIAG543X.COM": "17277b7bd9c629568cf944e9018e9dbd5529f6f20c0b714a0e490938cca5d8d2",
-    "emulator/run.py": "24e0bac49e1f82ee32e2484c6e5d906642365ca3aeb6630d4e039e7e3ddb42de",
+    "diagnostics/bootdisk.py": "22094962bb49dbf9ad77e5c5cbc30e538109a7f7edcc0deb76a8afdc1de49e06",
+    "diagnostics/test_bootdisk.py": "aedf339edd51eff5d9baed9af60886993193dbadfb7ee83e0f85a22b83de8efa",
+    "diagnostics/bin/DIAG543X.COM": "dbcee5441d127bf50455e0a746f3e632fbc8b3c27fa578251a66bf42cced3357",
+    "emulator/run.py": "0356be78c5bf3a4c19f6f132007b5ee835da9465cad479e1c8400e8f00ad552a",
     "emulator/fat12.py": "2223e55aef9a14486fccdb79201c0acc5b5289195f0032b8793d2a4a11ea140b",
     "emulator/dependencies.json": "e087e102656a331b8926531b65e6bd0a6d6d6cf32fd03e825a4fa958d319fa50"
   },
@@ -15,12 +15,12 @@
       "vram_mib": 2,
       "status": "PASS",
       "boot_complete": true,
-      "initial_floppy_sha256": "78d28ffe73b27d670a40f60937a4056ad8ddb21f440dfd96052aa4ddb5da6a45",
+      "initial_floppy_sha256": "338f46dc48aeff40bcc931226db8b64953af5bac65cb4123c8cf0b3994fda288",
       "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
       "configuration_sha256": "6957e04de4445e83074b73d309fc47ffea5cf948240a378a13ddc234c2265f29",
       "commands": {
         "INFO": {
-          "sha256": "4a0ee70d9ea99c8deeb579f831b5d925abb9a155d52ccb77e5a6a743bfe1c069",
+          "sha256": "5ffe8dd2ec8e0f81e25045a4749efe8322f2293f20c894a4946870e12ed17c3d",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
@@ -31,14 +31,14 @@
           }
         },
         "REGS": {
-          "sha256": "673f87a1e7522c5c27a91fb443dea7d8644dcb0c313387e6f92f3caa0ba45f23",
+          "sha256": "fbeb4f814e29d6995d2161e355467aff663d9d3495b76529f5b8886fd6770447",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
             "mismatching_words": 0,
-            "bios_ticks": 1,
+            "bios_ticks": 2,
             "exit_code": 0,
-            "elapsed_seconds_approx": 0.055
+            "elapsed_seconds_approx": 0.11
           }
         }
       },
@@ -49,12 +49,12 @@
       "vram_mib": 2,
       "status": "PASS",
       "boot_complete": true,
-      "initial_floppy_sha256": "4c31fef79c3e17cb51c4a42ec09da8654f56a3a9a73ac4d4302f7bc465707250",
+      "initial_floppy_sha256": "f0159ffdcafa568190a208de4e1317c7458802c5d4d96eee6736eab9ff62f07b",
       "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
       "configuration_sha256": "6957e04de4445e83074b73d309fc47ffea5cf948240a378a13ddc234c2265f29",
       "commands": {
         "INFO": {
-          "sha256": "4a0ee70d9ea99c8deeb579f831b5d925abb9a155d52ccb77e5a6a743bfe1c069",
+          "sha256": "5ffe8dd2ec8e0f81e25045a4749efe8322f2293f20c894a4946870e12ed17c3d",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
@@ -65,51 +65,51 @@
           }
         },
         "REGS": {
-          "sha256": "673f87a1e7522c5c27a91fb443dea7d8644dcb0c313387e6f92f3caa0ba45f23",
+          "sha256": "fbeb4f814e29d6995d2161e355467aff663d9d3495b76529f5b8886fd6770447",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
             "mismatching_words": 0,
-            "bios_ticks": 1,
+            "bios_ticks": 2,
             "exit_code": 0,
-            "elapsed_seconds_approx": 0.055
+            "elapsed_seconds_approx": 0.11
           }
         },
         "AUTO": {
-          "sha256": "f12730f16c41486bdf755fc2871f07e4b3cfa1b02af59e9fc3cfb90936af4e04",
+          "sha256": "0ebd73797eae5e9f057c65be7acbd59b4b86aff0c299b04dc4db319b6f20a2c2",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
             "mismatching_words": 0,
-            "bios_ticks": 317,
+            "bios_ticks": 318,
             "exit_code": 0,
-            "elapsed_seconds_approx": 17.411
+            "elapsed_seconds_approx": 17.466
           }
         },
         "DEEP": {
-          "sha256": "be1fb27bbddb4d5f350357b00ecb5e2794c98634db4004367a5837d77a12ce5b",
+          "sha256": "602bdfe5f9a8b2c8a53fc11cdeb41559a1ad9f6a267c3dde848b9462d98d146e",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
             "mismatching_words": 0,
-            "bios_ticks": 2143,
+            "bios_ticks": 2147,
             "exit_code": 0,
-            "elapsed_seconds_approx": 117.705
+            "elapsed_seconds_approx": 117.925
           }
         },
         "MODES": {
-          "sha256": "ba195e75e495520f7b9c10abb12b5975d7e28641617348a331c2acca7b48da5e",
+          "sha256": "936c3d82b4b5474b5a650a1636e8519740bd21a4eea099b9317e22cd4b469105",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
             "mismatching_words": 0,
-            "bios_ticks": 3,
+            "bios_ticks": 2,
             "exit_code": 0,
-            "elapsed_seconds_approx": 0.165
+            "elapsed_seconds_approx": 0.11
           }
         },
         "MODETEST": {
-          "sha256": "26d06a066f0770f1306a2daaf2c2f1cb9752706a587ac4e253d196449d39c215",
+          "sha256": "8f8a87a61619b150e7e6b6a94e1a520c46d06877a5b0b47cef802653a95f5a8f",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
@@ -120,7 +120,7 @@
           }
         },
         "BLT": {
-          "sha256": "a83e7ab06774f307ad30368a1ba3a59c4602a7f7461806680e74063a68462bca",
+          "sha256": "8927987e2f8c5a6d32e5cf39530731a6a4af7c7df70b7aaccf946b5854d53bcf",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 10,
@@ -128,6 +128,28 @@
             "bios_ticks": 17,
             "exit_code": 0,
             "elapsed_seconds_approx": 0.934
+          }
+        },
+        "BLTEXT": {
+          "sha256": "6df379266bc71041777a7ba7fd1539c49efe84e88a2f7bb2241d875be5b50a23",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 64,
+            "mismatching_words": 0,
+            "bios_ticks": 123,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 6.756
+          }
+        },
+        "BIOS": {
+          "sha256": "86d81b908c1dc19f72a621c9f743f5bb913719c18e49da8227e09beb47d41f6c",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 14,
+            "mismatching_words": 0,
+            "bios_ticks": 27,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 1.483
           }
         }
       },

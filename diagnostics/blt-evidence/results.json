@@ -3,11 +3,15 @@
   "status": "PASS",
   "physical_hardware_tested": false,
   "source_sha256": {
-    "diagnostics/DIAG543X.ASM": "a66e84ad6ab1c4f49b5e22e9055d3d509f2c1748edbf042654aab644667e4d17",
-    "diagnostics/test_blt.py": "4bf56f1639a54f9afaf12631e4e99c08c1ef23d2bffa22790f31ebc50623eede",
-    "diagnostics/build.py": "61bcf0ca1ef57e430b775bb36327692a91114ebd8dd2a1171d9784f1d4093ac4",
-    "diagnostics/report.py": "5fbff8e27979b5fb65ad87ae8ffd9dd72732689fa226cff36de5b57de3b980ce",
-    "emulator/run.py": "24e0bac49e1f82ee32e2484c6e5d906642365ca3aeb6630d4e039e7e3ddb42de",
+    "diagnostics/DIAG543X.ASM": "7f87a882c04435b23b979d785d9eb88d33a98110d0f8731960c301733498a077",
+    "diagnostics/BLTEXT.ASM": "7424e305df2ff7e6cbe54631e6b54b578ed55759f5940e5789f7506e83bdda1b",
+    "diagnostics/BLTEXT.INC": "d5f0b2342b8c624153d687242c2cd5e64ae5d6f01b67319d99648b5eac1ce6e1",
+    "diagnostics/BIOSCHK.ASM": "a7f4047b143268e3dd5946394a8a0cf24830989b29d648eb6cf2f6f1edd33cd4",
+    "diagnostics/blt_cases.py": "f0d5b661126bfddae57f5d2209330c544557661ced536d9b9fc3d99fb90e3702",
+    "diagnostics/test_blt.py": "46cdcdbc05473a30128a68ce19be40f650de66220eddc057dda8f3fc9257c21a",
+    "diagnostics/build.py": "850b055f052883a493a502ae3c51610038461a1b2fe5807094f42cf7fc22032e",
+    "diagnostics/report.py": "52e0dbb9a92f92ca98d7709aa52dd5fc0c155be54f068f065dd3c1f00a8d2ddc",
+    "emulator/run.py": "0356be78c5bf3a4c19f6f132007b5ee835da9465cad479e1c8400e8f00ad552a",
     "emulator/fat12.py": "2223e55aef9a14486fccdb79201c0acc5b5289195f0032b8793d2a4a11ea140b",
     "emulator/dependencies.json": "e087e102656a331b8926531b65e6bd0a6d6d6cf32fd03e825a4fa958d319fa50"
   },
@@ -17,23 +21,12 @@
       "vram_mib": 2,
       "status": "FAIL",
       "boot_complete": true,
-      "initial_floppy_sha256": "00918c7e78eab1163402660537488ec0518c044a7b6f9de8277bca2a16134a60",
+      "initial_floppy_sha256": "6b51d48d97f6218e77dc75dc0c9cbc14a2949276e0f226b756c7275764955ef2",
       "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
       "configuration_sha256": "6957e04de4445e83074b73d309fc47ffea5cf948240a378a13ddc234c2265f29",
       "commands": {
         "INFO": {
-          "sha256": "4a0ee70d9ea99c8deeb579f831b5d925abb9a155d52ccb77e5a6a743bfe1c069",
-          "dos_rc_check": "PASS",
-          "summary": {
-            "completed_burn_cycles": 0,
-            "mismatching_words": 0,
-            "bios_ticks": 1,
-            "exit_code": 0,
-            "elapsed_seconds_approx": 0.055
-          }
-        },
-        "REGS": {
-          "sha256": "55203f430c63ab57db9c77d7e9267b7dfbe30967abe421e555cc61b0425bfef5",
+          "sha256": "ab3d779cff85a5cd7cb5137e165f16c7a8218b1829706983f8e0c619b1a5f790",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
@@ -43,44 +36,45 @@
             "elapsed_seconds_approx": 0.11
           }
         },
+        "REGS": {
+          "sha256": "52085ea1697f77920f06fd0c9e40eff89cbe64229fd63181c2a832f36b38612d",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 1,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.055
+          }
+        },
         "BLT": {
-          "sha256": "fcd9825caf859ca0038906972fdcac4490a4c8aa6e3fb02636174240f6a18adb",
+          "sha256": "d771b45bf1d2a4ce9680b22d048be1f5777610d5aee877a4657a2ec23d28387d",
           "dos_rc_check": "FAIL",
           "summary": {
             "completed_burn_cycles": 0,
             "mismatching_words": 1,
-            "bios_ticks": 14,
+            "bios_ticks": 15,
             "exit_code": 1,
-            "elapsed_seconds_approx": 0.769
+            "elapsed_seconds_approx": 0.824
           }
         }
       },
-      "case": "INJECT_BLT_ERROR",
+      "case": "INJECT_BLT_ERROR_BLT",
+      "command": "BLT",
       "expected_exit_code": 1,
-      "fault_binary_sha256": "f56bc9321d03d58c28811caceb3680ea2566bc461e07f417e477b7179b29e216"
+      "fault_binary_sha256": "891d4e2ad845e309a4850e18dffc4c1df3e656b990b829267192c2dfdb99211c"
     },
     {
       "card": "GD5434 VLB",
       "vram_mib": 2,
       "status": "FAIL",
       "boot_complete": true,
-      "initial_floppy_sha256": "90ccaaee0e3cfc76c45578d3c32809d4ad70807ef85056bf026a85f688668e21",
+      "initial_floppy_sha256": "0d6c2328bfadadffb8bc9cea055164343362bb6a9fdb6af09530e747720816fd",
       "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
       "configuration_sha256": "6957e04de4445e83074b73d309fc47ffea5cf948240a378a13ddc234c2265f29",
       "commands": {
         "INFO": {
-          "sha256": "4a0ee70d9ea99c8deeb579f831b5d925abb9a155d52ccb77e5a6a743bfe1c069",
-          "dos_rc_check": "PASS",
-          "summary": {
-            "completed_burn_cycles": 0,
-            "mismatching_words": 0,
-            "bios_ticks": 1,
-            "exit_code": 0,
-            "elapsed_seconds_approx": 0.055
-          }
-        },
-        "REGS": {
-          "sha256": "55203f430c63ab57db9c77d7e9267b7dfbe30967abe421e555cc61b0425bfef5",
+          "sha256": "ab3d779cff85a5cd7cb5137e165f16c7a8218b1829706983f8e0c619b1a5f790",
           "dos_rc_check": "PASS",
           "summary": {
             "completed_burn_cycles": 0,
@@ -90,21 +84,177 @@
             "elapsed_seconds_approx": 0.11
           }
         },
+        "REGS": {
+          "sha256": "52085ea1697f77920f06fd0c9e40eff89cbe64229fd63181c2a832f36b38612d",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 1,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.055
+          }
+        },
         "BLT": {
-          "sha256": "7636409a91b99cdda5a57e4a8e18d9532950ebd844059ebc716f0e412fb7bd3f",
+          "sha256": "541d72822b420a227ab8a635ea0bb9e1a0edf015dbd175a214603f499e6d62cc",
           "dos_rc_check": "FAIL",
           "summary": {
             "completed_burn_cycles": 0,
             "mismatching_words": 0,
-            "bios_ticks": 50,
+            "bios_ticks": 51,
             "exit_code": 3,
-            "elapsed_seconds_approx": 2.746
+            "elapsed_seconds_approx": 2.801
           }
         }
       },
-      "case": "INJECT_BLT_TIMEOUT",
+      "case": "INJECT_BLT_TIMEOUT_BLT",
+      "command": "BLT",
       "expected_exit_code": 3,
-      "fault_binary_sha256": "754eee089e585d15bafe30de1fdf2f55e8b4b3b447980471c75341b223cb64d7"
+      "fault_binary_sha256": "b704625acd0334d2904880057dd1868ec24c663dd809c0e31beec93e62720fbe"
+    },
+    {
+      "card": "GD5434 VLB",
+      "vram_mib": 2,
+      "status": "FAIL",
+      "boot_complete": true,
+      "initial_floppy_sha256": "572451d81a3069784e0a9afd2fe9362b772510dc63e6fb58c4dad4f1ef94ebf0",
+      "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
+      "configuration_sha256": "6957e04de4445e83074b73d309fc47ffea5cf948240a378a13ddc234c2265f29",
+      "commands": {
+        "INFO": {
+          "sha256": "ab3d779cff85a5cd7cb5137e165f16c7a8218b1829706983f8e0c619b1a5f790",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 2,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.11
+          }
+        },
+        "REGS": {
+          "sha256": "52085ea1697f77920f06fd0c9e40eff89cbe64229fd63181c2a832f36b38612d",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 1,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.055
+          }
+        },
+        "BLTEXT": {
+          "sha256": "3a46ca44846892ba9924194e32d854da6e2cecbaaff9d29a25660105e4124300",
+          "dos_rc_check": "FAIL",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 2,
+            "bios_ticks": 16,
+            "exit_code": 1,
+            "elapsed_seconds_approx": 0.879
+          }
+        }
+      },
+      "case": "INJECT_BLT_ERROR_BLTEXT",
+      "command": "BLTEXT",
+      "expected_exit_code": 1,
+      "fault_binary_sha256": "891d4e2ad845e309a4850e18dffc4c1df3e656b990b829267192c2dfdb99211c"
+    },
+    {
+      "card": "GD5434 VLB",
+      "vram_mib": 2,
+      "status": "FAIL",
+      "boot_complete": true,
+      "initial_floppy_sha256": "414401be4ffbac8affa54c712e48f1dab23e9e610e5b02e20075451061a66a55",
+      "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
+      "configuration_sha256": "6957e04de4445e83074b73d309fc47ffea5cf948240a378a13ddc234c2265f29",
+      "commands": {
+        "INFO": {
+          "sha256": "ab3d779cff85a5cd7cb5137e165f16c7a8218b1829706983f8e0c619b1a5f790",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 2,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.11
+          }
+        },
+        "REGS": {
+          "sha256": "52085ea1697f77920f06fd0c9e40eff89cbe64229fd63181c2a832f36b38612d",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 1,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.055
+          }
+        },
+        "BLTEXT": {
+          "sha256": "e707a2ef86be543653a0babf9f48952c785bbf4c397be1ab9ed1052536131aa5",
+          "dos_rc_check": "FAIL",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 51,
+            "exit_code": 3,
+            "elapsed_seconds_approx": 2.801
+          }
+        }
+      },
+      "case": "INJECT_BLT_TIMEOUT_BLTEXT",
+      "command": "BLTEXT",
+      "expected_exit_code": 3,
+      "fault_binary_sha256": "b704625acd0334d2904880057dd1868ec24c663dd809c0e31beec93e62720fbe"
+    },
+    {
+      "card": "GD5434 VLB",
+      "vram_mib": 2,
+      "status": "FAIL",
+      "boot_complete": true,
+      "initial_floppy_sha256": "298a0e0d13d4e3650261294f6d5b840cd68dc2ebbad77865fbd03cbf6f2f04b4",
+      "cmos_seed_sha256": "1a1b7488ad35aba5617f5087c19f64612b543d7a228c85f3c5ca6699ca545ee6",
+      "configuration_sha256": "6957e04de4445e83074b73d309fc47ffea5cf948240a378a13ddc234c2265f29",
+      "commands": {
+        "INFO": {
+          "sha256": "ab3d779cff85a5cd7cb5137e165f16c7a8218b1829706983f8e0c619b1a5f790",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 2,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.11
+          }
+        },
+        "REGS": {
+          "sha256": "52085ea1697f77920f06fd0c9e40eff89cbe64229fd63181c2a832f36b38612d",
+          "dos_rc_check": "PASS",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 0,
+            "bios_ticks": 1,
+            "exit_code": 0,
+            "elapsed_seconds_approx": 0.055
+          }
+        },
+        "BIOS": {
+          "sha256": "9e796ab306e77f570bbdb994113943ac491bcd0b91a923b942ca6aa71178a2cb",
+          "dos_rc_check": "FAIL",
+          "summary": {
+            "completed_burn_cycles": 0,
+            "mismatching_words": 1,
+            "bios_ticks": 10,
+            "exit_code": 1,
+            "elapsed_seconds_approx": 0.549
+          }
+        }
+      },
+      "case": "INJECT_VGA_ERROR_BIOS",
+      "command": "BIOS",
+      "expected_exit_code": 1,
+      "fault_binary_sha256": "7856f7526614eb364db46e76f63f2737c91156f812b7a4569456f13608f4a0dd"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "format": "543xvl-bus-timing-limits-1",
+  "units": "ns",
+  "u7": {
+    "part": "SN74LS245",
+    "source": "datasheets/ti/SN74LS245.pdf",
+    "pdf_page": 5,
+    "conditions": "5 V, 25 C only; enable/data 45 pF/667 ohm; disable 5 pF/667 ohm. Not a 0..70 C timing guarantee.",
+    "oe_on": {"min": null, "max": 40, "symbols": "tPZL/tPZH"},
+    "oe_off": {"min": null, "max": 28, "symbols": "max(tPLZ=25,tPHZ=28)"},
+    "data": {"min": null, "max": 12, "symbols": "tPLH/tPHL"},
+    "dir_on": {"min": null, "max": null, "symbols": "No separately identified DIR switching bound in the archived table"},
+    "dir_off": {"min": null, "max": null, "symbols": "No separately identified DIR switching bound in the archived table"}
+  },
+  "roms": {
+    "eprom": {
+      "part": "M27C256B-10",
+      "source": "datasheets/st/M27C256B.pdf",
+      "pdf_page": 6,
+      "conditions": "Table 8B -10 column; VPP=VCC, selected commercial temperature/5 V operating range; table AC measurement conditions apply.",
+      "ce_valid": 100, "oe_valid": 50, "address_valid": 100,
+      "ce_active_min": null, "oe_active_min": null,
+      "ce_off": {"min": 0, "max": 30, "symbols": "tEHQZ"},
+      "oe_off": {"min": 0, "max": 30, "symbols": "tGHQZ"},
+      "note": "High-Z release is sampled, not 100% tested. No active-output minimum is specified; data-valid time is only an upper bound on active drive."
+    },
+    "flash": {
+      "part": "SST27SF512-70",
+      "source": "datasheets/sst/SST27SF256-512-010-2005.pdf",
+      "pdf_page": 9,
+      "conditions": "4.5..5.5 V, 0..70 C, 30 pF load; read operation only.",
+      "ce_valid": 70, "oe_valid": 35, "address_valid": 70,
+      "ce_active_min": 0, "oe_active_min": 0,
+      "ce_off": {"min": null, "max": 25, "symbols": "TCHZ"},
+      "oe_off": {"min": null, "max": 25, "symbols": "TOHZ"},
+      "note": "Active/release timing parameters are initial/design-change qualification parameters."
+    }
+  }
+}

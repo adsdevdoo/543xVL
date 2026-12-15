@@ -7,11 +7,13 @@
 org 100h
 start: jmp main
 
-banner db 'DIAG543X 1.5 - MK-543xVL diagnostic utility',13,10,'$'
+banner db 'DIAG543X 1.6 - MK-543xVL diagnostic utility',13,10,'$'
 helpmsg db 'BLT tests ten hardware BitBLT operations against CPU reference; destroys scratch VRAM.',13,10
- db 'Usage: DIAG543X [INFO | REGS | BLT | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST | WALK | RANDOM | MARCH | DEEP]',13,10
+ db 'Usage: DIAG543X [INFO | REGS | BLT | BLTEXT | BIOS | TEST | VBE | PATTERN | AUTO | BURN n | MODES | MODETEST | WALK | RANDOM | MARCH | DEEP]',13,10
  db 'INFO    ROM header/checksum, VBE memory and Cirrus ID (default)',13,10
  db 'REGS    guarded read-only Cirrus register snapshot; restores selectors',13,10
+ db 'BLTEXT  64 seeded BitBLTs, 128 KiB reference/guards, overlap and bank edges',13,10
+ db 'BIOS    14 text/cursor/scroll/font/palette/pixel cases; clears display',13,10
  db 'TEST    destructive 64 KiB VGA mode 13h memory test',13,10
  db 'VBE     destructive full reported banked VRAM test (up to 4 MiB)',13,10
  db 'PATTERN RGB/gray ramps; 1..5 fills, G ramps, H grid, Esc restores mode',13,10
@@ -115,9 +117,28 @@ cyclesmsg db 'BURN: requested cycles = $'
 cmdinfo db 'INFO',0
 cmdregs db 'REGS',0
 cmdblt db 'BLT',0
+cmdbltext db 'BLTEXT',0
+cmdbios db 'BIOS',0
+bltext db 0
+kindbltext db 'BLTEXT','$'
+xtsuite db 'BLTSUITE,EXTENDED,64,1412534279',13,10,'$'
+xtmsg db 'BLTEXT: 128 KiB scratch; 64 reproducible CPU-reference cases.',13,10,'$'
+xtmemfail db 'BLTERROR,REFERENCE_ALLOCATION',13,10,'$'
+xtrefseg dw 0
+xtstride dw 0
+xtbank dw 0
+xtwanted dw 0
+xtdesc dw 0
+xtsrc dd 0
+xtdst dd 0
+xtstep dd 1
+xtrow dw 0
+include BLTEXT.INC
 kindblt db 'BLT','$'
 bltmsg db 'BLT: destructive 8 KiB scratch, ten CPU-reference cases; 8-bit pixels.',13,10,'$'
 bltskipmsg db 'BLTSKIP,UNSUPPORTED_CHIP_OR_MODE',13,10,'$'
+bltfailmsg dw offset blttimeoutmsg
+xtbankfail db 'BLTERROR,BANK',13,10,'$'
 blttimeoutmsg db 'BLTERROR,TIMEOUT',13,10,'$'
 bltcaseprefix db 'BLTCASE,','$'
 bltrestoreok db 'BLTRESTORE,PASS',13,10,'$'
@@ -1829,6 +1850,10 @@ bltrestoreidx:
 bltunsave endp
 testblt proc near
  mov testname,offset kindblt
+ cmp bltext,0
+ je bltnameok
+ mov testname,offset kindbltext
+bltnameok:
  mov reportedmode,101h
  call info
  cmp resultcode,0
@@ -1868,6 +1893,26 @@ bltguardmode:
  jne bltskip
  cmp byte ptr modeinfo+27,4
  jne bltskip
+ cmp bltext,0
+ je bltallocationok
+ mov bx,word ptr modeinfo+4
+ test bx,bx
+ jz bltskip
+ cmp bx,64
+ ja bltskip
+ mov ax,64
+ xor dx,dx
+ div bx
+ test dx,dx
+ jnz bltskip
+ mov xtstride,ax
+ call xtalloc
+ jnc bltallocationok
+ mov resultcode,3
+ mov dx,offset xtmemfail
+ call puts
+ ret
+bltallocationok:
  call savemode
  mov ax,4f02h
  mov bx,101h
@@ -1888,11 +1933,20 @@ bltguardmode:
  test dx,dx
  jnz bltmodeerror
  mov dx,offset bltmsg
+ cmp bltext,0
+ je bltshowmsg
+ mov dx,offset xtmsg
+bltshowmsg:
  call puts
  call bltsave
  call bltwait
  cmp fatal,0
  jne bltcleanup
+ cmp bltext,0
+ je bltbasecases
+ call xtcasesrun
+ jmp bltcleanup
+bltbasecases:
  mov bltdesc,offset bltcases
  mov cycle,1
 bltcaseloop:
@@ -1927,7 +1981,7 @@ bltcaseloop:
 bltcleanup:
  cmp fatal,0
  je bltcleanupabort
- mov dx,offset blttimeoutmsg
+ mov dx,bltfailmsg
  call puts
  call reporttest
 bltcleanupabort:
@@ -1954,15 +2008,18 @@ bltchecklegacy:
  cmp al,oldmode
  jne bltwrongmode
 bltgoodmode:
+ call xtfree
  mov dx,offset bltrestoreok
  call puts
  ret
 bltwrongmode:
+ call xtfree
  mov resultcode,3
  mov dx,offset bltrestorebad
  call puts
  ret
 bltmodeerror:
+ call xtfree
  mov fatal,1
  call restoremode
  call reporttest
@@ -1978,6 +2035,9 @@ bltskipretain:
  call csvresult
  ret
 testblt endp
+
+include BLTEXT.ASM
+include BIOSCHK.ASM
 
 main:
  cld
@@ -2059,6 +2119,12 @@ argsdone:
  mov dx,offset cmdblt
  call iscommand
  je doblt
+ mov dx,offset cmdbltext
+ call iscommand
+ je dobltext
+ mov dx,offset cmdbios
+ call iscommand
+ je dobios
  mov dx,offset cmdtest
  call iscommand
  je dotest
@@ -2108,6 +2174,10 @@ doinfo: call info
  jmp quit
 doregs: call registers
  jmp quit
+dobios: call testbios
+ jmp quit
+dobltext:
+ mov bltext,1
 doblt: call testblt
  jmp quit
 dotest: call testvga

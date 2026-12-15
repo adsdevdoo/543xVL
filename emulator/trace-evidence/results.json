@@ -1,0 +1,78 @@
+{
+  "format": "543xvl-rom-trace-evidence-1",
+  "status": "PASS",
+  "physical_hardware_tested": false,
+  "scope": "VGA ROM I/O during POST and boot to the explicit DOS marker; includes BIOS calls made by the system BIOS and bootloader.",
+  "build": {
+    "source_commit": "4fef696a4eead1d55a28d6ac0e5bd2864e5454da",
+    "archive_sha256": "e9717e0644adbf2680bce32b00e763da9fba33eb0d4ef2f4fccdf8d62db4d040",
+    "observer_source_sha256": "7ae6615ac3f4215be33336ac9cbe4ae9b0a23eacab61395e0965a111a4e5c3db",
+    "io_original_sha256": "fd8380c05467336b6a269f184df419dc0476703cafb7673c823fc92947f22bcf",
+    "io_patched_sha256": "74a4caebf1d917841fa167d47563c0e038c63ca8f91b8b1811f15df9d69de551",
+    "binary_sha256": "3db832264730b81e23ca9b5e12b18f03849740a8ce11ab274da14de29cead9a3",
+    "cmake_flags": [
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DQT=OFF",
+      "-DDYNAREC=OFF",
+      "-DRELEASE=ON",
+      "-DDISCORD=OFF",
+      "-DFLUIDSYNTH=OFF",
+      "-DRTMIDI=OFF",
+      "-DMUNT=OFF",
+      "-DSOUNDCANVAS=OFF",
+      "-DOPENAL=ON",
+      "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+    ],
+    "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "emulator_timing_is_hardware_timing": false
+  },
+  "runs": [
+    {
+      "card": "5434",
+      "trace_sha256": "692a72a1dcbaffae373a3039f5cd461926b4309188fac566eac1d6f0f481db6f",
+      "gzip_sha256": "dbf53c9dc3d6a5c8abdabe92ec139162f6107a07b654ad0de65fbb66e01938da",
+      "regs_sha256": "fbeb4f814e29d6995d2161e355467aff663d9d3495b76529f5b8886fd6770447",
+      "config_sha256": "e51f46b54754f2a757aec9037345bd19ac99b0dda17a5f652dcc79cb20576031",
+      "initial_floppy_sha256": "03e87c6572eff327c8a780ddf323536c8ca1c26cb7671393bb1a8a271590eb92",
+      "registers": {
+        "SR0F": 24,
+        "SR16": 113,
+        "SR1E": 42,
+        "SR1F": 28,
+        "CR27": 168,
+        "CR11": 142
+      },
+      "physical_hardware_tested": false
+    },
+    {
+      "card": "5430",
+      "trace_sha256": "b60c029897f28d872f3613df6ce20ae2131f8b8e24421fdc50bf5825db26d001",
+      "gzip_sha256": "ddfead866e2cc5f1e0973d07d9ec2343d88db0952bba7d4b6675a5cf5eea9edc",
+      "regs_sha256": "96577df631e61593dafc4d60502a3cd652fb8fcf374df55a1cb3cdea2b93adb8",
+      "config_sha256": "48d7423f3db19400e3d5cb938ae54efd2cbc840bf78dc737c3593c0f8fbc0b0a",
+      "initial_floppy_sha256": "03e87c6572eff327c8a780ddf323536c8ca1c26cb7671393bb1a8a271590eb92",
+      "registers": {
+        "SR0F": 24,
+        "SR16": 120,
+        "SR1E": 42,
+        "SR1F": 28,
+        "CR27": 160,
+        "CR11": 142,
+        "GR18": 255
+      },
+      "physical_hardware_tested": false
+    }
+  ],
+  "source_sha256": {
+    "emulator/build_trace.py": "7ae6615ac3f4215be33336ac9cbe4ae9b0a23eacab61395e0965a111a4e5c3db",
+    "emulator/run_trace.py": "a74921c0e66d967a6105cbb602e8f13499f55a48ab449a341097e99fc86f8204",
+    "emulator/run.py": "0356be78c5bf3a4c19f6f132007b5ee835da9465cad479e1c8400e8f00ad552a",
+    "emulator/fat12.py": "2223e55aef9a14486fccdb79201c0acc5b5289195f0032b8793d2a4a11ea140b",
+    "emulator/dependencies.json": "e087e102656a331b8926531b65e6bd0a6d6d6cf32fd03e825a4fa958d319fa50",
+    "diagnostics/bin/DIAG543X.COM": "dbcee5441d127bf50455e0a746f3e632fbc8b3c27fa578251a66bf42cced3357",
+    "rom/rebuilt/alpine-1.10b-vlb.bin": "8300ac5eae62695da4db9262a7bb21bf2377ef0cdc426357575ce5e93b1cf9d4",
+    "rom/rebuilt/vlb-source-map.json": "a58b084fc5a1eaddab469ea7a3b070f18f8b5f46db9d124e4f5fbd89e5461fec"
+  }
+}

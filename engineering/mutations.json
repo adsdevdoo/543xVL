@@ -1,0 +1,145 @@
+{
+  "format": "543xvl-mutation-checks-1",
+  "status": "PASS_CHECKER_FAULT_DETECTION",
+  "revision": "007",
+  "physical_hardware_tested": false,
+  "checks": [
+    {
+      "case": "drc_baseline",
+      "expected": "no violations",
+      "detected_types": [],
+      "violation_count": 0,
+      "fixture_sha256": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
+      "change": {},
+      "status": "PASS"
+    },
+    {
+      "case": "drc_open_md0",
+      "expected": "unconnected_items",
+      "detected_types": [
+        "track_dangling",
+        "unconnected_items"
+      ],
+      "violation_count": 3,
+      "fixture_sha256": "ae2a9690ee9b7c8eb2b1c6f1a3ae465a28c57a8a4b497029b41554bc876b11b6",
+      "change": {
+        "net": "/MD0",
+        "uuid": "898513f5-cc53-47b3-9cc6-14974e1fced2",
+        "length_mm": 16.570167776270946,
+        "start_mm": [
+          67.31,
+          92.618916
+        ],
+        "end_mm": [
+          55.593122,
+          80.902038
+        ],
+        "layer": "B.Cu"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "drc_short_u7_isa",
+      "expected": "shorting_items",
+      "detected_types": [
+        "shorting_items",
+        "solder_mask_bridge"
+      ],
+      "violation_count": 2,
+      "fixture_sha256": "24f8e9105dd403cd433d4ffbcadf54de1c0ccce742cbdab84d67fa3597aeb41e",
+      "change": {
+        "pins": [
+          "U7.2",
+          "U7.3"
+        ],
+        "nets": [
+          "/D0_ISA",
+          "/D1_ISA"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "drc_missing_md0_via",
+      "expected": "unconnected_items",
+      "detected_types": [
+        "track_dangling",
+        "unconnected_items"
+      ],
+      "violation_count": 3,
+      "fixture_sha256": "a8b534c694dac920d17c8e35559f14eb6b6f0b93de0e08aba918352f07599161",
+      "change": {
+        "net": "/MD0",
+        "uuid": "626d8fb6-35dc-4367-ac6e-5cf3e0bd5b75",
+        "at_board_mm": [
+          46.863,
+          77.597
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "cam_real_gerber_cut",
+      "expected": "/MD0 open",
+      "detected_nets": [
+        "/MD0"
+      ],
+      "fixture_sha256": "516162b39c9bf9644b646660e86a78c8c3267cb3959c983f6486c068a29464dd",
+      "status": "PASS"
+    },
+    {
+      "case": "cam_real_gerber_bridge",
+      "expected": "D0_ISA/D1_ISA short",
+      "detected_net_groups": [
+        [
+          "/D0_ISA",
+          "/D1_ISA"
+        ]
+      ],
+      "fixture_sha256": "1677e5bf039ec3a42af7f300723342b2ba2ed9beccd39af2ef06f3c10c12ff6c",
+      "status": "PASS"
+    },
+    {
+      "case": "cam_real_excellon_missing_via",
+      "expected": "/MD0 open",
+      "detected_nets": [
+        "/MD0"
+      ],
+      "fixture_sha256": "7937a608028e4cbf0a56c11d6bfebe205090470803bf34abccaed12cd98f7ce1",
+      "status": "PASS"
+    },
+    {
+      "case": "kit_cpl_wrong_position",
+      "expected": "coordinate mismatch",
+      "detected": "Placement CSV coordinate mismatch: cpl-smd.csv",
+      "hashes_recomputed": true,
+      "status": "PASS"
+    },
+    {
+      "case": "kit_dnp_placed",
+      "expected": "DNP placement",
+      "detected": "Incomplete or DNP placement population",
+      "hashes_recomputed": true,
+      "status": "PASS"
+    }
+  ],
+  "baseline_cam": "PASS",
+  "canonical_inputs_unchanged": true,
+  "limitations": [
+    "Faults are artificial temporary copies of real project files; this is checker regression coverage, not manufacturing yield or hardware qualification.",
+    "A cut may disconnect additional nearby conductors; the expected named net must still be detected.",
+    "Kit faults deliberately recompute hashes to exercise population/coordinate consistency beyond corruption detection."
+  ],
+  "source_sha256": {
+    "kicad/GD5434.kicad_pcb": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
+    "kicad/GD5434.kicad_sch": "16d584d3bdab9e9c54bf46dfc58ffed7e5832af14e591cb17dac576affe7a209",
+    "gerber/543xVL-007-U7-DW.zip": "ad0b53e2ee3227b00c3589ccd31740010cd30918483e94d240afce8c6c330181",
+    "gerber/543xVL-007-U7-NS.zip": "613e7207eb19c67f0057c55a3e9466d06fecf22a108c7f2a66f738accd47884f",
+    "gerber/543xVL-007.csv": "44675f24ebcb6a3c3d49aa14a394310d69ed61bedbe01c7a02199636e98e7baf",
+    "engineering/mutations.py": "3c89d93ea74b63c689eb80871982b514b010fd9753c92d0bd2456df021ec227f",
+    "engineering/cam_connectivity.py": "7bf7f1f949b4b172a314198421c1a029d24a8d18e394f2ed07540fb853ccddf5",
+    "kicad/mutation_fixture.py": "0be0261ba30820d84f6a5343f720b649f3df0726705ec925358772f210f1a245",
+    "release/verify_bundle.py": "f54ed3df0658115122b8553c2a2dc0106a5348ab58e391924b738bcf9f441370",
+    "assembly/placement-data.json": "7e1b6da2c86b8e74caea186fa387088b1d4043afc57e6ef6f930fcc518ae3cda"
+  }
+}

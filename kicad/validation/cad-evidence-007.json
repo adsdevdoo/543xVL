@@ -159,6 +159,7 @@
     "kicad/models/PLCC-32.wrl": "5f969f42b1605e62eae32d7a69584cf1a46af5c0ddc3b2ec05a39425f43e9f94",
     "kicad/models/SOJ-40.wrl": "0a110182a1d9355f9f69770b334c10cabe33df19ccfe8f21e093c8f47f87f79b",
     "kicad/models/generate_models.py": "236ca9278b295d32b2f65a17385123bd9d4c0cd2a5f80ff3ced40d1ae1e33bb0",
+    "kicad/mutation_fixture.py": "0be0261ba30820d84f6a5343f720b649f3df0726705ec925358772f210f1a245",
     "kicad/render_board.py": "4b31b56079ced6872828736cf3ee377003498a4b3ef34e83e0442c0da416ca44",
     "kicad/sym-lib-table": "732e8d7436e7edbf71fb40c505691a40a48e25870186c11fab7abcfb9e487734",
     "kicad/validate_conversion.py": "1ec59cdc247afbf95956ee06a64b7a91314e628175e7a99b03b2d592a35cf772",
@@ -169,19 +170,19 @@
     "kicad/validate_release.py": "8686337ea60ccd67d9aa4afb2399804ddee85280ce2c1f52a9adfff8a0ed16aa",
     "kicad/validate_release005.py": "01f3abca32296eadabf430978d211fc308a788d2dc4140366c7b8ceff4506023",
     "kicad/validate_release006.py": "77618eea9b34e0b65b3b2044594d948b895480f7043fe5870dd3e960d53fb159",
-    "kicad/validate_release007.py": "8d210175806206d1875ddc26d1b773efc11f0e4658108b3142f7407f0b0c8ca6",
+    "kicad/validate_release007.py": "3b008c1c0492baf51d9f884456b941469e5cc6273a63cf25bfcb7bef9081eaf8",
     "kicad/validate_revision005.py": "bb395548808539de65b9d624c39655ed4ff22cbbb025199315d88e85c49de30a",
     "kicad/validate_revision006.py": "084e5b830266007999d4e2c8e40d3823aa79c45467aef34edf13e7c0b213b0a1",
     "kicad/validate_revision007.py": "846a82781e4a7d5f3246791f4004f7fb04ae394117a6bff9505a23e1616d86ec"
   },
   "outputs": {
-    "kicad/validation/drc.json": "b6cd3d00f9772dfd654bcbaa86ae1212d4a45d99ea4d69c6dd060e1929d592d3",
-    "kicad/validation/erc.json": "ee502d3ef248390b4f829e2c03d2f6a88f567eb13d37eb57f079038aa5801a4f",
+    "kicad/validation/drc.json": "768d61729a33544112f35960d823b4374b4b6f30279025808157566769e948bb",
+    "kicad/validation/erc.json": "a298d78ee20e08a45bd44addd02c875aa1636ac787e657829ce03b45fbf8e0f1",
     "kicad/validation/jlcpcb-007.json": "2e659d608e9281aebe8115c6367203f3bccb036d1f542c4714584da0689d37fc",
     "kicad/validation/mechanical-007.json": "f64fe31d07e07aba8dff9c35e818aa252a3024b1b41fd27e9463530fbb4548ed",
-    "kicad/validation/manufacturing-007.json": "f70b83e910240b3c829ad53601e32ab7533cb8c9552720c5c875de4bce56ea41",
+    "kicad/validation/manufacturing-007.json": "9563c1456f678946ba200b4e709b2834f1d7b5849e739569d9f275c91f3c8f49",
     "kicad/validation/revision-007-changes.json": "b74cce678e324b9be9252b67068d1e3e0a94c25b8547eade808fbf218c18da38",
-    "gerber/543xVL-007-U7-DW.zip": "3274438d267c54f22e8399760b86a2603f453e68b9d9f7e7a1558d0de3656210",
-    "gerber/543xVL-007-U7-NS.zip": "121d61288aadb216776a2a3b36e87f2018a4ca94786bb37652b1b2285eae4e22"
+    "gerber/543xVL-007-U7-DW.zip": "ad0b53e2ee3227b00c3589ccd31740010cd30918483e94d240afce8c6c330181",
+    "gerber/543xVL-007-U7-NS.zip": "613e7207eb19c67f0057c55a3e9466d06fecf22a108c7f2a66f738accd47884f"
   }
 }

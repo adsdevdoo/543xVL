@@ -13,7 +13,9 @@ def parse(text):
     statuses = {'PASS', 'FAIL', 'SKIP', 'ERROR', 'ABORT'}
     memory_tests = {'TEST', 'VBE', 'WALK', 'RANDOM', 'MARCH'}
     register_started = register_ended = False
-    blt_cases=[]; blt_restore=None
+    blt_cases=[]; blt_restore=None; blt_expected=10; blt_suite='BASIC'; blt_seed=None
+    bios_cases=[];bios_restore=None
+    bios_names=['TEXT_MODE','CURSOR_SHAPE','CURSOR_PAGES','CHARACTER_ATTRIBUTE','SCROLL_UP_GUARDS','SCROLL_DOWN_GUARDS','SCROLL_CLEAR_GUARDS','TELETYPE','WRITE_STRING','DAC_SINGLE','DAC_BLOCK','FONT_8X16_PLANE2','PACKED_PIXEL','PLANAR_PIXEL_XOR']
     for row in csv.reader(io.StringIO(text)):
         if not row:
             continue
@@ -31,14 +33,23 @@ def parse(text):
         elif row[0] == 'REGEND':
             if row != ['REGEND','RESTORED'] or not register_started or register_ended: raise ValueError('Malformed REGEND')
             register_ended=True
+        elif row[0] == 'BIOSCASE':
+            if len(row)!=3 or len(bios_cases)>=14 or int(row[1])!=len(bios_cases)+1 or row[2]!=bios_names[len(bios_cases)]:raise ValueError('Malformed BIOSCASE')
+            bios_cases.append(row[2])
+        elif row[0] == 'BIOSRESTORE':
+            if len(row)!=2 or row[1] not in {'PASS','FAIL'} or bios_restore is not None:raise ValueError('Malformed BIOSRESTORE')
+            bios_restore=row[1]
+        elif row[0] == 'BLTSUITE':
+            if row!=['BLTSUITE','EXTENDED','64',str(0x54319007)] or blt_cases or blt_suite!='BASIC':raise ValueError('Malformed BLTSUITE')
+            blt_expected=64;blt_suite='EXTENDED';blt_seed=0x54319007
         elif row[0] == 'BLTCASE':
-            if len(row)!=2 or int(row[1])!=len(blt_cases)+1 or not 1<=int(row[1])<=10: raise ValueError('Malformed BLTCASE')
+            if len(row)!=2 or int(row[1])!=len(blt_cases)+1 or not 1<=int(row[1])<=blt_expected: raise ValueError('Malformed BLTCASE')
             blt_cases.append(int(row[1]))
         elif row[0] == 'BLTRESTORE':
             if len(row)!=2 or row[1] not in {'PASS','FAIL'} or blt_restore is not None: raise ValueError('Malformed BLTRESTORE')
             blt_restore=row[1]
         elif row[0] == 'RESULT':
-            if len(row) != 10 or row[1] not in memory_tests | {'MODETEST','BLT'} or row[9] not in statuses:
+            if len(row) != 10 or row[1] not in memory_tests | {'MODETEST','BLT','BLTEXT','BIOS'} or row[9] not in statuses:
                 raise ValueError('Malformed RESULT record')
             report['results'].append(dict(test=row[1], cycle=int(row[2]), mode=int(row[3], 16),
                 bank=int(row[4], 16), offset=int(row[5], 16), expected=int(row[6], 16),
@@ -78,9 +89,12 @@ def parse(text):
             raise ValueError('Incomplete or unsuccessful register snapshot')
     if report['summary']['exit_code'] not in range(6):
         raise ValueError('Invalid DOS exit code')
-    if blt_cases or blt_restore:
-        report['blt']={'cases_started':blt_cases,'completed_cases':report['summary']['completed_burn_cycles'],'mode_restoration':blt_restore}
-        if report['summary']['exit_code']==0 and (blt_cases!=list(range(1,11)) or blt_restore!='PASS' or len(report['results'])!=10 or any(r['status']!='PASS' for r in report['results'])):raise ValueError('Incomplete successful BLT test')
+    if blt_cases or blt_restore or any(r['test'] in {'BLT','BLTEXT'} for r in report['results']):
+        report['blt']={'suite':blt_suite,'seed':blt_seed,'cases_started':blt_cases,'completed_cases':report['summary']['completed_burn_cycles'],'mode_restoration':blt_restore}
+        if report['summary']['exit_code']==0 and (blt_cases!=list(range(1,blt_expected+1)) or blt_restore!='PASS' or len(report['results'])!=blt_expected or report['summary']['completed_burn_cycles']!=blt_expected or any(r['status']!='PASS' or r['test']!=('BLTEXT' if blt_suite=='EXTENDED' else 'BLT') for r in report['results'])):raise ValueError('Incomplete successful BLT test')
+    if bios_cases or bios_restore or any(r['test']=='BIOS' for r in report['results']):
+        report['bios']={'cases_started':bios_cases,'completed_cases':report['summary']['completed_burn_cycles'],'mode_restoration':bios_restore}
+        if report['summary']['exit_code']==0 and (bios_cases!=bios_names or bios_restore!='PASS' or len(report['results'])!=14 or report['summary']['completed_burn_cycles']!=14 or any(r['test']!='BIOS' or r['status']!='PASS' for r in report['results'])):raise ValueError('Incomplete successful BIOS test')
     report['summary']['elapsed_seconds_approx'] = round(report['summary']['bios_ticks'] / 18.2065, 3)
     return report
 

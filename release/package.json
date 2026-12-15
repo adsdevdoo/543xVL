@@ -1,0 +1,6 @@
+{
+  "name": "543xvl-release-checks",
+  "version": "1.9.0",
+  "private": true,
+  "devDependencies": {"playwright": "1.62.1"}
+}

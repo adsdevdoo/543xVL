@@ -1,0 +1,1294 @@
+{
+  "format": "543xvl-rom-trace-1",
+  "status": "PASS_TRACE_INTEGRITY",
+  "revision": "007",
+  "physical_hardware_tested": false,
+  "scope": "VGA ROM I/O during POST and boot to the explicit DOS marker; includes BIOS calls made by the system BIOS and bootloader.",
+  "runs": {
+    "5434": {
+      "event_count": 572632,
+      "write_count": 17176,
+      "mapped_write_count": 17176,
+      "io_counts": {
+        "R:03B4": 300,
+        "R:03B5": 10,
+        "R:03C0": 1,
+        "R:03C1": 1,
+        "R:03C2": 1,
+        "R:03C4": 312,
+        "R:03C5": 256,
+        "R:03C6": 19,
+        "R:03CC": 153,
+        "R:03CE": 300,
+        "R:03CF": 10,
+        "R:03D4": 300,
+        "R:03D5": 144,
+        "R:03DA": 553649,
+        "W:0102": 1,
+        "W:03B4": 315,
+        "W:03B8": 1,
+        "W:03C0": 295,
+        "W:03C2": 10,
+        "W:03C4": 688,
+        "W:03C5": 1923,
+        "W:03C6": 12,
+        "W:03C8": 450,
+        "W:03C9": 1350,
+        "W:03CE": 412,
+        "W:03D4": 11717,
+        "W:46E8": 2
+      },
+      "control_writes": [
+        {
+          "event": 1,
+          "ip": 673,
+          "port": 18152,
+          "register": "46E8",
+          "value": 22
+        },
+        {
+          "event": 2,
+          "ip": 679,
+          "port": 258,
+          "register": "0102",
+          "value": 1
+        },
+        {
+          "event": 3,
+          "ip": 684,
+          "port": 18152,
+          "register": "46E8",
+          "value": 14
+        },
+        {
+          "event": 5,
+          "ip": 11067,
+          "port": 965,
+          "register": "SR16",
+          "value": 88
+        },
+        {
+          "event": 6,
+          "ip": 4468,
+          "port": 965,
+          "register": "SR06",
+          "value": 18
+        },
+        {
+          "event": 7,
+          "ip": 4475,
+          "port": 965,
+          "register": "SR06",
+          "value": 18
+        },
+        {
+          "event": 13,
+          "ip": 3495,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 37,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 0
+        },
+        {
+          "event": 40,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 43,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 72,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 108,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 118,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 119,
+          "ip": 11076,
+          "port": 962,
+          "register": "MISC",
+          "value": 35
+        },
+        {
+          "event": 124,
+          "ip": 11698,
+          "port": 962,
+          "register": "MISC",
+          "value": 166
+        },
+        {
+          "event": 129,
+          "ip": 11712,
+          "port": 962,
+          "register": "MISC",
+          "value": 35
+        },
+        {
+          "event": 155,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 163
+        },
+        {
+          "event": 159,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 0
+        },
+        {
+          "event": 177,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 133
+        },
+        {
+          "event": 86642,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 86678,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 86688,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 175026,
+          "ip": 20992,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175039,
+          "ip": 21136,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 175040,
+          "ip": 21138,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175093,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 99
+        },
+        {
+          "event": 175097,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 5
+        },
+        {
+          "event": 175115,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 142
+        },
+        {
+          "event": 175192,
+          "ip": 2083,
+          "port": 965,
+          "register": "SR0F",
+          "value": 152
+        },
+        {
+          "event": 175193,
+          "ip": 2085,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175424,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 47
+        },
+        {
+          "event": 175428,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 14
+        },
+        {
+          "event": 175446,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 132
+        },
+        {
+          "event": 175625,
+          "ip": 5369,
+          "port": 981,
+          "register": "CR11",
+          "value": 4
+        },
+        {
+          "event": 175637,
+          "ip": 5376,
+          "port": 981,
+          "register": "CR11",
+          "value": 136
+        },
+        {
+          "event": 175639,
+          "ip": 5310,
+          "port": 962,
+          "register": "MISC",
+          "value": 239
+        },
+        {
+          "event": 175668,
+          "ip": 2186,
+          "port": 965,
+          "register": "SR0F",
+          "value": 56
+        },
+        {
+          "event": 175674,
+          "ip": 2186,
+          "port": 965,
+          "register": "SR1E",
+          "value": 42
+        },
+        {
+          "event": 175691,
+          "ip": 2083,
+          "port": 965,
+          "register": "SR0F",
+          "value": 184
+        },
+        {
+          "event": 175692,
+          "ip": 2085,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175723,
+          "ip": 2083,
+          "port": 965,
+          "register": "SR0F",
+          "value": 56
+        },
+        {
+          "event": 175724,
+          "ip": 2085,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175735,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 103
+        },
+        {
+          "event": 175739,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 8
+        },
+        {
+          "event": 175757,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 142
+        },
+        {
+          "event": 181012,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 103
+        },
+        {
+          "event": 181016,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 14
+        },
+        {
+          "event": 181034,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 142
+        },
+        {
+          "event": 301452,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 301488,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 301498,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 390009,
+          "ip": 20992,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 390022,
+          "ip": 21136,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 390023,
+          "ip": 21138,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 402198,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 103
+        },
+        {
+          "event": 402202,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 14
+        },
+        {
+          "event": 402220,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 142
+        },
+        {
+          "event": 480733,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 480769,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 480779,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 569284,
+          "ip": 20992,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 569297,
+          "ip": 21136,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 569298,
+          "ip": 21138,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        }
+      ],
+      "last_control_write": {
+        "46E8": 14,
+        "0102": 1,
+        "SR16": 113,
+        "SR06": 18,
+        "SR0F": 24,
+        "SR1F": 28,
+        "MISC": 103,
+        "CR11": 142,
+        "SR1E": 42
+      },
+      "snapshot": {
+        "SR0F": 24,
+        "SR16": 113,
+        "SR1E": 42,
+        "SR1F": 28,
+        "CR27": 168,
+        "CR11": 142
+      },
+      "snapshot_comparison": {
+        "SR0F": {
+          "last_write": 24,
+          "readback": 24,
+          "equal": true
+        },
+        "SR16": {
+          "last_write": 113,
+          "readback": 113,
+          "equal": true
+        },
+        "SR1E": {
+          "last_write": 42,
+          "readback": 42,
+          "equal": true
+        },
+        "SR1F": {
+          "last_write": 28,
+          "readback": 28,
+          "equal": true
+        },
+        "CR27": {
+          "last_write": null,
+          "readback": 168,
+          "equal": null
+        },
+        "CR11": {
+          "last_write": 142,
+          "readback": 142,
+          "equal": true
+        }
+      },
+      "raw_gzip": "emulator/trace-evidence/gd5434/rom-io.csv.gz",
+      "raw_sha256": "692a72a1dcbaffae373a3039f5cd461926b4309188fac566eac1d6f0f481db6f"
+    },
+    "5430": {
+      "event_count": 536190,
+      "write_count": 17101,
+      "mapped_write_count": 17101,
+      "io_counts": {
+        "R:03B4": 300,
+        "R:03B5": 10,
+        "R:03C0": 1,
+        "R:03C1": 1,
+        "R:03C2": 1,
+        "R:03C4": 312,
+        "R:03C5": 181,
+        "R:03C6": 19,
+        "R:03CC": 157,
+        "R:03CE": 300,
+        "R:03CF": 10,
+        "R:03D4": 300,
+        "R:03D5": 138,
+        "R:03DA": 517359,
+        "W:0102": 1,
+        "W:03B4": 315,
+        "W:03B8": 1,
+        "W:03C0": 295,
+        "W:03C2": 10,
+        "W:03C4": 616,
+        "W:03C5": 1923,
+        "W:03C6": 12,
+        "W:03C8": 450,
+        "W:03C9": 1350,
+        "W:03CE": 415,
+        "W:03D4": 11711,
+        "W:46E8": 2
+      },
+      "control_writes": [
+        {
+          "event": 1,
+          "ip": 673,
+          "port": 18152,
+          "register": "46E8",
+          "value": 22
+        },
+        {
+          "event": 2,
+          "ip": 679,
+          "port": 258,
+          "register": "0102",
+          "value": 1
+        },
+        {
+          "event": 3,
+          "ip": 684,
+          "port": 18152,
+          "register": "46E8",
+          "value": 14
+        },
+        {
+          "event": 5,
+          "ip": 11067,
+          "port": 965,
+          "register": "SR16",
+          "value": 88
+        },
+        {
+          "event": 6,
+          "ip": 4468,
+          "port": 965,
+          "register": "SR06",
+          "value": 18
+        },
+        {
+          "event": 7,
+          "ip": 4475,
+          "port": 965,
+          "register": "SR06",
+          "value": 18
+        },
+        {
+          "event": 13,
+          "ip": 3495,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 37,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 0
+        },
+        {
+          "event": 40,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 43,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 72,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 108,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 118,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 119,
+          "ip": 11076,
+          "port": 962,
+          "register": "MISC",
+          "value": 35
+        },
+        {
+          "event": 124,
+          "ip": 11698,
+          "port": 962,
+          "register": "MISC",
+          "value": 166
+        },
+        {
+          "event": 129,
+          "ip": 11712,
+          "port": 962,
+          "register": "MISC",
+          "value": 35
+        },
+        {
+          "event": 153,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 163
+        },
+        {
+          "event": 157,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 0
+        },
+        {
+          "event": 175,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 133
+        },
+        {
+          "event": 86643,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 86677,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 86685,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 175032,
+          "ip": 20992,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175043,
+          "ip": 21136,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 175044,
+          "ip": 21138,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175086,
+          "ip": 12660,
+          "port": 965,
+          "register": "SR16",
+          "value": 120
+        },
+        {
+          "event": 175103,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 99
+        },
+        {
+          "event": 175107,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 5
+        },
+        {
+          "event": 175125,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 142
+        },
+        {
+          "event": 175202,
+          "ip": 2083,
+          "port": 965,
+          "register": "SR0F",
+          "value": 152
+        },
+        {
+          "event": 175203,
+          "ip": 2085,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175396,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 47
+        },
+        {
+          "event": 175400,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 14
+        },
+        {
+          "event": 175418,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 132
+        },
+        {
+          "event": 175579,
+          "ip": 5369,
+          "port": 981,
+          "register": "CR11",
+          "value": 4
+        },
+        {
+          "event": 175591,
+          "ip": 5376,
+          "port": 981,
+          "register": "CR11",
+          "value": 136
+        },
+        {
+          "event": 175593,
+          "ip": 5310,
+          "port": 962,
+          "register": "MISC",
+          "value": 239
+        },
+        {
+          "event": 175622,
+          "ip": 2186,
+          "port": 965,
+          "register": "SR0F",
+          "value": 56
+        },
+        {
+          "event": 175628,
+          "ip": 2186,
+          "port": 965,
+          "register": "SR1E",
+          "value": 42
+        },
+        {
+          "event": 175645,
+          "ip": 2083,
+          "port": 965,
+          "register": "SR0F",
+          "value": 184
+        },
+        {
+          "event": 175646,
+          "ip": 2085,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 175670,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 103
+        },
+        {
+          "event": 175674,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 8
+        },
+        {
+          "event": 175692,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 142
+        },
+        {
+          "event": 180946,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 103
+        },
+        {
+          "event": 180950,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 14
+        },
+        {
+          "event": 180968,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 142
+        },
+        {
+          "event": 265137,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 265171,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 265179,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 353700,
+          "ip": 20992,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 353711,
+          "ip": 21136,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 353712,
+          "ip": 21138,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 353754,
+          "ip": 12660,
+          "port": 965,
+          "register": "SR16",
+          "value": 120
+        },
+        {
+          "event": 355719,
+          "ip": 11447,
+          "port": 975,
+          "register": "GR18",
+          "value": 3
+        },
+        {
+          "event": 365892,
+          "ip": 21443,
+          "port": 962,
+          "register": "MISC",
+          "value": 103
+        },
+        {
+          "event": 365896,
+          "ip": 21459,
+          "port": 981,
+          "register": "CR11",
+          "value": 14
+        },
+        {
+          "event": 365914,
+          "ip": 21555,
+          "port": 981,
+          "register": "CR11",
+          "value": 142
+        },
+        {
+          "event": 444281,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 444315,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 444323,
+          "ip": 2738,
+          "port": 965,
+          "register": "SR16",
+          "value": 113
+        },
+        {
+          "event": 532838,
+          "ip": 20992,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 532849,
+          "ip": 21136,
+          "port": 965,
+          "register": "SR0F",
+          "value": 24
+        },
+        {
+          "event": 532850,
+          "ip": 21138,
+          "port": 965,
+          "register": "SR1F",
+          "value": 28
+        },
+        {
+          "event": 532892,
+          "ip": 12660,
+          "port": 965,
+          "register": "SR16",
+          "value": 120
+        }
+      ],
+      "last_control_write": {
+        "46E8": 14,
+        "0102": 1,
+        "SR16": 120,
+        "SR06": 18,
+        "SR0F": 24,
+        "SR1F": 28,
+        "MISC": 103,
+        "CR11": 142,
+        "SR1E": 42,
+        "GR18": 3
+      },
+      "snapshot": {
+        "SR0F": 24,
+        "SR16": 120,
+        "SR1E": 42,
+        "SR1F": 28,
+        "CR27": 160,
+        "CR11": 142,
+        "GR18": 255
+      },
+      "snapshot_comparison": {
+        "SR0F": {
+          "last_write": 24,
+          "readback": 24,
+          "equal": true
+        },
+        "SR16": {
+          "last_write": 120,
+          "readback": 120,
+          "equal": true
+        },
+        "SR1E": {
+          "last_write": 42,
+          "readback": 42,
+          "equal": true
+        },
+        "SR1F": {
+          "last_write": 28,
+          "readback": 28,
+          "equal": true
+        },
+        "CR27": {
+          "last_write": null,
+          "readback": 160,
+          "equal": null
+        },
+        "CR11": {
+          "last_write": 142,
+          "readback": 142,
+          "equal": true
+        },
+        "GR18": {
+          "last_write": 3,
+          "readback": 255,
+          "equal": false
+        }
+      },
+      "raw_gzip": "emulator/trace-evidence/gd5430/rom-io.csv.gz",
+      "raw_sha256": "b60c029897f28d872f3613df6ce20ae2131f8b8e24421fdc50bf5825db26d001"
+    }
+  },
+  "source_lines": {
+    "673": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/AVGA.ASM",
+        "line": 200,
+        "text": "\tOUT\tDX,AX"
+      }
+    ],
+    "679": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/AVGA.ASM",
+        "line": 203,
+        "text": "\tOUT\tDX,AX\t\t\t\t;and set VGA ID 0"
+      }
+    ],
+    "684": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/AVGA.ASM",
+        "line": 206,
+        "text": "\tOUT\tDX,AX"
+      }
+    ],
+    "2083": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/AVGA.ASM",
+        "line": 1418,
+        "text": "\tsetreg"
+      }
+    ],
+    "2085": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/AVGA.ASM",
+        "line": 1421,
+        "text": "\tsetreg"
+      }
+    ],
+    "2186": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/AVGA.ASM",
+        "line": 1531,
+        "text": "\tsetreg"
+      }
+    ],
+    "2738": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/REGTBL.ASM",
+        "line": 550,
+        "text": "\tsetreg                          ; and set it."
+      }
+    ],
+    "3495": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/CLUTIL.ASM",
+        "line": 181,
+        "text": "\t        setreg\t\t\t; set it"
+      }
+    ],
+    "4468": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/EXT.ASM",
+        "line": 127,
+        "text": "\t\tsetreg\t\t\t; enable the extensions"
+      }
+    ],
+    "4475": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/EXT.ASM",
+        "line": 132,
+        "text": "\t\tsetreg"
+      }
+    ],
+    "5310": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/EXT.ASM",
+        "line": 871,
+        "text": "\tset1reg"
+      }
+    ],
+    "5369": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/EXT.ASM",
+        "line": 942,
+        "text": "\tsetreg"
+      }
+    ],
+    "5376": [
+      {
+        "file": "rom/src/alpine-1.10b/AVGA/EXT.ASM",
+        "line": 947,
+        "text": "\tsetreg\t\t\t\t\t; and write out the value"
+      }
+    ],
+    "11067": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAPOD.ASM",
+        "line": 323,
+        "text": "\tout\tdx, al"
+      }
+    ],
+    "11076": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAPOD.ASM",
+        "line": 328,
+        "text": "\tOUT\tDX,AL\t\t\t\t;Write temporary misc reg"
+      }
+    ],
+    "11447": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAPOD.ASM",
+        "line": 879,
+        "text": "\tout\tdx,ax"
+      }
+    ],
+    "11698": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAPOD.ASM",
+        "line": 1081,
+        "text": "\tOUT\tDX,AL\t\t\t\t;is installed"
+      }
+    ],
+    "11712": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAPOD.ASM",
+        "line": 1087,
+        "text": "\tOUT\tDX,AL\t\t\t\t;between 3Dx and 3Bx."
+      }
+    ],
+    "12660": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAB.ASM",
+        "line": 421,
+        "text": "\tout\tdx,ax\t\t\t;  (all modes)"
+      }
+    ],
+    "20992": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAUTIL.ASM",
+        "line": 314,
+        "text": "\tsetreg"
+      }
+    ],
+    "21136": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAUTIL.ASM",
+        "line": 437,
+        "text": "\t\tsetreg\t\t\t; done"
+      }
+    ],
+    "21138": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAUTIL.ASM",
+        "line": 440,
+        "text": "\tsetreg"
+      }
+    ],
+    "21443": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAUTIL.ASM",
+        "line": 767,
+        "text": "\tOUT\tDX,AL\t\t\t\t;before releasing reset"
+      }
+    ],
+    "21459": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAUTIL.ASM",
+        "line": 778,
+        "text": "\tsetreg"
+      }
+    ],
+    "21555": [
+      {
+        "file": "rom/src/alpine-1.10b/VGAUTIL.ASM",
+        "line": 884,
+        "text": "\tout\tdx,ax\t\t\t; write index and data (16bits)"
+      }
+    ]
+  },
+  "snapshot_differences": {
+    "CR27": {
+      "5434": 168,
+      "5430": 160
+    },
+    "GR18": {
+      "5434": null,
+      "5430": 255
+    },
+    "SR16": {
+      "5434": 113,
+      "5430": 120
+    }
+  },
+  "limitations": [
+    "Event order is captured, not nanoseconds or physical bus timing.",
+    "The observer records only accesses executed from CS=C000 to VGA/enable ports; other software accesses are outside the trace.",
+    "The displayed table contains selected control writes; complete compressed I/O logs include all recorded reads/writes.",
+    "Last written bytes need not equal effective register readback: masks, read-only fields and later callers matter.",
+    "Exact LINK /l entries may point to macro call sites. Multiple source entries at one offset are retained.",
+    "The instrumented interpreter is separate from the pinned Windows regression emulator. ROM bytes are identical."
+  ],
+  "source_sha256": {
+    "engineering/rom_trace.py": "5b65b71ca4741cc1b4ed5604537108060e80dab4461310ee0e8ea1222dea485b",
+    "emulator/trace-evidence/results.json": "8553f63438e6edb294e1653fca0183210485575a98181ce5aae7e5907203eb84",
+    "rom/rebuilt/vlb-source-map.json": "a58b084fc5a1eaddab469ea7a3b070f18f8b5f46db9d124e4f5fbd89e5461fec"
+  }
+}

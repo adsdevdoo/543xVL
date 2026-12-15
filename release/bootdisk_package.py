@@ -2,7 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['diagnostics/bootdisk.py','diagnostics/BOOTDISK.md','diagnostics/bin/DIAG543X.COM','diagnostics/bin/build.json','diagnostics/DIAG543X.ASM','diagnostics/report.py','emulator/fat12.py','emulator/dependencies.json','LICENSE']
+FILES=['diagnostics/bootdisk.py','diagnostics/BOOTDISK.md','diagnostics/bin/DIAG543X.COM','diagnostics/bin/build.json','diagnostics/DIAG543X.ASM','diagnostics/BLTEXT.ASM','diagnostics/BLTEXT.INC','diagnostics/BIOSCHK.ASM','diagnostics/blt_cases.py','diagnostics/bltext-cases.json','diagnostics/report.py','emulator/fat12.py','emulator/dependencies.json','LICENSE']
 def build(output):
     with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
         for n in FILES:

@@ -71,3 +71,17 @@ margin, thermal behaviour or connector fit. See the separate
 BitBLT now compares ten hardware operations against the CPU reference.
 `python diagnostics/test_blt.py` additionally checks separate corrupted/timeout
 binaries on GD5434; the public COM never enables these injections.
+
+## Tooling 1.9: BIOS trace and expanded regression
+
+The regular Windows suite now also runs BLTEXT (64 cases) and BIOS (14 cases)
+on both Cirrus models. The separate Linux/WSL trace interpreter is built from
+a hash-pinned 86Box source archive using `build_trace.py`; `run_trace.py` records
+original-ROM I/O until a DOS marker. It does not replace the Windows regression
+binary or modify ROM bytes. `engineering/rom_trace.py` verifies every write's
+opcode and exact original LINK line-map binding.
+
+[Trace viewer](../engineering/rom-trace.html) · [raw evidence](trace-evidence/results.json) ·
+[build dependencies, reproduction and scope](../engineering/TOOLS-1.9.md#4-original-bios-startup-trace).
+Polling counts can vary; event order is not nanosecond timing. The physical
+revision remains untested, and the standard Samsung remains recommended.

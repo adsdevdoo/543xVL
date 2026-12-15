@@ -46,7 +46,7 @@ async function download(page,selector,name){const [d]=await Promise.all([page.wa
  await open('engineering/revision-diff.html');assert((await page.locator('#gerber').textContent()).includes('MATCH'));await page.selectOption('#layer','B.Silkscreen');await page.fill('#opacity','30');await page.locator('#opacity').dispatchEvent('input');assert.equal(await page.locator('#new').evaluate(e=>e.style.opacity),'0.3');
  assert(await page.locator('#old').evaluate(e=>e.complete&&e.naturalWidth>0));await page.screenshot({path:path.join(out,'revision-diff.png'),fullPage:true});
  await open('engineering/electrical.html');assert((await page.locator('body').textContent()).includes('REVIEW_REQUIRED'));await page.screenshot({path:path.join(out,'electrical.png'),fullPage:true});
- await open('engineering/emulator.html');assert.equal(await page.locator('details').count(),14);assert((await page.locator('body').textContent()).includes('GD5430'));
+ await open('engineering/emulator.html');assert.equal(await page.locator('details').count(),18);assert((await page.locator('body').textContent()).includes('GD5430'));
 
  await open('release/generated/browser-kit/kit.html');await page.setInputFiles('#library-file',{name:'wrong.zip',mimeType:'application/zip',buffer:Buffer.alloc(10)});assert(await page.locator('#generate').isDisabled());
  await page.setInputFiles('#library-file',file('release/generated/browser-kit/kit-library.zip'));await page.waitForFunction(()=>document.querySelector('#library-status').textContent.startsWith('Проверена'),null,{timeout:60000});assert(!await page.locator('#generate').isDisabled(),await page.locator('#status').textContent());

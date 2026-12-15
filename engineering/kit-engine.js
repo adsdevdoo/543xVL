@@ -4,7 +4,7 @@
   async function library(raw,expected){
     if(raw.length!==expected.bytes||await ROMTools.sha(raw)!==expected.sha256)throw Error('Библиотека относится к другой версии страницы или повреждена (SHA-256).');
     const files=await KitZip.unzip(raw),recipe=parse(files['LIBRARY.json']);
-    if(recipe.format!=='543xvl-kit-library-1'||recipe.tooling_version!=='1.8.0'||Object.keys(files).length!==Object.keys(recipe.files).length+1)throw Error('Неполная библиотека');
+    if(recipe.format!=='543xvl-kit-library-1'||recipe.tooling_version!=='1.9.0'||Object.keys(files).length!==Object.keys(recipe.files).length+1)throw Error('Неполная библиотека');
     for(const[n,entry]of Object.entries(recipe.files))if(!files[n]||files[n].length!==entry.bytes||await ROMTools.sha(files[n])!==entry.sha256)throw Error('Повреждён файл библиотеки: '+n);
     return {files,recipe};
   }

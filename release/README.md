@@ -63,9 +63,9 @@ Install KiCad 9 with its Python modules, Node.js, Playwright/Chromium and the
 Python dependencies. For example, in a virtual environment:
 
 ```sh
-python -m pip install -r release/requirements.txt
-npm install --no-save playwright@1.62.1
-npx playwright install chromium
+python -m pip install --require-hashes -r release/requirements.lock
+npm ci --prefix release --ignore-scripts
+node release/node_modules/playwright/cli.js install chromium
 python release/run.py --offline
 ```
 
@@ -73,7 +73,7 @@ The original DOS tools must already be cached for `--offline`; omit it for
 hash-verified downloads. The full original-tool build runs on Windows. You
 can select a nonstandard KiCad install with `--cli` and `--kicad-python`.
 `CHROME_PATH` selects an existing Chrome; `PLAYWRIGHT_MODULE` selects an
-existing Node package. No 3D library is needed unless you regenerate renders.
+existing Node package (set it to the absolute `release/node_modules/playwright` path). No 3D library is needed unless you regenerate renders.
 
 The runner fails on fresh ERC/DRC violations, schematic/PCB parity or geometry
 differences, manufacturing checks, BOM/datasheet inconsistencies, ROM build
@@ -126,7 +126,7 @@ unknown/unattributed objects rather than guessing. Tests compare retained apertu
 primitives and positions against the original DW/NS plots, including PLCC, LED
 and selector alternatives. Copper, mask and drilling are unaffected.
 
-[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.8.0)
+[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.9.0)
 assets outlive the 30-day Actions artifact retention. `release/version.json`
 defines the tooling tag; `release/NOTES.md` defines its notes. To change published
 kit contents, increment the tooling version/tag and update the notes and download
@@ -207,3 +207,32 @@ Tools 1.8 adds five offline laboratory pages and population-specific
 The Windows job also exercises BLT and its injected fault builds; the public
 boot menu includes BLT among destructive tests. See
 [methods and limitations](../engineering/TOOLS-1.8.md).
+
+## Locked build and provenance (1.9.0)
+
+Use a clean virtual environment and `pip install --require-hashes -r
+release/requirements.lock`. `requirements.txt` is the readable direct-dependency
+list; `python-pins.json` includes transitives. Updating locks is an explicit
+reviewed change, not an implicit dependency upgrade. `npm ci --prefix release
+--ignore-scripts` installs the pinned Playwright version/integrity tree. Set
+PLAYWRIGHT_MODULE to that absolute module directory for local checks.
+
+CI pins Action commit SHAs, Python, Node, KiCad and ngspice versions. The Linux
+trace job builds a separate read-only observer and supplies fresh original-ROM
+traces; the Windows job supplies normal DOS/86Box and failure evidence.
+`release/run.py --prebuilt-dos` verifies the committed or separately produced
+evidence hashes; it does not run those original-tool jobs itself. Before a
+local full release, regenerate the trace on Linux/WSL and emulator/fault/boot
+evidence on Windows after changing their inputs. See [commands and methods](../engineering/TOOLS-1.9.md).
+
+`build-environment.json` records actual versions and source commit. New release
+payloads are signed with `actions/attest`; `provenance.json` carries the Sigstore
+bundle. With GitHub CLI installed, run `python release/provenance.py DIR` on a
+complete downloaded release. It verifies cryptography, repository/workflow,
+source commit and all signed payload digests. SHA256SUMS additionally hashes the
+bundle itself. The signature is a build-origin statement, not hardware approval.
+Old release files/signatures are preserved and verified on retry.
+
+OS/compiler support libraries are recorded/platform-managed; universal
+cross-platform byte reproducibility of generated PDF/CAD exports is not claimed.
+Four new offline pages and three machine reports are included in every kit.

@@ -44,6 +44,7 @@ def main():
             raise RuntimeError(label+' failed; see '+str(output/(label+'.log')))
     py=sys.executable
     try:
+        run('environment',[py,ROOT/'release/environment.py'])
         if a.reuse_cad:
             from cad_evidence import verify
             verify()
@@ -82,19 +83,24 @@ def main():
         run('routing',[py,ROOT/'engineering/routing.py'])
         run('memory-paths',[py,ROOT/'engineering/memory_paths.py'])
         run('bus-logic',[py,ROOT/'engineering/bus_logic.py'])
+        run('bus-timing',[py,ROOT/'engineering/bus_timing.py'])
+        run('rom-trace',[py,ROOT/'engineering/rom_trace.py'])
         run('cam-connectivity',[py,ROOT/'engineering/cam_connectivity.py','--cli',cli])
         run('simulations',[py,ROOT/'engineering/simulate.py'])
         run('tolerances',[py,ROOT/'mechanical/tolerances.py'])
         run('engineering-web',[py,ROOT/'engineering/build_web.py'])
         run('observatory-web',[py,ROOT/'engineering/build_observatory.py'])
         run('lab-web',[py,ROOT/'engineering/build_lab.py'])
+        run('documents',[py,ROOT/'docs/build_guide.py','--cli',cli,'--kicad-python',kp])
+        run('mutations',[py,ROOT/'engineering/mutations.py','--cli',cli,'--kicad-python',kp,'--output',output/'mutations'])
+        run('validation-web',[py,ROOT/'engineering/build_validation.py'])
+        run('validation-browser',['node',ROOT/'engineering/test_validation.cjs'])
         run('lab-tests',['node',ROOT/'engineering/test_lab.cjs'])
         run('observatory-tests',['node',ROOT/'engineering/test_observatory.cjs'])
         run('revision-diff',[py,ROOT/'engineering/revision_diff.py','--cli',cli,'--kicad-python',kp])
         run('mechanical-audit',[py,ROOT/'mechanical/check.py'])
         os.environ['PYTHON']=py
         run('workbench-browser',['node',ROOT/'testing/test_web.cjs'])
-        run('documents',[py,ROOT/'docs/build_guide.py','--cli',cli,'--kicad-python',kp])
         run('unit-tests',[py,'-m','unittest','discover','-s',str(ROOT/'release/tests'),'-v'])
         run('release-audit',[py,ROOT/'kicad/validate_release.py'])
         run('kit-eprom',[py,ROOT/'release/bundle.py','--output',output/'543xVL-007-eprom-dw.zip'])

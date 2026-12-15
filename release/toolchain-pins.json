@@ -1,0 +1,8 @@
+{
+  "python_windows": "3.12.10",
+  "python_linux": "3.12.16",
+  "node": "22.24.0",
+  "kicad_ubuntu24": "9.0.9~ubuntu24.04.1",
+  "libngspice0_ubuntu24": "42+ds-3build1",
+  "limits": "Runner image, OS support libraries, compiler and package repositories remain platform-managed. Recorded versions and signatures bind a build; they do not prove every PDF/CAD export is byte-reproducible across platforms."
+}

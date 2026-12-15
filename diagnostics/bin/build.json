@@ -1,7 +1,12 @@
 {
-  "sha256": "17277b7bd9c629568cf944e9018e9dbd5529f6f20c0b714a0e490938cca5d8d2",
-  "size": 17759,
-  "source_sha256": "a66e84ad6ab1c4f49b5e22e9055d3d509f2c1748edbf042654aab644667e4d17",
+  "sha256": "dbcee5441d127bf50455e0a746f3e632fbc8b3c27fa578251a66bf42cced3357",
+  "size": 21787,
+  "source_sha256": "7f87a882c04435b23b979d785d9eb88d33a98110d0f8731960c301733498a077",
+  "include_sha256": {
+    "BLTEXT.INC": "d5f0b2342b8c624153d687242c2cd5e64ae5d6f01b67319d99648b5eac1ce6e1",
+    "BLTEXT.ASM": "7424e305df2ff7e6cbe54631e6b54b578ed55759f5940e5789f7506e83bdda1b",
+    "BIOSCHK.ASM": "a7f4047b143268e3dd5946394a8a0cf24830989b29d648eb6cf2f6f1edd33cd4"
+  },
   "tools": {
     "TASM.EXE": "cafc42bbd1df39ab36e775be74ccb82c0a80da7d2a6dff4dcc2f16ba0e220f95",
     "LINK.EXE": "124a3c800edc16b60f696d35a9dfec798b68b78fe2ca90c5988ea76bdeab1a8a",

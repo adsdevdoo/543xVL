@@ -21,7 +21,7 @@ from report import parse
 DEPENDENCIES=json.loads((HERE/'dependencies.json').read_text())
 CARDS={'5434':('cl_gd5434_vlb','Cirrus Logic GD5434 (VLB) (Orchid KELVIN 64)','CL5434_Kelvin.BIN','A8'),
        '5430':('cl_gd5430_migrated_vlb','Cirrus Logic GD5430 (VLB)','orchidvlbus.bin','A0')}
-COMMANDS=['INFO','REGS','AUTO','DEEP','MODES','MODETEST','BLT']
+COMMANDS=['INFO','REGS','AUTO','DEEP','MODES','MODETEST','BLT','BLTEXT','BIOS']
 def digest(data):return sha256(data).hexdigest()
 def cmos():
     b=bytearray(128)
@@ -149,6 +149,7 @@ def verify(output):
         if digest((ROOT/path).read_bytes())!=digest_:raise ValueError('Stale emulator evidence: '+path)
     if report['status']!='PASS' or len(report['runs'])!=2:raise ValueError('Both Cirrus runs must pass')
     for run in report['runs']:
+        if set(run['commands'])!=set(COMMANDS):raise ValueError('Incomplete command evidence')
         directory=output/(run['card'].split()[0].lower()+'-vlb')
         if digest((directory/'86box.cfg').read_bytes())!=run['configuration_sha256']:raise ValueError('Config changed')
         for name,r in run['commands'].items():
@@ -162,7 +163,7 @@ def main():
     a.cache=a.cache.resolve();a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=True)
     tools,base=prepare_tools(a.cache,a.offline)
     report={'format':'543xvl-emulator-1','emulator':'86Box 6.0 build 9001','system':'AMI SiS471, i486DX2/66, 16 MiB RAM; FreeDOS 1.4','physical_hardware_tested':False,'dependencies':DEPENDENCIES,
-            'source_sha256':{n:digest((ROOT/n).read_bytes()) for n in ['rom/rebuilt/alpine-1.10b-vlb.bin','diagnostics/bin/DIAG543X.COM','diagnostics/DIAG543X.ASM','emulator/run.py','emulator/fat12.py','emulator/dependencies.json']},'runs':[]}
+            'source_sha256':{n:digest((ROOT/n).read_bytes()) for n in ['rom/rebuilt/alpine-1.10b-vlb.bin','diagnostics/bin/DIAG543X.COM','diagnostics/DIAG543X.ASM','diagnostics/BLTEXT.ASM','diagnostics/BLTEXT.INC','diagnostics/BIOSCHK.ASM','diagnostics/blt_cases.py','diagnostics/report.py','emulator/run.py','emulator/fat12.py','emulator/dependencies.json']},'runs':[]}
     for card in CARDS:report['runs'].append(run_card(card,a.cache,tools,base,a.timeout,a.output))
     report['status']='PASS' if all(r['status']=='PASS' for r in report['runs']) else 'FAIL'
     (a.output/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8',newline='\n')

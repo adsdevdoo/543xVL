@@ -12,12 +12,12 @@ def main():
         src=GENERATED/name
         if sha256(src.read_bytes()).hexdigest()!=digest:raise ValueError('Kit changed since pipeline: '+name)
         shutil.copyfile(src,output/name)
-    files={'DIAG543X.COM':'diagnostics/bin/DIAG543X.COM','assembly.html':'assembly/assembly.html',
+    files={'build-environment.json':'release/generated/build-environment.json','DIAG543X.COM':'diagnostics/bin/DIAG543X.COM','assembly.html':'assembly/assembly.html',
         'passport.html':'testing/passport.html','fit-template-007.pdf':'mechanical/fit-template-007.pdf',
         '543xVL-007-mechanical.step':'mechanical/543xVL-007-mechanical.step',
         'assembly-guide-007.pdf':'docs/print/assembly-guide-007.pdf','test-passport-007.pdf':'docs/print/test-passport-007.pdf'}
     for name,src in files.items():shutil.copyfile(ROOT/src,output/name)
-    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','registers.html','routing.html','simulations.html','cam-connectivity.html','tolerances.html','bootdisk.html','routing.json','simulations.json','cam-connectivity.json','memory-paths.html','memory-faults.html','bus-logic.html','placement.html','compare.html','memory-paths.json','bus-logic.json']:
+    for name in ['schematic.html','rom.html','troubleshooting.html','electrical.html','electrical.json','emulator.html','revision-diff.html','revision-diff.json','registers.html','routing.html','simulations.html','cam-connectivity.html','tolerances.html','bootdisk.html','routing.json','simulations.json','cam-connectivity.json','memory-paths.html','memory-faults.html','bus-logic.html','placement.html','compare.html','memory-paths.json','bus-logic.json','bus-timing.html','rom-trace.html','mutations.html','diagnostic-coverage.html','bus-timing.json','rom-trace.json','mutations.json']:
         shutil.copyfile(ROOT/'engineering'/name,output/name)
     for name in ['kit.html','kit-library.zip','kit-library.json']:
         shutil.copyfile(GENERATED/'browser-kit'/name,output/name)

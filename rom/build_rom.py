@@ -250,6 +250,8 @@ def main():
     if args.variant == "vlb" and digest(image) != VLB_SHA256:
         raise ValueError(f"Rebuild differs from original VL/ISA VGA.BIN; see {stage / 'comparison.json'}")
     (output / f"alpine-1.10b-{args.variant}.bin").write_bytes(image)
+    from source_map import build as export_source_map
+    export_source_map(stage / 'OUT/ROM.MAP', output / f'alpine-1.10b-{args.variant}.bin', output / 'source-map.json')
     report_name = "comparison.json" if args.variant == "pci" else "vlb-comparison.json"
     log_name = "build-original.log" if args.variant == "pci" else "build-vlb.log"
     (output / report_name).write_text(report_data, encoding="utf-8", newline="\n")

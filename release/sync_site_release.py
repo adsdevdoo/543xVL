@@ -9,7 +9,7 @@ SITE_ASSETS = {
     name: name for name in (
         'assembly.html', 'passport.html', 'schematic.html', 'rom.html',
         'troubleshooting.html', 'electrical.html', 'emulator.html',
-        'revision-diff.html', 'registers.html', 'routing.html', 'simulations.html', 'cam-connectivity.html', 'tolerances.html', 'bootdisk.html', 'memory-paths.html','memory-faults.html','bus-logic.html','placement.html','compare.html', 'kit.html', 'kit-library.zip', 'kit-library.json',
+        'revision-diff.html', 'registers.html', 'routing.html', 'simulations.html', 'cam-connectivity.html', 'tolerances.html', 'bootdisk.html', 'memory-paths.html','memory-faults.html','bus-logic.html','placement.html','compare.html','bus-timing.html','rom-trace.html','mutations.html','diagnostic-coverage.html', 'kit.html', 'kit-library.zip', 'kit-library.json',
     )
 }
 SITE_ASSETS.update({

@@ -125,6 +125,8 @@
   "error_samples": [],
   "hardware_identity": "Not recorded by the utility; attach the board test passport.",
   "blt": {
+    "suite": "BASIC",
+    "seed": null,
     "cases_started": [
       1,
       2,

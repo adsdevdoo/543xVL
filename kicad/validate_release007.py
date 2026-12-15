@@ -74,16 +74,19 @@ def main():
     # Preserve baseline code, images, build evidence and archives. VLB.md is
     # living documentation: tooling 1.3 adds the new emulator results there.
     oldrom=git('ls-tree','-r','--name-only',BASE,'--','rom').decode().splitlines()
-    protected=[p for p in oldrom if p not in ['rom/VLB.md','rom/FLASH.md']]+[f'gerber/543xVL-{r}{suffix}' for r in ['001','002','003','004','005','006'] for suffix in
+    protected=[p for p in oldrom if p not in ['rom/VLB.md','rom/FLASH.md','rom/build_rom.py']]+[f'gerber/543xVL-{r}{suffix}' for r in ['001','002','003','004','005','006'] for suffix in
         (['.zip','.csv'] if r=='001' else ['.csv','-U7-DW.zip','-U7-NS.zip'])]
     git('diff','--exit-code',BASE,'--',*protected)
-    report['original_rom_source_files_verified']=len(sources);report['old_rom_files_and_release_archives_unchanged_except_documentation']=True
+    report['original_rom_source_files_verified']=len(sources);report['original_rom_sources_images_evidence_and_previous_archives_unchanged']=True
     report['allowed_rom_documentation_updates']=['rom/VLB.md','rom/FLASH.md']
+    report['allowed_rom_build_tool_updates']=['rom/build_rom.py: exports hash-bound original LINK source map']
     bank=(ROOT/'rom/rebuilt/alpine-1.10b-vlb.bin').read_bytes();flash=(ROOT/'rom/rebuilt/alpine-1.10b-vlb-dual.bin').read_bytes()
     assert len(bank)==32768 and bank[:3]==bytes.fromhex('55 AA 40') and sum(bank)%256==0 and flash==bank*2
     flashmeta=data('rom/rebuilt/alpine-1.10b-vlb-dual.json');assert sha256(flash).hexdigest()==flashmeta['sha256']
     diag=data('diagnostics/bin/build.json')
     assert digest(ROOT/'diagnostics/bin/DIAG543X.COM')==diag['sha256'] and digest(ROOT/'diagnostics/DIAG543X.ASM')==diag['source_sha256']
+    for name in ['BLTEXT.ASM','BLTEXT.INC','BIOSCHK.ASM']:
+        assert digest(ROOT/'diagnostics'/name)==diag['include_sha256'][name]
     assert (ROOT/'diagnostics/bin/DIAG543X.COM').stat().st_size==diag['size'] and diag['emulator_tests']['dos_return_codes_verified']==[0,1,2,3,4,5]
     assert diag['physical_hardware_tested'] is False
     report['rom_flash']={'sha256':flashmeta['sha256'],'identical_32k_banks':True}

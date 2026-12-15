@@ -1,0 +1,37 @@
+{
+  "format": "diag543x-report-1",
+  "results": [
+    {
+      "test": "BLT",
+      "cycle": 1,
+      "mode": 257,
+      "bank": 0,
+      "offset": 4096,
+      "expected": 42404,
+      "actual": 42405,
+      "errors": 1,
+      "status": "FAIL"
+    }
+  ],
+  "modes": [],
+  "summary": {
+    "completed_burn_cycles": 0,
+    "mismatching_words": 1,
+    "bios_ticks": 15,
+    "exit_code": 1,
+    "elapsed_seconds_approx": 0.824
+  },
+  "bank_errors": [],
+  "bit_errors": [],
+  "error_samples": [],
+  "hardware_identity": "Not recorded by the utility; attach the board test passport.",
+  "blt": {
+    "suite": "BASIC",
+    "seed": null,
+    "cases_started": [
+      1
+    ],
+    "completed_cases": 0,
+    "mode_restoration": "PASS"
+  }
+}

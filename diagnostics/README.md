@@ -1,4 +1,4 @@
-# DIAG543X 1.5 — real-mode DOS diagnostic
+# DIAG543X 1.6 — real-mode DOS diagnostic
 
 [DIAG543X.COM](bin/DIAG543X.COM) is a small **386-or-newer, real-mode DOS** utility
 with [assembly source](DIAG543X.ASM). Run from real DOS on the test machine;
@@ -9,6 +9,9 @@ physical card. It does not program a ROM or change card clock/voltage settings.
 | --- | --- |
 | `DIAG543X` or `DIAG543X INFO` | C000 ROM header, declared size and checksum; VBE-reported memory/OEM; guarded Cirrus CR27 identification |
 | `DIAG543X REGS` | Read-only bounded Cirrus register snapshot for the offline decoder; unsupported GPUs return status 2 |
+| `DIAG543X BLT` | Ten guarded hardware BitBLT operations against a CPU reference |
+| `DIAG543X BLTEXT` | 64 seeded cases, overlap and 64 KiB crossings; compare all 128 KiB including guards |
+| `DIAG543X BIOS` | 14 text/cursor/scroll/font/DAC/pixel service tests, with direct memory/port checks |
 | `DIAG543X TEST` | Destructive **64 KiB** mode-13h video-memory test, five passes |
 | `DIAG543X VBE` | Destructive test of all VBE-reported banked memory, up to **4 MiB**, via mode 101h or the verified-bank fallback 107h |
 | `DIAG543X WALK` | 32 walking-one/walking-zero 16-bit patterns across the VBE-reported banked memory |
@@ -21,7 +24,7 @@ physical card. It does not program a ROM or change card clock/voltage settings.
 | `DIAG543X MODETEST` | Set each supported graphics mode with an ordinary VBE ID, query the current mode and restore the previous mode |
 | `DIAG543X AUTO` | INFO, TEST and VBE without keyboard interaction; does not run the interactive pattern screen |
 
-All memory tests, MODETEST and PATTERN change the display mode; memory tests
+All memory tests, BLT, BLTEXT, BIOS, MODETEST and PATTERN change the display mode; memory tests
 and PATTERN overwrite video memory. They restore
 the previous video mode on normal completion, not its old framebuffer/palette
 contents. Run after saving work, from a plain DOS prompt. Redirect textual
@@ -80,7 +83,7 @@ Convert on the modern workstation (Python 3.10+):
 python diagnostics/report.py BURN.TXT --output burn.json --csv burn.csv
 ```
 
-[report.py](report.py) accepts 1.1–1.5 logs and reads `RESULT`, `MODE`,
+[report.py](report.py) accepts 1.1–1.6 logs and reads `RESULT`, `MODE`,
 `BANK`, `BIT`, `ERROR` and `SUMMARY` CSV records
 among the human-readable lines. It rejects missing/duplicate summaries so a
 truncated or concatenated capture cannot silently become a valid report.
@@ -195,3 +198,23 @@ See [cases, source pages and limitations](../engineering/TOOLS-1.8.md#1-hardware
 The write-test boot menu now includes BLT. The new offline tools
 [map errors to candidate pins](../engineering/memory-faults.html) and
 [compare captured sessions](../engineering/compare.html).
+
+## Version 1.6: BLTEXT and BIOS
+
+`BLTEXT` adds 64 reproducible 8-bit BitBLTs (seed 0x54319007), overlap in both
+directions, source/destination crossing 64 KiB, and seven ROPs. All 128 KiB of
+scratch VRAM, including guards, is compared against a separate 128 KiB DOS
+allocation. Regenerate descriptors with `python diagnostics/blt_cases.py`; the
+TASM build rejects a stale `BLTEXT.INC`. Extra source modules are
+[BLTEXT.ASM](BLTEXT.ASM) and [BIOSCHK.ASM](BIOSCHK.ASM).
+
+`BIOS` checks 14 text/cursor/scroll/string/DAC/font/pixel cases. Both commands
+require the guarded Cirrus path, check restoration of the saved mode and clear
+the display; old screen/palette contents are not restored. BIOS mismatches use
+exit 1, allocation/bank/mode/timeout errors use 3. INFO errors are retained.
+
+Both commands passed on the GD5430/GD5434 emulator models. Five separate negative
+builds cover BLT/BLTEXT corruption and timeout, plus a BIOS mismatch. The published
+COM has no injected faults. The boot menu's write-test choice includes all three
+BLT, BLTEXT and BIOS commands. [Cases, limits and source pages](../engineering/TOOLS-1.9.md)
+and [interactive coverage](../engineering/diagnostic-coverage.html).

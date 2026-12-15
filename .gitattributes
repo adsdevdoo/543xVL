@@ -44,3 +44,8 @@ engineering/simulation/*.cir text eol=lf
 
 diagnostics/blt-evidence/**/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
 diagnostics/blt-evidence/**/*.cfg text eol=lf
+
+diagnostics/*.INC text eol=lf
+emulator/trace-evidence/**/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
+emulator/trace-evidence/**/*.cfg text eol=lf
+*.gz binary
