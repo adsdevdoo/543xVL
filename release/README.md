@@ -217,6 +217,11 @@ reviewed change, not an implicit dependency upgrade. `npm ci --prefix release
 --ignore-scripts` installs the pinned Playwright version/integrity tree. Set
 PLAYWRIGHT_MODULE to that absolute module directory for local checks.
 
+`lock_dependencies.py` rejects package versions whose PyPI `Requires-Python`
+excludes either pinned CI Python version. Quart is pinned to **0.22.0** for
+Python 3.12; 0.23.1 requires Python 3.13. The complete lock was also resolved
+with hashes for CPython 3.12 on Linux x86-64 before publication.
+
 CI pins Action commit SHAs, Python, Node, KiCad and ngspice versions. The Linux
 trace job builds a separate read-only observer and supplies fresh original-ROM
 traces; the Windows job supplies normal DOS/86Box and failure evidence.
