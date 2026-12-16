@@ -135,9 +135,7 @@ The photographs below show the original author's hardware, not revision 007.
 
 # PCB Revision History
 
-## First prototype batch — awaiting order approval (2026-12-16)
-
-Order details and status reported by the maintainer on **2026-12-16**:
+## First prototype batch — in production (2026-12-16)
 
 | Item | First-batch selection |
 | --- | --- |
@@ -147,8 +145,7 @@ Order details and status reported by the maintainer on **2026-12-16**:
 | Gold plating | **None; no ENIG** |
 | Edge bevel | **30 degrees**, both faces of all three insertion-edge segments (one ISA and two VLB) |
 | Shipping method | **ePost** |
-| Order status | **Awaiting JLCPCB approval** |
-| Payment status | **Not yet paid; payment planned after order approval** |
+| Order status | **In production** |
 
 The leaded HASL finish is specific to this prototype batch and overrides the
 ENIG finish in the standard fabrication notes for this order. PCB revision
