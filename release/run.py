@@ -1,7 +1,7 @@
 """Validate and rebuild the revision 007 release, then package representative assembly kits.
 
 Requires KiCad 9/Python, release/requirements.txt, Node.js and Playwright Chromium.
-On Linux use --prebuilt-dos only when the separate Windows original-tool build job passed.
+On Linux --prebuilt-dos checks fresh Windows evidence or unchanged committed evidence.
 """
 import argparse
 from hashlib import sha256
@@ -20,7 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cli', type=Path)
     parser.add_argument('--kicad-python', type=Path)
-    parser.add_argument('--prebuilt-dos', action='store_true', help='Verify committed DOS evidence instead of rebuilding it (separate Windows CI job required)')
+    parser.add_argument('--prebuilt-dos', action='store_true', help='Verify DOS evidence; changed DOS sources require the separate Windows build job')
     parser.add_argument('--offline', action='store_true', help='Require cached DOS toolchain')
     parser.add_argument('--reuse-cad', action='store_true', help='Reuse only exact hash-bound CAD evidence for documentation-only CI')
     parser.add_argument('--output', type=Path, default=ROOT/'release/generated')

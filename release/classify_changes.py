@@ -1,4 +1,4 @@
-"""Conservative CI dependencies: new versions/unknown files run every check."""
+"""Rebuild changed DOS/CAD inputs; packaging metadata reuses checked evidence."""
 import argparse
 import json
 from pathlib import Path
@@ -7,8 +7,7 @@ import subprocess
 def classify(paths,force=False):
     dos=cad=force
     for path in paths:
-        if path=='release/version.json':dos=cad=True
-        elif path.endswith('.md') or path.startswith('web/'):continue
+        if path.endswith('.md') or path.startswith(('web/','release/')):continue
         elif path.startswith(('rom/','diagnostics/','emulator/')):dos=True
         elif path.startswith(('kicad/','gerber/','mechanical/','assembly/','datasheets/')):cad=True
         elif path.startswith(('engineering/','testing/','compatibility/','docs/')):continue

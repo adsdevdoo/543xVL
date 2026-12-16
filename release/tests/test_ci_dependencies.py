@@ -11,5 +11,13 @@ class DependencyTests(unittest.TestCase):
     def test_cad(self):
         r=classify(['kicad/GD5434.kicad_pcb']);self.assertTrue(r['cad']);self.assertFalse(r['dos'])
     def test_full(self):
-        for path in ['release/version.json','.github/workflows/release-checks.yml','unexpected.lock']:
+        for path in ['.github/workflows/release-checks.yml','unexpected.lock']:
             r=classify([path]);self.assertTrue(r['dos'] and r['cad'])
+    def test_packaging_does_not_rebuild_unchanged_hardware_or_dos(self):
+        r=classify(['release/version.json','release/pcb_archive.py','release/bundle.py','release/classify_changes.py'])
+        self.assertFalse(r['dos']);self.assertFalse(r['cad']);self.assertTrue(r['documents'])
+    def test_packaging_does_not_hide_changed_inputs(self):
+        r=classify(['release/version.json','rom/build_rom.py','gerber/543xVL-007-FABRICATION.txt'])
+        self.assertTrue(r['dos']);self.assertTrue(r['cad'])
+    def test_manual_full_check(self):
+        r=classify(['readme.md'],force=True);self.assertTrue(r['dos'] and r['cad'])

@@ -94,8 +94,13 @@ published diagnostic binary, runs DOSBox-X regressions, then boots both Cirrus
 VLB models in the pinned 86Box bench. Its dependent Ubuntu job imports the fresh
 Cirrus evidence, verifies its hashes, and
 installs KiCad 9, runs fresh CAD/CAM/software/document checks and packages kits.
-The Linux runner's `--prebuilt-dos` flag means the Windows job already passed;
-it is not a substitute for an original-tool rebuild when used independently.
+The classifier runs the Windows build and ROM traces when DOS sources, build
+tools or emulator inputs change. Documentation, packaging code and a tooling
+version bump do not rebuild unchanged ROMs. The Linux runner's `--prebuilt-dos`
+flag verifies fresh Windows evidence or the unchanged committed evidence;
+source/binary hash mismatches still fail. CAD reuse likewise requires matching
+input and output hashes. Packaging and browser checks still run for a release.
+Workflow changes, unknown input paths and manual full checks remain conservative.
 
 Download `revision-007-kits-and-checks` from a **successful** Actions run.
 `original-tool-evidence` contains the DOS build/test output. Artifacts from a
