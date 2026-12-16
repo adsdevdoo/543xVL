@@ -135,6 +135,25 @@ The photographs below show the original author's hardware, not revision 007.
 
 # PCB Revision History
 
+## First prototype batch — awaiting order approval (2026-12-16)
+
+Order details and status reported by the maintainer on **2026-12-16**:
+
+| Item | First-batch selection |
+| --- | --- |
+| Manufacturer | JLCPCB |
+| PCB revision / quantity | MK-543xVL-007 / **5 boards** |
+| Surface finish | **HASL with lead**, including the edge connector fingers |
+| Gold plating | **None; no ENIG** |
+| Edge bevel | **30 degrees**, both faces of all three insertion-edge segments (one ISA and two VLB) |
+| Shipping method | **ePost** |
+| Order status | **Awaiting JLCPCB approval** |
+| Payment status | **Not yet paid; payment planned after order approval** |
+
+The leaded HASL finish is specific to this prototype batch and overrides the
+ENIG finish in the standard fabrication notes for this order. PCB revision
+remains **007**.
+
 ## Tools 1.9.1 — one universal PCB download and revision links (2026-12-16)
 
 - Added one PCB-only Gerber ZIP for either supported U7 package. Its nine
