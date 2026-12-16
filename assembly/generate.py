@@ -55,7 +55,7 @@ def generate(options,parts=None):
     for r in rows:r['total']=r['qty']*c['boards']
     assert sum(byid[r]['qty'] for r in ['U8_EPROM','U8A1_EPROM','U8_FLASH'])==1
     assert byid['RAS0']['qty']+byid['RAS1']['qty']==1
-    return {'revision':SPEC['revision'],'configuration':c,'rows':rows,'gerber':f'543xVL-007-U7-{c["u7"].upper()}.zip',
+    return {'revision':SPEC['revision'],'configuration':c,'rows':rows,'gerber':'543xVL-007-PCB.zip',
             'notice':'Prototype, not hardware-qualified. Shunts: five general strap spares, plus one for a JP4 bank-selector population; fit according to the assembly instructions. Flash programming is off-board; no DOS flashing or automatic PCI/VLB BIOS selection.'}
 
 def purchase_rows(result):

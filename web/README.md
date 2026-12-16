@@ -56,3 +56,11 @@ ROM/U7 timing, expanded DOS coverage, original-ROM I/O traces and mutation
 checks. They are included in release assets and complete kits. Downloads are
 pinned to the verified immutable release; signed provenance is verified before
 publication and in the public-release check. Physical status remains UNTESTED.
+
+## PCB downloads and history (tools 1.9.1)
+
+The homepage offers one direct `543xVL-007-PCB.zip` download for both supported
+U7 packages, then an explicit table of hardware revisions 001–007 with original
+Gerber files and source tags. Revision 000 has no recoverable CAD/Gerber files.
+The PCB ZIP is copied from the verified release; assembly-specific stencils stay
+in generated kits. Local/live browser checks verify the download and history links.

@@ -35,7 +35,10 @@ def main():
     (a.output/'SHA256SUMS').write_text(sums,encoding='ascii',newline='\n')
     for name,h in expected.items():
         content=fetch(base+name,h);target=a.output/name;target.write_bytes(content)
-        if name.startswith('543xVL-007-') and name.endswith('.zip') and 'bootdisk' not in name:verify(target)
+        if name=='543xVL-007-PCB.zip':
+            from pcb_archive import inspect
+            inspect(target)
+        elif name.startswith('543xVL-007-') and name.endswith('.zip') and 'bootdisk' not in name:verify(target)
     from provenance import verify as verify_provenance
     provenance=verify_provenance(a.output)
     site='https://adsdevdoo.github.io/543xVL/'

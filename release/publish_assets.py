@@ -13,6 +13,7 @@ def main():
         if sha256(src.read_bytes()).hexdigest()!=digest:raise ValueError('Kit changed since pipeline: '+name)
         shutil.copyfile(src,output/name)
     files={'build-environment.json':'release/generated/build-environment.json','DIAG543X.COM':'diagnostics/bin/DIAG543X.COM','assembly.html':'assembly/assembly.html',
+        '543xVL-007-PCB.zip':'gerber/543xVL-007-PCB.zip',
         'passport.html':'testing/passport.html','fit-template-007.pdf':'mechanical/fit-template-007.pdf',
         '543xVL-007-mechanical.step':'mechanical/543xVL-007-mechanical.step',
         'assembly-guide-007.pdf':'docs/print/assembly-guide-007.pdf','test-passport-007.pdf':'docs/print/test-passport-007.pdf'}

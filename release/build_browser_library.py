@@ -23,7 +23,7 @@ def library(output):
             for name in z.namelist():
                 if name not in ['MANIFEST.json','SHA256SUMS']:pool['base/'+name]=z.read(name)
         # Python rewrites Markdown links to files actually present in the kit.
-        # The alternate Gerber changes local/remote links in ordering documents.
+        # Keep any population-dependent Markdown variants consistent with Python.
         alternate=Path(temp)/'ns.zip';build({'u7':'ns'},alternate)
         with ZipFile(alternate) as z:
             for name in z.namelist():
@@ -37,9 +37,9 @@ def library(output):
         except ValueError:continue
         c=r['configuration'];key='|'.join(str(int(c[k])) if type(c[k]) is bool else c[k] for k in fields)
         files=stencil_files(r);stencils[key]={name:put(content) for name,content in files.items()}
-    for u7 in ['DW','NS']:pool['gerber/543xVL-007-U7-'+u7+'.zip']=(ROOT/('gerber/543xVL-007-U7-'+u7+'.zip')).read_bytes()
+    pool['gerber/543xVL-007-PCB.zip']=(ROOT/'gerber/543xVL-007-PCB.zip').read_bytes()
     for h,b in objects.items():pool['objects/'+h]=b
-    recipe={'format':'543xvl-kit-library-1','tooling_version':'1.9.0','stencil_fields':fields,'stencils':stencils,'document_variants':documents,'base_manifest':base_manifest,'start_template':(ROOT/'release/start-here.md').read_text(encoding='utf8')}
+    recipe={'format':'543xvl-kit-library-1','tooling_version':'1.9.1','stencil_fields':fields,'stencils':stencils,'document_variants':documents,'base_manifest':base_manifest,'start_template':(ROOT/'release/start-here.md').read_text(encoding='utf8')}
     recipe['files']={n:{'sha256':sha256(b).hexdigest(),'bytes':len(b)} for n,b in sorted(pool.items())}
     pool['LIBRARY.json']=json_bytes(recipe)
     archive=output/'kit-library.zip'

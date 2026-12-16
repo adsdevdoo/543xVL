@@ -16,7 +16,7 @@ from generate import generate
 def stencil_files(result):
     active = {r['ref'] for r in result['rows'] if r['qty'] and r['ref']}
     known = {r['ref'] for r in result['rows'] if r['ref']}
-    source = ROOT/'gerber'/result['gerber']
+    source = ROOT/'gerber'/f'543xVL-007-U7-{result["configuration"]["u7"].upper()}.zip'
     report = {'format': '543xvl-stencil-1', 'configuration': result['configuration'],
               'source_archive_sha256': sha256(source.read_bytes()).hexdigest(), 'sides': {}}
     files = {}
@@ -47,7 +47,7 @@ def stencil_files(result):
     files['stencil.json'] = (json.dumps(report, indent=2)+'\n').encode()
     files['README.txt'] = (
         'MK-543xVL-007 configuration-specific stencil\n'
-        'Use these F.Paste/B.Paste files INSTEAD OF the generic paste files in the PCB ZIP.\n'
+        'Use these F.Paste/B.Paste files for the selected assembly. The universal PCB ZIP has no paste layers.\n'
         'Copper, mask, drill and the PCB order archive are unchanged.\n'
         'DNP and the unselected U7/ROM/selector alternatives are excluded.\n'
         'The outline is for alignment; bottom paste uses original PCB coordinates (not a mirrored drawing).\n'

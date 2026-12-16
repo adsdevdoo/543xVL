@@ -44,10 +44,13 @@ SW1 circuit branches; remaining footprints and tracks keep their positions.
 U7 is a **74LS245, 5 V octal bidirectional three-state bus transceiver**, between
 the BIOS ROM and ISA D0-D7. `/MEMR` controls direction; `/EROM` enables outputs.
 
-| U7 device | Body / pitch | Archive |
-| --- | --- | --- |
-| SN74LS245DW / SN74LS245DWR | Wide SOIC-20, 7.5 x 12.8 mm / 1.27 mm | [007 DW](../gerber/543xVL-007-U7-DW.zip) |
-| SN74LS245NSR | Narrow SOP-20, 5.3 x 12.6 mm / 1.27 mm | [007 NS](../gerber/543xVL-007-U7-NS.zip) |
+Order the **[one universal PCB ZIP](../gerber/543xVL-007-PCB.zip)** for either
+of these assembly choices:
+
+| U7 device | Body / pitch |
+| --- | --- |
+| SN74LS245DW / SN74LS245DWR | Wide SOIC-20, 7.5 x 12.8 mm / 1.27 mm |
+| SN74LS245NSR | Narrow SOP-20, 5.3 x 12.6 mm / 1.27 mm |
 
 **DB/DBR SSOP-20 and PW TSSOP-20 do not fit.** Revision 001 only supports DW.
 This does not approve other logic families such as HC/HCT.
@@ -64,13 +67,19 @@ The variant copy is used only for F.Paste; all other layers come from the source
 & 'C:/Program Files/KiCad/9.0/bin/python.exe' kicad/export_manufacturing.py --u7-package ns
 ```
 
-Each ZIP contains **13 files**: two copper, two mask, two silk, F.Paste, B.Paste,
+The internal DW/NS stencil-source exports each contain **13 files**: two copper, two mask, two silk, F.Paste, B.Paste,
 Edge.Cuts, PTH and NPTH drill files, and two instruction files. Only F.Paste and
 the U7 assembly note differ between DW/NS. The board has **425 PTH + 0 NPTH**;
 the 420 previous holes are unchanged, with three vias and two JP4 holes added.
 Both variants include JP4. Fit it for dual-bank Flash; omit for EPROM.
 Mask DNP/alternative apertures for the selected population before paste printing;
 these files do not describe a turnkey PCBA order.
+
+After exporting both stencil sources, run `python release/pcb_archive.py`.
+It compares all nine fabrication layers and packages them unchanged as
+`543xVL-007-PCB.zip` with two instruction files, omitting both paste layers.
+All assembly kits use this same PCB ZIP and put their selected paste plots in
+`manufacturing/stencil/`.
 
 U1 uses 0.04 mm mask expansion, nominal 0.12 mm dams and a 0.10 mm minimum mask
 web. Confirm the process can retain these. Fit U8 **or** U8A1, never both;

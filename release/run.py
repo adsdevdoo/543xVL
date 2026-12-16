@@ -61,6 +61,7 @@ def main():
             run('cam',[py,ROOT/'kicad/validate_manufacturing.py'])
             from cad_evidence import record
             record()
+        run('universal-pcb',[py,ROOT/'release/pcb_archive.py'])
         if not a.prebuilt_dos:
             if os.name!='nt':
                 raise RuntimeError('Original DOS toolchain execution requires Windows; use the Windows CI job')

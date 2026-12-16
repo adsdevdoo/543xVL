@@ -24,9 +24,9 @@ A two-layer VESA Local Bus graphics card based on Cirrus Logic Alpine chips,
 with 2 MiB of DRAM. This fork contains the revised KiCad 9 project, assembly
 information and reproducible builds of the original Alpine BIOS sources.
 
-Current PCB revision: **MK-543xVL-007**; tools **1.9.0**.
+Current PCB revision: **MK-543xVL-007**; tools **1.9.1**.
 [Open the project tools](https://adsdevdoo.github.io/543xVL/) ·
-[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.9.0) ·
+[Versioned downloads and SHA-256](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.9.1) ·
 [Mechanical model and 1:1 template](mechanical/README.md) ·
 [Physical compatibility records](compatibility/README.md).
  [Assembly map and population generator](assembly/README.md) ·
@@ -34,6 +34,42 @@ Current PCB revision: **MK-543xVL-007**; tools **1.9.0**.
 [DOS diagnostic](diagnostics/README.md).
 [Printable assembly guide](docs/print/assembly-guide-007.pdf) ·
 [Configuration kits and release checks](release/README.md) · [Board test passport](testing/README.md).
+
+## Download the PCB
+
+**[Download the latest Gerber ZIP — revision 007, universal U7 footprint](https://github.com/adsdevdoo/543xVL/releases/download/v007-tools-1.9.1/543xVL-007-PCB.zip)**
+
+Upload this one ZIP to order the bare PCB. It contains copper, solder mask,
+silkscreen, outline and drill files. The same board accepts **one** wide
+SN74LS245DW/DWR (SOIC-20) or narrow SN74LS245NSR (SOP-20); both have 1.27 mm pitch.
+The U7 lands have supported both packages since revision 002.
+
+Solder paste follows the installed component's leads. For a stencil, choose the
+actual U7 package in the [kit generator](https://adsdevdoo.github.io/543xVL/kit.html)
+and use `manufacturing/stencil/` from that kit. The PCB ZIP has no paste layers;
+hand soldering does not need a stencil. All kit configurations contain the same
+`543xVL-007-PCB.zip`. See [JLCPCB order settings](gerber/ORDERING-JLCPCB.md).
+
+### All PCB versions
+
+Use **007** for the current board. Older rows preserve their original files.
+
+| PCB revision | Main change | Gerber download | Source snapshot |
+| --- | --- | --- | --- |
+| 007 | Current: JP4-only BIOS bank selection | [ZIP](https://github.com/adsdevdoo/543xVL/releases/download/v007-tools-1.9.1/543xVL-007-PCB.zip) | [v007](https://github.com/adsdevdoo/543xVL/tree/v007) |
+| 006 | LS38 interface and VDD feed corrections | [ZIP](https://github.com/adsdevdoo/543xVL/raw/refs/tags/v006/gerber/543xVL-006-U7-DW.zip) | [v006](https://github.com/adsdevdoo/543xVL/tree/v006) |
+| 005 | Test points, Flash BIOS, bank selection and power LED | [ZIP](https://github.com/adsdevdoo/543xVL/raw/refs/tags/v005/gerber/543xVL-005-U7-DW.zip) | [v005](https://github.com/adsdevdoo/543xVL/tree/v005) |
+| 004 | VGA/header finished-hole corrections | [ZIP](https://github.com/adsdevdoo/543xVL/raw/refs/tags/v004/gerber/543xVL-004-U7-DW.zip) | [v004](https://github.com/adsdevdoo/543xVL/tree/v004) |
+| 003 | JLCPCB contact ends, mask and silkscreen | [ZIP](https://github.com/adsdevdoo/543xVL/raw/refs/tags/v003/gerber/543xVL-003-U7-DW.zip) | [v003](https://github.com/adsdevdoo/543xVL/tree/v003) |
+| 002 | Universal U7 lands and CAD corrections | [ZIP](https://github.com/adsdevdoo/543xVL/raw/refs/tags/v002/gerber/543xVL-002-U7-DW.zip) | [v002](https://github.com/adsdevdoo/543xVL/tree/v002) |
+| 001 | Upstream board; U7 wide package only | [ZIP](https://github.com/adsdevdoo/543xVL/raw/refs/tags/v001/gerber/543xVL-001.zip) | [v001](https://github.com/adsdevdoo/543xVL/tree/v001) |
+
+Historical 002–006 ZIPs include the original DW paste plot alongside their
+PCB layers; the bare-board geometry also accepts NS. The 001 archive includes
+Gerbers and the original CAD/PDF files. Revision **000** is mentioned upstream,
+but its CAD/Gerber files are not present in Git, so no download is offered.
+[All GitHub tags](https://github.com/adsdevdoo/543xVL/tags) ·
+[Tooling releases](https://github.com/adsdevdoo/543xVL/releases).
 
 **Use four matching Samsung KM416C256BJ-6 chips for the standard build.**
 This is the original memory choice and remains suitable for the board's FPM
@@ -98,6 +134,21 @@ The photographs below show the original author's hardware, not revision 007.
 
 
 # PCB Revision History
+
+## Tools 1.9.1 — one universal PCB download and revision links (2026-12-16)
+
+- Added one PCB-only Gerber ZIP for either supported U7 package. Its nine
+  fabrication layers are taken unchanged from the checked exports; the builder
+  rejects any DW/NS copper, mask, silkscreen, outline or drill difference.
+- Python and browser kits now use the same PCB ZIP. Package- and population-
+  specific paste stays in `manufacturing/stencil/`, with DNP apertures removed.
+- Added direct current Gerber links and revision 001–007 downloads/source tags
+  to this README and the site. Revision 000 has no recoverable CAD/Gerber files.
+- Added checks for changed copper, unexpected paste in the PCB ZIP, download
+  integrity, and the website's current/historical links. The signed tooling
+  release is **v007-tools-1.9.1**. Board/schematic revision remains **007**;
+  the universal U7 footprint, copper, components and renders are unchanged.
+
 
 ## Tools 1.9.0 — six verification additions, PCB 007 unchanged (2026-12-15)
 
@@ -323,7 +374,7 @@ The design remains a prototype with **REVIEW_REQUIRED** electrical qualification
 
 Added service access, electrically erasable BIOS support, optional bank selection,
 and tools for purchasing, assembly and diagnosis. The **005 BOM and Gerbers**
-are historical; use revision 006 for new assemblies. Previous release archives and original ROM source bytes are preserved.
+are historical; use revision 007 for new assemblies. Previous release archives and original ROM source bytes are preserved.
 
 | Change | Details |
 | --- | --- |
@@ -415,7 +466,7 @@ successful operation of an assembled 005 card and its rebuilt VLB BIOS.
 Reconciled connector mechanics and the purchase BOM with manufacturer drawings.
 The [004 BOM](gerber/543xVL-004.csv) and [DW](gerber/543xVL-004-U7-DW.zip) /
 [NS](gerber/543xVL-004-U7-NS.zip) archives are preserved as historical releases.
-Use revision 006 for the current board.
+Use revision 007 for the current board.
 
 | Change | Details |
 | --- | --- |
@@ -474,7 +525,7 @@ This fork's first revised PCB after the KiCad 9 migration. The board marking and
 both CAD title blocks identified **002**. It included the hardware, schematic,
 BOM, ROM and documentation work below. The original 001 archive is retained
 unchanged for comparison. The retained 002 Gerber archives predate the JLCPCB
-preparation above; the current KiCad project and ordering files are revision 006.
+preparation above; the current KiCad project and ordering files are revision 007.
 
 ### PCB and assembly changes
 
@@ -677,8 +728,8 @@ before committing to a large PCB batch.
 - [JLCPCB ordering settings and fabrication notes](gerber/ORDERING-JLCPCB.md)
 - [Component datasheets, drawings and complete BOM index](datasheets/README.md)
 - [KiCad 9 project, local libraries, 3D renders and validation](kicad/README.md)
-- [Revision 007 Gerbers/drills: wide U7 DW stencil](gerber/543xVL-007-U7-DW.zip)
-- [Revision 007 Gerbers/drills: narrow U7 NS stencil](gerber/543xVL-007-U7-NS.zip)
+- [Revision 007 universal PCB Gerbers/drills — direct ZIP](https://github.com/adsdevdoo/543xVL/releases/download/v007-tools-1.9.1/543xVL-007-PCB.zip)
+- [All PCB versions and source tags](#all-pcb-versions)
 - [Historical revision 001 archive: Gerbers, KiCad 5 sources and PDFs](gerber/543xVL-001.zip)
 
 The BOM was initially reconciled on 2026-12-13 against **both** `GD5434.sch` and

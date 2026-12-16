@@ -17,6 +17,7 @@ from generate import SPEC, generate, csv_text
 from pack_flash import read_bank
 from passport import blank
 from stencil import stencil_files
+from pcb_archive import verify as verify_pcb_archive
 from placement import files as placement_files
 from build_web import compile_editor
 
@@ -37,6 +38,7 @@ def render_start(result, image):
 
 
 def verify_inputs():
+    verify_pcb_archive()
     if (ROOT/'testing/passport.html').read_text(encoding='utf8')!=compile_editor():
         raise ValueError('Rebuild passport.html after editing its sources')
     sys.path.insert(0,str(ROOT/'mechanical'))

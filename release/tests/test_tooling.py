@@ -24,7 +24,7 @@ class ToolingTests(unittest.TestCase):
                        {'rom':'flash','dual_bios':True},{'rom':'flash','dual_bios':True,'bank_select':'jumper','u7':'ns'}]:
             result=generate(config);files=stencil_files(result);report=json.loads(files['stencil.json'])
             active={r['ref'] for r in result['rows'] if r['qty'] and r['ref']}
-            with ZipFile(ROOT/'gerber'/result['gerber']) as z:
+            with ZipFile(ROOT/'gerber'/f'543xVL-007-U7-{result["configuration"]["u7"].upper()}.zip') as z:
                 self.assertEqual(files['GD5434-Edge_Cuts.gm1'],z.read('GD5434-Edge_Cuts.gm1'))
                 for side,ext in [('F','gtp'),('B','gbp')]:
                     name=f'GD5434-{side}_Paste.{ext}'

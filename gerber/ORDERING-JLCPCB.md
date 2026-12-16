@@ -1,17 +1,20 @@
 # Ordering MK-543xVL-007 from JLCPCB
 
-Use the **007** archives. The older 001/002/003/004/005 archives are historical releases.
-Revision 003 prepared contacts/silk; 004 corrected VGA/header drills. Revision
-005 added service/Flash/LED circuits; 007 changes seven resistor values and revision
-markings, retaining the same copper and holes. Electrical qualification remains
-[REVIEW_REQUIRED](../engineering/ELECTRICAL-006.md). See [mechanics](MECHANICAL.md).
+Upload **[543xVL-007-PCB.zip](543xVL-007-PCB.zip)** for a bare-board order.
+This is one universal PCB: fit either a wide SN74LS245DW/DWR or a narrow
+SN74LS245NSR at U7. Copper, mask, silkscreen, outline and drills are identical
+for both packages. The PCB-only ZIP contains no solder-paste layers.
 
-For bare PCBs, upload either [DW](543xVL-007-U7-DW.zip) or
-[NS](543xVL-007-U7-NS.zip). Their copper, mask, silk, outline and drills are
-identical. If ordering a stencil, select the archive matching the U7 package.
-The two packages are assembly alternatives on the same PCB. Both F.Paste and
-B.Paste are supplied. Before printing paste, mask DNP/alternative apertures
-according to the generated population; these archives are not turnkey PCBA files.
+For a stencil, use the [kit generator](https://adsdevdoo.github.io/543xVL/kit.html),
+select the actual U7 and component population, then use `manufacturing/stencil/`.
+Those F.Paste/B.Paste files exclude DNP and unselected alternatives. Hand
+soldering does not require a stencil. This is not a turnkey PCBA order.
+
+Older 001–006 archives are historical releases. Revision 003 prepared contacts
+and silkscreen; 004 corrected VGA/header drills; 005 added service/Flash/LED
+circuits; 006 corrected seven resistor values; 007 removed SW1 and its locating
+holes, retaining JP4 as the only bank selector. Electrical qualification remains
+[REVIEW_REQUIRED](../engineering/ELECTRICAL-006.md). See [mechanics](MECHANICAL.md).
 
 | Order setting | Value |
 | --- | --- |
@@ -31,7 +34,7 @@ according to the generated population; these archives are not turnkey PCBA files
 | Confirm Production File | Yes |
 | Castellated holes / edge plating / impedance control | No |
 
-The **[fabrication notes](543xVL-007-FABRICATION.txt)** are included in both ZIPs.
+The **[fabrication notes](543xVL-007-FABRICATION.txt)** are included in the PCB ZIP.
 The bevel is a manufacturing operation; it is not represented by a separate
 Gerber layer or simulated in the KiCad renders. Select the order option and
 identify the three segments in the order comments.

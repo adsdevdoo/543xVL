@@ -13,6 +13,7 @@ SITE_ASSETS = {
     )
 }
 SITE_ASSETS.update({
+    '543xVL-007-PCB.zip': '543xVL-007-PCB.zip',
     'mechanical/fit-template-007.pdf': 'fit-template-007.pdf',
     'mechanical/543xVL-007-mechanical.step': '543xVL-007-mechanical.step',
     'guide.pdf': 'assembly-guide-007.pdf',

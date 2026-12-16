@@ -17657,7 +17657,7 @@
   ],
   "source_sha256": {
     "engineering/simulate.py": "920b381ba7a969336f02ff3008e182af1c37777021c6bc4a8cd125f3850b08f5",
-    "engineering/electrical.json": "cb3241de2ee9cebd02319d3ff9316c93a9f9b05f143cc9f96b2f3f6b863d6170"
+    "engineering/electrical.json": "c414327000fb4cbe4fa37ce5f086331ad7dab05029acc0080fc39a52c3077a1d"
   },
   "netlist_sha256": {
     "ls38-4.75-150pf.cir": "1c85f02fc448edea6b03872f7a0dd9fddd62c37350e08ad43e627a56773fdc44",

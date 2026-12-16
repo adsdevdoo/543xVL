@@ -11063,12 +11063,12 @@
   "checked_component_endpoints": 1103,
   "source_sha256": {
     "kicad/GD5434.kicad_pcb": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
-    "gerber/543xVL-007.d356": "c90c6444e3fd226c1b63b2681736a228120bfeac193bfbf18874efab6fee5f7c",
+    "gerber/543xVL-007.d356": "ea626bbf844097b2b257aec2c66796461984fd7cc68015bc076a40c2396e2773",
     "assembly/board-data.json": "702f15e20d8756cc59627d8750ae24352b580be76b3f7f44132da4dc66ade3ba"
   },
   "archive_sha256": {
-    "DW": "ad0b53e2ee3227b00c3589ccd31740010cd30918483e94d240afce8c6c330181",
-    "NS": "613e7207eb19c67f0057c55a3e9466d06fecf22a108c7f2a66f738accd47884f"
+    "DW": "73bb1a04d76c065a05df300430042748d918d5365ca4fe72d8809c6577bd4ab7",
+    "NS": "0bef88062cb887d4051324bfb77e1891cc936e4d083202beeb50b2edc2087d8a"
   },
   "status": "PASS"
 }

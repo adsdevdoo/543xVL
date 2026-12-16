@@ -51,6 +51,7 @@ jobs:
           .preflight/bin/python -c "import fitz, gerbonara, shapely, PIL.Image, pypdf, reportlab"
           node -e "require('./release/node_modules/playwright')"
           .preflight/bin/python -m unittest discover -s release/tests -p test_site_release.py -v
+          .preflight/bin/python -m unittest discover -s release/tests -p test_pcb_archive.py -v
   original-dos-tools:
     needs: changes
     if: needs.changes.outputs.dos == 'true'

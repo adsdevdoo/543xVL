@@ -6,7 +6,7 @@
   "coordinate_tolerance_mm": 0.001,
   "source_sha256": {
     "assembly/board-data.json": "702f15e20d8756cc59627d8750ae24352b580be76b3f7f44132da4dc66ade3ba",
-    "engineering/electrical.json": "cb3241de2ee9cebd02319d3ff9316c93a9f9b05f143cc9f96b2f3f6b863d6170",
+    "engineering/electrical.json": "c414327000fb4cbe4fa37ce5f086331ad7dab05029acc0080fc39a52c3077a1d",
     "engineering/memory_paths.py": "9cbe6af32b4af929ce92859486999f960b08078d7ff3d9c49be69f356da40a4d"
   },
   "gpus": {

@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def build(output):
     output.mkdir(parents=True,exist_ok=True)
     copies={'assembly.html':'assembly/assembly.html','passport.html':'testing/passport.html',
+            '543xVL-007-PCB.zip':'gerber/543xVL-007-PCB.zip',
             'compatibility.html':'compatibility/index.html','board.png':'kicad/renders/543xVL-perspective.png',
             'guide.pdf':'docs/print/assembly-guide-007.pdf','worksheet.pdf':'docs/print/test-passport-007.pdf'}
     for name,src in copies.items():shutil.copyfile(ROOT/src,output/name)

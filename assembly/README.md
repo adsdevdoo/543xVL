@@ -90,7 +90,7 @@ Export **Конфигурация JSON**, then build a ZIP with the
 python release/bundle.py --config configuration.json --output release/generated/my-kit.zip
 ```
 
-The kit contains purchasing and population CSVs, the matching U7 Gerber,
+The kit contains purchasing and population CSVs, the same universal PCB Gerber for either U7 package,
 programming image, population-specific stencil, printable guide, browser test
 passport, mechanical study, diagnostic, offline map and archived datasheets. Its map starts with the packaged configuration.
 Changing controls afterward does not rewrite the ZIP; generate a new kit.
@@ -118,7 +118,7 @@ Each output directory receives:
 | --- | --- |
 | `purchase.csv` | Active parts grouped by manufacturer code and package; per-board and total quantities |
 | `population.csv` | All 135 purchase positions, including DNP/alternatives and PCB-reference mapping |
-| `configuration.json` | Normalized options, full rows, matching U7 Gerber filename and source BOM hash |
+| `configuration.json` | Normalized options, full rows, universal PCB Gerber filename and source BOM hash |
 
 CSV uses UTF-8 with a BOM for spreadsheet compatibility. Existing output files
 are overwritten when the generator is rerun in the same directory.

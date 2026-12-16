@@ -20,8 +20,8 @@
   },
   "manufacturing": {
     "archive_sha256": {
-      "DW": "ad0b53e2ee3227b00c3589ccd31740010cd30918483e94d240afce8c6c330181",
-      "NS": "613e7207eb19c67f0057c55a3e9466d06fecf22a108c7f2a66f738accd47884f"
+      "DW": "73bb1a04d76c065a05df300430042748d918d5365ca4fe72d8809c6577bd4ab7",
+      "NS": "0bef88062cb887d4051324bfb77e1891cc936e4d083202beeb50b2edc2087d8a"
     },
     "pth_holes": 425,
     "npth_holes": 0,
@@ -113,11 +113,11 @@
   },
   "printable_documents": {
     "assembly-back-007.pdf": {
-      "sha256": "053a40cecca5484105fc164976360c9df5a9b2e5bbc9ccd55fd552dbe855f42a",
+      "sha256": "371acf3f4ddc5da4cbd3033ee5f92c6c444704118847e32c2330b78b87567125",
       "pages": 1
     },
     "assembly-front-007.pdf": {
-      "sha256": "f29d0fc9a94625bb9976da76f8471ccb23541f910574b8fb4d42b73ad8ce7acf",
+      "sha256": "fcb0c222165f864de65cbd82ba9b67c8bee6788a76054c2322cad604d6cd4930",
       "pages": 1
     },
     "assembly-guide-007.pdf": {
@@ -125,7 +125,7 @@
       "pages": 7
     },
     "schematic-007.pdf": {
-      "sha256": "88adc7dc85b3daf76d2206b697a655f067f4c04e183b504af0da769f22092901",
+      "sha256": "7a2190a768b1ae6f5f7f41aa6503bd4c634c6fa95c115877c607899a40affcde",
       "pages": 1
     },
     "test-passport-007.pdf": {
@@ -133,7 +133,7 @@
       "pages": 4
     }
   },
-  "relative_document_links_verified": 385,
+  "relative_document_links_verified": 384,
   "renders": {
     "perspective": {
       "size_px": [

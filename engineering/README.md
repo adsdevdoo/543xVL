@@ -1,4 +1,4 @@
-# Engineering workbench 1.9.0
+# Engineering workbench 1.9.1
 
 Revision **007** removes SW1 and its exclusive copper branches; JP4 is retained.
 The seven resistor corrections introduced in 006 and BIOS bytes are preserved.

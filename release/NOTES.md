@@ -1,21 +1,13 @@
-# MK-543xVL-007 · tools 1.9.0
+# MK-543xVL-007 · tools 1.9.1
 
-Six additions verified without a physical board:
+One universal PCB download for either supported U7 package:
 
-- ROM/U7/ISA transition envelopes with explicit unknown DIR timing and assumptions.
-- DIAG543X 1.6: BLTEXT, 64 seeded overlap/bank-boundary cases and full 128 KiB guards.
-- BIOS: 14 functional text/cursor/scroll/font/DAC/pixel cases; five injected failure tests.
-- Actual original-ROM I/O traces on GD5430/GD5434, checked against opcodes and original LINK/ASM lines.
-- Eight defects in copies of PCB/Gerber/Excellon/kit files; semantic placement validation beyond checksums.
-- Locked dependencies/Actions, build-environment metadata and GitHub/Sigstore signed provenance for every release payload.
+- `543xVL-007-PCB.zip` contains the nine common copper/mask/silk/outline/drill files and fabrication instructions. It contains no paste layers.
+- Wide SN74LS245DW/DWR and narrow SN74LS245NSR share the existing PCB lands. All Python/browser assembly kits now include the same PCB ZIP.
+- Population-specific stencils remain under `manufacturing/stencil/` and match the actual U7 package and fitted parts.
+- README and the homepage link directly to the current Gerber and preserved revisions 001–007. Revision 000 has no recovered manufacturing files.
+- Checks reject differing DW/NS PCB geometry and accidental paste in the PCB-only archive; browser checks cover the current download and revision links.
 
-Four new offline viewers, 28 homepage tools/documents, updated printable guide,
-boot menu and four configuration kits. Original TASM/LINK ROM builds retain
-byte-for-byte equality; no PCB, BOM, ROM-image or render change.
+PCB revision stays **007**. No copper, holes, component values, ROM bytes or renders changed. Samsung KM416C256BJ-6 remains the recommended memory; replacement is not required.
 
-PCB remains **007**. Samsung KM416C256BJ-6 remains recommended;
-**replacement is not required**. Physical qualification is still
-**UNTESTED / REVIEW_REQUIRED**. Emulator/model/checker PASS is not a bench result.
-
-See engineering/TOOLS-1.9.md for sources, reproduction and limits.
-Verify the complete download with SHA256SUMS and `python release/provenance.py DIR`.
+This package retains tools 1.9 functionality, locked dependencies and signed release provenance. Physical qualification remains UNTESTED / REVIEW_REQUIRED.

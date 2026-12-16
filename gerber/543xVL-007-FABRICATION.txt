@@ -39,10 +39,15 @@ Before production, check both finger rows, all three bevel segments, continuous
 mask openings, QFP mask dams, and absence of added order markings on contacts.
 No castellated holes, edge plating, blind/buried vias or controlled impedance.
 
-The DW and NS archives contain the same PCB copper, mask, silk and drills.
-Only U7 solder-paste apertures and ASSEMBLY.txt differ. Use one archive.
-Both F.Paste and B.Paste are included. Mask optional/DNP apertures to match
-the chosen population before printing paste. These are not turnkey PCBA files.
+Order bare boards with 543xVL-007-PCB.zip: one universal PCB for either U7 package.
+Fit one SN74LS245DW/DWR (wide SOIC-20) or SN74LS245NSR (narrow SOP-20).
+Both use the existing 1.27 mm-pitch copper lands. DB/DBR and PW do not fit.
+The PCB-only order ZIP has no solder-paste layers.
+For stencil printing, use manufacturing/stencil/ in the generated assembly kit;
+its F.Paste/B.Paste match the actual package and omit DNP/alternative parts.
+The retained DW/NS source exports contain the same PCB layers and differ only
+in U7 front-paste apertures and assembly notes. They are stencil source files,
+not separate bare-board designs or turnkey PCBA orders.
 JLCPCB ENIG fingers are suitable for occasional insertion, not frequent mating.
 Revision 007 is a prototype revision; assembled hardware has not been tested.
 

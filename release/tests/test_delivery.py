@@ -66,7 +66,8 @@ class DeliveryTests(unittest.TestCase):
             manifest=verify(a)
             self.assertEqual(manifest['configuration']['u7'],'ns')
             with ZipFile(a) as z:
-                self.assertIn('manufacturing/543xVL-007-U7-NS.zip',z.namelist())
+                self.assertIn('manufacturing/543xVL-007-PCB.zip',z.namelist())
+                self.assertFalse(any('U7-' in n and n.endswith('.zip') for n in z.namelist()))
                 image=z.read('rom/program.bin');self.assertEqual(len(image),65536);self.assertEqual(image[:32768],image[32768:])
                 config=json.loads(z.read('configuration.json'));rows={r['id']:r for r in config['rows']}
                 for ref in ['U2','U3','U4','U5']:self.assertEqual(rows[ref]['mpn'],'V53C16256SHK50')

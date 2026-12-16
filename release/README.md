@@ -19,7 +19,7 @@ GD5430/GD5440 donor marking. No donor compatibility is inferred.
 Each ZIP includes:
 
 - Configuration JSON, grouped purchase CSV and full fit/DNP CSV.
-- The selected U7 DW/NS Gerber archive and fabrication/ordering instructions.
+- One universal PCB Gerber archive for either U7 package, plus fabrication/ordering instructions.
 - `manufacturing/stencil/`: front/back paste filtered for the selected population,
   unchanged outline, and `stencil.json` with aperture counts per fitted reference.
 - `rom/program.bin`: **32 KiB for EPROM**, **64 KiB for Flash**, plus bank images
@@ -39,11 +39,9 @@ Extract the whole ZIP before opening `assembly.html`. Parts PDF links work
 offline; links to repository instructions/build sources need internet. Changing
 map controls does **not** modify the kit's files. Generate another kit after
 changing the configuration. Use the kit's **manufacturing/stencil/** plots for
-its selected population. The generic DW/NS PCB archives still include optional
-paste apertures; their paste layers are not the configuration-specific stencil.
-Through-hole parts without native paste apertures still need the chosen assembly
-process. Stencil thickness/process approval and component placement are separate;
-the kit is not a turnkey PCBA order.
+its selected population. The common `543xVL-007-PCB.zip` includes only PCB
+fabrication layers and instructions. DW/NS source exports are retained for
+stencil generation; the actual U7 selection does not change the ordered PCB.
 
 Custom images are explicit:
 
@@ -113,6 +111,16 @@ Exact tool and file hashes are recorded with the resulting evidence. Different
 KiCad 9 patch releases can alter PDF/SVG metadata; committed files must be
 rebuilt and reviewed when upgrading tools.
 
+## One universal PCB download (1.9.1)
+
+[Download the PCB-only ZIP](https://github.com/adsdevdoo/543xVL/releases/download/v007-tools-1.9.1/543xVL-007-PCB.zip).
+Run `python release/pcb_archive.py` after native Gerber/CAM export to package the
+nine common layers. Different copper/mask/silk/outline/drills in the DW and NS
+sources are rejected; no paste aperture is stretched across the universal pad.
+The same archive is in every Python/browser kit and on the site. Its release
+signature and SHA-256 are checked along with all other published payloads.
+See [all hardware versions](../readme.md#all-pcb-versions) for preserved files.
+
 ## Stencils and permanent downloads
 
 To generate only the stencil, without a full kit:
@@ -126,7 +134,7 @@ unknown/unattributed objects rather than guessing. Tests compare retained apertu
 primitives and positions against the original DW/NS plots, including PLCC, LED
 and selector alternatives. Copper, mask and drilling are unaffected.
 
-[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.9.0)
+[Versioned release](https://github.com/adsdevdoo/543xVL/releases/tag/v007-tools-1.9.1)
 assets outlive the 30-day Actions artifact retention. `release/version.json`
 defines the tooling tag; `release/NOTES.md` defines its notes. To change published
 kit contents, increment the tooling version/tag and update the notes and download

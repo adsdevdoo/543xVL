@@ -2,7 +2,7 @@
   "format": "543xvl-cad-evidence-1",
   "normalization": "CRLF to LF for text; ZIP bytes unchanged",
   "inputs": {
-    "gerber/543xVL-007-FABRICATION.txt": "70bae9f3bd6128d351a10f3c1c40f17be457267ff310a2c43aa47eb5d8633c24",
+    "gerber/543xVL-007-FABRICATION.txt": "88eaf2901a5447b860764ffa8625aa3f01d633adcfec2148c97e91729423acde",
     "gerber/543xVL-007.csv": "44675f24ebcb6a3c3d49aa14a394310d69ed61bedbe01c7a02199636e98e7baf",
     "kicad/GD5434.kicad_dru": "8a0435eb83be8140c8d50d684bdeae206476b4f879843d10441a6e09aa35582d",
     "kicad/GD5434.kicad_pcb": "fcc7475699f97ec6b2bf1614681cb1b9fcb3c715e7aed801b992e46a525b8880",
@@ -176,13 +176,13 @@
     "kicad/validate_revision007.py": "846a82781e4a7d5f3246791f4004f7fb04ae394117a6bff9505a23e1616d86ec"
   },
   "outputs": {
-    "kicad/validation/drc.json": "768d61729a33544112f35960d823b4374b4b6f30279025808157566769e948bb",
-    "kicad/validation/erc.json": "a298d78ee20e08a45bd44addd02c875aa1636ac787e657829ce03b45fbf8e0f1",
+    "kicad/validation/drc.json": "3eceaec1924dbf04519c414b5a2680276468024054d669df1fffe77ac24f3d38",
+    "kicad/validation/erc.json": "c64340073674dfd9ce3b4db1ec5df4a50749d549c2b2e850a909ffa39916881d",
     "kicad/validation/jlcpcb-007.json": "2e659d608e9281aebe8115c6367203f3bccb036d1f542c4714584da0689d37fc",
     "kicad/validation/mechanical-007.json": "f64fe31d07e07aba8dff9c35e818aa252a3024b1b41fd27e9463530fbb4548ed",
-    "kicad/validation/manufacturing-007.json": "9563c1456f678946ba200b4e709b2834f1d7b5849e739569d9f275c91f3c8f49",
+    "kicad/validation/manufacturing-007.json": "0bd0c2523573f2b1bbe446ba33c48294f28a3514f2b3bb9be17e5bdd7e48f321",
     "kicad/validation/revision-007-changes.json": "b74cce678e324b9be9252b67068d1e3e0a94c25b8547eade808fbf218c18da38",
-    "gerber/543xVL-007-U7-DW.zip": "ad0b53e2ee3227b00c3589ccd31740010cd30918483e94d240afce8c6c330181",
-    "gerber/543xVL-007-U7-NS.zip": "613e7207eb19c67f0057c55a3e9466d06fecf22a108c7f2a66f738accd47884f"
+    "gerber/543xVL-007-U7-DW.zip": "73bb1a04d76c065a05df300430042748d918d5365ca4fe72d8809c6577bd4ab7",
+    "gerber/543xVL-007-U7-NS.zip": "0bef88062cb887d4051324bfb77e1891cc936e4d083202beeb50b2edc2087d8a"
   }
 }
